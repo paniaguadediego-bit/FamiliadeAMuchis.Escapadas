@@ -9,3 +9,6 @@ recortadas a 960 px de ancho, con el nombre del id de SensaCine y se dan de alta
 - E0622 · Yelmo La Villa (C.C. La Villa, La Orotava)
 - E0700 · X-Sur (C.C. X-Sur, Adeje)
 - E0541 · Zentral Center (Playa de las Américas, Arona)
+
+(v74) Las 5 son ilustraciones que aportó el usuario en una sola lámina (de arriba abajo: Meridiano, La Laguna, La Orotava,
+Zentral Center, Gran Sur/X-Sur), recortadas y guardadas sin metadatos.

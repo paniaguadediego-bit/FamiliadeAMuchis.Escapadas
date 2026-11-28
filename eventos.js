@@ -151,7 +151,12 @@ function girarCines() {
 }
 // (v70) Fotos de los cines hechas por el grupo (no hay fotos libres en ningún sitio): fotos/cines/<id>.jpg, sin datos EXIF.
 // Mientras un cine no tenga la suya, sus películas llevan el telón dibujado.
-const FOTOS_CINE = { // id de SensaCine → { src, autor }
+const FOTOS_CINE = { // id de SensaCine → { src, autor }. (v74) Ilustraciones aportadas por el usuario (una lámina, recortada en 5).
+  E0627: { src: 'fotos/cines/E0627.jpg', autor: 'ilustración del grupo' }, // Yelmo Meridiano
+  E0284: { src: 'fotos/cines/E0284.jpg', autor: 'ilustración del grupo' }, // Multicines Tenerife (La Laguna)
+  E0622: { src: 'fotos/cines/E0622.jpg', autor: 'ilustración del grupo' }, // Yelmo La Villa (La Orotava)
+  E0541: { src: 'fotos/cines/E0541.jpg', autor: 'ilustración del grupo' }, // Zentral Center
+  E0700: { src: 'fotos/cines/E0700.jpg', autor: 'ilustración del grupo' }, // X-Sur (Gran Sur)
 };
 const cineSala = id => FOTOS_CINE[id] ? `style="--sala:url('${esc(FOTOS_CINE[id].src)}')"` : '';
 // (v71) Tomaticket no se puede leer (Cloudflare bloquea a los programas, como FilmAffinity): enlace a una búsqueda que abre la

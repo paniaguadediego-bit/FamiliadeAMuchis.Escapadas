@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v74 · Ilustraciones de los cines (2026-11-28)
+- El usuario aportó una lámina ilustrada con los 5 cines; recortada en 5 franjas (`fotos/cines/<id>.jpg`, 960 px, sin metadatos):
+  Meridiano, Multicines La Laguna, La Villa (La Orotava), Zentral Center y X-Sur (Gran Sur). Cada película lleva de fondo, suave,
+  la de su cine; crédito «ilustración del grupo». Precacheadas para ir sin conexión.
+
 ## v73 · Fever: eventos de Tenerife (2026-11-28)
 - Nueva fuente automática: Fever (feverup.com/es/tenerife; robots.txt lo permite). `herramientas/agenda_fever.py` →
   `data/agenda_fever.json` (lunes y jueves). Solo categorías de eventos (conciertos, Candlelight, teatro y comedia, monólogos,
