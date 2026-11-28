@@ -86,7 +86,7 @@ const catIc = s => (CAT_EV[catDe(s)] || CAT_EV.otros)[0];
 // Varias agendas (Turismo de Tenerife y, desde v44, Auditorio de Tenerife): se juntan y se quitan los repetidos
 // (mismo nombre y misma fecha de inicio; se queda la primera fuente).
 const AGENDAS = {}, FUENTE_AG = { tenerife: ['Agenda de Turismo de Tenerife', 'Turismo de Tenerife'], auditorio: ['Auditorio de Tenerife', 'Auditorio de Tenerife'],
-  ayto: ['Web del ayuntamiento', 'Ayuntamiento'] };
+  ayto: ['Web del ayuntamiento', 'Ayuntamiento'], tickety: ['Tickety (venta de entradas)', 'Tickety'] };
 function cargarAgenda(d, clave = 'tenerife') {
   AGENDAS[clave] = d;
   if (clave === 'tenerife') AGENDA_INFO = d && { fuente: d.fuente, actualizado: d.actualizado };

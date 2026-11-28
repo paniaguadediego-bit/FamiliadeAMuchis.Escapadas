@@ -55,6 +55,7 @@ fetch('data/cine.json').then(r => r.json()).then(d => { CINE = d; if (tab === 'e
 fetch('data/festivos.json').then(r => r.json()).then(d => { FESTIVOS = d; render(); }).catch(() => {});
 fetch('data/agenda.json').then(r => r.json()).then(d => { cargarAgenda(d); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/agenda_auditorio.json').then(r => r.json()).then(d => { cargarAgenda(d, 'auditorio'); mezclarSitios(); render(); }).catch(() => {});
+fetch('data/agenda_tickety.json').then(r => r.json()).then(d => { cargarAgenda(d, 'tickety'); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/revision.json').then(r => r.json()).then(d => { cargarRevision(d); mezclarSitios(); render(); }).catch(() => {});
 const fotoSrc = (id, mini) => { const f = FOTOS[id] || FOTOS_AG[id]; if (!f) return ''; return mini ? f.src.replace('/960px-', '/330px-') : f.src; };
 const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 Wikimedia Commons</a>` : '';
