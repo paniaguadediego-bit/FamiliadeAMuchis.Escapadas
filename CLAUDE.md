@@ -537,3 +537,5 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   Tenerife, España» del final. Categoría = la de la lista (`ORIGEN`), deporte por palabras.
 - App: `cargarAgenda(d, 'tickety')` (la última de `FUENTE_AG`); repetidos también por día + 2 primeras palabras sin `VACIAS`.
 - Tomaticket y El Corte Inglés bloquean (Cloudflare / 403): NO saltarse esos bloqueos (decisión: no se evaden protecciones).
+- (v73) Fever: `herramientas/agenda_fever.py` → `data/agenda_fever.json` (ids `fv-<n>`). Listas `/es/tenerife/<categoría>` (ItemList) → `/m/<n>`
+  (Event: startDate, endDate, location.geo). Municipio = sitio del catálogo más cercano. Rango > 31 días → solo la próxima sesión. `cargarAgenda(d, 'fever')`.

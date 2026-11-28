@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v73 · Fever: eventos de Tenerife (2026-11-28)
+- Nueva fuente automática: Fever (feverup.com/es/tenerife; robots.txt lo permite). `herramientas/agenda_fever.py` →
+  `data/agenda_fever.json` (lunes y jueves). Solo categorías de eventos (conciertos, Candlelight, teatro y comedia, monólogos,
+  danza, ballet, cine), no tours ni restaurantes. Datos del bloque schema.org «Event» de cada plan; municipio por coordenadas
+  (sitio del catálogo más cercano). Planes con sesiones durante meses: la próxima sesión («hay más fechas»).
+- Hoy: 20 eventos (casi todos Candlelight en el Espacio Mutua Tinerfeña, La Laguna; The Jazz Room en Adeje; monólogos);
+  19 nuevos en la app.
+
 ## v72 · Tickety: eventos de Tenerife (2026-11-28)
 - Nueva fuente automática: Tickety (tickety.es; robots.txt solo cierra /admin/), que vende el Teatro Leal, el Teatro El Sauzal,
   Aguere Cultural, el Café Teatro Rayuela, festivales… `herramientas/agenda_tickety.py` → `data/agenda_tickety.json` (lunes y
