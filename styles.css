@@ -999,4 +999,11 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .peli-d.con-foto::before { background: var(--sala) center / cover no-repeat; opacity: .17; filter: saturate(.8);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
 .tt-enlace { display: block; text-decoration: none; color: inherit; } .tt-enlace small { display: block; margin-top: 3px; font-size: .74rem; }
-:root { --css-ver: "v74"; }
+/* v75: categorías de Eventos con dibujos (tarjeta: dibujo arriba, nombre debajo; marcada con borde y ✓, sin marcar apagada) */
+.ev-cats-g button.fm:has(.cat-img) { padding: 0 0 6px; overflow: hidden; gap: 4px; min-height: 0; background: #12352e; color: #fff; border: 2px solid transparent; }
+.ev-cats-g .cat-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: filter .2s, opacity .2s; }
+.ev-cats-g button.fm:has(.cat-img):not(.on) .cat-img { filter: grayscale(.85) brightness(.75); opacity: .75; }
+.ev-cats-g button.fm:has(.cat-img):not(.on) { color: rgba(255,255,255,.7); }
+.ev-cats-g button.fm.on:has(.cat-img) { background: #12352e; color: #fff; border-color: #34d399; box-shadow: 0 0 0 1px rgba(52,211,153,.35), 0 2px 8px rgba(0,0,0,.25); }
+.ev-cats-g button.fm.on:has(.cat-img)::after { top: 4px; right: 6px; background: #34d399; color: #062e22; width: 1.1rem; height: 1.1rem; border-radius: 50%; display: grid; place-items: center; font-size: .65rem; }
+:root { --css-ver: "v75"; }
