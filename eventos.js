@@ -87,6 +87,7 @@ const catIc = s => (CAT_EV[catDe(s)] || CAT_EV.otros)[0];
 // (mismo nombre y misma fecha de inicio; se queda la primera fuente).
 const AGENDAS = {}, FUENTE_AG = { tenerife: ['Agenda de Turismo de Tenerife', 'Turismo de Tenerife'], auditorio: ['Auditorio de Tenerife', 'Auditorio de Tenerife'],
   ayto: ['Web del ayuntamiento', 'Ayuntamiento'], tickety: ['Tickety (venta de entradas)', 'Tickety'] };
+const VACIAS = new Set('de la el en y los las del al con por para un una teatro leal laguna tenerife santa cruz auditorio sala 2025 2026 2027 2028'.split(' '));
 function cargarAgenda(d, clave = 'tenerife') {
   AGENDAS[clave] = d;
   if (clave === 'tenerife') AGENDA_INFO = d && { fuente: d.fuente, actualizado: d.actualizado };
@@ -95,7 +96,10 @@ function cargarAgenda(d, clave = 'tenerife') {
   for (const k of Object.keys(FUENTE_AG)) {
     const doc = AGENDAS[k]; if (!doc) continue;
     for (const e of (doc.eventos || []).filter(e => e.hasta >= hoyISO())) {
-      const clv = norm(e.nombre) + '|' + e.desde; if (vistos.has(clv)) continue; vistos.add(clv);
+      // (v72) Repetidos aunque el nombre cambie un poco entre agendas: mismo día y mismas 2 primeras palabras con peso.
+      const clv = norm(e.nombre) + '|' + e.desde, pal = norm(e.nombre).split(' ').filter(w => w.length > 1 && !VACIAS.has(w)).slice(0, 2).join(' ');
+      const clv2 = pal.includes(' ') ? pal + '|' + e.desde : '';
+      if (vistos.has(clv) || (clv2 && vistos.has(clv2))) continue; vistos.add(clv); if (clv2) vistos.add(clv2);
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
       AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: e.lat, lon: e.lon, aprox: !!e.aprox, agenda: true,
         categoria: e.categoria, lugar: e.lugar, desc: e.extracto || '', fuente: e.fuente || FUENTE_AG[k][0], url: e.url, ...(e.verificar ? { verificar: e.verificar } : {}),

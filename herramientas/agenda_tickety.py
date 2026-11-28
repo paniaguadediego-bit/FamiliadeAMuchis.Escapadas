@@ -17,7 +17,9 @@ from noticias_aytos import fechas, categoria  # mismas reglas de fechas y catego
 UA = "Mozilla/5.0 (compatible; EscapadasCatalogo/1.0; +https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://tickety.es'
-LISTAS = ['/', '/pages/conciertos', '/pages/festivales%20tickety', '/pages/teatro%20tickety', '/pages/fiestas%20y%20clubes']
+LISTAS = ['/pages/conciertos', '/pages/teatro%20tickety', '/pages/festivales%20tickety', '/pages/fiestas%20y%20clubes']
+CAT_LISTA = {'/pages/conciertos': 'musica', '/pages/teatro%20tickety': 'teatro', '/pages/festivales%20tickety': 'musica', '/pages/fiestas%20y%20clubes': 'fiestas'}
+ORIGEN = {}  # url de la ficha → categoría de la primera lista donde sale
 MUNIS = ['Adeje', 'Arafo', 'Arico', 'Arona', 'Buenavista del Norte', 'Candelaria', 'El Rosario', 'El Sauzal', 'El Tanque',
          'Fasnia', 'Garachico', 'Granadilla de Abona', 'Guía de Isora', 'Güímar', 'Icod de los Vinos', 'La Guancha',
          'La Matanza de Acentejo', 'La Orotava', 'La Victoria de Acentejo', 'Los Realejos', 'Los Silos', 'Puerto de la Cruz',
@@ -48,8 +50,9 @@ def texto(pag):
 
 
 def municipio(lugar):
-    l = llano(lugar)
-    if 'tenerife' not in l and not any(llano(m) in l for m in MUNIS):
+    # (v72) Se quita la provincia del final («…, El Sauzal, Santa Cruz de Tenerife, España»): si no, todo saldría «Santa Cruz».
+    l = re.sub(r',\s*santa cruz de tenerife,?\s*espana\s*$', '', llano(lugar).strip())
+    if 'tenerife' not in l and not any(llano(m) in l for m in MUNIS) and not any(llano(k) in l for k in OTROS):
         return ''
     for m in sorted(MUNIS, key=len, reverse=True):  # «San Cristóbal de La Laguna» antes que «La Laguna»
         if llano(m) in l:
@@ -65,7 +68,7 @@ def evento(url, pag):
     nombre = re.sub(r'^Tickety \|\s*', '', og('title')).strip()
     s = texto(pag)
     # La línea de fechas va justo antes de la del lugar; «19 a 20 de diciembre» es un rango.
-    m = re.search(r'\| ((?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)[^|]{4,80}?\d{4}) \| ([^|]{8,220}?Espa[ñn]a) \|', s, re.I)
+    m = re.search(r'\| ((?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)[^|]{4,80}?\d{4}) \| (?:Inicio: \| [^|]{3,15} \| )?([^|]{8,220}?Espa[ñn]a) \|', s, re.I)  # (v72) a veces lleva la hora en medio
     if not nombre or not m:
         return None
     lineaf = re.sub(r'(\d{1,2}) a (\d{1,2}) de', r'del \1 al \2 de', m.group(1))
@@ -76,18 +79,33 @@ def evento(url, pag):
     lugar = re.sub(r'\s*\((?:numerado|no numerado)\)', '', m.group(2).split(' - ')[0]).strip()
     desc = (re.search(re.escape(m.group(2)) + r' \| (?:Asistir \| )?(?:[^|]{0,120} \| ){0,3}([^|]{60,600})', s) or [None, ''])[1].strip()
     corto = desc if len(desc) <= 240 else desc[:240].rsplit(' ', 1)[0] + '…'
+    # (v72) Categoría: la de la lista de Tickety donde sale (el título suele llevar «Teatro Leal» aunque sea un concierto).
+    cat = 'deporte' if re.search(r'rfef|jornada|partido|f[uú]tbol|baloncesto|carrera', nombre, re.I) else ORIGEN.get(url) or categoria(nombre + ' ' + corto[:120])
     return {'id': 'tk-' + url.rstrip('/').split('/')[-1][:56], 'nombre': nombre[:100], 'desde': d, 'hasta': h, 'lugar': lugar[:140],
-            'municipio': muni, 'categoria': categoria(nombre + ' ' + corto[:120]), 'extracto': corto, 'foto': og('image'), 'url': url}
+            'municipio': muni, 'categoria': cat, 'extracto': corto, 'foto': og('image'), 'url': url}
 
 
 def main():
     hoy = datetime.date.today().isoformat()
-    urls = []
+    # (v72) Tickety vende en toda España (miles de eventos): en las listas cada tarjeta dice su lugar («Sala X - Ciudad»),
+    # así que solo se abren las fichas de Tenerife. Las de «Varias localizaciones» (giras) no se abren.
+    urls, total = [], 0
     for l in LISTAS:
-        urls += re.findall(r'href="(https://tickety\.es/(?:event|grouping-event)/[^"#?\s]+)"', get(BASE + l)); time.sleep(1)
-    # Las agrupaciones (festivales, ciclos) enlazan a sus eventos.
-    for g in [u for u in dict.fromkeys(urls) if '/grouping-event/' in u]:
-        urls += re.findall(r'href="(https://tickety\.es/event/[^"#?\s]+)"', get(g)); time.sleep(1)
+        pag = get(BASE + l); time.sleep(1)
+        enl = [(m.start(), m.group(1)) for m in re.finditer(r'href="(https://tickety\.es/(?:event|grouping-event)/[^"#?\s]+)"', pag)]
+        for i, (pos, u) in enumerate(enl):
+            trozo = pag[pos:enl[i + 1][0] if i + 1 < len(enl) else pos + 6000]
+            loc = re.search(r'et-event-location".*?</i>(.*?)</div>', trozo, re.S)
+            if not loc:
+                continue
+            total += 1
+            if municipio(html.unescape(re.sub(r'\s+', ' ', loc.group(1)))):
+                urls.append(u); ORIGEN.setdefault(u, CAT_LISTA.get(l, ''))
+    for g in [u for u in dict.fromkeys(urls) if '/grouping-event/' in u]:  # agrupaciones de Tenerife: sus eventos
+        sub = re.findall(r'href="(https://tickety\.es/event/[^"#?\s]+)"', get(g)); time.sleep(1)
+        for s2 in sub: ORIGEN.setdefault(s2, ORIGEN.get(g, ''))
+        urls += sub
+    print(total, 'tarjetas en las listas;', len(set(urls)), 'de Tenerife', flush=True)
     ruta = os.path.join(REPO, 'data', 'agenda_tickety.json')
     previos = {e['id']: e.get('visto', '') for e in json.load(open(ruta)).get('eventos', [])} if os.path.exists(ruta) else None
     centros = {}

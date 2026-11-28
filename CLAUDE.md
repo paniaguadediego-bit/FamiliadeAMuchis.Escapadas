@@ -529,3 +529,11 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v69) `salaFoto` también mira la descripción (220 car.) y «Obispo Rey Redondo» (Teatro Leal). Telón de películas a 0,14 (oscuro 0,2).
 - (v70) Cines: no hay fotos libres (Commons, Wikipedia, categorías, geosearch). DECISIÓN DEL USUARIO: las hace el grupo → `fotos/cines/<id SensaCine>.jpg` (sin EXIF, 960 px) y `FOTOS_CINE[id] = { src, autor }`; `.peli-d.con-foto`.
 - (v71) Tomaticket: Cloudflare bloquea el acceso automático (como FilmAffinity) → NO se lee; `tomaticketHTML(que)` = búsqueda en Google `site:tomaticket.es Tenerife <que>` que abre la persona.
+
+## Tickety (v72, pedido del usuario: más eventos de las ticketeras)
+- `herramientas/agenda_tickety.py` → `data/agenda_tickety.json` (formato de agenda.json, ids `tk-…`); en eventos.yml. Listas `/pages/conciertos`,
+  `teatro tickety`, `festivales tickety`, `fiestas y clubes`: solo se abren las tarjetas cuyo `et-event-location` es de Tenerife. Ficha: línea de
+  fechas (« 19 a 20 de …» = rango; a veces «Inicio: | hh:mm» antes del lugar) y lugar con dirección; `municipio()` quita «, Santa Cruz de
+  Tenerife, España» del final. Categoría = la de la lista (`ORIGEN`), deporte por palabras.
+- App: `cargarAgenda(d, 'tickety')` (la última de `FUENTE_AG`); repetidos también por día + 2 primeras palabras sin `VACIAS`.
+- Tomaticket y El Corte Inglés bloquean (Cloudflare / 403): NO saltarse esos bloqueos (decisión: no se evaden protecciones).

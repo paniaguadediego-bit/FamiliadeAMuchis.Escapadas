@@ -1,5 +1,15 @@
 # PROGRESO
 
+## v72 · Tickety: eventos de Tenerife (2026-11-28)
+- Nueva fuente automática: Tickety (tickety.es; robots.txt solo cierra /admin/), que vende el Teatro Leal, el Teatro El Sauzal,
+  Aguere Cultural, el Café Teatro Rayuela, festivales… `herramientas/agenda_tickety.py` → `data/agenda_tickety.json` (lunes y
+  jueves con las demás agendas). Tickety vende en toda España (~2.000 tarjetas): en las listas cada tarjeta dice su lugar y
+  solo se abren las de Tenerife (3 min). Municipio por la dirección (sin la provincia del final, que incluye otras islas);
+  categoría por la lista donde sale (conciertos → música, teatro → teatro).
+- Hoy: 53 eventos de Tenerife; 44 nuevos en la app (los otros ya estaban). Cultura → Música gana 26 conciertos.
+- Repetidos entre agendas: además del nombre exacto, mismo día y mismas 2 primeras palabras con peso.
+- Revisadas otras ticketeras: Tomaticket (Cloudflare) y El Corte Inglés (403) bloquean a los programas → no se leen.
+
 ## v71 · Tomaticket, por enlace (2026-11-28)
 - Tomaticket bloquea a los programas con Cloudflare (ni siquiera deja leer su robots.txt): no se lee automáticamente.
 - En Eventos (al final) y en Cultura → Teatro / Música: «🎟️ Más en Tomaticket», que abre una búsqueda (Google limitado a
