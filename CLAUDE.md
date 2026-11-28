@@ -528,3 +528,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v68) Portada: `.portada-h::after` con velo 0,18 → 0,78 y radial abajo; `.portada-tx` con sombra doble; `.pf-pie` en pastilla.
 - (v69) `salaFoto` también mira la descripción (220 car.) y «Obispo Rey Redondo» (Teatro Leal). Telón de películas a 0,14 (oscuro 0,2).
 - (v70) Cines: no hay fotos libres (Commons, Wikipedia, categorías, geosearch). DECISIÓN DEL USUARIO: las hace el grupo → `fotos/cines/<id SensaCine>.jpg` (sin EXIF, 960 px) y `FOTOS_CINE[id] = { src, autor }`; `.peli-d.con-foto`.
+- (v71) Tomaticket: Cloudflare bloquea el acceso automático (como FilmAffinity) → NO se lee; `tomaticketHTML(que)` = búsqueda en Google `site:tomaticket.es Tenerife <que>` que abre la persona.

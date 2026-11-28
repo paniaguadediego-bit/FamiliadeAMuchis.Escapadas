@@ -998,4 +998,5 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 /* v70: cine con foto propia (hecha por el grupo): la foto en vez del telón, igual que las salas de teatro */
 .peli-d.con-foto::before { background: var(--sala) center / cover no-repeat; opacity: .17; filter: saturate(.8);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
-:root { --css-ver: "v70"; }
+.tt-enlace { display: block; text-decoration: none; color: inherit; } .tt-enlace small { display: block; margin-top: 3px; font-size: .74rem; }
+:root { --css-ver: "v71"; }

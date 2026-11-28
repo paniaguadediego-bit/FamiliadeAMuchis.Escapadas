@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v71 · Tomaticket, por enlace (2026-11-28)
+- Tomaticket bloquea a los programas con Cloudflare (ni siquiera deja leer su robots.txt): no se lee automáticamente.
+- En Eventos (al final) y en Cultura → Teatro / Música: «🎟️ Más en Tomaticket», que abre una búsqueda (Google limitado a
+  tomaticket.es y Tenerife). Lo que se encuentre, el grupo lo añade con «➕ Añadir un evento».
+- «Harry Sinfónico» (visto por el usuario en Tomaticket): no se encontró fuente con fecha y lugar en Tenerife; no se añade.
+
 ## v70 · Preparado para las fotos de los cines (2026-11-28)
 - Búsqueda a fondo de fotos libres de los 5 cines (Wikimedia Commons por nombre, por coordenadas y por categorías; Wikipedia):
   no existe ninguna, ni de sus centros comerciales. Las de Yelmo, SensaCine o Google tienen derechos: no se usan.

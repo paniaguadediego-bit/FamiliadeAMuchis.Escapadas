@@ -150,6 +150,9 @@ function girarCines() {
 const FOTOS_CINE = { // id de SensaCine → { src, autor }
 };
 const cineSala = id => FOTOS_CINE[id] ? `style="--sala:url('${esc(FOTOS_CINE[id].src)}')"` : '';
+// (v71) Tomaticket no se puede leer (Cloudflare bloquea a los programas, como FilmAffinity): enlace a una búsqueda que abre la
+// persona (Google limitado a tomaticket.es y Tenerife). Lo que encuentres, «➕ Añadir un evento» para el grupo.
+const tomaticketHTML = que => `<a class="card ev-enlace tt-enlace" href="https://www.google.com/search?q=${encodeURIComponent(`site:tomaticket.es Tenerife ${que}`.trim())}" target="_blank" rel="noopener">🎟️ Más en Tomaticket${que ? ` (${esc(que)}s)` : ''} <span class="tr-ver">Buscar ›</span><small class="muted">Venta de entradas con eventos que no salen en las agendas. Lo que te guste, añádelo con «➕ Añadir un evento».</small></a>`;
 const peliAbiertas = new Set(); // sinopsis abiertas (no se cierran al repintar)
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.peli) { if (d.open) peliAbiertas.add(d.dataset.peli); else peliAbiertas.delete(d.dataset.peli); } }, true);
 const ORDEN_CINE = { estrenos: 'Estrenos primero', publico: '⭐ Público', prensa: '⭐ Prensa', titulo: 'Título (A-Z)' };
@@ -234,6 +237,7 @@ function viewEventos() {
     ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map(sb => `<details class="ev-sem" data-sem="${sb}" ${evCerradas.has(sb) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
       : `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca las que quieras ver o «✓ Todas».'}</div>`}
     <p class="muted ag-nota">Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de lo que el grupo acepta de las webs de los ayuntamientos (📰), de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.</p>
+    ${tomaticketHTML('')}
     ${revisionHTML()}${sinFechaHTML()}`; // (v55) Por revisar abajo del todo, justo encima de «Sin fecha»
 }
 document.addEventListener('click', e => {
@@ -266,7 +270,8 @@ function viewCultura() {
     <div class="cine-lista cul-fondo">
     ${lista.length ? Object.keys(semanas).sort().map(sb => { const k = culSec + ':' + sb; return `<details class="ev-sem" data-sem="${k}" ${evCerradas.has(k) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`; }).join('')
       : `<div class="card muted">No hay ${que[2]} en la agenda para esa zona. La agenda de Turismo de Tenerife se actualiza dos veces por semana.</div>`}</div>
-    <p class="muted ag-nota">De la agenda de Turismo de Tenerife y de los eventos del grupo. Confirma horarios y entradas en la web de cada uno. Fondos: fotos de cada sala (Wikimedia Commons).</p>`;
+    <p class="muted ag-nota">De la agenda de Turismo de Tenerife y de los eventos del grupo. Confirma horarios y entradas en la web de cada uno. Fondos: fotos de cada sala (Wikimedia Commons).</p>
+    ${tomaticketHTML(culSec === 'teatro' ? 'teatro' : 'concierto')}`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cul]'); if (b) { culSec = b.dataset.cul; save('esc.cultura', culSec); render(); } });
 
