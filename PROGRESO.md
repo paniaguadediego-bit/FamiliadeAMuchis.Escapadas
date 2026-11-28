@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v75 · Dibujos en las categorías de Eventos (2026-11-28)
+- Las 6 categorías de Eventos (Fiestas, Deporte, Exposiciones, Ferias, Con niños, Otros) llevan los dibujos que aportó el
+  usuario (lámina recortada: `icons/cat/<clave>.webp`, 240 px, ~9 KB, precacheados). Tarjeta con el dibujo arriba y el
+  nombre debajo; marcada con borde verde y ✓, sin marcar en gris apagado.
+
 ## v74 · Ilustraciones de los cines (2026-11-28)
 - El usuario aportó una lámina ilustrada con los 5 cines; recortada en 5 franjas (`fotos/cines/<id>.jpg`, 960 px, sin metadatos):
   Meridiano, Multicines La Laguna, La Villa (La Orotava), Zentral Center y X-Sur (Gran Sur). Cada película lleva de fondo, suave,

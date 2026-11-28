@@ -540,3 +540,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v73) Fever: `herramientas/agenda_fever.py` → `data/agenda_fever.json` (ids `fv-<n>`). Listas `/es/tenerife/<categoría>` (ItemList) → `/m/<n>`
   (Event: startDate, endDate, location.geo). Municipio = sitio del catálogo más cercano. Rango > 31 días → solo la próxima sesión. `cargarAgenda(d, 'fever')`.
 - (v74) `FOTOS_CINE` con las 5 ilustraciones del usuario (lámina recortada; orden: Meridiano, La Laguna, La Orotava, Zentral, X-Sur); precacheadas en sw.js.
+- (v75) Categorías de Eventos con dibujos del usuario: `CAT_IMG` (eventos.js) → `icons/cat/<clave>.webp` (`.cat-img`; sin marcar en gris). Precacheados.
