@@ -25,13 +25,16 @@ MUNIS = ['Adeje', 'Arafo', 'Arico', 'Arona', 'Buenavista del Norte', 'Candelaria
          'Santiago del Teide', 'Tacoronte', 'Tegueste', 'Vilaflor de Chasna']
 OTROS = {'La Laguna': 'San Cristóbal de La Laguna', 'Los Cristianos': 'Arona', 'Playa de las Américas': 'Arona',
          'Costa Adeje': 'Adeje', 'Granadilla': 'Granadilla de Abona', 'Icod': 'Icod de los Vinos', 'Vilaflor': 'Vilaflor de Chasna'}
+T0 = time.time()
 llano = lambda t: unicodedata.normalize('NFD', t.lower()).encode('ascii', 'ignore').decode()
 
 
 def get(url):
+    if os.environ.get('TRAZA'):
+        print('  ·', round(time.time() - T0), url[-70:], flush=True)
     for i in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=20) as r:
                 return r.read().decode('utf-8', 'replace')
         except Exception:
             time.sleep(6 * (i + 1))
