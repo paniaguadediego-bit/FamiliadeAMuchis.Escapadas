@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-11-29",
-"actualizado": "2026-11-29T09:32Z",
+"actualizado": "2026-11-29T15:51Z",
 "cines": [
 {
 "id": "E0627",
@@ -968,7 +968,432 @@
 "municipio": "La Orotava",
 "zona": "norte",
 "url": "https://www.sensacine.com/cines/cine/E0622/",
-"peliculas": []
+"peliculas": [
+{
+"titulo": "Ahora los suegros son ellos",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+},
+{
+"h": "17:00",
+"v": "Doblada"
+},
+{
+"h": "19:15",
+"v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"original": "Focker In-Law",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
+"estreno": true,
+"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.2
+}
+},
+{
+"titulo": "Hechizo: Bienvenidos a Hexe",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:00",
+"v": "Doblada"
+},
+{
+"h": "15:15",
+"v": "Doblada"
+},
+{
+"h": "16:15",
+"v": "Doblada"
+},
+{
+"h": "17:30",
+"v": "Doblada"
+},
+{
+"h": "18:40",
+"v": "Doblada"
+},
+{
+"h": "19:55",
+"v": "Doblada"
+}
+],
+"original": "Disney's Hexed",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
+"estreno": true,
+"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
+"notas": {
+"prensa": 3.0
+}
+},
+{
+"titulo": "Oro sin ley",
+"generos": [
+"Acción",
+"Aventura",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "19:00",
+"v": "Doblada"
+},
+{
+"h": "21:25",
+"v": "Doblada"
+}
+],
+"original": "The Weight",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
+"estreno": true,
+"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
+"notas": {
+"prensa": 2.9,
+"usuarios": 3.1
+}
+},
+{
+"titulo": "Puella Magi Madoka Magica la película. La noche de Walpurgis: El ascenso",
+"generos": [
+"Animación",
+"Drama",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "17:00",
+"v": "VOSE"
+}
+],
+"original": "Gekijoban Maho Shojo Madoka Magica: Walpurgis no Kaiten",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d1/3b/d13b70507649d3064d6f8d13f8ca5be1.jpg",
+"estreno": true,
+"sinopsis": "Esta película es la secuela directa de Rebellion y explora el nuevo mundo creado por Homura tras su impactante final. Con un tono oscuro y psicológico, marca un nuevo comienzo para la saga centrado en el enigmático fenómeno de Walpurgisnacht."
+},
+{
+"titulo": "Sanguine (Spieces)",
+"generos": [
+"Terror"
+],
+"sesiones": [
+{
+"h": "19:10",
+"v": "Doblada"
+},
+{
+"h": "21:20",
+"v": "Doblada"
+}
+],
+"original": "Sanguine",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
+"estreno": true,
+"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
+"notas": {
+"prensa": 3.0
+}
+},
+{
+"titulo": "El director",
+"generos": [
+"Drama",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "18:10",
+"v": "Doblada"
+},
+{
+"h": "21:05",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/ef/c2/efc27aaefa171eb6e27ffd7968d598dd.jpg",
+"sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
+"notas": {
+"prensa": 3.2,
+"usuarios": 2.7
+}
+},
+{
+"titulo": "El gato con sombrero",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:50",
+"v": "Doblada"
+},
+{
+"h": "16:00",
+"v": "Doblada"
+}
+],
+"original": "The Cat In The Hat",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
+"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.3
+}
+},
+{
+"titulo": "El mal padre",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "16:05",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/10/eb/10ebc28d3aed75c58c3211f77de5fd8a.jpg",
+"sinopsis": "Santiago Balmes, un célebre escritor distanciado de sus tres hijos desde hace años, los reúne antes de Navidad en la casa costera de su infancia para proponerles pasar unos días juntos. La invitación se convertirá en la oportunidad de confrontar viejas heridas familiares y reencontrarse.",
+"notas": {
+"prensa": 3.1,
+"usuarios": 3.1
+}
+},
+{
+"titulo": "En el corazón de la bestia",
+"generos": [
+"Acción",
+"Aventura"
+],
+"sesiones": [
+{
+"h": "16:50",
+"v": "Doblada"
+},
+{
+"h": "21:40",
+"v": "Doblada"
+}
+],
+"original": "Heart Of The Beast",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/06/8b/068b23e941178cfd676278b44064f0e9.jpg",
+"sinopsis": "Un ex soldado herido y su perro militar luchan por sobrevivir en la naturaleza salvaje de Alaska. Enfrentando frío, soledad y peligros constantes, su vínculo será clave para regresar a casa.",
+"notas": {
+"prensa": 2.9,
+"usuarios": 3.5
+}
+},
+{
+"titulo": "La Bola Negra",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "17:20",
+"v": "Doblada"
+},
+{
+"h": "20:10",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
+"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
+"notas": {
+"prensa": 3.7,
+"usuarios": 3.9
+}
+},
+{
+"titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
+"generos": [
+"Acción",
+"Aventura",
+"Ciencia ficción"
+],
+"sesiones": [
+{
+"h": "16:35",
+"v": "Doblada"
+},
+{
+"h": "17:35",
+"v": "Doblada"
+},
+{
+"h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "19:45",
+"v": "Doblada"
+},
+{
+"h": "20:30",
+"v": "VOSE"
+},
+{
+"h": "20:50",
+"v": "Doblada"
+}
+],
+"original": "The Hunger Games: Sunrise On The Reaping",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/52/3f/523f751fb2907e78a48b2c0c02a04938.jpg",
+"sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.9
+}
+},
+{
+"titulo": "Ratones al ataque: Operación Navidad",
+"generos": [
+"Animación",
+"Comedia",
+"Familia"
+],
+"sesiones": [
+{
+"h": "15:10",
+"v": "Doblada"
+}
+],
+"original": "Hvis Ingen Går I Fella",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/8f/e8/8fe8b608ec20d98ec4e84941dece21dd.jpg",
+"sinopsis": "Una familia de ratones ve amenazada su Navidad perfecta cuando una familia humana irrumpe en su acogedora casa, desencadenando una épica batalla por el control del hogar. Para erradicar a los diminutos inquilinos, los humanos contratan a un ocurrente exterminador de plagas, convirtiendo la estancia en una disparatada contienda de ingenio y unión ...",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.0
+}
+},
+{
+"titulo": "Ruega por nosotras",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "16:25",
+"v": "Doblada"
+},
+{
+"h": "20:40",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/f8/e9/f8e994e056ddbc25020bdabd07f6e69d.jpg",
+"sinopsis": "Dos jóvenes de orígenes distintos se conocen en un internado para “reformar” a mujeres, donde enfrentan juntas la represión y el abuso del sistema. Su vínculo revela la crueldad de estas instituciones y el impacto que dejaron en miles de vidas.",
+"notas": {
+"prensa": 3.2,
+"usuarios": 3.1
+}
+},
+{
+"titulo": "Scrooge y los fantasmas de la Navidad",
+"generos": [
+"Aventura",
+"Drama",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "16:00",
+"v": "Doblada"
+},
+{
+"h": "16:10",
+"v": "Doblada"
+},
+{
+"h": "18:50",
+"v": "Doblada"
+},
+{
+"h": "21:15",
+"v": "Doblada"
+}
+],
+"original": "Ebenezer",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
+"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.3
+}
+},
+{
+"titulo": "SuperThings: La película",
+"generos": [
+"Animación",
+"Familia"
+],
+"sesiones": [
+{
+"h": "14:50",
+"v": "Doblada"
+}
+],
+"original": "SuperThings",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bb/f6/bbf66052699284e0fd6b58ec45252c2f.jpg",
+"sinopsis": "Tres niños viajan a Kaboom City para impedir un complot y encontrar las seis piezas de Kazoom puro antes que los villanos. En el camino, enfrentan desafíos que fortalecen su amistad, ingenio y trabajo en equipo.",
+"notas": {
+"prensa": 2.8
+}
+},
+{
+"titulo": "Wildwood",
+"generos": [
+"Animación",
+"Aventura",
+"Familia"
+],
+"sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+}
+],
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bb/9e/bb9e0b0fd1d0aa920597d9dc358b2688.jpg",
+"sinopsis": "Prue y Curtis se adentran en un bosque mágico para rescatar a Mac, secuestrado por cuervos al servicio de la enigmática Alexandra. En un mundo lleno de criaturas y peligros, deberán enfrentarse a la misteriosa líder antes de que el pequeño desaparezca para siempre.",
+"notas": {
+"prensa": 4.3,
+"usuarios": 4.1
+}
+}
+]
 },
 {
 "id": "E0700",
@@ -1377,7 +1802,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.2
+"usuarios": 3.3
 }
 },
 {
@@ -1460,7 +1885,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.0
+"usuarios": 3.2
 }
 },
 {
