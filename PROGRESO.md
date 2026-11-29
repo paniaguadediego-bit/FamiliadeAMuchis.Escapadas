@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v76 (sin cambio de versión) · Lecturas automáticas sin choques (2026-11-29)
+- La lectura de agendas de la v73 falló al subir: otra ejecución (la de la v72) había subido los mismos archivos mientras
+  tanto y el rebase chocó. Ahora, en agendas, cine y ayuntamientos: `git pull --rebase -X theirs` (gana lo recién leído) y
+  hasta 3 intentos.
+
 ## v76 · Categorías de Eventos pequeñas (2026-11-29)
 - Las 6 categorías con dibujo, en una sola fila: dibujos cuadrados pequeños y nombre en letra pequeña («Expos» en vez de
   «Exposiciones»). La rejilla pasa a ocupar unos 110 px de alto.
