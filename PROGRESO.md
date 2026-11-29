@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v77 (sin cambio de versión) · Fechas de las noticias de Arona (2026-11-29)
+- La web de Arona pone la fecha del día en su cabecera («Domingo 29/11/2026») y el lector la tomaba como fecha del evento:
+  noticias pasadas (ExpoMarket del 7-8 de noviembre, carreras ya celebradas) salían «hoy». Ahora la fecha se busca solo en
+  las frases de la noticia (`resumen()`), y lo pasado se descarta. Solo cambia el lector: la app sigue en v77.
+
 ## v77 · Auditoría: menos fricción y menos ruido (2026-11-29)
 - Explorar: buscador y una fila de tipos que se desliza; Especial, Tus marcas y El grupo en «⚙️ Más filtros (n)», plegado
   (se recuerda en `esc.fmmas`; se abre solo si hay alguno puesto).

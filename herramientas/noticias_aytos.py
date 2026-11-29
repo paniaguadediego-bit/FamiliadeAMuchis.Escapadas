@@ -161,7 +161,7 @@ def de_noticia(muni, pref, id_, titulo, url, cuerpo='', publicado=None, pagina=F
     if not d and pagina:
         pag = get(url); time.sleep(1)
         cuerpo = (re.search(r'<article.*?</article>', pag, re.S) or [None])[0] or pag
-        tx = texto(cuerpo)[:6000]; d, h = fechas(tx, True)
+        tx = resumen(texto(cuerpo)[:6000]); d, h = fechas(tx, True)  # (v78) solo frases: la cabecera de Arona trae la fecha de hoy
     if not d:
         r = relativa(titulo + ' ' + tx, publicado)
         if r and r >= HOY.isoformat():
