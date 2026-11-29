@@ -1012,4 +1012,26 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v76"; }
+:root { --css-ver: "v77"; }
+
+/* v77 · Auditoría: menos fricción y ruido */
+.filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+.fm-tipos .fm-ops::-webkit-scrollbar { display: none; }
+.fm-tipos .fm { flex: 0 0 auto; }
+.fm-mas { margin: 4px 0; }
+.fm-mas > summary { list-style: none; cursor: pointer; text-align: center; font-size: .8rem; font-weight: 600; color: var(--muted, #777); padding: 4px; }
+.fm-mas > summary::-webkit-details-marker { display: none; }
+.fm-mas[open] > summary { color: inherit; }
+.rev-item { padding: .4rem 0; gap: .5rem; align-items: center; }
+.rev-tx p { -webkit-line-clamp: 1; font-size: .74rem; }
+.rev-acc { flex-direction: row; gap: 6px; }
+.rev-b { width: 2rem; height: 2rem; min-height: 0; padding: 0; border-radius: 50%; font-size: .95rem; line-height: 1; display: grid; place-items: center; }
+.rev-b.no { background: transparent; color: var(--muted, #777); border: 1px solid var(--line); }
+.cal-cab { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.cal-ayuda { width: 1.7rem; height: 1.7rem; min-height: 0; padding: 0; border-radius: 50%; font-size: .85rem; font-weight: 700; background: transparent; color: var(--muted, #777); border: 1px solid var(--line); }
+.dispo-uno { display: flex; align-items: center; gap: .6rem; justify-content: center; margin: .4rem 0; }
+nav#tabs i.badge.punto-nov { min-width: 0; width: .5rem; height: .5rem; padding: 0; top: 5px; left: 60%; box-shadow: 0 0 0 2px var(--tarjeta, #fff); }
+.ag-fuentes { margin: .8rem 0; }
+.ag-fuentes > summary { list-style: none; cursor: pointer; text-align: center; font-size: .8rem; color: var(--muted, #777); padding: .4rem; }
+.ag-fuentes > summary::-webkit-details-marker { display: none; }
+.cal-ley[hidden] { display: none !important; }

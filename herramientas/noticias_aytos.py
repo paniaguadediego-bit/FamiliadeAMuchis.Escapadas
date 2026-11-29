@@ -27,7 +27,9 @@ EVENTO = re.compile(r'concierto|festival|feria|fiesta|romer[ií]a|carnaval|navid
                     r'cine|recital|desfile|carrera|marat[oó]n|torneo|jornadas?|encuentro|tapas|zarzuela|[oó]pera|danza|'
                     r'circo|magia|pregón|procesi|encendido|alumbrado|celebra|homenaje|gala|programa', re.I)
 NO_EVENTO = re.compile(r'pleno|junta de gobierno|presupuesto|licitaci|subvenci|convocatoria|empleo|obras? |comunicado|'
-                       r'bases |ayudas|contrat|tasa|ordenanza|polic[ií]a|vandal|cierre|corte de|tr[aá]fico', re.I)
+                       r'bases |ayudas|contrat|tasa|ordenanza|polic[ií]a|vandal|cierre|corte de|tr[aá]fico|'
+                       r'busca[n]? (personal|trabajador)|ofertas? de (trabajo|empleo)|selecci[oó]n de personal|vacantes?|'
+                       r'puestos? de trabajo|bolsa de|inserci[oó]n laboral|desemple', re.I)  # (v77) ferias de empleo, no eventos
 CATS = [  # la misma clasificación que la agenda de Turismo de Tenerife (agenda_webtenerife.py)
     ('fiestas', r'romer[ií]a|fiestas? (de|en honor|patronal)|verbena|procesi[oó]n|bajada de|carnaval|baile de magos|cabalgata|encendido|pregón'),
     ('cine', r'\bcine\b|cinema|pel[ií]cula|cortometraje|filmoteca|cinef[oó]rum|\bfilm\b'),
@@ -124,8 +126,19 @@ def relativa(s, publicado):
     return ''
 
 
+def resumen(t):
+    """(v77) Texto sacado de una página entera: «| Noticias | menu | search | … | 22 €». Solo se quedan los trozos que son
+    frases (40 caracteres o más); el menú, la hora, el precio suelto y los botones fuera."""
+    t = limpia(t)
+    if '|' not in t:
+        return t
+    return ' '.join(x.strip() for x in t.split('|') if len(x.strip()) >= 40 and ' ' in x.strip())
+
+
 def aviso(muni, clase, id_, titulo, url, desde='', hasta='', lugar='', extracto='', foto='', lat=None, lon=None):
-    ex = limpia(extracto)
+    ex = resumen(extracto)
+    if limpia(titulo)[:60] and ex.startswith(limpia(titulo)[:60]):
+        ex = ex[len(limpia(titulo)):].strip(' .:-')  # el titular repetido al principio
     ex = ex if len(ex) <= 240 else ex[:240].rsplit(' ', 1)[0] + '…'
     return {'id': id_[:70], 'municipio': muni, 'clase': clase, 'titulo': limpia(titulo)[:120], 'url': url, 'desde': desde,
             'categoria': categoria(limpia(titulo) + ' ' + ex[:120]),
@@ -155,7 +168,7 @@ def de_noticia(muni, pref, id_, titulo, url, cuerpo='', publicado=None, pagina=F
             d = h = r
     if not d and (fechas(titulo)[0] or fechas(tx)[0] or re.search(r'\b(hoy|ayer|este (viernes|s[aá]bado|domingo)|celebr[oó]|reuni[oó]|cerr[oó]|despide)\b', titulo + ' ' + tx[:300], re.I)):
         return None  # solo trae fechas ya pasadas (o habla de algo que ya ocurre/ocurrió): no es un aviso útil
-    return aviso(muni, 'noticia', f'rv-{pref}-{id_}', titulo, url, d, h, extracto=texto(cuerpo)[:600] if cuerpo else '')
+    return aviso(muni, 'noticia', f'rv-{pref}-{id_}', titulo, url, d, h, extracto=texto(cuerpo)[:5000] if cuerpo else '')
 
 
 def arona():

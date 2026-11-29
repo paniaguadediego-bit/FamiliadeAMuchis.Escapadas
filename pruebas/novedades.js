@@ -11,6 +11,7 @@ const P = require('./comun');
   await p.click('#tabs [data-tab="cultura"]'); await p.waitForTimeout(300);
   console.log('Cultura:', (await p.textContent('details.novedades summary')).replace(/\s+/g, ' ').trim(), '|', (await p.textContent('.nov')).replace(/\s+/g, ' ').trim().slice(0, 120));
   console.log('Contador de Cultura apagado:', await p.locator('#tabs [data-tab="cultura"] i.badge').count() === 0);
+  if (!(await p.locator("[data-novcaja][open]").count())) await p.click("[data-novcaja] > summary");
   await p.click('.nov [data-irficha="ag-prueba-concierto"]'); await p.waitForTimeout(800);
   console.log('Abre el concierto de dentro de 8 meses:', await p.evaluate(() => tab + '/' + culSec), '| ficha:', await p.locator('#f-ag-prueba-concierto[open]').count());
   console.log('Captura:', await P.captura(p, 'novedades'));

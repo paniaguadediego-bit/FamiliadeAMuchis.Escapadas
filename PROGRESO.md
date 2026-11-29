@@ -1,5 +1,20 @@
 # PROGRESO
 
+## v77 · Auditoría: menos fricción y menos ruido (2026-11-29)
+- Explorar: buscador y una fila de tipos que se desliza; Especial, Tus marcas y El grupo en «⚙️ Más filtros (n)», plegado
+  (se recuerda en `esc.fmmas`; se abre solo si hay alguno puesto).
+- Por revisar: el lector se queda solo con las frases de la página (fuera menús, horas y precios sueltos: `resumen()`), quita
+  el titular repetido y descarta ofertas de empleo («buscan personal»…); la app también las oculta (`REV_NO`). Filas compactas
+  con ✓ (añadir) y ✕ (descartar).
+- Rueda de Planes: sin la línea «N eventos»; «↕ gira aquí» y «desliza ↔» solo las 3 primeras veces (`esc.pistas`).
+- Calendario: un solo título; la leyenda tras «?»; el día suelto ya no repite su recuadro: una línea «¿Puedes?».
+- Con ganas de ir vacío: una línea y sin contadores hasta que haya alguna marca.
+- La versión sale solo al pie de ☰ Más; en Eventos y Cultura, un punto rojo en vez de 9 / 9+.
+- Fechas cortas en tarjetas y listas («18 dic – 5 ene · Santa Cruz», `fechaCorta`, `muniCorto`).
+- Pie de Eventos y Cultura plegado: «📚 De dónde salen los eventos ›» (fuentes y Tomaticket dentro).
+- Arreglo: `CACHE` de sw.js se había quedado en v59 desde la v60; vuelve a ir igual que las otras dos (v77).
+- Pruebas `colecciones` y `novedades` al día (abren los plegados).
+
 ## v76 (sin cambio de versión) · Lecturas automáticas sin choques (2026-11-29)
 - La lectura de agendas de la v73 falló al subir: otra ejecución (la de la v72) había subido los mismos archivos mientras
   tanto y el rebase chocó. Ahora, en agendas, cine y ayuntamientos: `git pull --rebase -X theirs` (gana lo recién leído) y

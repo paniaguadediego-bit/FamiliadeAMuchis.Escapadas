@@ -543,3 +543,10 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v75) Categorías de Eventos con dibujos del usuario: `CAT_IMG` (eventos.js) → `icons/cat/<clave>.webp` (`.cat-img`; sin marcar en gris). Precacheados.
 - (v76) Categorías de Eventos: una fila de 6 (`.ev-cats-g` 6 columnas, dibujo 1:1, nombre .56rem; «Expos»).
 - Workflows de datos: al subir, `git pull --rebase -X theirs origin main` con 3 intentos (gana lo recién leído si otra ejecución subió antes).
+
+## Menos ruido (v77, auditoría pedida por el usuario)
+- Explorar: tipos en una fila deslizable; el resto de filtros en `<details class="fm-mas">` (`esc.fmmas`).
+- Por revisar: `resumen()` en noticias_aytos.py (solo trozos de ≥ 40 caracteres) y empleo en `NO_EVENTO`; en la app `REV_NO`. Botones `.rev-b` ✓/✕.
+- Pistas de la rueda y del paginador: `verPistas()` (3 primeras veces, `esc.pistas`). Calendario: leyenda tras «?» (`calLey`); `dispoHTML` de un día = «¿Puedes?».
+- Sin versión en la cabecera; novedades de las pestañas con punto (`.punto-nov`). Fechas en tarjetas: `fechaCorta(f)` y `muniCorto(m)`.
+- Pie de Eventos/Cultura: `fuentesHTML(nota, extra)` plegado. Al subir versión, mirar que CACHE de sw.js también cambie.

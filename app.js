@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v76';
+const VERSION = 'v77';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -133,7 +133,7 @@ function ir(t) {
 }
 function pintarTabs() {
   const nov = k => (k === 'eventos' || k === 'cultura') && typeof novNuevas === 'function' && k !== tab ? novNuevas(k) : 0;
-  $('#tabs').innerHTML = TABS.map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge" aria-label="${c} novedades">${c > 9 ? '9+' : c}</i>` : ''}</button>`; }).join('');
+  $('#tabs').innerHTML = TABS.map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ir(b.dataset.tab); });
 $('#buscabtn').addEventListener('click', () => { ir('sitios'); const i = $('#q'); if (i) i.focus(); });
@@ -189,7 +189,7 @@ const icFicha = s => s.tipo === 'evento' && typeof catIc === 'function' ? catIc(
 function subFicha(s) {
   if (s.tipo === 'evento' && typeof proximaVez === 'function') {
     const f = proximaVez(s), d = x => new Date(x + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
-    if (f) return [f[1] > f[0] ? `${d(f[0])} → ${d(f[1])}` : d(f[0]), s.municipio].filter(Boolean).join(' · ');
+    if (f) return [f[1] > f[0] ? fechaCorta(f) : d(f[0]), muniCorto(s.municipio)].filter(Boolean).join(' · '); // (v77) más corto
   }
   return `${tipoNom(s.tipo)} · ${s.municipio}`;
 }
@@ -234,6 +234,7 @@ document.addEventListener('toggle', e => {
     if (d.open) { abiertas.add(d.dataset.ficha); const ff = d.querySelector('.ficha-foto[data-pendiente]'); if (ff) { ff.removeAttribute('data-pendiente'); ff.innerHTML = fotoImg(d.dataset.ficha) + fotoCredito(d.dataset.ficha); } }
     else abiertas.delete(d.dataset.ficha);
   }
+  if ('fmmas' in d.dataset) save('esc.fmmas', d.open);
   if (d.dataset.muni) { if (d.open) muniAbiertos.add(d.dataset.muni); else muniAbiertos.delete(d.dataset.muni); }
 }, true);
 document.addEventListener('click', e => {
@@ -345,6 +346,7 @@ function rejilla(clave, actual, ops) {
   return `<div class="rejilla">${ops.map(([k, ic, n, off]) => `<button class="celda ${actual === k ? 'on' : ''} ${off ? 'off' : ''}" data-filtro="${clave}" data-v="${esc(k)}"><span>${ic}</span>${esc(n)}</button>`).join('')}</div>`;
 }
 function filtrosHTML(lista) {
+  const masAbiertos = load('esc.fmmas', false); // (v77) Especial, Tus marcas y El grupo, plegados
   const tiposHay = Object.keys(TIPOS).filter(t => SITIOS.some(s => s.tipo === t));
   const activos = [
     fTipo && ['fTipo', tipoIc(fTipo) + ' ' + tipoNom(fTipo)],
@@ -360,10 +362,12 @@ function filtrosHTML(lista) {
   const pills = (clave, actual, ops, tit) => `<div class="fm-ops">${tit ? `<span class="fm-tit">${tit}</span>` : ''}${ops.map(([k, ic, n]) => `<button class="fm ${actual === k ? 'on' : ''}" data-filtro="${clave}" data-v="${esc(k)}" aria-pressed="${actual === k}">${ic} ${esc(n)}</button>`).join('')}</div>`;
   return `<div class="buscador"><input id="q" type="search" placeholder="🔍 Buscar sitio, pueblo o tipo" value="${esc(q)}" autocomplete="off"></div>
     <div class="filtros-mini">
-      ${pills('fTipo', fTipo, tiposHay.map(t => [t, tipoIc(t), tipoNom(t).split(' ')[0]]), 'Qué es')}
+      <div class="fm-tipos">${pills('fTipo', fTipo, tiposHay.map(t => [t, tipoIc(t), tipoNom(t).split(' ')[0]]))}</div>
+      <details class="fm-mas" data-fmmas ${masAbiertos || fEst || fGrupo || fNinos || fCol ? 'open' : ''}><summary>⚙️ Más filtros${[fEst, fGrupo, fNinos, fCol].filter(Boolean).length ? ` (${[fEst, fGrupo, fNinos, fCol].filter(Boolean).length})` : ''}</summary>
       <div class="fm-ops"><span class="fm-tit">Especial</span>${[['fNinos', 'si', '🧸', 'Con niños', fNinos], ...Object.entries(COLECCIONES).map(([k, [ic, n]]) => ['fCol', k, ic, n, fCol])].map(([c, k, ic, n, act]) => `<button class="fm ${act === k ? 'on' : ''}" data-filtro="${c}" data-v="${k}" aria-pressed="${act === k}">${ic} ${esc(n)}</button>`).join('')}</div>
       ${pills('fEst', fEst, ESTADOS_F.slice(1), 'Tus marcas')}
       ${enGrupo() ? pills('fGrupo', fGrupo, GRUPO_F.slice(1), 'El grupo') : ''}
+      </details>
       ${Object.values(ISLAS).filter(i => i.activa).length > 1 ? pills('isla', islaSel, Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => [k, i.ic, i.nombre])) : ''}
       <div class="fm-pie"><label class="orden-sel"><span class="vh">Ordenar</span><select id="orden">${Object.entries(ORDENES).map(([k, n]) => `<option value="${k}" ${orden === k ? 'selected' : ''}>↕️ ${n.slice(n.indexOf(' ') + 1)}</option>`).join('')}</select></label>
         ${activos.length ? '<button class="fm quitar" data-filtro="limpiar">✕ Quitar filtros</button>' : ''}</div>
@@ -677,7 +681,7 @@ $('#file').addEventListener('change', async e => {
 });
 
 // ---------- arranque ----------
-$('#version').textContent = VERSION;
+// (v77) La versión ya no va en la cabecera: solo al pie de ☰ Más.
 render();
 iniciarNube();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

@@ -266,9 +266,10 @@ function calendarioHTML() {
     <b>${esc(mesNom[0].toUpperCase() + mesNom.slice(1))}</b><button class="sec mini" data-calmes="${next}" ${next > limite.slice(0, 7) ? 'disabled' : ''} aria-label="Mes siguiente">›</button></div>`;
   const enDia = new Set(bloqueDe(calSel).dias.map(k => k.slice(0, 10)));
   const ps = proximosPlanes(), mas = ps.filter(p => p.fecha > masDias(proximoSabado(), 9) && ![...enDia].some(d => p.fecha <= d && finPlan(p) >= d));
-  return `<h2>📅 Calendario</h2>${miMuni() ? '' : '<p class="muted mini-nota">🎉 Para ver los festivos locales de tu municipio, elígelo en ☰ Más.</p>'}
-    <div class="card cal"><div class="cal-nav"><b>Esta semana y las 4 siguientes</b></div><div class="cal-g">${celdas}</div>
-      <div class="cal-ley"><span>💫 mejor día</span><span><i class="cal-p"></i> plan</span><span class="l-fest">🎉 festivo</span><span>🌆 víspera</span><span>👍 / 🙅 tú</span><span>👍n el grupo</span></div></div>
+  // (v77) Un solo título; la leyenda, detrás de «?».
+  return `<div class="cal-cab"><h2>📅 Calendario</h2><button class="cal-ayuda" data-calley aria-label="Qué significa cada marca" aria-expanded="${calLey}">?</button></div>${miMuni() ? '' : '<p class="muted mini-nota">Para ver los festivos locales de tu municipio, elígelo en ☰ Más.</p>'}
+    <div class="card cal"><div class="cal-g">${celdas}</div>
+      <div class="cal-ley" ${calLey ? '' : 'hidden'}><span>💫 mejor día</span><span><i class="cal-p"></i> plan</span><span class="l-fest">🎉 festivo</span><span>🌆 víspera</span><span>👍 / 🙅 tú</span><span>👍n el grupo</span></div></div>
     ${diaHTML(calSel)}
     ${mas.length ? `<h2>🔭 Más planes por delante</h2>${mas.map(p => planHTML(p, { compacto: true })).join('')}` : ''}`;
 }
@@ -289,12 +290,20 @@ function diaHTML(f) {
     ${ps.map(p => planHTML(p, { compacto: true })).join('') || (abierto ? '' : '<div class="muted centro">Sin planes todavía.</div>')}
     ${abierto ? formPlanHTML(planForm) : ''}</section>`;
 }
+let calLey = false;
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-calley]')) { calLey = !calLey; render(); return; }
   const d = e.target.closest('[data-cal]'); if (d) { calSel = d.dataset.cal; if (d.dataset.calmesir) calMes = d.dataset.calmesir; planForm = null; render(); const x = document.querySelector('.dia-sel'); if (x) x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   const m = e.target.closest('[data-calmes]'); if (m) { calMes = m.dataset.calmes; render(); return; }
   const v = e.target.closest('[data-calvista]'); if (v) { calVista = v.dataset.calvista; save('esc.calvista', calVista); if (calVista === 'mes') calMes = (calSel || hoyISO()).slice(0, 7); render(); }
 });
 
+// (v77) Las pistas «↕ gira aquí» y «desliza ↔» solo las 3 primeras veces que se abre la app.
+let pistasVer = null;
+function verPistas() {
+  if (pistasVer === null) { const n = load('esc.pistas', 0); pistasVer = n < 3; save('esc.pistas', n + 1); }
+  return pistasVer;
+}
 // ---------- 🎠 Carruseles de Planes: este finde y el que viene ----------
 // Primero los planes del grupo (quién va, «🙋 Me apunto»), luego los eventos y, al final, 💡 ideas que encajan con el
 // tiempo (que tú no hayas visitado; antes lo que el grupo tiene en 🔖). Sin grupo: eventos e ideas.
@@ -327,7 +336,7 @@ function carruselFindeHTML(i) {
     const ya = f[0] <= hoy && f[1] >= hoy, p = g && proximosPlanes().find(x => x.sitioId === s.id);
     const acc = ''; // (v47) sin «Proponer» en la rueda: se propone desde la ficha
     return `<div class="ev-tarjeta"><button class="ev-ban banner-plano ya" data-irficha="${esc(s.id)}" style="${s.municipio ? varsMuni(s.municipio) : '--h:330'}">${fotoImg(s.id, 'banner-foto')}
-      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta">${catIc(s)} ${ya ? '¡Ahora!' : s.destacado ? '¡No te lo pierdas!' : 'Evento'}${typeof favMuni === 'function' && favMuni(s.municipio) ? ' · 💛' : ''}</span><b>${esc(s.nombre)}</b><small>${esc(fechaEventoTxt(f))}${s.municipio ? ' · ' + esc(s.municipio) : ''}</small></span></span></button>
+      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta">${catIc(s)} ${ya ? '¡Ahora!' : s.destacado ? '¡No te lo pierdas!' : 'Evento'}${typeof favMuni === 'function' && favMuni(s.municipio) ? ' · 💛' : ''}</span><b>${esc(s.nombre)}</b><small>${esc(fechaCorta(f))}${s.municipio ? ' · ' + esc(muniCorto(s.municipio)) : ''}</small></span></span></button>
       ${acc ? `<div class="ev-acc">${acc}</div>` : ''}</div>`;
   };
   // (v48) Sin ideas; planes y eventos juntos por orden cronológico (a igual día, los planes primero).
@@ -339,10 +348,10 @@ function carruselFindeHTML(i) {
   const rango = `${nomDia(d0)} – ${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
   const form = g && planForm && planForm.carrusel === String(i) ? formPlanHTML(planForm) : '';
   return `<div class="car-cab"><h2>${['🎠 Este finde', '🎠 El que viene', '🎠 En 2 semanas'][i] || '🎠'} <small class="muted">${esc(rango)}${fests.length ? ' · 🎉 puente' : ''}</small></h2>${i === 0 ? '<button class="enlace" data-tab="eventos">Todos los eventos ›</button>' : ''}</div>
-    <div class="ev-pista">${ps.length ? `🙋 ${ps.length} plan${ps.length > 1 ? 'es' : ''} · ` : ''}${evs.length ? `🎟️ ${evs.length} evento${evs.length > 1 ? 's' : ''}` : 'Sin eventos en la agenda'}</div>
+    ${tarjetas.length ? '' : '<div class="ev-pista">Sin eventos en la agenda</div>'}
     ${tarjetas.length > 1 ? (load('esc.ruedaexp', false)
       ? `<div class="rueda-marco exp"><button class="rueda-btn" data-ruedaexp="0" aria-label="Volver a la rueda">⤡ Rueda</button><div class="ev-lista">${tarjetas.join('')}</div></div>`
-      : `<div class="rueda-marco"><button class="rueda-btn" data-ruedaexp="1" aria-label="Ver todos en cascada">⤢ Ver todos</button><div class="rueda" data-rueda="${i}" aria-label="Desliza para girar">${tarjetas.join('')}</div><span class="rueda-asa" aria-hidden="true">↕ gira aquí</span></div>`)
+      : `<div class="rueda-marco"><button class="rueda-btn" data-ruedaexp="1" aria-label="Ver todos en cascada">⤢ Ver todos</button><div class="rueda" data-rueda="${i}" aria-label="Desliza para girar">${tarjetas.join('')}</div>${verPistas() ? '<span class="rueda-asa" aria-hidden="true">↕ gira aquí</span>' : ''}</div>`)
       : `<div class="ev-lista">${tarjetas.join('')}</div>`}${form}`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cal-ir]'); if (b) { calSel = b.dataset.calIr; calMes = calSel.slice(0, 7); render(); const x = document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); } });
@@ -375,6 +384,10 @@ function ponerDias(claves, val) {
 const SIG_DISPO = { '': 'si', si: 'no', no: '' }, IC_DISPO = { '': '·', si: '👍', no: '🙅' };
 function dispoHTML(dias) {
   const yo = NUBE.user.uid, otros = (NUBE.grupo.miembros || []).filter(u => u !== yo);
+  if (dias.length === 1) { // (v77) un solo día: sin repetir su nombre (ya va en el título), una línea «¿Puedes?»
+    const k = dias[0], mio = dispoDe(yo, k), si = otros.filter(u => dispoDe(u, k) === 'si').length, no = otros.filter(u => dispoDe(u, k) === 'no').length;
+    return `<div class="dispo dispo-uno"><button class="sec mini d-${mio || 'nada'}" data-dia="${k}" aria-label="¿Puedes? ${mio === 'si' ? 'sí' : mio === 'no' ? 'no' : 'sin decir'} (toca para cambiar)">¿Puedes? ${IC_DISPO[mio]}</button>${si || no ? `<small class="muted">El grupo: ${si ? `👍${si}` : ''} ${no ? `🙅${no}` : ''}</small>` : ''}</div>`;
+  }
   const botones = dias.map(k => {
     const mio = dispoDe(yo, k), si = otros.filter(u => dispoDe(u, k) === 'si').length, no = otros.filter(u => dispoDe(u, k) === 'no').length;
     return `<button class="dia d-${mio || 'nada'}" data-dia="${k}" aria-label="${esc(nomDia(k))}: ${mio === 'si' ? 'puedes' : mio === 'no' ? 'no puedes' : 'sin decir'} (toca para cambiar)">
@@ -456,7 +469,7 @@ let paginaFinde = 0;
 function paginadorFindes() {
   const n = 3;
   return `<div class="findes-pager" data-pager>${Array.from({ length: n }, (_, i) => `<section class="finde-pag">${carruselFindeHTML(i)}</section>`).join('')}</div>
-    <div class="pager-puntos">${Array.from({ length: n }, (_, i) => `<button class="punto ${i === paginaFinde ? 'on' : ''}" data-pagina="${i}" aria-label="${['Este finde', 'El que viene', 'En 2 semanas'][i]}"></button>`).join('')}<span class="muted">desliza ↔</span></div>`;
+    <div class="pager-puntos">${Array.from({ length: n }, (_, i) => `<button class="punto ${i === paginaFinde ? 'on' : ''}" data-pagina="${i}" aria-label="${['Este finde', 'El que viene', 'En 2 semanas'][i]}"></button>`).join('')}${verPistas() ? '<span class="muted">desliza ↔</span>' : ''}</div>`;
 }
 function montarPaginador() {
   const p = document.querySelector('[data-pager]'); if (!p) return;
