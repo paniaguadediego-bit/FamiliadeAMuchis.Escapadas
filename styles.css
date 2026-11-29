@@ -1006,4 +1006,10 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g button.fm:has(.cat-img):not(.on) { color: rgba(255,255,255,.7); }
 .ev-cats-g button.fm.on:has(.cat-img) { background: #12352e; color: #fff; border-color: #34d399; box-shadow: 0 0 0 1px rgba(52,211,153,.35), 0 2px 8px rgba(0,0,0,.25); }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 4px; right: 6px; background: #34d399; color: #062e22; width: 1.1rem; height: 1.1rem; border-radius: 50%; display: grid; place-items: center; font-size: .65rem; }
-:root { --css-ver: "v75"; }
+/* v76: categorías de Eventos mucho más pequeñas: una fila de 6, dibujo cuadrado pequeño y nombre en letra pequeña */
+.ev-cats.ev-cats-g { grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 5px; }
+.ev-cats-g button.fm:has(.cat-img) { padding: 0 0 3px; gap: 2px; border-radius: 10px; border-width: 1.5px; font-size: .56rem; font-weight: 700; line-height: 1.1; }
+.ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
+.ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
+.ev-cats-g .ev-cats-pie { padding-top: 3px; }
+:root { --css-ver: "v76"; }

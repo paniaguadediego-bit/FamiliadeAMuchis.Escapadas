@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v76 · Categorías de Eventos pequeñas (2026-11-29)
+- Las 6 categorías con dibujo, en una sola fila: dibujos cuadrados pequeños y nombre en letra pequeña («Expos» en vez de
+  «Exposiciones»). La rejilla pasa a ocupar unos 110 px de alto.
+
 ## v75 · Dibujos en las categorías de Eventos (2026-11-28)
 - Las 6 categorías de Eventos (Fiestas, Deporte, Exposiciones, Ferias, Con niños, Otros) llevan los dibujos que aportó el
   usuario (lámina recortada: `icons/cat/<clave>.webp`, 240 px, ~9 KB, precacheados). Tarjeta con el dibujo arriba y el
