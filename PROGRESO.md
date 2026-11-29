@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v79 · Fondo de las películas en degradado (2026-11-29)
+- La ilustración del cine en cada película es casi transparente a la izquierda (donde va el texto) y va subiendo hasta
+  la derecha, donde queda como antes (máscara 5 % → 15 % → 50 % → 100 %). Vale también para el telón de los cines sin foto.
+
 ## v78 · Auditoría 2: ficha, mapa, Más y Grupo (2026-11-29)
 - Ficha: las marcas (🔖 ✅ ✖️) justo bajo la descripción; ⭐ (solo con ✅), «🧸 Bien con niños» y «📝 Añadir nota» solo tras marcar;
   sin «Nadie más del grupo lo ha marcado»; VERIFICAR como etiqueta pequeña que se abre; fuente y 🌐 📤 🗺️ en iconos al pie.
