@@ -288,7 +288,7 @@ function grupoEnFicha(id) {
     `<span class="gm" title="${esc(perfilDe(u).nombre)}">${carita(perfilDe(u))}<span>${esc(perfilDe(u).nombre)}${m.estrellas ? ` <small>${'⭐'.repeat(m.estrellas)}</small>` : ''}</span></span>`).join('')}</div>` : '';
   const notas = [...o.fuimos, ...o.quiero].filter(([, m]) => m.nota).map(([u, m]) => `<div class="gnota">${esc(perfilDe(u).emoji)} «${esc(m.nota)}»</div>`).join('');
   const h = linea('✅', 'Visitado por', o.fuimos) + linea('🔖', 'Quieren ir', o.quiero) + notas;
-  return h ? `<div class="grupo-ficha">${h}</div>` : `<div class="grupo-ficha muted">👥 Nadie más del grupo lo ha marcado.</div>`;
+  return h ? `<div class="grupo-ficha">${h}</div>` : ''; // (v78) si nadie lo ha marcado, nada
 }
 // En la ficha cerrada y en el mapa: las caritas de quien fue (hasta 3).
 function caritasMini(id) {
@@ -298,10 +298,11 @@ function caritasMini(id) {
 }
 // Pestaña Grupo: quién lleva más, últimas marcas y lo que nadie ha hecho.
 // (v54) Sin «Quién lleva más» ni «Últimas marcas» (pedido del usuario): queda el aviso de planes y «Nadie ha ido todavía».
+document.addEventListener('toggle', e => { if (e.target.dataset && 'ajustesg' in e.target.dataset) NUBE.ajustesAbiertos = e.target.open; }, true);
 function resumenGrupoHTML() {
   const total = typeof SITIOS !== 'undefined' ? SITIOS.length : 0, nadie = total ? SITIOS.filter(x => nadieFue(x.id)).length : 0;
   return `${avisoPlanesHTML()}
-    <h2>🌱 Nadie ha ido todavía</h2><div class="card"><p><b>${nadie}</b> de ${total} sitios sin estrenar por nadie del grupo.</p><button class="sec" data-nadie>Ver cuáles</button></div>`;
+    ${nadie === total ? '' : `<h2>🌱 Nadie ha ido todavía</h2><div class="card"><p><b>${nadie}</b> de ${total} sitios sin estrenar por nadie del grupo.</p><button class="sec" data-nadie>Ver cuáles</button></div>`}`; // (v78) solo cuando el grupo ya ha estrenado alguno
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-nadie]')) { fTipo = fEst = fZona = ''; q = ''; fGrupo = 'nadie'; ir('sitios'); } });
 
@@ -354,8 +355,9 @@ function viewNube() {
     <div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
       <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>
     ${resumenGrupoHTML()}
+    <details class="card ajustes-g" data-ajustesg ${NUBE.ajustesAbiertos ? 'open' : ''}><summary>⚙️ Ajustes del grupo</summary>
     ${otros}
-    <div class="row"><button class="sec" data-nube="salirgrupo">Salir de «${esc(g.nombre)}»</button><button class="sec" data-nube="salir">Cerrar sesión</button></div>`;
+    <div class="row"><button class="sec" data-nube="salirgrupo">Salir de «${esc(g.nombre)}»</button><button class="sec" data-nube="salir">Cerrar sesión</button></div></details>`;
 }
 document.addEventListener('click', e => {
   const em = e.target.closest('[data-pfemoji]'), co = e.target.closest('[data-pfcolor]');

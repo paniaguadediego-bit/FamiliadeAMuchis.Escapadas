@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v77';
+const VERSION = 'v78';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -193,6 +193,8 @@ function subFicha(s) {
   }
   return `${tipoNom(s.tipo)} · ${s.municipio}`;
 }
+// (v78) Notas abiertas con «📝 Añadir nota» (aún vacías).
+const notasAbiertas = new Set();
 function fichaHTML(s) {
   const m = marca(s.id), e = m.estado;
   const datos = [s.km && `🥾 ${String(s.km).replace('.', ',')} km · ⛰️ +${s.desnivel} m${s.circular ? ' · 🔁 circular' : ' · lineal'}`, s.ninos && `🧸 Con niños: ${esc(s.ninos)}`, s.lugar && `📍 ${esc(s.lugar)}`, distTxt(s) && esc(distTxt(s)), s.duracion && `⏱️ ${esc(s.duracion)}`, s.dificultad && `💪 ${esc(s.dificultad)}`, s.acceso && `🚗 ${esc(s.acceso)}`].filter(Boolean);
@@ -205,22 +207,19 @@ function fichaHTML(s) {
       ${cuandoHTML(s)}
       <p>${esc(s.desc)}</p>
       ${datos.length ? `<div class="datos">${datos.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
-      ${s.verificar ? `<div class="ver">⚠️ VERIFICAR${typeof s.verificar === 'string' ? ': ' + esc(s.verificar) : ''}</div>` : ''}
-      ${s.propio ? `<div class="fuente propio-de">👥 ${esc(s.fuente)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">enlace</a>` : ''}</div>`
-        : `<div class="fuente">📚 Fuente: ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</div>`}
-      <div class="acciones">
-        <a class="btn sec mini" href="${gmaps(s)}" target="_blank" rel="noopener">🌐 Google Maps</a>
-        <button class="sec mini" data-compartir="s:${esc(s.id)}">📤 Compartir</button>
-        ${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="sec mini" data-vermapa="${esc(s.id)}">🗺️ Ver en el mapa</button>` : ''}
-        ${accionesPropio(s)}
-      </div>
+      ${s.verificar ? (typeof s.verificar === 'string' ? `<details class="ver-mini"><summary>⚠️ Verificar</summary><span>${esc(s.verificar)}</span></details>` : '<span class="ver-mini sola">⚠️ Verificar</span>') : ''}
       ${grupoEnFicha(s.id)}
       <div class="marcas">${Object.entries(ESTADOS).map(([k, [ic, n]]) => `<button class="${e === k ? 'on' : ''}" data-est="${k}" data-id="${esc(s.id)}">${ic} ${n}</button>`).join('')}</div>
-      <div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>
-      ${s.tipo !== 'evento' ? `<div class="ninos-f"><button class="sec mini ${m.ninos ? 'on' : ''}" data-ninos="${esc(s.id)}" aria-pressed="${!!m.ninos}">🧸 ${m.ninos ? 'Bien con niños ✓' : 'Bien para ir con niños'}</button>${enGrupo() && quienNinos(s.id).length ? `<span class="muted"> también: ${quienNinos(s.id).map(u => esc(perfilDe(u).emoji + ' ' + perfilDe(u).nombre)).join(', ')}</span>` : ''}</div>` : ''}
-      <textarea class="nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>
+      ${e || m.estrellas || m.ninos || m.nota ? `${e === 'fuimos' || m.estrellas ? `<div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>` : ''}
+      <div class="ficha-extra">${s.tipo !== 'evento' ? `<button class="sec mini ${m.ninos ? 'on' : ''}" data-ninos="${esc(s.id)}" aria-pressed="${!!m.ninos}">🧸 ${m.ninos ? 'Bien con niños ✓' : 'Bien con niños'}</button>` : ''}${m.nota || notasAbiertas.has(s.id) ? '' : `<button class="sec mini" data-notaabrir="${esc(s.id)}">📝 Añadir nota</button>`}</div>
+      ${s.tipo !== 'evento' && enGrupo() && quienNinos(s.id).length ? `<div class="muted mini-nota">🧸 También: ${quienNinos(s.id).map(u => esc(perfilDe(u).emoji + ' ' + perfilDe(u).nombre)).join(', ')}</div>` : ''}
+      ${m.nota || notasAbiertas.has(s.id) ? `<textarea class="nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>` : ''}` : ''}
       ${e === 'fuimos' ? fechaFuimosHTML(s) : m.fecha ? `<div class="muted">Marcado el ${esc(new Date(m.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }))}</div>` : ''}
       ${planesEnFicha(s.id)}
+      <div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
+        : `<span class="fuente">📚 ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</span>`}
+        <span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a><button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>
+      ${accionesPropio(s) ? `<div class="acciones">${accionesPropio(s)}</div>` : ''}
     </div></details>`;
 }
 const repintarFicha = id => {
@@ -238,6 +237,7 @@ document.addEventListener('toggle', e => {
   if (d.dataset.muni) { if (d.open) muniAbiertos.add(d.dataset.muni); else muniAbiertos.delete(d.dataset.muni); }
 }, true);
 document.addEventListener('click', e => {
+  const na = e.target.closest('[data-notaabrir]'); if (na) { const id = na.dataset.notaabrir; notasAbiertas.add(id); abiertas.add(id); repintarFicha(id); const t = document.querySelector(`#f-${CSS.escape(id)} textarea.nota`); if (t) t.focus(); return; }
   const k = e.target.closest('[data-ninos]'); if (k) { const id = k.dataset.ninos; setMarca(id, { ninos: !marca(id).ninos }); abiertas.add(id); if (tab === 'mapa') pintarMapa(); else repintarFicha(id); return; }
   const b = e.target.closest('[data-est],[data-estr]'); if (!b) return;
   const id = b.dataset.id;
@@ -474,7 +474,7 @@ function viewMapa() {
     <div class="mapa" id="mapa"><div class="mp-vista"><div class="mp-capa"></div></div>
       <div class="mp-bot"><button data-mpz="1" aria-label="Acercar">+</button><button data-mpz="-1" aria-label="Alejar">−</button><button data-mpfit aria-label="Ver toda la isla">⤢</button><button data-mpyo aria-label="Dónde estoy">🎯</button></div>
       <div class="mp-zoom" aria-live="polite"></div><div class="mp-attr">© OpenStreetMap</div><div class="mp-info"></div></div>
-    <p class="leyenda">Acerca bastante el mapa (＋ o con dos dedos) para ver los iconos; toca un punto para marcarlo. Azul 🔖 quiero ir · verde ✅ visitado · apagado ✖️ no. Sin conexión se ven los puntos sobre la silueta de la isla.</p>`;
+    ${typeof verPistas === 'function' && verPistas() ? '<p class="leyenda">Acerca el mapa para ver los iconos; toca un punto para marcarlo. Azul 🔖 quiero ir · verde ✅ visitado · apagado ✖️ no.</p>' : ''}`; // (v78) solo las primeras veces
 }
 // Los de la agenda solo salen si se elige «Evento» (van al centro de su municipio, aproximados).
 const puntos = () => SITIOS.filter(s => enIsla(s) && (!mpMunis.size || mpMunis.has(s.municipio)) && (!(s.agenda || s.aprox) || mpTipos.has('evento')) && mpVe(s.tipo) && isFinite(s.lat) && s.lat !== null && isFinite(s.lon));
@@ -638,8 +638,8 @@ function viewMas() {
   ].filter(Boolean);
   return `<h2>🔠 Letra</h2>
     <div class="chips">${Object.entries(LETRAS).map(([k, n]) => `<button class="chip ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" style="font-size:${k === 'compacta' ? '.78rem' : k === 'normal' ? '.88rem' : '1rem'}">Aa ${n}</button>`).join('')}</div>
-    <div class="mas-lista">${secs.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}"><button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '▾'}</i></button>
-      ${masSec === k ? `<div class="mas-panel">${f()}</div>` : ''}</div>`).join('')}</div>
+    ${[secs.filter(x => x[0] !== 'borrar'), secs.filter(x => x[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}"><button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '›'}</i></button>
+      ${masSec === k ? `<div class="mas-panel">${f()}</div>` : ''}</div>`).join('')}</div>`).join('')}
     <p class="muted" style="text-align:center">Escapadas · Familia de A Muchis · ${VERSION}</p>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-massec]'); if (!b) return; masSec = masSec === b.dataset.massec ? '' : b.dataset.massec; render();

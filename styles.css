@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v77"; }
+:root { --css-ver: "v78"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1035,3 +1035,29 @@ nav#tabs i.badge.punto-nov { min-width: 0; width: .5rem; height: .5rem; padding:
 .ag-fuentes > summary { list-style: none; cursor: pointer; text-align: center; font-size: .8rem; color: var(--muted, #777); padding: .4rem; }
 .ag-fuentes > summary::-webkit-details-marker { display: none; }
 .cal-ley[hidden] { display: none !important; }
+
+/* v78 · Auditoría 2: ficha, mapa, Más y Grupo */
+.ver-mini { display: inline-block; margin: 4px 0; font-size: .74rem; }
+.ver-mini > summary, .ver-mini.sola { display: inline-block; list-style: none; cursor: pointer; background: var(--ver-bg); color: #000; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
+.ver-mini > summary::-webkit-details-marker { display: none; }
+.ver-mini[open] { display: block; } .ver-mini[open] > span { display: block; margin-top: 4px; color: var(--muted, #777); }
+.ficha-extra { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+.ficha-extra:empty { display: none; }
+.ficha-pie { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: .76rem; }
+.ficha-pie .fuente { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; }
+.pie-ic { display: flex; gap: 4px; flex: none; }
+.ic-b { width: 2.1rem; height: 2.1rem; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; background: transparent; border: 1px solid var(--line); text-decoration: none; }
+nav#tabs button.on span { color: #fff; }
+.mp-tipos { flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.mp-tipos::-webkit-scrollbar { display: none; }
+.mp-tipos > * { flex: 0 0 auto; }
+/* Más como los ajustes del móvil: una tarjeta con filas finas; «Borrar» aparte */
+.mas-lista { gap: 0; background: var(--card, #fff); border-radius: 14px; box-shadow: var(--sombra); overflow: hidden; }
+.mas-lista .mas-btn { border: 0 !important; border-radius: 0; box-shadow: none; background: transparent; padding: 10px 14px; }
+.mas-lista .mas-item + .mas-item { border-top: 1px solid var(--line); }
+.mas-lista .mas-item.on .mas-btn { color: var(--pri); }
+.mas-lista .mas-panel { padding: 0 10px 10px; }
+.mas-lista.peligro .mas-btn { color: #c0392b; }
+.ajustes-g > summary { list-style: none; cursor: pointer; font-weight: 600; color: var(--muted, #777); }
+.ajustes-g > summary::-webkit-details-marker { display: none; }
+.ajustes-g[open] > summary { margin-bottom: 8px; }

@@ -2,7 +2,7 @@
 const P = require('./comun');
 (async () => {
   const { p, errores, cerrar } = await P.abrir(); await p.waitForFunction(() => Object.keys(TRAZOS).length > 100);
-  await P.tab(p, 'sitios'); await p.click('[data-filtro="fCol"][data-v="circulares"]'); await p.waitForTimeout(200);
+  await P.tab(p, 'sitios'); await p.evaluate(() => { fTipo = 'sendero'; q = 'circular'; render(); }); await p.waitForTimeout(200);
   console.log('Circulares:', await p.evaluate(() => filtrados().length));
   await p.evaluate(() => { abiertas.add('sen-sl-tf-294'); render(); });
   console.log('Ficha:', (await p.textContent('#f-sen-sl-tf-294 .datos').catch(() => 'no')).trim());
