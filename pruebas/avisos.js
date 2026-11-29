@@ -5,6 +5,7 @@ const P = require('./comun');
   await P.conGrupo(p);
   await p.evaluate(() => { NUBE.auth = { signOut: async () => { window.__salio = true; } }; });
   await P.tab(p, 'grupo'); await p.waitForTimeout(200);
+  await p.click("[data-ajustesg] > summary"); await p.waitForTimeout(100);
   await p.click('[data-nube="salirgrupo"]'); await p.waitForTimeout(150);
   console.log('Aviso al salir del grupo:', (await p.textContent('.confirma h3')).trim());
   console.log('Captura:', await P.captura(p, 'aviso'));

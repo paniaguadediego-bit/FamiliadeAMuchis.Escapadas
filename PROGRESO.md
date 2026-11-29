@@ -1,5 +1,14 @@
 # PROGRESO
 
+## v78 · Auditoría 2: ficha, mapa, Más y Grupo (2026-11-29)
+- Ficha: las marcas (🔖 ✅ ✖️) justo bajo la descripción; ⭐ (solo con ✅), «🧸 Bien con niños» y «📝 Añadir nota» solo tras marcar;
+  sin «Nadie más del grupo lo ha marcado»; VERIFICAR como etiqueta pequeña que se abre; fuente y 🌐 📤 🗺️ en iconos al pie.
+- Mapa: tipos en una fila deslizable; el texto de ayuda solo las primeras veces (`verPistas`).
+- Más: una lista de filas finas (como los ajustes del móvil) y «Borrar mis marcas» aparte, en rojo.
+- Grupo: «Nadie ha ido todavía» solo cuando el grupo ya ha estrenado algo; unirse/crear, salir y cerrar sesión en «⚙️ Ajustes del grupo».
+- Arreglo: el icono ☰ de la pestaña Más desaparecía al estar activa (verde sobre verde).
+- Pruebas puestas al día: avisos, ninos_fiestas, pasaporte y senderos (las dos últimas ya fallaban antes por cambios viejos).
+
 ## v77 (sin cambio de versión) · Fechas de las noticias de Arona (2026-11-29)
 - La web de Arona pone la fecha del día en su cabecera («Domingo 29/11/2026») y el lector la tomaba como fecha del evento:
   noticias pasadas (ExpoMarket del 7-8 de noviembre, carreras ya celebradas) salían «hoy». Ahora la fecha se busca solo en

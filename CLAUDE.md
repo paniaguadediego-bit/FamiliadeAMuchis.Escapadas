@@ -550,3 +550,8 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - Pistas de la rueda y del paginador: `verPistas()` (3 primeras veces, `esc.pistas`). Calendario: leyenda tras «?» (`calLey`); `dispoHTML` de un día = «¿Puedes?».
 - Sin versión en la cabecera; novedades de las pestañas con punto (`.punto-nov`). Fechas en tarjetas: `fechaCorta(f)` y `muniCorto(m)`.
 - Pie de Eventos/Cultura: `fuentesHTML(nota, extra)` plegado. Al subir versión, mirar que CACHE de sw.js también cambie.
+
+## Menos ruido 2 (v78, auditoría pedida por el usuario)
+- Ficha (`fichaHTML`): marcas arriba; extras (⭐ con ✅, 🧸, nota) solo con marca; `notasAbiertas` + `data-notaabrir`; `.ver-mini`; `.ficha-pie` con `.ic-b`.
+- Mapa: `.mp-tipos` en una fila; leyenda solo con `verPistas()`. Más: `.mas-lista` (tarjeta con filas) y `.mas-lista.peligro` para Borrar.
+- Grupo: `<details data-ajustesg>` (`NUBE.ajustesAbiertos`) con unirse, salir y cerrar sesión; «Nadie ha ido» solo si `nadie < total`.
