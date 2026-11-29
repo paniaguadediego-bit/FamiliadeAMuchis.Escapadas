@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-11-28T23:17Z",
+"actualizado": "2026-11-29T09:41Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -51,54 +51,6 @@
 "visto": ""
 },
 {
-"id": "ag-an-idiots-guide-to-wine-comedia-entre-copas-en-tenerife",
-"nombre": "An Idiot’s Guide to Wine: Comedia entre copas en Tenerife",
-"desde": "2026-11-28",
-"hasta": "2026-11-28",
-"lugar": "Calle Doctor José Naveiras 38, 38004, Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "An Idiot’s Guide to Wine regresa a Tenerife el próximo 28 de noviembre en el Iberostar Heritage Grand Mencey de Santa Cruz. La experiencia combina un espectáculo de stand-up",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/11/an_idiots_guide_to_wine_comedia_entre_copas_en_tenerife_96dpi1.png",
-"url": "https://www.webtenerife.com/agenda/2026/11/an-idiots-guide-to-wine-comedia-entre-copas-en-tenerife/",
-"lat": 28.56154,
-"lon": -16.21826,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-sergio-dalma-en-tenerife",
-"nombre": "Sergio Dalma en Tenerife",
-"desde": "2026-11-28",
-"hasta": "2026-11-28",
-"lugar": "Pabellón Insular de Tenerife Santiago Martín, C/ Mercedes, s/n , 38108 Los Majuelos. San Cristóbal de La Laguna",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Sergio Dalma regresa a Tenerife el próximo 28 de noviembre con un concierto en el Pabellón Santiago Martín de La Laguna, presentando su álbum “Ritorno A Via",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/11/sergio_dalma_96dpi1.png",
-"url": "https://www.webtenerife.com/agenda/2026/11/sergio-dalma-en-tenerife/",
-"lat": 28.56861,
-"lon": -16.32528,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-soul-sanet-alma-de-navidad-en-tenerife",
-"nombre": "Soul Sanet 'Alma de Navidad' en Tenerife",
-"desde": "2026-11-28",
-"hasta": "2026-11-28",
-"lugar": "Calle Real, número 158, La Matanza de Acentejo",
-"municipio": "La Matanza de Acentejo",
-"categoria": "feria",
-"extracto": "Soul Sanet presenta Alma de Navidad el próximo 28 de noviembre en el Auditorio Municipal de La Matanza de Acentejo. El grupo canario propone un espectáculo especial que combina",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/11/entradas_soul_sanet_alma_de_navidad_en_tenerife_96dpi1.png",
-"url": "https://www.webtenerife.com/agenda/2026/11/soul-sanet-alma-de-navidad-en-tenerife/",
-"lat": 28.44028,
-"lon": -16.43889,
-"aprox": true,
-"visto": ""
-},
-{
 "id": "ag-tenerife-spartan-weekend-2026",
 "nombre": "Tenerife Spartan Weekend 2026",
 "desde": "2026-11-28",
@@ -111,22 +63,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/11/tenerife-spartan-weekend-2026/",
 "lat": 28.41444,
 "lon": -16.55861,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-xii-5km-nocturna-el-rosario-2026",
-"nombre": "XII 5KM NOCTURNA EL ROSARIO 2026",
-"desde": "2026-11-28",
-"hasta": "2026-11-28",
-"lugar": "Pl. del Ayuntamiento38290 La Esperanza, Santa Cruz de Tenerife",
-"municipio": "El Rosario",
-"categoria": "deporte",
-"extracto": "La XII 5KM Nocturna El Rosario se celebrará el próximo 28 de noviembre en La Esperanza. La prueba vuelve a convertir las calles del municipio en un circuito nocturno de atletismo",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/11/xii_5km_nocturna_el_rosario_2026_96dpi1.png",
-"url": "https://www.webtenerife.com/agenda/2026/11/xii-5km-nocturna-el-rosario-2026/",
-"lat": 28.40444,
-"lon": -16.33139,
 "aprox": true,
 "visto": ""
 },
