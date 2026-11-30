@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v111 · Sin huecos vacíos al desplazar Eventos (2026-11-30)
+- Al bajar por Eventos, a veces la lista se cortaba y quedaba un hueco negro: las semanas llevaban `content-visibility` (v105)
+  y en algunos móviles se quedaban con el alto estimado. Ahora solo lo llevan las fichas cerradas (pequeñas); abrir una ficha
+  sigue siendo rápido.
+
 ## v110 · Categoría en la esquina del recuadro y favoritos junto a plegar (2026-11-30)
 - El dibujo de la categoría (Música, Fiestas, Teatro…) ya no va encima de la foto: va en la esquina inferior derecha de cada
   recuadro, en la lista de Eventos y Teatro y en ¡Nuevo! (al abrir una ficha se oculta).

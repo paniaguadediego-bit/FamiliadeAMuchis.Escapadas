@@ -595,3 +595,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v108) Semanas de Eventos/Teatro: `semAbierta(k, primera)` = `evAbiertas` o la de este finde (salvo que la cierres); el salto a ficha abre su `details.ev-sem`.
 - (v109) `ordenarEventos`: por fecha de inicio y luego `pesoEvento`. Filtro `esc.evsolofav` (`[data-evsolofav]`, `esFav(s)` = `favIc(s)` no vacío) en Eventos y Teatro; `sinFavHTML()`.
 - (v110) `.cat-esquina` con `catSello(s)` en la esquina inferior derecha de `details.ficha` (summary) y de `.hoja-fila`; `miniFicha` de eventos sin sello. `.fila-lista` = `favBotonHTML()` + `.plegar-todo`.
+- (v111) `content-visibility` SOLO en `details.ficha:not([open])` (alto 5,2 rem); nunca en contenedores grandes como `details.ev-sem` (cortaba la lista en móviles).
