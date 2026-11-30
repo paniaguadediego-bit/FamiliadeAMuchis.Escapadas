@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v90 (sin cambio de versión) · Tickety vuelve a leerse (2026-11-30)
+- La lectura automática de hoy sí recibió las listas de Tickety (1.702 tarjetas, 49 eventos de Tenerife): el vacío de ayer fue
+  pasajero, y ahora ya no borraría nada. La lista «fiestas y clubes» de Tickety ya no existe (404): fuera del lector.
+
 ## v90 · Animaciones ligeras (2026-11-30)
 - Solo CSS con `transform` y `opacity` (las mueve la tarjeta gráfica, no frenan la app); con «reducir movimiento» del móvil, ninguna.
 - Al cambiar de pestaña: la vista aparece con un fundido y sus primeras tarjetas suben en cascada (no al repintar dentro de la misma).

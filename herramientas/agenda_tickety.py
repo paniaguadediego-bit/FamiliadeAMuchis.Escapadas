@@ -17,7 +17,7 @@ from noticias_aytos import fechas, categoria  # mismas reglas de fechas y catego
 UA = "Mozilla/5.0 (compatible; EscapadasCatalogo/1.0; +https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://tickety.es'
-LISTAS = ['/pages/conciertos', '/pages/teatro%20tickety', '/pages/festivales%20tickety', '/pages/fiestas%20y%20clubes']
+LISTAS = ['/pages/conciertos', '/pages/teatro%20tickety', '/pages/festivales%20tickety']  # (v90) «fiestas y clubes» ya no existe (404)
 CAT_LISTA = {'/pages/conciertos': 'musica', '/pages/teatro%20tickety': 'teatro', '/pages/festivales%20tickety': 'musica', '/pages/fiestas%20y%20clubes': 'fiestas'}
 ORIGEN = {}  # url de la ficha → categoría de la primera lista donde sale
 MUNIS = ['Adeje', 'Arafo', 'Arico', 'Arona', 'Buenavista del Norte', 'Candelaria', 'El Rosario', 'El Sauzal', 'El Tanque',
