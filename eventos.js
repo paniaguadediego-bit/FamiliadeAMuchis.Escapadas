@@ -109,7 +109,7 @@ const VACIAS = new Set('de la el en y los las del al con por para un una teatro 
 function cargarAgenda(d, clave = 'tenerife') {
   AGENDAS[clave] = d;
   if (clave === 'tenerife') AGENDA_INFO = d && { fuente: d.fuente, actualizado: d.actualizado };
-  FOTOS_AG = {}; const vistos = new Set(), norm = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim();
+  FOTOS_AG = {}; const vistos = new Map(), porDia = {}, norm = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim();
   AGENDA_SITIOS = [];
   for (const k of Object.keys(FUENTE_AG)) {
     const doc = AGENDAS[k]; if (!doc) continue;
@@ -117,7 +117,15 @@ function cargarAgenda(d, clave = 'tenerife') {
       // (v72) Repetidos aunque el nombre cambie un poco entre agendas: mismo día y mismas 2 primeras palabras con peso.
       const clv = norm(e.nombre) + '|' + e.desde, pal = norm(e.nombre).split(' ').filter(w => w.length > 1 && !VACIAS.has(w)).slice(0, 2).join(' ');
       const clv2 = pal.includes(' ') ? pal + '|' + e.desde : '';
-      if (vistos.has(clv) || (clv2 && vistos.has(clv2))) continue; vistos.add(clv); if (clv2) vistos.add(clv2);
+      // (v94) Las reglas «parecidas» (2 palabras, o una dentro de otra) solo entre agendas distintas: dentro de una misma agenda,
+      // dos nombres distintos el mismo día son dos eventos (las obras de un mismo festival).
+      if (vistos.has(clv) || (clv2 && vistos.has(clv2) && vistos.get(clv2) !== k)) continue;
+      // (v94) También si el mismo día TODAS las palabras con peso del nombre más corto están en el otro
+      // («Cinque Cullar & The International Peace Troupe Bio» dentro de «21 Gospel Canarias Festival 2026 - Cinque Cullar…»).
+      const sig = norm(e.nombre).split(' ').filter(w => w.length > 2 && !VACIAS.has(w)), dia = porDia[e.desde] || (porDia[e.desde] = []);
+      const dentro = (corto, largo) => corto.length >= 2 && corto.every(w => largo.includes(w));
+      if (dia.some(o => o.k !== k && (dentro(sig, o.ws) || dentro(o.ws, sig)))) continue;
+      dia.push({ ws: sig, k }); vistos.set(clv, k); if (clv2 && !vistos.has(clv2)) vistos.set(clv2, k);
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
       AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: e.lat, lon: e.lon, aprox: !!e.aprox, agenda: true,
         categoria: e.categoria, lugar: e.lugar, desc: e.extracto || '', fuente: e.fuente || FUENTE_AG[k][0], url: e.url, ...(e.verificar ? { verificar: e.verificar } : {}),
@@ -271,7 +279,7 @@ function viewEventos() {
     ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map(sb => `<details class="ev-sem" data-sem="${sb}" ${evCerradas.has(sb) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
       : `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca las que quieras ver o «✓ Todas».'}</div>`}
     ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
-    ${revisionHTML()}`; // (v55) Por revisar abajo del todo. (v92) Sin «Sin fecha» (decisión del usuario): los avisos sin día no se muestran
+    `; // (v94) Sin «Por revisar» ni «Sin fecha»: los avisos con fecha ya son eventos
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
@@ -336,12 +344,12 @@ function novedadesHTML(area) {
   const falta = f => { const d = dias(hoy, f), m = Math.round(d / 30.4); return d < 31 ? `en ${d} días` : m === 1 ? 'en 1 mes' : `en ${m} meses`; };
   const hace = v => { const d = dias(v, hoy); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`; };
   const grupos = []; l.slice(0, 40).forEach(x => { const h = hace(x.visto), g = grupos.find(y => y[0] === h); if (g) g[1].push(x); else grupos.push([h, [x]]); });
-  const fila = x => { const sub = [muniCorto(x.municipio), hastaTxt(x.f), x.a ? '📰 ayuntamiento' : ''].filter(Boolean).join(' · ');
+  const fila = x => { const sub = [muniCorto(x.municipio), hastaTxt(x.f), x.a || (x.s && x.s.id.startsWith('rv-')) ? '📰 ayuntamiento' : ''].filter(Boolean).join(' · ');
     // (v91) Con foto o cartel del evento (agendas: su imagen; avisos: la de la noticia), a la derecha como en un banner pequeño.
     const foto = x.s ? fotoSrc(x.s.id, true) : (x.a.foto || '');
     const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span>${foto ? `<span class="hoja-foto"><img src="${esc(foto)}" alt="" loading="lazy" onerror="this.parentNode.remove()"><i>${catIc(x.s || x.a)}</i></span>` : `<i class="hoja-ir">${catIc(x.s || x.a)}</i>`}`;
     return `<div class="hoja-fila nov ${x.visto > novPrev[area] ? 'sin-ver' : ''}">${x.s ? `<button class="hoja-toque" data-irficha="${esc(x.s.id)}">${dentro}</button>` : `<a class="hoja-toque" href="${esc(x.url)}" target="_blank" rel="noopener">${dentro}</a>`}</div>`; };
-  return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary>🆕 Nuevo en la agenda <small>${nuevas ? `<b>${nuevas} sin ver</b> · ` : ''}${l.length}</small></summary>
+  return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary class="nuevo-ban" aria-label="Nuevo en la agenda: ${l.length}${nuevas ? `, ${nuevas} sin ver` : ''}"><span>¡Nuevo!</span>${nuevas ? '<i class="nuevo-pto"></i>' : ''}</summary>
     ${grupos.map(([h, xs]) => `<div class="hoja-grupo">Anunciado ${esc(h)}</div>${xs.map(fila).join('')}`).join('')}
     <p class="muted mini-nota">Lo que las agendas y los ayuntamientos han publicado en los últimos 7 días y aún no ha empezado. Toca uno para ver su ficha y las entradas.</p></details>`;
 }
@@ -362,10 +370,11 @@ const nomDiaLargo = f => new Date(f + 'T12:00').toLocaleDateString('es-ES', { we
 function aplicarRevision() {
   if (!REVISION) return;
   const centro = m => (typeof BASE !== 'undefined' ? BASE : []).find(s => s.municipio === m && s.tipo === 'pueblo') || {};
-  const ok = (REVISION.avisos || []).filter(a => a.desde && revEstado(a.id) === 'si');
+  // (v94) Ya no hay bandeja «Por revisar»: todo aviso con fecha entra como evento (con VERIFICAR); si no interesa, ✖️ No.
+  const ok = (REVISION.avisos || []).filter(a => a.desde && revEstado(a.id) !== 'no');
   cargarAgenda({ eventos: ok.map(a => { const c = centro(a.municipio), exacto = isFinite(a.lat) && a.lat !== null;
     return { id: a.id, nombre: a.titulo, desde: a.desde, hasta: a.hasta || a.desde, lugar: a.lugar, municipio: a.municipio, categoria: a.categoria || 'otros',
-      extracto: a.extracto, foto: a.foto, url: a.url, lat: exacto ? a.lat : c.lat, lon: exacto ? a.lon : c.lon, aprox: !exacto, visto: '',
+      extracto: a.extracto, foto: a.foto, url: a.url, lat: exacto ? a.lat : c.lat, lon: exacto ? a.lon : c.lon, aprox: !exacto, visto: a.visto || '',
       fuente: 'Web del Ayuntamiento de ' + a.municipio.replace('San Cristóbal de ', ''), verificar: 'Leído de la web del ayuntamiento: confirma fecha y programa' }; }) }, 'ayto');
 }
 function decidirRevision(id, estado) {

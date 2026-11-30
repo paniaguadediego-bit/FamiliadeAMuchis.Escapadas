@@ -578,3 +578,6 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v91) `fichaHTML`: `hojaHTML(proximaVez(s))` delante en los eventos; `subFicha` sin fecha (día de la semana · `hastaTxt` · municipio). Nuevo: `.hoja-foto` (fotoSrc mini o `a.foto`).
 - (v92) Sin «Sin fecha»: `viewEventos` ya no llama a `sinFechaHTML()` (la función queda). «Por revisar» plegado por defecto (`esc.revabierta` false).
 - (v93) `CULTURA = ['cine','teatro']`; `CAT_EV` empieza por `musica` y no tiene `ninos` (`catDe` lo convierte en `otros`); `esc.evmusica` marca la música una vez. Pestaña «Cartelera» (`.ic2`). `.rueda-btn` arriba a la derecha.
+- (v94) `aplicarRevision`: todo aviso con fecha (y sin `revEstado` 'no' antiguo) entra como evento 'ayto' con su `visto`; sin bandeja (`revisionHTML` no se usa).
+  Nuevo: `summary.nuevo-ban` «¡Nuevo!». Fichas: `.est-pill.p-quiero|p-fuimos|p-no|p-plan`, `.con-plan`, `.e-no` apagada y tachada.
+  `cargarAgenda`: `vistos` es Map clave→fuente; reglas de parecido (2 palabras, `dentro()`) solo entre fuentes distintas.

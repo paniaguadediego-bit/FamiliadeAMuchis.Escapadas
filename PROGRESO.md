@@ -1,5 +1,15 @@
 # PROGRESO
 
+## v94 · ¡Nuevo!, avisos como eventos y marcas bien visibles (2026-11-30)
+- «Nuevo en la agenda» se abre desde un banner rojo centrado con fondo de destellos que solo dice «¡Nuevo!» (punto blanco si hay sin ver).
+- Fuera la bandeja «Por revisar»: los avisos de los ayuntamientos con fecha entran directamente como eventos (con VERIFICAR y
+  «📰 ayuntamiento» en Nuevo). Si uno no interesa, ✖️ No.
+- Marcas en cada ficha, de un vistazo: etiqueta a la derecha y tinte — 🔖 Quiero ir (azul), ✅ Visitado (verde),
+  📅 Plan (morado, si el grupo tiene un plan ahí) y ✖️ No me interesa (gris, apagada, tachada y más estrecha).
+- Repetidos entre agendas: también cuando todas las palabras del nombre corto están en el largo el mismo día. Las reglas
+  «parecidas» solo se aplican entre agendas distintas (antes se juntaban obras distintas de un mismo festival).
+- Prueba `revision` rehecha para el nuevo comportamiento.
+
 ## v93 · Música a Eventos, pestaña «Cartelera» y sin «Con niños» en eventos (2026-11-30)
 - Eventos: «🎵 Música» es la primera categoría (sale de Cultura; sin dibujo todavía, su emoji en una tarjeta del mismo estilo;
   a quien ya tenía categorías guardadas se le marca sola una vez). Fuera la categoría «Con niños»: sus eventos pasan a «Otros»

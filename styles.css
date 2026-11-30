@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v93"; }
+:root { --css-ver: "v94"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1204,3 +1204,30 @@ nav#tabs button span .ic2-b { margin-left: -.55em; transform: translateY(.22em) 
 .ev-cats-g button.fm:not(:has(.cat-img)):not(.on) > span { filter: grayscale(.85) brightness(.75); opacity: .75; }
 .ev-cats-g button.fm.on:not(:has(.cat-img)) { border-color: #34d399; box-shadow: 0 0 0 1px rgba(52,211,153,.35), 0 2px 8px rgba(0,0,0,.25); }
 .rueda-btn { left: auto; right: 8px; }
+
+/* v94 · «¡Nuevo!» como banner rojo centrado */
+details.novedades { border-left: 1px solid var(--line); padding: 0; overflow: hidden; }
+details.novedades > summary.nuevo-ban { list-style: none; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 12px; color: #fff; font-size: 1.15rem; font-weight: 900; letter-spacing: .06em; text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  background: radial-gradient(circle at 18% 30%, rgba(255,255,255,.28) 0 2px, transparent 3px) 0 0 / 34px 30px,
+    radial-gradient(circle at 70% 65%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0 / 26px 22px,
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.07) 0 10px, transparent 10px 20px),
+    linear-gradient(120deg, #b91c1c, #ef4444 55%, #f97316); }
+details.novedades > summary.nuevo-ban::-webkit-details-marker { display: none; }
+details.novedades > summary.nuevo-ban span { transform: rotate(-2deg); }
+.nuevo-pto { width: .5rem; height: .5rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+details.novedades[open] > summary.nuevo-ban { border-bottom: 1px solid var(--line); }
+details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
+
+/* v94 · Tu marca, bien visible en cada ficha */
+.est-pill { display: inline-block; font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; color: #fff; vertical-align: middle; }
+.est-pill.p-quiero { background: var(--quiero); } .est-pill.p-fuimos { background: var(--fuimos); }
+.est-pill.p-no { background: var(--no); } .est-pill.p-plan { background: #7c3aed; }
+.ficha.e-quiero { border-left-width: 5px; background: color-mix(in srgb, var(--quiero) 9%, var(--card, #fff)); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--quiero) 45%, transparent), var(--sombra); }
+.ficha.e-fuimos { border-left-width: 5px; background: color-mix(in srgb, var(--fuimos) 9%, var(--card, #fff)); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fuimos) 45%, transparent), var(--sombra); }
+.ficha.con-plan:not(.e-no) { border-left: 5px solid #7c3aed; }
+.ficha.con-plan:not(.e-quiero):not(.e-fuimos):not(.e-no) { background: color-mix(in srgb, #7c3aed 7%, var(--card, #fff)); }
+.ficha.e-no:not([open]) { opacity: .5; filter: grayscale(.9); box-shadow: none; }
+.ficha.e-no:not([open]) > summary { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
+.ficha.e-no:not([open]) > summary .nom { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+.ficha.e-no:not([open]) .mini-foto, .ficha.e-no:not([open]) > summary > .hoja { transform: scale(.85); }
