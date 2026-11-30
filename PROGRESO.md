@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v88 · Retoques de Eventos y la rueda (2026-11-30)
+- Categorías de Eventos sin el circulito con ✓: la marcada se ve en color y las demás apagadas.
+- Rueda: «⤢ Ver todos» pasa a «⤢ Expandir» (y «⤡ Contraer»), más visible (verde, con sombra) y dentro de la esquina superior izquierda.
+- Fuera el enlace «Todos los eventos ›» de Planes: a Eventos se va con la barra de abajo.
+
 ## v87 · Icono de cada grupo en la cabecera (2026-11-30)
 - Cada grupo tiene su icono (16 para elegir en Grupo → ⚙️ Ajustes del grupo; lo cambia cualquiera del grupo y lo ven todos).
   Se guarda en `grupos/{gid}.icono`; reglas: `icono` permitido al crear y como único cambio de un miembro (texto de 1-16).

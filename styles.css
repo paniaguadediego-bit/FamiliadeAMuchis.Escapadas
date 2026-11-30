@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v87"; }
+:root { --css-ver: "v88"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1115,3 +1115,8 @@ header #yo .yo-g { font-size: 1.15rem; }
 header #yo .yo-u { font-size: .95rem; width: 1.55rem; height: 1.55rem; display: grid; place-items: center; margin-left: -5px; border-radius: 50%;
   background: var(--card, #fff); box-shadow: 0 0 0 2px var(--cc, #475569); transform: translateY(5px); }
 .rueda { height: 25rem; padding: 9.75rem 0; }
+
+/* v88 · Categorías de Eventos sin el círculo con ✓ (ya se apagan al quitarlas); «⤢ Expandir» más visible, en la esquina */
+.ev-cats-g button.fm.on::after, .ev-cats-g button.fm.on:has(.cat-img)::after { content: none; display: none; }
+.rueda-btn { top: 8px; left: 8px; padding: 5px 12px; font-size: .8rem; background: var(--pri); color: var(--pri-fg, #fff); border: 0;
+  border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.22); }

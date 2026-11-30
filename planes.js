@@ -347,11 +347,11 @@ function carruselFindeHTML(i) {
   const fests = b.dias.map(k => festivo(k)).filter(Boolean);
   const rango = `${nomDia(d0)} – ${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
   const form = g && planForm && planForm.carrusel === String(i) ? formPlanHTML(planForm) : '';
-  return `<div class="car-cab"><h2>${['🎠 Este finde', '🎠 El que viene', '🎠 En 2 semanas'][i] || '🎠'} <small class="muted">${esc(rango)}${fests.length ? ' · 🎉 puente' : ''}</small></h2>${i === 0 ? '<button class="enlace" data-tab="eventos">Todos los eventos ›</button>' : ''}</div>
+  return `<div class="car-cab"><h2>${['🎠 Este finde', '🎠 El que viene', '🎠 En 2 semanas'][i] || '🎠'} <small class="muted">${esc(rango)}${fests.length ? ' · 🎉 puente' : ''}</small></h2></div>
     ${tarjetas.length ? '' : '<div class="ev-pista">Sin eventos en la agenda</div>'}
     ${tarjetas.length > 1 ? (load('esc.ruedaexp', false)
-      ? `<div class="rueda-marco exp"><button class="rueda-btn" data-ruedaexp="0" aria-label="Volver a la rueda">⤡ Rueda</button><div class="ev-lista">${tarjetas.join('')}</div></div>`
-      : `<div class="rueda-marco"><button class="rueda-btn" data-ruedaexp="1" aria-label="Ver todos en cascada">⤢ Ver todos</button><div class="rueda" data-rueda="${i}" aria-label="Desliza para girar">${tarjetas.join('')}</div>${verPistas() ? '<span class="rueda-asa" aria-hidden="true">↕ gira aquí</span>' : ''}</div>`)
+      ? `<div class="rueda-marco exp"><button class="rueda-btn" data-ruedaexp="0" aria-label="Volver a la rueda">⤡ Contraer</button><div class="ev-lista">${tarjetas.join('')}</div></div>`
+      : `<div class="rueda-marco"><button class="rueda-btn" data-ruedaexp="1" aria-label="Expandir: ver todos en cascada">⤢ Expandir</button><div class="rueda" data-rueda="${i}" aria-label="Desliza para girar">${tarjetas.join('')}</div>${verPistas() ? '<span class="rueda-asa" aria-hidden="true">↕ gira aquí</span>' : ''}</div>`)
       : `<div class="ev-lista">${tarjetas.join('')}</div>`}${form}`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cal-ir]'); if (b) { calSel = b.dataset.calIr; calMes = calSel.slice(0, 7); render(); const x = document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); } });
