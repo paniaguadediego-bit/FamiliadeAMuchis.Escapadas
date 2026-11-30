@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v131 · «Activar modo completo» (2026-11-30)
+- Como la app arranca en modo sencillo, el interruptor del menú ⋮ y de ☰ Más se llama ahora «Activar modo completo»: apagado =
+  modo sencillo; encendido = se ve todo.
+
 ## v130 · Iconos del Mapa desde el zoom 11 (2026-11-30)
 - Sin Modo pateo ni guachincheo hay muchos menos puntos, así que los iconos de cada tipo se ven ya desde el zoom 11 (antes 12).
   En los dos modos sigue siendo desde el 12. La etiqueta del zoom lo dice.

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v130';
+const VERSION = 'v131';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -708,8 +708,9 @@ function viewMas() {
     <p class="muted" style="text-align:center">Escapadas · Familia de A Muchis · ${VERSION}</p>`;
 }
 function sencilloHTML() {
-  const on = sencillo();
-  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-alternasencillo role="switch" aria-checked="${on}"><span class="mas-ic">🌿</span><span><b>Modo sencillo</b><small>${on ? 'Activado: solo lo esencial. Desactívalo para el modo completo.' : 'Modo completo. Actívalo para ver solo lo esencial.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+  // (v131) Lo normal es el modo sencillo: el interruptor es «Activar modo completo» (encendido = completo).
+  const completo = !sencillo();
+  return `<button class="sencillo-sw ${completo ? 'on' : ''}" data-alternasencillo role="switch" aria-checked="${completo}"><span class="mas-ic">🌿</span><span><b>Activar modo completo</b><small>${completo ? 'Activado: se ve todo. Apágalo para volver al modo sencillo.' : 'Ahora ves lo esencial. Enciéndelo para ver todas las opciones.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-alternasencillo]')) { cerrarMenu(); alternarSencillo(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-massec]'); if (!b) return; masSec = masSec === b.dataset.massec ? '' : b.dataset.massec; render();
