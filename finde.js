@@ -304,29 +304,32 @@ function tiempoCorto(sab) {
   return `${cielo(mejor[1].c)[0]} ${Math.round(mejor[1].max)}° en ${mejor[0].nom}${lluvia.length ? ` · 🌧️ lluvia en ${lluvia.slice(0, 2).join(' y ')}` : ''}`;
 }
 let panelPlanes = ''; // '' | 'plan' | 'sorp' | 'agenda': lo que se despliega bajo los botones rápidos
+// (v117, pedido del usuario) Portada: solo el saludo con tu nombre y 📖 la palabra canaria de la semana (Academia Canaria de la
+// Lengua, palabras.js); al tocarla se despliega su definición. Del resto queda la foto de fondo (con su crédito al abrir).
+let palabraAbierta = false;
+function palabraSemana() {
+  if (typeof PALABRAS === 'undefined' || !PALABRAS.length) return null;
+  const hoy = new Date(hoyISO() + 'T12:00'), lunes = new Date(hoy); lunes.setDate(hoy.getDate() - (hoy.getDay() + 6) % 7);
+  const n = Math.round((lunes - new Date('2024-01-01T12:00')) / (7 * 864e5)); // semanas desde un lunes fijo: igual para todos
+  return PALABRAS[((n % PALABRAS.length) + PALABRAS.length) % PALABRAS.length];
+}
 function portadaHTML() {
-  const sab = proximoSabado(), v = masDias(sab, -1), dom = masDias(sab, 1), g = typeof enGrupo === 'function' && enGrupo();
-  const d = x => new Date(x + 'T12:00'), hora = new Date().getHours();
+  const g = typeof enGrupo === 'function' && enGrupo(), hora = new Date().getHours();
   const saludo = hora < 13 ? 'Buenos días' : hora < 21 ? 'Buenas tardes' : 'Buenas noches';
   const nombre = g && NUBE.perfil && NUBE.perfil.nombre ? ', ' + NUBE.perfil.nombre.split(' ')[0] : '';
-  const rango = `${d(v).getDate()}-${d(dom).getDate()} ${d(dom).toLocaleDateString('es-ES', { month: 'short' })}`;
-  const ps = g ? proximosPlanes().filter(p => p.fecha <= dom && finPlan(p) >= v) : [];
-  const voy = ps.filter(p => (p.apuntados || []).includes(NUBE.user.uid)).length;
-  const evs = typeof eventosEntre === 'function' ? eventosEntre(v, dom).length : 0;
-  const mej = g && typeof mejorDia === 'function' ? mejorDia() : null, t = tiempoCorto(sab);
-  const lineas = [
-    g ? (ps.length ? `🙋 ${ps.length} plan${ps.length > 1 ? 'es' : ''} este finde${voy ? ` · vas a ${voy}` : ''}` : '🙋 Aún no hay planes este finde') : '👥 Entra en el grupo para ver los planes',
-    evs ? `🎟️ ${evs} evento${evs > 1 ? 's' : ''} en la isla` : '',
-    mej ? `<button class="enlace claro" data-cal="${mej.f}" data-calmesir="${mej.f.slice(0, 7)}" data-irCal="1">💫 Mejor día: ${esc(nomDia(mej.k))}${mej.k.endsWith('T') ? ' ' + +mej.f.slice(8) : ''} (${mej.si}/${(NUBE.grupo.miembros || []).length}) ›</button>` : ''
-  ].filter(Boolean);
+  const w = palabraSemana();
   // (v60) Pase de fotos de la isla en fundido (Wikimedia Commons, las de sus fichas), suaves y con un leve zoom.
   const pfs = PORTADA_FOTOS.filter(id => fotoSrc(id)), i0 = portadaI % Math.max(1, pfs.length);
   const fotos = pfs.map((id, i) => `<img class="portada-foto pf ${i === i0 ? 'on' : ''}" data-pf="${i}" data-nom="${esc((sitio(id) || {}).nombre || '')}" src="${esc(fotoSrc(id))}" alt="" ${Math.abs(i - i0) <= 1 ? '' : 'loading="lazy"'} onerror="this.remove()">`).join('');
-  const pie = pfs.length ? `<span class="pf-pie">📷 <span data-pfnom>${esc((sitio(pfs[i0]) || {}).nombre || '')}</span> · Wikimedia Commons</span>` : '';
-  // (v80) Más compacta (pedido del usuario: más sitio para la rueda): saludo y fechas en una línea, el resto en otra.
-  return `<div class="portada-h" data-pase>${fotos}${pie}<div class="portada-tx"><div class="portada-hola">${esc(saludo + nombre)} 👋 <span class="portada-f">Este finde · ${esc(rango)}</span></div>
-      <div class="portada-l">${lineas.join(' · ')}</div></div></div>`;
+  const credito = pfs.length ? `<span class="pf-cred">📷 <span data-pfnom>${esc((sitio(pfs[i0]) || {}).nombre || '')}</span> · Wikimedia Commons</span>` : '';
+  const def = w && palabraAbierta ? `<div class="palabra-def">${w.d.map((x, i) => `<p>${w.d.length > 1 ? `<b>${i + 1}.</b> ` : ''}${esc(x.t)}${x.ej ? ` <i>${esc(x.ej)}</i>` : ''}</p>`).join('')}
+      <span class="palabra-pie"><a href="${esc(w.url)}" target="_blank" rel="noopener">📚 Academia Canaria de la Lengua</a>${credito ? ' · ' + credito : ''}</span></div>` : '';
+  return `<div class="portada-h${palabraAbierta ? ' abierta' : ''}" data-pase ${w ? 'data-palabra role="button" tabindex="0" aria-expanded="' + palabraAbierta + '"' : ''}>${fotos}<div class="portada-tx">
+      <div class="portada-hola">${esc(saludo + nombre)} 👋</div>
+      ${w ? `<div class="portada-l palabra">📖 Palabra canaria de la semana: <b>${esc(w.lema)}</b> <span class="palabra-fl">${palabraAbierta ? '▴' : '▾'}</span></div>${def}` : ''}</div></div>`;
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-palabra]'); if (!b || e.target.closest('a')) return; palabraAbierta = !palabraAbierta;
+  const n = document.createElement('div'); n.innerHTML = portadaHTML(); b.replaceWith(n.firstElementChild); });
 // Vistas de la isla para el pase de la portada (todas con foto en data/fotos.json); el orden se baraja en cada visita.
 const PORTADA_FOTOS = ['roques-garcia', 'los-gigantes', 'masca', 'benijo', 'garachico-caleton', 'teresitas', 'taganana', 'punta-teno', 'el-medano', 'teide']
   .map(id => [id, Math.random()]).sort((a, b) => a[1] - b[1]).map(([id]) => id);

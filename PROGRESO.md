@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v117 · Portada con saludo y palabra canaria de la semana (2026-11-30)
+- La portada de Planes solo lleva «Buenos días / Buenas tardes / Buenas noches, <nombre>» y «📖 Palabra canaria de la semana»
+  sobre el pase de fotos. Fuera las líneas de planes, eventos, tiempo y mejor día.
+- Al tocarla se despliega la definición literal y el ejemplo del «Diccionario básico de canarismos» de la Academia Canaria de la
+  Lengua, con enlace a la entrada (y el crédito de la foto). Otro toque la pliega.
+- 52 palabras en `palabras.js` (generado con `herramientas/palabras_acl.py`), una por semana y la misma para todos; sin conexión.
+
 ## v116 · Los ✅ de Explorar sin fiestas ni senderos (2026-11-30)
 - En cada municipio de Explorar, «N ✅ · total» ya no cuenta las fiestas y eventos ni los senderos (siguen saliendo en la lista).
 

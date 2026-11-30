@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v116"; }
+:root { --css-ver: "v117"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1343,3 +1343,14 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 .ficha.con-sala > summary::before, .peli-d.con-foto::before { filter: none; }
 /* v115 · Modo sencillo: la rueda ocupa el hueco que deja el resto de Planes (alto de la pantalla menos cabecera, portada y pestañas) */
 [data-sencillo] .rueda { --rh: max(25rem, calc(100svh - 23rem)); height: var(--rh); padding: calc((var(--rh) - 5.5rem) / 2) 0; }
+/* v117 · Portada: saludo y 📖 palabra canaria de la semana (se toca para ver la definición) */
+.portada-h[data-palabra] { cursor: pointer; }
+.portada-l.palabra { font-size: .88rem; }
+.portada-l.palabra b { font-size: 1.05rem; letter-spacing: .01em; color: #fde68a; }
+.palabra-fl { opacity: .85; font-size: .8rem; }
+.palabra-def { margin-top: .45rem; padding: .55rem .7rem; border-radius: 12px; background: rgba(0,0,0,.42); font-size: .86rem; line-height: 1.4; text-shadow: none; }
+.palabra-def p { margin: 0 0 .35rem; }
+.palabra-def i { opacity: .85; }
+.palabra-pie { display: block; font-size: .68rem; opacity: .85; }
+.palabra-pie a { color: #fde68a; }
+.pf-cred { white-space: nowrap; }

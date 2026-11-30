@@ -108,7 +108,7 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - Planes: 🎠 carrusel de un finde · 💡 idea (sitio que encaja) · 🔎 nivel de zoom del mapa · 💫 mejor día · 🗳️ votar fechas · 📤 compartir.
 - 🏞️ orden «por zona» en Sitios (🧭 es Explorar).
 - Tema: 🌓 auto · ☀️ claro · 🌙 oscuro (v84: se elige en el menú ⋮ de la cabecera).
-- 💛 favorito (municipio o cine; 🤍 = no lo es) · 📰 avisos de los ayuntamientos (Por revisar).
+- 💛 favorito (municipio o cine; 🤍 = no lo es) · 📰 avisos de los ayuntamientos (Por revisar) · 📖 palabra canaria de la semana.
 
 ## Marcas
 - En el móvil: `localStorage['esc.marcas']` = `{ [sitioId]: {estado: 'quiero'|'fuimos'|'no',
@@ -602,3 +602,6 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v113) El modo sencillo es el de por defecto: `sencillo()` = `esc.sencillo` !== false; el completo se elige a mano. `abrir()` de las pruebas pone el completo (`{ sencillo: true }` para el otro).
 - (v115) Interruptor = `[data-alternasencillo]` (NUNCA `[data-sencillo]`: es el atributo de <html> y cualquier clic lo encontraba con `closest`). En sencillo, `.rueda` con `--rh` = max(25rem, 100svh − 23rem).
 - (v116) `cuentaTicks(ss)`: el «N ✅ · total» de los banners de municipio en Explorar no cuenta tipo `evento` ni `sendero`.
+- (v117) Portada = saludo + nombre y 📖 palabra canaria de la semana (`palabraSemana()`, `palabraAbierta`, `[data-palabra]` despliega `.palabra-def`; crédito de la foto dentro).
+  `palabras.js` (`PALABRAS` [{id, lema, d:[{t, ej}], url}], 52, en orden de semanas desde el lunes 2024-01-01), lo genera `herramientas/palabras_acl.py`
+  desde academiacanarialengua.org (robots lo permite; pausas; definiciones literales). 📖 = palabra canaria (solo ese significado). Se carga antes de finde.js y va precacheado.
