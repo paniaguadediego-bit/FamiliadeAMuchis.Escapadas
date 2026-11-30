@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v115 · El modo sencillo ya no se quita solo; rueda más grande (2026-11-30)
+- Fallo: el interruptor se reconocía por `data-sencillo`, el mismo nombre que lleva la página entera en modo sencillo, así
+  que cualquier toque en la pantalla lo apagaba. Ahora el botón es `data-alternasencillo`.
+- En modo sencillo, la rueda de Planes ocupa el alto libre de la pantalla (mínimo el de siempre).
+
 ## v114 · Sin trozos en negro al desplazar (2026-11-30)
 - Fuera `content-visibility` también de las fichas cerradas: al bajar rápido, el móvil dejaba zonas negras hasta pintarlas.
   Ahora la lista entera se pinta de una vez (abrir una ficha sigue siendo instantáneo).

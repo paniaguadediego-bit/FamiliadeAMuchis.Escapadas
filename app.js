@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v114';
+const VERSION = 'v115';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -677,9 +677,9 @@ function viewMas() {
 }
 function sencilloHTML() {
   const on = sencillo();
-  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-sencillo role="switch" aria-checked="${on}"><span class="mas-ic">🌿</span><span><b>Modo sencillo</b><small>${on ? 'Activado: solo lo esencial. Desactívalo para el modo completo.' : 'Modo completo. Actívalo para ver solo lo esencial.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-alternasencillo role="switch" aria-checked="${on}"><span class="mas-ic">🌿</span><span><b>Modo sencillo</b><small>${on ? 'Activado: solo lo esencial. Desactívalo para el modo completo.' : 'Modo completo. Actívalo para ver solo lo esencial.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
 }
-document.addEventListener('click', e => { if (e.target.closest('[data-sencillo]')) { cerrarMenu(); alternarSencillo(); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-alternasencillo]')) { cerrarMenu(); alternarSencillo(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-massec]'); if (!b) return; masSec = masSec === b.dataset.massec ? '' : b.dataset.massec; render();
   if (masSec) setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x) x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 40); });
 document.addEventListener('click', async e => {
