@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v81';
+const VERSION = 'v82';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -622,7 +622,7 @@ function viewMas() {
   const secs = [
     ['tiempo', '🌤️', 'El tiempo', null], // (v81) ya no es pestaña: abre su página
     !enGrupo() && ['pasaporte', '🛂', 'Pasaporte y con ganas de ir', () => pasaporteHTML() + ganasHTML()],
-    ['favoritos', '💛', 'Mis lugares y cines', () => favoritosHTML()],
+    ['favoritos', '💛', 'Favoritos', () => favoritosHTML()],
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
     ['diario', '📔', 'Mi diario', () => diarioHTML()],
     ['resumen', '🖨️', 'Resumen del año', () => resumenBotonesHTML()],

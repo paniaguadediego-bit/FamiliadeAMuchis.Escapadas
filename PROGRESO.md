@@ -1,5 +1,8 @@
 # PROGRESO
 
+## v82 · «Favoritos» en Más (2026-11-30)
+- La fila «Mis lugares y cines» de ☰ Más pasa a llamarse «💛 Favoritos» (pedido del usuario). Dentro, lo mismo.
+
 ## v81 · Tiempo en Más y «Con ganas de ir» en Grupo (2026-11-30)
 - 🌤️ Tiempo deja de ser pestaña (quedan 7): es la primera fila de ☰ Más y abre su página de siempre (mapita, finde y
   próximos días) con «‹ Más» para volver; la pestaña Más queda marcada mientras tanto.
