@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v100"; }
+:root { --css-ver: "v101"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1236,3 +1236,36 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 .cine-cab { display: block; margin: 6px 2px 4px; }
 .cine-cab b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; }
 .cine-cab .muted { display: block; font-size: .72rem; margin-top: 1px; }
+
+/* v101 · Hojitas de varios días, miniaturas con la categoría, plegar todo y aire bajo la franja */
+.hojas { position: relative; display: inline-flex; flex: none; align-items: center; }
+.hojas.abanico .hoja + .hoja { margin-left: -1.55rem; }
+.hojas.abanico .hoja:nth-child(1) { transform: rotate(-7deg); } .hojas.abanico.n2 .hoja:nth-child(2) { transform: rotate(6deg) translateY(1px); }
+.hojas.abanico.n3 .hoja:nth-child(2) { transform: translateY(-1px); z-index: 1; } .hojas.abanico.n3 .hoja:nth-child(3) { transform: rotate(7deg) translateY(1px); z-index: 2; }
+.hojas.abanico.n2 .hoja:nth-child(2) { z-index: 1; }
+.hojas.rango { gap: 1px; } .hojas.rango > i { font-style: normal; font-weight: 800; font-size: .8rem; color: var(--muted, #888); }
+.hojas.rango .hoja { width: 2.15rem; } .hojas.rango .hoja b { font-size: .95rem; } .hojas.rango .hoja small { font-size: .5rem; }
+.ficha > summary > .hojas .hoja { width: 2.15rem; } .ficha > summary > .hojas .hoja b { font-size: .95rem; } .ficha > summary > .hojas .hoja small { font-size: .5rem; }
+.ficha > summary > .hojas.abanico .hoja + .hoja { margin-left: -1.35rem; }
+.ficha > summary > .hojas.rango .hoja { width: 1.95rem; }
+.mini-cat { position: absolute; right: 2px; bottom: 2px; width: 1.15rem; height: 1.15rem; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.mini-dib img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mini-vacia { display: grid; place-items: center; } .mini-vacia .mini-ic { position: static; font-size: 1.3rem; }
+.plegar-todo { display: flex; justify-content: flex-end; gap: 14px; margin: 2px 4px 4px; font-size: .8rem; }
+#view { padding-top: 14px; }
+/* v101 · hueco fijo para la fecha en las fichas (las miniaturas quedan alineadas) y abanico más abierto */
+.ficha > summary > .hoja, .ficha > summary > .hojas { box-sizing: border-box; }
+.ficha > summary > .hoja { margin-right: calc(3.6rem - 2.35rem - 2px); }
+.ficha > summary > .hojas { width: 3.6rem; justify-content: flex-start; }
+.ficha > summary > .hojas.abanico.n2 .hoja + .hoja { margin-left: -.75rem; }
+.ficha > summary > .hojas.abanico.n3 .hoja { width: 1.95rem; }
+.ficha > summary > .hojas.abanico.n3 .hoja + .hoja { margin-left: -1.1rem; }
+.ficha > summary > .hojas.rango .hoja { width: 1.55rem; } .ficha > summary > .hojas.rango .hoja b { font-size: .8rem; }
+.ficha > summary > .hojas.rango .hoja small { font-size: .45rem; } .ficha > summary > .hojas.rango > i { font-size: .65rem; }
+.hojas.abanico.n2 .hoja + .hoja { margin-left: -.9rem; } .hojas.abanico.n3 .hoja + .hoja { margin-left: -1.3rem; }
+/* Taco de 2-3 días: una hoja con los días seguidos y 1-2 hojas asomando detrás */
+.hoja.taco { width: 2.7rem; box-shadow: 3px 3px 0 -1px var(--card, #fff), 3px 3px 0 0 var(--line), 0 1px 2px rgba(0,0,0,.08); margin-right: 3px; }
+.hoja.taco.n3 { box-shadow: 3px 3px 0 -1px var(--card, #fff), 3px 3px 0 0 var(--line), 6px 6px 0 -1px var(--card, #fff), 6px 6px 0 0 var(--line); margin-right: 6px; }
+.hoja.taco b { font-size: .9rem; letter-spacing: -.02em; line-height: 1.55; }
+.ficha > summary > .hoja.taco { width: 2.75rem; margin-right: calc(3.6rem - 2.75rem - 2px); }
+.ficha > summary > .hoja.taco b { font-size: .82rem; }

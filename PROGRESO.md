@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v101 · Fechas de varios días, miniaturas con categoría, plegar todo y aire bajo la franja (2026-11-30)
+- Fecha de los eventos: 1 día = una hojita; 2-3 días = un taco con los días seguidos («4·5·6») y hojas asomando detrás;
+  más días = hojita de inicio → hojita de fin. En las fichas, la fecha ocupa siempre el mismo hueco (miniaturas alineadas).
+- Miniaturas de los eventos: la foto con el dibujo de su categoría en un circulito en la esquina; sin foto, el dibujo de la
+  categoría (Música, Fiestas, Deporte…).
+- Eventos y Teatro: «▾ Desplegar todo» / «▴ Plegar todo» encima de la lista (pliega o abre todas las semanas).
+- Más aire entre la franja canaria de la cabecera y lo de debajo.
+
 ## v100 · Orden Eventos · Teatro · Cine y «¡Nuevo!» de cada uno (2026-11-30)
 - Barra de abajo: 🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos · 🎭 Teatro · 🎬 Cine · 👥 Grupo · ☰ Más.
 - «¡Nuevo!»: en Eventos, lo de sus categorías (música, fiestas, deporte…); en Teatro, solo teatro; en Cine, ninguno. El punto

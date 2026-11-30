@@ -47,11 +47,20 @@ function fechaCorta(f) {
 const muniCorto = m => (m || '').replace('San Cristóbal de ', '').replace(' de Tenerife', '').replace(' de Chasna', '');
 // (v89) «Hoja de calendario»: la fecha como una hojita (día grande, mes debajo) a la izquierda de cada fila de Nuevo,
 // Por revisar y Sin fecha. Sin fecha: «?».
+// (v101) 1 día: una hojita · 2-3 días: una hojita por día, en abanico · más días: inicio → fin.
 function hojaHTML(f) {
   if (!f || !f[0]) return '<span class="hoja sin"><b>?</b><small>sin fecha</small></span>';
-  const d = new Date(f[0] + 'T12:00'), mes = d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
-  return `<span class="hoja"><b>${d.getDate()}</b><small>${esc(mes)}</small></span>`;
+  const una = iso => { const d = new Date(iso + 'T12:00'); return `<span class="hoja"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', ''))}</small></span>`; };
+  const fin = f[1] && f[1] > f[0] ? f[1] : f[0], n = Math.round((new Date(fin + 'T12:00') - new Date(f[0] + 'T12:00')) / 864e5) + 1;
+  if (n === 1) return una(f[0]);
+  if (n <= 3) { // un taco de 2-3 hojas: los días seguidos («4·5·6») y las hojas de debajo asomando
+    const dias = Array.from({ length: n }, (_, i) => +masDias(f[0], i).slice(8)), m = (a, b) => new Date(a + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+    const mes = m(f[0]) === m(fin) ? m(f[0]) : `${m(f[0])}-${m(fin)}`;
+    return `<span class="hoja taco n${n}" title="${n} días"><b>${dias.join('·')}</b><small>${esc(mes)}</small></span>`; }
+  return `<span class="hojas rango" title="Del ${esc(fechaCorta([f[0], f[0]]))} al ${esc(fechaCorta([fin, fin]))}">${una(f[0])}<i aria-hidden="true">→</i>${una(fin)}</span>`;
 }
+// (v101) Dibujo de la categoría (si lo hay) para las miniaturas de los eventos.
+const catDibujo = s => s && s.tipo === 'evento' && typeof CAT_IMG !== 'undefined' && CAT_IMG.has(catDe(s)) ? `icons/cat/${catDe(s)}.webp` : '';
 const hastaTxt = f => f && f[1] && f[1] > f[0] ? 'hasta ' + fechaCorta([f[1], f[1]]) : '';
 function fechaEventoTxt(f) {
   const t = iso => new Date(iso + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -279,6 +288,7 @@ function viewEventos() {
     ${typeof propioBotonHTML === 'function' && enGrupo() ? propioBotonHTML('evento') : ''}
     ${evSoloCine() && !lista.length ? '' : `<p class="muted cuenta-lista">${lista.length} evento${lista.length === 1 ? '' : 's'}${act ? ` · agenda de Turismo de Tenerife del ${esc(act)}` : ''}</p>`}
     ${evSoloCine() ? carteleraHTML() + (lista.length ? '<h2>🎟️ Otros eventos de cine</h2>' : '') : CINE && false ? `<button class="card ev-enlace" data-evcats="cine">🎬 Cartelera ${cineHoy() ? 'de hoy' : 'del día'}: ${CINE.cines.filter(c => c.peliculas.length).length} cines${CINE.cines.some(c => c.peliculas.some(p => p.sesiones.some(s => s.v !== 'Doblada'))) ? ', con VOSE' : ''} · <span class="tr-ver">Ver ›</span></button>` : ''}
+    ${lista.length > 1 ? '<div class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></div>' : ''}
     ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map(sb => `<details class="ev-sem" data-sem="${sb}" ${evCerradas.has(sb) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
       : `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca las que quieras ver o «✓ Todas».'}</div>`}
     ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
@@ -288,6 +298,8 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
   const t = e.target.closest('[data-evcats]'); if (t) { const v = t.dataset.evcats; ponerCats(v === 'todas' ? catsEventos() : []); render(); }
 });
+document.addEventListener('click', e => { const b = e.target.closest('[data-plegar]'); if (!b) return; const cerrar = b.dataset.plegar === '1';
+  document.querySelectorAll('#view details.ev-sem').forEach(d => { d.open = !cerrar; if (cerrar) evCerradas.add(d.dataset.sem); else evCerradas.delete(d.dataset.sem); }); });
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sem) { if (d.open) evCerradas.delete(d.dataset.sem); else evCerradas.add(d.dataset.sem); } }, true);
 document.addEventListener('change', e => {
   if (e.target.id === 'ev-rango') { evRango = e.target.value; render(); } else if (e.target.id === 'ev-zona') { evZona = e.target.value; render(); }
@@ -314,6 +326,7 @@ function viewCultura() {
   return nov + sw + `<div class="filtros-barra"><label class="orden-sel ancho"><span class="vh">Zona</span><select id="ev-zona"><option value="">🗺️ Toda la isla</option>${Object.entries(ZONAS).map(([k, z]) => `<option value="${k}" ${evZona === k ? 'selected' : ''}>${z.ic} ${esc(z.nom)}</option>`).join('')}</select></label></div>
     <p class="muted cuenta-lista">${lista.length} ${lista.length === 1 ? que[0] : que[1]} en el próximo año</p>
     <div class="cine-lista cul-fondo">
+    ${lista.length > 1 ? '<div class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></div>' : ''}
     ${lista.length ? Object.keys(semanas).sort().map(sb => { const k = culSec + ':' + sb; return `<details class="ev-sem" data-sem="${k}" ${evCerradas.has(k) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`; }).join('')
       : `<div class="card muted">No hay ${que[2]} en la agenda para esa zona. La agenda de Turismo de Tenerife se actualiza dos veces por semana.</div>`}</div>
     ${fuentesHTML('De las agendas de Turismo de Tenerife, el Auditorio, Tickety y Fever, y de los eventos del grupo. Confirma horarios y entradas en la web de cada uno. Fondos: fotos de cada sala (Wikimedia Commons).', tomaticketHTML(culSec === 'teatro' ? 'teatro' : 'concierto'))}`;
