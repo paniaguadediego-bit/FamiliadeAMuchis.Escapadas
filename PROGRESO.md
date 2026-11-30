@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v107 · Favoritos sin corazones «pegados» y menú que se cierra solo (2026-11-30)
+- Favoritos: los municipios de un área marcada (p. ej. Santa Cruz + La Laguna) salían con 💛 aunque no los hubieras marcado y
+  no se podían desmarcar. Ahora el 💛 solo sale en lo que marcas tú; lo que entra por un área va con borde de puntos.
+- Los cines favoritos ya no se ponen los primeros en la cartelera (los 💛 no cambian el orden, como en Eventos).
+- Menú ⋮: se cierra al tocar fuera (aunque sea otro botón o una pestaña) o al desplazar la página.
+
 ## v106 · Rueda con fondo limpio (2026-11-30)
 - El marco de la rueda de Planes deja el tinte verde y la sombra interior («se veía sucio»): fondo del color de las tarjetas
   (blanco en claro, gris oscuro en oscuro), borde fino neutro y una sombra suave hacia fuera.
