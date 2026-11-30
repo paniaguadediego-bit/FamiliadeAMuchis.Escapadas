@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v83"; }
+:root { --css-ver: "v84"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1073,3 +1073,33 @@ nav#tabs button.on span { color: #fff; }
 .portada-l { font-size: .78rem; margin: 3px 0 0; line-height: 1.35; }
 .rueda { height: 23rem; padding: 8.75rem 0; }
 .volver-mas { display: inline-block; margin: 2px 0 6px; font-weight: 600; }
+
+/* v84 · Menú ⋮ de la cabecera y buscador de todo */
+#menubtn { font-size: 1.35rem; font-weight: 800; line-height: 1; }
+.menu-pop { position: fixed; z-index: 60; top: calc(52px + env(safe-area-inset-top)); right: 10px; width: min(18rem, calc(100vw - 20px));
+  background: var(--card, #fff); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.22); padding: 6px; }
+.menu-fila { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin: 0; background: transparent; border: 0; box-shadow: none; text-align: left; border-radius: 10px; min-height: 0; color: inherit; }
+.menu-fila:active, .menu-fila.on { background: color-mix(in srgb, var(--pri) 12%, transparent); }
+.menu-fila > span:nth-of-type(2), .menu-fila > span:last-of-type:not(.menu-ic) { flex: 1; min-width: 0; }
+.menu-fila small { display: block; font-size: .72rem; color: var(--muted, #777); }
+.menu-fila i { font-style: normal; color: var(--pri); font-weight: 700; }
+.menu-ic { width: 1.7rem; text-align: center; font-size: 1.1rem; }
+.menu-tit { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #777); margin: 8px 10px 2px; }
+.menu-temas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 2px 6px 6px; }
+.menu-temas button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; min-height: 0; border-radius: 12px; font-size: 1.1rem; }
+.menu-temas button small { font-size: .68rem; }
+.menu-temas button.on { border-color: var(--pri); background: color-mix(in srgb, var(--pri) 12%, transparent); }
+.menu-pie { text-align: center; font-size: .72rem; color: var(--muted, #777); padding: 6px 0 2px; border-top: 1px solid var(--line); margin-top: 4px; }
+.busca-capa { position: fixed; inset: 0; z-index: 70; background: var(--papel, var(--bg)); display: flex; flex-direction: column; }
+body.con-capa { overflow: hidden; }
+.busca-cab { display: flex; gap: 8px; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; border-bottom: 1px solid var(--line); }
+.busca-cab input { flex: 1; border-radius: 999px; padding: 10px 14px; font-size: 1rem; }
+.busca-cab button { width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; flex: none; }
+.busca-res { flex: 1; overflow-y: auto; padding: 4px 12px calc(16px + env(safe-area-inset-bottom)); }
+.busca-res h3 { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #777); margin: 14px 2px 4px; }
+.busca-fila { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; margin: 0 0 4px; min-height: 0; border-radius: 12px; background: var(--card, #fff); color: inherit; }
+.busca-fila small { display: block; font-size: .74rem; color: var(--muted, #777); margin-top: 1px; }
+.busca-ic { font-size: 1.2rem; width: 1.8rem; text-align: center; flex: none; }
+.busca-fila .carita { flex: none; }
+.menu-temas button.sec { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.menu-temas button.sec.on { background: color-mix(in srgb, var(--pri) 14%, transparent); border: 2px solid var(--pri); color: var(--fg); font-weight: 700; }

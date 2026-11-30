@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v84 · Menú ⋮ en la cabecera y buscador de todo (2026-11-30)
+- ⋮ en la fila de «Escapadas» (en lugar del botón 🌓): un desplegable con tu perfil, tus grupos (tocar uno = cambiar a él),
+  el tema (🌓 Auto · ☀️ Claro · 🌙 Oscuro), «Más opciones» y la versión. Se cierra al tocar fuera o con Escape.
+- 🔍 La lupa abre un buscador a pantalla completa que busca en todo, agrupado: municipios, sitios, eventos (con fecha), películas
+  de hoy (una fila por película con sus cines), planes del grupo, festivos del próximo año y opciones de la app (tiempo, favoritos,
+  diario…). Ordena por relevancia (primero lo que lo lleva en el nombre). Cada resultado lleva a su sitio en la app.
+- Prueba nueva: `pruebas/menu_busca.js`.
+
 ## v83 · El pasaporte ya no aparece y desaparece en Más (2026-11-30)
 - Al abrir la app, hasta que llega el grupo de la nube, la app creía que no había grupo y sacaba el pasaporte en Más; al
   cargar el grupo, lo quitaba (con grupo va en Grupo). Ahora, si el móvil recuerda un grupo (`esc.grupo`), cuenta como «en

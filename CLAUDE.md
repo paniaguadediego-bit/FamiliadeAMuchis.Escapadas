@@ -107,7 +107,7 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - Días: 👍 puedo ese día · 🙅 no puedo · 🎉 festivo · 🌆 víspera (tarde antes de un festivo).
 - Planes: 🎠 carrusel de un finde · 💡 idea (sitio que encaja) · 🔎 nivel de zoom del mapa · 💫 mejor día · 🗳️ votar fechas · 📤 compartir.
 - 🏞️ orden «por zona» en Sitios (🧭 es Explorar).
-- Tema: 🌓 auto · ☀️ claro · 🌙 oscuro.
+- Tema: 🌓 auto · ☀️ claro · 🌙 oscuro (v84: se elige en el menú ⋮ de la cabecera).
 - 💛 favorito (municipio o cine; 🤍 = no lo es) · 📰 avisos de los ayuntamientos (Por revisar).
 
 ## Marcas
@@ -559,3 +559,10 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v80) Portada de Planes compacta (`.portada-hola` con `.portada-f` en línea; `lineas` unidas con « · » en un `.portada-l`); rueda 23 rem (padding 8,75 rem).
 - (v81) Tiempo fuera de `TABS`: fila de Más con `data-tab="tiempo"` (secs con `f = null`), `pestañaDe('tiempo') = 'mas'`, «‹ Más» en `viewTiempo`. `ganasHTML()` (finde.js) bajo el pasaporte en Grupo (nube.js) y en Más sin grupo.
 - (v83) `grupoEsperado()` (nube.js) = `enGrupo()` o grupo guardado en `esc.grupo`: úsalo para mostrar u ocultar cosas «solo sin grupo» y evitar el parpadeo al arrancar.
+
+## Menú ⋮ y buscador de todo (v84, pedido del usuario)
+- Cabecera: 🔍 · Yo · ⋮ (`#menubtn`, ya no hay `#tema`). `menuHTML()` (app.js): perfil (→ Grupo), `NUBE.misGrupos` con `data-cambiagrupo`,
+  `data-tema` (auto|light|dark, guarda `K_THEME`), «Más opciones» y `VERSION`. `cerrarMenu()` al tocar fuera o Escape.
+- `abrirBusca()` / `buscaResHTML(texto)`: capa `.busca-capa`; todas las palabras (sin tildes) tienen que estar. Grupos: Municipios (`data-buscamuni`),
+  Sitios y Eventos (`data-irficha`, ordenados con `nota()` = nombre > municipio > descripción), Películas hoy (`data-buscacine`, una por título),
+  Planes (`data-buscaplan`), Festivos (`data-buscadia`) y `OPCIONES_BUSCA` (`data-buscaop`: masSec o vista). 6 por grupo.

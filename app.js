@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v83';
+const VERSION = 'v84';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -106,10 +106,7 @@ function applyTheme() {
   if (t === 'auto') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', t);
 }
-$('#tema').addEventListener('click', () => {
-  const orden = ['auto', 'light', 'dark'], t = load(K_THEME, 'auto');
-  save(K_THEME, orden[(orden.indexOf(t) + 1) % 3]); applyTheme(); if (tab === 'mas') render();
-});
+// (v84) El tema se elige en el menú ⋮ de la cabecera (menuHTML).
 applyTheme();
 
 // ---------- tamaño de letra (Más) ----------
@@ -136,7 +133,7 @@ function pintarTabs() {
   $('#tabs').innerHTML = TABS.map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ir(b.dataset.tab); });
-$('#buscabtn').addEventListener('click', () => { ir('sitios'); const i = $('#q'); if (i) i.focus(); });
+$('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en todo, no solo sitios
 
 // (hasta v56) Explorar llevaba «📋 Lista ⇄ 🗺️ Mapa» arriba; desde v57 el Mapa es pestaña propia.
 const conmutador = () => MP.elegir ? '' : `<div class="conmutador" role="tablist"><button class="${tab === 'sitios' ? 'on' : ''}" data-tab="sitios" role="tab"><span>📋</span>Lista</button><button class="${tab === 'mapa' ? 'on' : ''}" data-tab="mapa" role="tab"><span>🗺️</span>Mapa</button></div>`;
@@ -694,3 +691,87 @@ if ('serviceWorker' in navigator) {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
   }).catch(() => {});
 }
+
+// ---------- ⋮ Menú de la cabecera (v84, pedido del usuario): grupos, tema y versión ----------
+function menuHTML() {
+  const g = typeof enGrupo === 'function' && enGrupo(), l = g ? (NUBE.misGrupos || []) : [], t = load(K_THEME, 'auto');
+  const yo = g && NUBE.perfil ? NUBE.perfil : null;
+  return `<div class="menu-pop" role="menu">
+    ${yo ? `<button class="menu-fila" data-menuir="grupo">${carita(yo)}<span><b>${esc(yo.nombre || 'Tú')}</b><small>Tu perfil</small></span><i>›</i></button>` : `<button class="menu-fila" data-menuir="grupo"><span class="menu-ic">👥</span><span><b>Entrar en un grupo</b><small>Para compartir marcas y planes</small></span><i>›</i></button>`}
+    ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">👥</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
+    <div class="menu-tit">Tema</div>
+    <div class="menu-temas">${Object.entries(TEMAS).map(([k, [ic, n]]) => `<button class="sec ${t === k ? 'on' : ''}" data-tema="${k}" aria-pressed="${t === k}">${ic}<small>${n}</small></button>`).join('')}</div>
+    <button class="menu-fila" data-menuir="mas"><span class="menu-ic">☰</span><span>Más opciones</span><i>›</i></button>
+    <div class="menu-pie">Escapadas · ${VERSION}</div></div>`;
+}
+function cerrarMenu() { const m = document.querySelector('.menu-pop'); if (m) m.remove(); $('#menubtn').setAttribute('aria-expanded', 'false'); }
+$('#menubtn').addEventListener('click', e => {
+  e.stopPropagation();
+  if (document.querySelector('.menu-pop')) return cerrarMenu();
+  document.body.insertAdjacentHTML('beforeend', menuHTML()); $('#menubtn').setAttribute('aria-expanded', 'true');
+});
+document.addEventListener('click', e => {
+  const m = document.querySelector('.menu-pop'); if (!m) return;
+  const t = e.target.closest('[data-tema]');
+  if (t && m.contains(t)) { save(K_THEME, t.dataset.tema); applyTheme(); m.outerHTML = menuHTML(); return; }
+  const r = e.target.closest('[data-menuir]');
+  if (r && m.contains(r)) { cerrarMenu(); ir(r.dataset.menuir); return; }
+  if (!m.contains(e.target) || e.target.closest('[data-menucierra]')) cerrarMenu();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarMenu(); cerrarBusca(); } });
+
+// ---------- 🔍 Buscar en todo (v84): sitios, eventos, películas, planes, festivos, municipios y opciones ----------
+const OPCIONES_BUSCA = [['tiempo', '🌤️', 'El tiempo', 'previsión lluvia sol calor viento'], ['favoritos', '💛', 'Favoritos', 'municipios áreas cines'],
+  ['festivos', '🎉', 'Festivos', 'calendario local'], ['diario', '📔', 'Mi diario', 'visitados'], ['resumen', '🖨️', 'Resumen del año', 'pdf imprimir'],
+  ['fotos', '📷', 'Fotos sin conexión', 'descargar'], ['copia', '💾', 'Copia de mis marcas', 'exportar importar'], ['instalar', '📲', 'Instalar en el móvil', 'android iphone'],
+  ['datos', '📚', 'Sobre los datos', 'fuentes wikipedia'], ['borrar', '🧹', 'Borrar mis marcas', ''], ['pasaporte', '🛂', 'Pasaporte', 'sellos municipios'],
+  ['grupo', '👥', 'Grupo', 'perfil código invitar unirme salir cerrar sesión'], ['mapa', '🗺️', 'Mapa', ''], ['cultura', '🎨', 'Cultura', 'cine teatro música cartelera']];
+let buscaQ = '';
+function abrirBusca() {
+  cerrarMenu(); if (document.querySelector('.busca-capa')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="busca-capa" role="dialog" aria-label="Buscar"><div class="busca-cab">
+    <input id="busca-q" type="search" placeholder="🔍 Busca sitios, eventos, películas, planes, festivos…" autocomplete="off" value="${esc(buscaQ)}">
+    <button class="sec" data-buscacierra aria-label="Cerrar">✕</button></div><div class="busca-res">${buscaResHTML(buscaQ)}</div></div>`);
+  document.body.classList.add('con-capa'); const i = $('#busca-q'); i.focus(); i.select();
+}
+function cerrarBusca() { const c = document.querySelector('.busca-capa'); if (c) c.remove(); document.body.classList.remove('con-capa'); }
+function buscaResHTML(texto) {
+  const pal = sinTildes(texto).trim().split(/\s+/).filter(Boolean);
+  if (!pal.length || sinTildes(texto).trim().length < 2) return '<p class="muted centro">Escribe al menos 2 letras: un pueblo, un sitio, un concierto, una película, un plan del grupo, un festivo…</p>';
+  const casa = (...t) => { const h = sinTildes(t.filter(Boolean).join(' ')); return pal.every(p => h.includes(p)); };
+  // Relevancia: todas las palabras en el nombre (y si empieza por ellas, mejor) > en el municipio > solo en la descripción.
+  const nota = (nombre, muni) => { const n = sinTildes(nombre), m = sinTildes(muni); return (pal.every(p => n.includes(p)) ? 4 : 0) + (n.startsWith(pal[0]) ? 2 : 0) + (pal.some(p => n.includes(p)) ? 1 : 0) + (pal.every(p => m.includes(p)) ? .5 : 0); };
+  const porNota = l => l.map(s => [nota(s.nombre, s.municipio), s]).sort((x, y) => y[0] - x[0]).map(x => x[1]);
+  const grupos = [], hoy = hoyISO(), MAX = 6;
+  const fila = (attrs, ic, tit, sub) => `<button class="busca-fila" ${attrs}><span class="busca-ic">${ic}</span><span><b>${esc(tit)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
+  const add = (tit, l) => { if (l.length) grupos.push(`<h3>${tit} <small class="muted">${l.length}</small></h3>${l.slice(0, MAX).join('')}${l.length > MAX ? `<p class="muted mini-nota">y ${l.length - MAX} más: afina la búsqueda.</p>` : ''}`); };
+  add('Municipios', Object.keys(typeof MUNI !== 'undefined' ? MUNI : {}).filter(m => casa(m, MUNI[m].lema)).map(m => fila(`data-buscamuni="${esc(m)}"`, MUNI[m].ic || '🏘️', m, MUNI[m].lema || '')));
+  add('Sitios', porNota(SITIOS.filter(s => s.tipo !== 'evento' && casa(s.nombre, s.municipio, tipoNom(s.tipo), s.desc))).map(s => fila(`data-irficha="${esc(s.id)}"`, tipoIc(s.tipo), s.nombre, `${tipoNom(s.tipo)} · ${muniCorto(s.municipio)}`)));
+  add('Eventos', SITIOS.filter(s => s.tipo === 'evento' && proximaVez(s) && casa(s.nombre, s.municipio, s.lugar, s.desc)).sort((a, b) => nota(b.nombre, b.municipio) - nota(a.nombre, a.municipio) || proximaVez(a)[0].localeCompare(proximaVez(b)[0]))
+    .map(s => fila(`data-irficha="${esc(s.id)}"`, typeof catIc === 'function' ? catIc(s) : '🎟️', s.nombre, `${fechaCorta(proximaVez(s))} · ${muniCorto(s.municipio)}`)));
+  // Una fila por película (no una por cine): «En 3 cines: Meridiano, La Villa…»; al tocarla, su primer cine (el favorito si lo es).
+  const pelis = new Map(), favC = typeof favs === 'function' ? (favs().cines || []) : [];
+  if (typeof CINE !== 'undefined' && CINE) CINE.cines.forEach(c => c.peliculas.forEach(p => { if (casa(p.titulo, p.original, (p.generos || []).join(' '))) { if (!pelis.has(p.titulo)) pelis.set(p.titulo, []); pelis.get(p.titulo).push(c); } }));
+  const corto = n => n.replace(/^(Yelmo Cines|Multicines|Cines)\s+/i, '');
+  add('Películas hoy', [...pelis].map(([t, cs]) => { cs.sort((x, y) => favC.includes(y.id) - favC.includes(x.id)); return fila(`data-buscacine="${esc(cs[0].id)}"`, '🎬', t, `${cs.length > 1 ? `En ${cs.length} cines: ` : ''}${cs.map(c => corto(c.nombre)).join(', ')}`); }));
+  if (typeof enGrupo === 'function' && enGrupo()) add('Planes del grupo', proximosPlanes().filter(p => { const s = p.sitioId && sitio(p.sitioId); return casa(s && s.nombre, p.destino, p.nota, s && s.municipio); })
+    .map(p => { const s = p.sitioId && sitio(p.sitioId); return fila(`data-buscaplan="${esc(p.fecha)}"`, '🙋', s ? s.nombre : (p.destino || 'Plan'), `${fechaCorta([p.fecha, p.hasta || p.fecha])}${p.nota ? ' · ' + p.nota : ''}`); }));
+  if (typeof festivosEntre === 'function') add('Festivos', festivosEntre(hoy, masDias(hoy, 365)).filter(([f, n]) => casa(n)).map(([f, n]) => fila(`data-buscadia="${f}"`, '🎉', n, fechaCorta([f, f]))));
+  add('Opciones', OPCIONES_BUSCA.filter(([, , n, x]) => casa(n, x)).map(([k, ic, n]) => fila(`data-buscaop="${k}"`, ic, n, '')));
+  return grupos.join('') || `<p class="muted centro">Nada con «${esc(texto)}». Prueba con otra palabra o sin tildes.</p>`;
+}
+document.addEventListener('input', e => { if (e.target.id === 'busca-q') { buscaQ = e.target.value; const r = document.querySelector('.busca-res'); if (r) r.innerHTML = buscaResHTML(buscaQ); } });
+document.addEventListener('click', e => {
+  if (!document.querySelector('.busca-capa')) return;
+  if (e.target.closest('[data-buscacierra]') || e.target.classList.contains('busca-capa')) return cerrarBusca();
+  if (e.target.closest('.busca-res [data-irficha]')) return setTimeout(cerrarBusca); // la ficha la abre el manejador de siempre
+  const m = e.target.closest('[data-buscamuni]');
+  if (m) { cerrarBusca(); const n = m.dataset.buscamuni; fTipo = fEst = fGrupo = fZona = fNinos = fCol = ''; q = ''; orden = 'municipio'; save('esc.orden', orden); muniAbiertos.add(n); ir('sitios');
+    setTimeout(() => { const d = document.querySelector(`details.muni[data-muni="${CSS.escape(n)}"]`); if (d) d.scrollIntoView({ block: 'start' }); }, 60); return; }
+  const c = e.target.closest('[data-buscacine]');
+  if (c) { cerrarBusca(); culSec = 'cine'; save('esc.cultura', culSec); cineSel = c.dataset.buscacine; save('esc.cine', cineSel); ir('cultura'); return; }
+  const d = e.target.closest('[data-buscaplan], [data-buscadia]');
+  if (d) { cerrarBusca(); calSel = d.dataset.buscaplan || d.dataset.buscadia; calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.dia-sel') || document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'center' }); }, 80); return; }
+  const o = e.target.closest('[data-buscaop]');
+  if (o) { cerrarBusca(); const k = o.dataset.buscaop; if (['tiempo', 'grupo', 'mapa', 'cultura'].includes(k) || (k === 'pasaporte' && grupoEsperado())) ir(k === 'pasaporte' ? 'grupo' : k); else { masSec = k; ir('mas'); } }
+});
