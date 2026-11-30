@@ -573,3 +573,5 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v87) `ICONOS_GRUPO` y `grupoIc(g)` (nube.js); `data-grupoic` en Ajustes del grupo. Planes sin `selectorGruposHTML`; rueda 25 rem (padding 9,75 rem).
 - (v88) `.ev-cats-g` sin ✓ (`::after` fuera). Rueda: `.rueda-btn` «⤢ Expandir» / «⤡ Contraer» dentro de la esquina; sin «Todos los eventos ›» en Planes.
 - (v89) Filas `.hoja-fila` con `hojaHTML(f)` (hojita de calendario) y `hastaTxt(f)` en Nuevo (agrupado por `hace(visto)`, `.hoja-grupo`), Por revisar y Sin fecha (`revItemHTML`).
+- (v90) Animaciones: todo dentro de `@media (prefers-reduced-motion: no-preference)`, solo transform/opacity. `#view.entra` (lo pone `render()` solo si cambia
+  `dataset.vista`), `details.abre` (solo tras tocar un summary, `toqueSummary`). Nada de `transition: transform` en `.pantalla` ni en las tarjetas de la rueda.

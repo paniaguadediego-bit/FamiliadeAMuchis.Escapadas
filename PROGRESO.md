@@ -1,5 +1,14 @@
 # PROGRESO
 
+## v90 · Animaciones ligeras (2026-11-30)
+- Solo CSS con `transform` y `opacity` (las mueve la tarjeta gráfica, no frenan la app); con «reducir movimiento» del móvil, ninguna.
+- Al cambiar de pestaña: la vista aparece con un fundido y sus primeras tarjetas suben en cascada (no al repintar dentro de la misma).
+- Pestañas de abajo: la pastilla del icono «salta» al elegirla. Botones y filas se hunden un poco al pulsarlos.
+- Desplegables (fichas, semanas, Novedades…): su contenido aparece suave, solo cuando los abre la persona.
+- Marcas, estrellas y tema: pequeño «pop» al marcar. Menú ⋮: se despliega desde su esquina; buscador: entra desde arriba,
+  y sus resultados aparecen suaves. Punto de novedades: late 3 veces. Aviso «¿Seguro?»: aparece con un pequeño zoom.
+- La rueda de Planes y las pantallas de cine no llevan transición (se mueven fotograma a fotograma).
+
 ## v89 · «Hoja de calendario» en Nuevo, Por revisar y Sin fecha (2026-11-30)
 - Cada fila lleva a la izquierda la fecha como una hojita de calendario (mes en rojo arriba, día grande; «?» sin fecha), el título
   en negrita sin subrayar (máx. 2 líneas) y debajo una sola línea gris (municipio · lugar · hasta… · 📰 ayuntamiento / agenda).

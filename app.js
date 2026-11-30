@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v89';
+const VERSION = 'v90';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -141,6 +141,8 @@ function render() {
   pintarTabs();
   $('#title').textContent = VISTAS[tab] || 'Escapadas';
   const v = $('#view');
+  // (v90) Al cambiar de pestaña (no al repintar dentro de ella), la vista entra con un fundido corto y las tarjetas en cascada.
+  if (v.dataset.vista !== tab) { v.dataset.vista = tab; v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); clearTimeout(v._entra); v._entra = setTimeout(() => v.classList.remove('entra'), 700); }
   v.innerHTML = tab === 'finde' ? viewFinde() : tab === 'tiempo' ? viewTiempo() : tab === 'eventos' ? viewEventos() : tab === 'cultura' ? viewCultura() : tab === 'sitios' ? viewSitios() : tab === 'mapa' ? viewMapa()
     : tab === 'grupo' ? viewGrupo() : viewMas();
   if (tab === 'mapa') pintarMapa();
@@ -778,3 +780,7 @@ document.addEventListener('click', e => {
   const o = e.target.closest('[data-buscaop]');
   if (o) { cerrarBusca(); const k = o.dataset.buscaop; if (['tiempo', 'grupo', 'mapa', 'cultura'].includes(k) || (k === 'pasaporte' && grupoEsperado())) ir(k === 'pasaporte' ? 'grupo' : k); else { masSec = k; ir('mas'); } }
 });
+
+// (v90) Animación al abrir un desplegable: solo cuando lo abre la persona (no en cada repintado de la vista).
+let toqueSummary = 0; document.addEventListener('click', e => { if (e.target.closest('summary')) toqueSummary = Date.now(); }, true);
+document.addEventListener('toggle', e => { const d = e.target; if (d.tagName !== 'DETAILS' || !d.open || !d.isConnected || Date.now() - toqueSummary > 600) return; d.classList.add('abre'); setTimeout(() => d.classList.remove('abre'), 350); }, true);
