@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v106';
+const VERSION = 'v107';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -330,9 +330,10 @@ function favoritosHTML() {
   const zonasM = Object.entries(ZONAS).map(([z, Z]) => [Z, MUNICIPIOS.filter(m => zonaMuni(m) === z)]);
   const cines = [['E0627', 'Yelmo Meridiano'], ['E0284', 'Multicines La Laguna'], ['E0622', 'Yelmo La Villa'], ['E0700', 'X-Sur'], ['E0541', 'Zentral Center']];
   const ar = k => favs().areas.has(k), bArea = (k, ic, n) => `<button class="chip ${ar(k) ? 'on' : ''}" data-fav="esc.favareas" data-v="${k}">${ar(k) ? '💛' : '🤍'} ${ic} ${esc(n)}</button>`;
-  return `<div class="card fav"><p class="muted">Lo que está en tus 💛 sale primero y marcado con 💛 en Eventos, Cine y Teatro; también sube en Explorar, el tiempo de su zona va arriba, Sorpréndeme lo elige más y tu cine abre la cartelera. Solo en este móvil.</p>
+  return `<div class="card fav"><p class="muted">Lo que está en tus 💛 lleva el corazón en Eventos y Teatro (sin cambiar el orden); en Explorar tus municipios salen primero, el tiempo de su zona va arriba y Sorpréndeme lo elige más. Con borde de puntos: ya entra por un área marcada. Solo en este móvil.</p>
     <div class="fav-zona"><small>🗺️ Áreas</small><div class="chips">${Object.entries(AREAS_EXTRA).map(([k, [ic, n]]) => bArea(k, ic, n)).join('')}${Object.entries(ZONAS).map(([k, Z]) => bArea(k, Z.ic, Z.nom)).join('')}</div></div>
-    ${zonasM.map(([Z, ms]) => ms.length ? `<div class="fav-zona"><small>${Z.ic} ${esc(Z.nom)}</small><div class="chips">${ms.map(m => `<button class="chip ${favMuni(m) ? 'on' : ''}" data-fav="esc.favmunis" data-v="${esc(m)}">${favs().munis.has(m) ? '💛' : favs().enArea.has(m) ? '💛' : '🤍'} ${esc(m.replace('San Cristóbal de ', ''))}</button>`).join('')}</div></div>` : '').join('')}
+    ${zonasM.map(([Z, ms]) => ms.length ? `<div class="fav-zona"><small>${Z.ic} ${esc(Z.nom)}</small><div class="chips">${ms.map(m => { const mio = favs().munis.has(m), area = !mio && favs().enArea.has(m); // (v107) el corazón, solo si lo marcaste tú; por un área, borde de puntos
+      return `<button class="chip ${mio ? 'on' : ''}${area ? ' por-area' : ''}" data-fav="esc.favmunis" data-v="${esc(m)}"${area ? ' title="Ya entra por un área que tienes marcada"' : ''}>${mio ? '💛' : '🤍'} ${esc(m.replace('San Cristóbal de ', ''))}</button>`; }).join('')}</div></div>` : '').join('')}
     <div class="fav-zona"><small>🎭 Teatros y salas</small><div class="chips">${TEATROS.map(([id, n]) => { const on = load('esc.favteatros', []).includes(id); return `<button class="chip ${on ? 'on' : ''}" data-fav="esc.favteatros" data-v="${id}">${on ? '💛' : '🤍'} ${esc(n)}</button>`; }).join('')}</div></div>
     <div class="fav-zona"><small>🎬 Cines</small><div class="chips">${cines.map(([id, n]) => `<button class="chip ${favs().cines.includes(id) ? 'on' : ''}" data-fav="esc.favcines" data-v="${id}">${favs().cines.includes(id) ? '💛' : '🤍'} ${n}</button>`).join('')}</div></div></div>`;
 }
@@ -744,6 +745,10 @@ document.addEventListener('click', e => {
   if (!m.contains(e.target) || e.target.closest('[data-menucierra]')) cerrarMenu();
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarMenu(); cerrarBusca(); } });
+// (v107) Se cierra al tocar fuera (antes que cualquier otro botón) o al desplazar la página.
+document.addEventListener('pointerdown', e => { const m = document.querySelector('.menu-pop'); if (m && !m.contains(e.target) && !e.target.closest('#menubtn, #yo')) cerrarMenu(); }, true);
+addEventListener('scroll', () => { if (document.querySelector('.menu-pop')) cerrarMenu(); }, { passive: true });
+addEventListener('touchmove', e => { const m = document.querySelector('.menu-pop'); if (m && !m.contains(e.target)) cerrarMenu(); }, { passive: true });
 
 // ---------- 🔍 Buscar en todo (v84): sitios, eventos, películas, planes, festivos, municipios y opciones ----------
 const OPCIONES_BUSCA = [['tiempo', '🌤️', 'El tiempo', 'previsión lluvia sol calor viento'], ['favoritos', '💛', 'Favoritos', 'municipios áreas cines'],

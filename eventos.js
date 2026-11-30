@@ -209,7 +209,7 @@ const CINE_CORTO = { E0627: 'Meridiano', E0284: 'Multicines La Laguna', E0622: '
 function carteleraHTML() {
   if (!CINE) return `<div class="card muted centro">🎬 ${navigator.onLine ? 'Cargando la cartelera…' : 'La cartelera se verá cuando haya conexión.'}</div>`;
   const fc = typeof favs === 'function' ? favs().cines : [];
-  const cines = CINE.cines.filter(c => c.peliculas.length || c.aviso).sort((a, b) => fc.includes(b.id) - fc.includes(a.id)); // 💛 primero
+  const cines = CINE.cines.filter(c => c.peliculas.length || c.aviso); // (v107) los 💛 ya no cambian el orden de los cines
   if (!cineSel || !cines.some(c => c.id === cineSel)) cineSel = load('esc.cine', (cines[0] || {}).id);
   const c = cines.find(x => x.id === cineSel) || cines[0]; if (!c) return '<div class="card muted">Sin cartelera.</div>';
   const fechaTxt = new Date(CINE.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
