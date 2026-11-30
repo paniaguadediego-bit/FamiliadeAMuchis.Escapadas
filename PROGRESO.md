@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v92 · Fuera «Sin fecha» (2026-11-30)
+- Decisión del usuario (opción B): se quita la caja «Sin fecha» del final de Eventos (avisos de ayuntamientos sin día concreto).
+- «📰 Por revisar» se queda, al final de Eventos y plegado de entrada: ✓ lleva un aviso con fecha a Eventos para todo el grupo.
+  Los avisos con fecha también salen en «Nuevo en la agenda» con 📰.
+
 ## v91 · Hojita de calendario en los eventos y fotos en Nuevo (2026-11-30)
 - Cada evento (Eventos, Teatro, Música, búsquedas…) lleva al principio de su cabecera la hojita con el día y el mes de su
   próxima fecha; debajo del nombre, el día de la semana, «hasta …» si dura varios días y el municipio (sin repetir la fecha).

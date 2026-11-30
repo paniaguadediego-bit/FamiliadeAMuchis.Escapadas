@@ -264,7 +264,7 @@ function viewEventos() {
     ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map(sb => `<details class="ev-sem" data-sem="${sb}" ${evCerradas.has(sb) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
       : `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca las que quieras ver o «✓ Todas».'}</div>`}
     ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
-    ${revisionHTML()}${sinFechaHTML()}`; // (v55) Por revisar abajo del todo, justo encima de «Sin fecha»
+    ${revisionHTML()}`; // (v55) Por revisar abajo del todo. (v92) Sin «Sin fecha» (decisión del usuario): los avisos sin día no se muestran
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
@@ -389,13 +389,13 @@ function revisionHTML() {
   const pend = (REVISION.avisos || []).filter(a => a.desde && !revEstado(a.id)).sort((a, b) => revFm(b.municipio) - revFm(a.municipio) || a.desde.localeCompare(b.desde));
   if (!pend.length) return '';
   const MAX = 8, ver = revVerTodo ? pend : pend.slice(0, MAX);
-  return `<details class="card rev" ${load('esc.revabierta', true) ? 'open' : ''} data-revcaja="esc.revabierta"><summary>📰 Por revisar <b>${pend.length}</b> <small class="muted">· de las webs de los ayuntamientos</small></summary>
+  return `<details class="card rev" ${load('esc.revabierta', false) ? 'open' : ''} data-revcaja="esc.revabierta"><summary>📰 Por revisar <b>${pend.length}</b> <small class="muted">· de las webs de los ayuntamientos</small></summary>
     <p class="muted rev-ayuda">✓ lo lleva a Eventos${typeof enGrupo === 'function' && enGrupo() ? ' para todo el grupo' : ''}; ✕ lo descarta.</p>
     ${ver.map(a => revItemHTML(a, revBotones(a))).join('')}
     ${pend.length > MAX ? `<button class="enlace" data-revtodo>${revVerTodo ? '▴ Ver menos' : `▾ Ver los ${pend.length}`}</button>` : ''}
     ${(REVISION.notas || []).length ? `<p class="muted rev-ayuda">⚠️ ${REVISION.notas.map(esc).join(' · ')}</p>` : ''}</details>`;
 }
-// Al final de Eventos, cerrado: los avisos sin fecha (por revisar y los ya añadidos).
+// (v92) Ya no se muestra (el usuario quitó «Sin fecha»); se deja por si se recupera.
 function sinFechaHTML() {
   if (!REVISION) return '';
   const sin = (REVISION.avisos || []).filter(a => !a.desde), pend = sin.filter(a => !revEstado(a.id)), ok = sin.filter(a => revEstado(a.id) === 'si');
