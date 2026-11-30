@@ -556,3 +556,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - Mapa: `.mp-tipos` en una fila; leyenda solo con `verPistas()`. Más: `.mas-lista` (tarjeta con filas) y `.mas-lista.peligro` para Borrar.
 - Grupo: `<details data-ajustesg>` (`NUBE.ajustesAbiertos`) con unirse, salir y cerrar sesión; «Nadie ha ido» solo si `nadie < total`.
 - (v79) Fondo de las películas (`.peli-d::before`): máscara de izquierda a derecha 5 % → 15 % (30 %) → 50 % (65 %) → 100 %.
+- (v80) Portada de Planes compacta (`.portada-hola` con `.portada-f` en línea; `lineas` unidas con « · » en un `.portada-l`); rueda 23 rem (padding 8,75 rem).

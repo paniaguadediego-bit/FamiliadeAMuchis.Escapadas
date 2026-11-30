@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v79"; }
+:root { --css-ver: "v80"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1065,3 +1065,10 @@ nav#tabs button.on span { color: #fff; }
 .peli-d::before, .peli-d.con-foto::before {
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.15) 30%, rgba(0,0,0,.5) 65%, #000 100%);
   mask-image: linear-gradient(90deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.15) 30%, rgba(0,0,0,.5) 65%, #000 100%); }
+/* v80 · Portada más compacta y rueda más grande */
+.portada-h { min-height: 6.2rem; margin-bottom: 8px; }
+.portada-tx { padding: 10px 12px 9px; }
+.portada-hola { font-size: 1.12rem; }
+.portada-hola .portada-f { display: inline; font-size: .68rem; font-weight: 600; margin: 0 0 0 4px; white-space: nowrap; }
+.portada-l { font-size: .78rem; margin: 3px 0 0; line-height: 1.35; }
+.rueda { height: 23rem; padding: 8.75rem 0; }

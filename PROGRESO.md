@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v80 · Portada compacta y rueda más grande (2026-11-30)
+- Tarjeta de bienvenida de Planes en dos líneas: «Buenas tardes, … 👋 · ESTE FINDE · 4-6 DIC» y, debajo, planes · eventos ·
+  mejor día seguidos. Pasa de unos 150 px a unos 90 px de alto.
+- La rueda de Planes crece de 19,5 a 23 rem (unos 334 px) con ese espacio.
+
 ## v79 · Fondo de las películas en degradado (2026-11-29)
 - La ilustración del cine en cada película es casi transparente a la izquierda (donde va el texto) y va subiendo hasta
   la derecha, donde queda como antes (máscara 5 % → 15 % → 50 % → 100 %). Vale también para el telón de los cines sin foto.

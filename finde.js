@@ -323,8 +323,9 @@ function portadaHTML() {
   const pfs = PORTADA_FOTOS.filter(id => fotoSrc(id)), i0 = portadaI % Math.max(1, pfs.length);
   const fotos = pfs.map((id, i) => `<img class="portada-foto pf ${i === i0 ? 'on' : ''}" data-pf="${i}" data-nom="${esc((sitio(id) || {}).nombre || '')}" src="${esc(fotoSrc(id))}" alt="" ${Math.abs(i - i0) <= 1 ? '' : 'loading="lazy"'} onerror="this.remove()">`).join('');
   const pie = pfs.length ? `<span class="pf-pie">📷 <span data-pfnom>${esc((sitio(pfs[i0]) || {}).nombre || '')}</span> · Wikimedia Commons</span>` : '';
-  return `<div class="portada-h" data-pase>${fotos}${pie}<div class="portada-tx"><div class="portada-hola">${esc(saludo + nombre)} 👋</div>
-      <div class="portada-f">Este finde · ${esc(rango)}</div>${lineas.map(l => `<div class="portada-l">${l}</div>`).join('')}</div></div>`;
+  // (v80) Más compacta (pedido del usuario: más sitio para la rueda): saludo y fechas en una línea, el resto en otra.
+  return `<div class="portada-h" data-pase>${fotos}${pie}<div class="portada-tx"><div class="portada-hola">${esc(saludo + nombre)} 👋 <span class="portada-f">Este finde · ${esc(rango)}</span></div>
+      <div class="portada-l">${lineas.join(' · ')}</div></div></div>`;
 }
 // Vistas de la isla para el pase de la portada (todas con foto en data/fotos.json); el orden se baraja en cada visita.
 const PORTADA_FOTOS = ['roques-garcia', 'los-gigantes', 'masca', 'benijo', 'garachico-caleton', 'teresitas', 'taganana', 'punta-teno', 'el-medano', 'teide']
