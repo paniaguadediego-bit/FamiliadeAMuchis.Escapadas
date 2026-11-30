@@ -601,3 +601,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   Planes = portada + `carruselFindeHTML(0)`; `fichaHTML` sin datos, extras, fecha ni pie (solo 🌐); `eventosSencillo(sab)` (hoy → finde siguiente, sin cine ni teatro); sin punto de novedades.
 - (v113) El modo sencillo es el de por defecto: `sencillo()` = `esc.sencillo` !== false; el completo se elige a mano. `abrir()` de las pruebas pone el completo (`{ sencillo: true }` para el otro).
 - (v115) Interruptor = `[data-alternasencillo]` (NUNCA `[data-sencillo]`: es el atributo de <html> y cualquier clic lo encontraba con `closest`). En sencillo, `.rueda` con `--rh` = max(25rem, 100svh − 23rem).
+- (v116) `cuentaTicks(ss)`: el «N ✅ · total» de los banners de municipio en Explorar no cuenta tipo `evento` ni `sendero`.

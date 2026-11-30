@@ -1,5 +1,8 @@
 # PROGRESO
 
+## v116 · Los ✅ de Explorar sin fiestas ni senderos (2026-11-30)
+- En cada municipio de Explorar, «N ✅ · total» ya no cuenta las fiestas y eventos ni los senderos (siguen saliendo en la lista).
+
 ## v115 · El modo sencillo ya no se quita solo; rueda más grande (2026-11-30)
 - Fallo: el interruptor se reconocía por `data-sencillo`, el mismo nombre que lleva la página entera en modo sencillo, así
   que cualquier toque en la pantalla lo apagaba. Ahora el botón es `data-alternasencillo`.

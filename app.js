@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v115';
+const VERSION = 'v116';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -438,9 +438,11 @@ function viewSitios() {
   return cab + `<div id="lista">${grupos.map(([m, ss]) => `<details class="muni" data-muni="${esc(m)}" ${filtro || muniAbiertos.has(m) ? 'open' : ''}>
       <summary class="banner" style="${varsMuni(m)}">${portadaDe(m) ? fotoImg(portadaDe(m), 'banner-foto') : ''}<span class="banner-tx"><span class="banner-ic">${muniTema(m).ic}</span>
         <span class="banner-n"><b>${esc(m)}</b><small>${esc(muniTema(m).lema)}</small></span>
-        <span class="n">${ss.filter(s => marca(s.id).estado === 'fuimos').length} ✅ · ${ss.length}</span>${favMuni(m) ? '<span class="fav-ban" title="En tus favoritos (se cambian en ☰ Más)">💛</span>' : ''}</span></summary>
+        <span class="n">${cuentaTicks(ss)}</span>${favMuni(m) ? '<span class="fav-ban" title="En tus favoritos (se cambian en ☰ Más)">💛</span>' : ''}</span></summary>
       <div class="fichas">${ss.map(fichaHTML).join('')}</div></details>`).join('')}</div>`;
 }
+// (v116, pedido del usuario) El «N ✅ · total» de cada municipio no cuenta fiestas/eventos ni senderos (siguen en la lista).
+const cuentaTicks = ss => { const c = ss.filter(s => s.tipo !== 'evento' && s.tipo !== 'sendero'); return `${c.filter(s => marca(s.id).estado === 'fuimos').length} ✅ · ${c.length}`; };
 document.addEventListener('click', e => {
   const qq = e.target.closest('[data-quitar]'); if (qq) { if (qq.dataset.quitar === 'fTipo') fTipo = ''; else if (qq.dataset.quitar === 'fEst') fEst = ''; else if (qq.dataset.quitar === 'fGrupo') fGrupo = ''; else fZona = ''; render(); return; }
   const b = e.target.closest('[data-filtro]'); if (!b) return;
