@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v99';
+const VERSION = 'v100';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -119,7 +119,7 @@ applyLetra();
 // el Tiempo se abre desde Planes. Las vistas internas siguen siendo: finde, tiempo, eventos, sitios, mapa, grupo, mas.
 // (v57) El Tiempo ya no es pestaña: va plegado al final de Planes (con un mapita). El Mapa, pestaña propia (fuera de Explorar).
 // (v66) El Tiempo vuelve a ser pestaña, entre Cultura y Grupo (pedido del usuario).
-const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['cine', 'Cine', '🎬'], ['teatro', 'Teatro', '🎭'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
+const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['teatro', 'Teatro', '🎭'], ['cine', 'Cine', '🎬'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
 const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', mas: 'Más' };
 const pestañaDe = t => t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
 let tab = load('esc.tab', 'finde');
@@ -130,7 +130,7 @@ function ir(t) {
   tab = t; save('esc.tab', t); window.scrollTo(0, 0); render();
 }
 function pintarTabs() {
-  const nov = k => (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k === 'teatro' ? 'cultura' : k) : 0; // (v98) lo nuevo de teatro y cine, en Teatro
+  const nov = k => (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
   $('#tabs').innerHTML = TABS.map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ir(b.dataset.tab); });
@@ -149,7 +149,7 @@ function render() {
   if (tab === 'mapa') pintarMapa();
   if ((tab === 'cultura' || tab === 'eventos') && typeof girarCines === 'function') girarCines();
   if (tab === 'finde' && typeof girarRuedas === 'function') { montarPaginador(); girarRuedas(); if (typeof moverPase === 'function') moverPase(); }
-  if ((tab === 'eventos' || tab === 'cultura') && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab);
+  if ((tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
   if ((tab === 'sitios' || tab === 'eventos' || tab === 'cultura') && irFicha) {
     // Directo a la ficha (también si las fotos de encima tardan en cargar y la empujan).
     const id = irFicha; irFicha = null; let y = null;

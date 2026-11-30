@@ -23,5 +23,14 @@ const P = require('./comun');
   console.log('Captura:', await P.captura(p, 'novedades'));
   await p.click('.nov [data-irficha="ag-nuevo"]'); await p.waitForTimeout(600);
   console.log('Abre su ficha:', await p.evaluate(() => tab), await p.locator('#f-ag-nuevo[open]').count());
+  // v100: ¡Nuevo! por pestaña
+  await p.evaluate(() => { const h = hoyISO(); AGENDA_SITIOS.push({ id: 'ag-obra', nombre: 'Obra recién anunciada', tipo: 'evento', municipio: 'Santa Cruz de Tenerife', lat: 28.46, lon: -16.25, aprox: true, agenda: true,
+    categoria: 'teatro', lugar: 'Teatro Guimerá', desc: 'Prueba', fuente: 'Agenda', url: 'https://www.webtenerife.com/agenda/', cuando: { tipo: 'fechas', lista: [[masDias(h, 30), masDias(h, 30)]] }, visto: h }); mezclarSitios(); });
+  const lista = async () => (await p.locator('details.novedades').count()) ? (await p.click('[data-novcaja] > summary').catch(() => {}), await p.$$eval('.nov .hoja-tx b', x => x.map(e => e.textContent.trim()))) : [];
+  await P.tab(p, 'teatro'); await p.waitForTimeout(200); const t = await lista();
+  console.log('Teatro: solo teatro:', t.length > 0 && t.every(n => /Obra/.test(n)), JSON.stringify(t));
+  await P.tab(p, 'cine'); await p.waitForTimeout(200); console.log('Cine sin ¡Nuevo!:', await p.locator('details.novedades').count() === 0);
+  await P.tab(p, 'eventos'); await p.waitForTimeout(200); console.log('Eventos sin la obra:', !(await p.$$eval('.nov .hoja-tx b', x => x.map(e => e.textContent))).some(n => /Obra/.test(n)));
+  console.log('Orden de pestañas:', await p.$$eval('#tabs button', x => x.map(b => b.dataset.tab).join(' · ')));
   console.log('Errores de página:', errores.length ? errores.join(' | ') : 'ninguno'); await cerrar(); process.exit(errores.length ? 1 : 0);
 })();

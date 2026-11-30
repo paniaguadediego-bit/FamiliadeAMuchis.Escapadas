@@ -303,7 +303,7 @@ function viewCultura() {
   // (v98) Cine y Teatro son pestañas propias: sin conmutador (la vista interna sigue siendo «cultura» con culSec).
   const sw = '', swViejo = `<div class="conmutador cultura" role="tablist">${[['cine', '🎬', 'Cine'], ['teatro', '🎭', 'Teatro']].map(([k, ic, n]) =>
     `<button class="${culSec === k ? 'on' : ''}" data-cul="${k}" role="tab"><span>${ic}</span>${n}</button>`).join('')}</div>`;
-  const nov = novedadesHTML('cultura');
+  const nov = culSec === 'teatro' ? novedadesHTML('teatro') : ''; // (v100) en Cine no hay «¡Nuevo!»
   if (culSec === 'cine') return nov + sw + carteleraHTML();
   if (!SITIOS.length) return nov + sw + '<div class="vacio">⏳ Cargando…</div>';
   const hoy = hoyISO(), lista = eventosEntre(hoy, isoMas(hoy, 366)).filter(([s]) => catDe(s) === culSec && (!evZona || (typeof zonaDe === 'function' && zonaDe(s) === evZona)));
@@ -328,7 +328,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cul]
 const NOV_DIAS = 7, NOV_MARGEN = 3;
 const novVisto = () => load('esc.novvisto', {});
 const novPrev = {}; // lo que había visto al entrar en la pestaña en esta visita (para resaltar lo nuevo)
-const areaDe = s => CULTURA.includes(catDe(s)) ? 'cultura' : 'eventos';
+const areaDe = s => catDe(s) === 'teatro' ? 'teatro' : catDe(s) === 'cine' ? 'cine' : 'eventos'; // (v100) ¡Nuevo! por pestaña: Eventos (música, fiestas…), Teatro; Cine sin banner
 function novedades(area) {
   const hoy = hoyISO(), desde = isoMas(hoy, -NOV_DIAS), pronto = isoMas(hoy, NOV_MARGEN);
   const l = AGENDA_SITIOS.filter(s => s.visto && s.visto >= desde && areaDe(s) === area).map(s => ({ s, f: proximaVez(s), visto: s.visto, nombre: s.nombre, url: s.url, municipio: s.municipio }));

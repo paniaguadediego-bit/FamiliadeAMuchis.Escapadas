@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v100 · Orden Eventos · Teatro · Cine y «¡Nuevo!» de cada uno (2026-11-30)
+- Barra de abajo: 🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos · 🎭 Teatro · 🎬 Cine · 👥 Grupo · ☰ Más.
+- «¡Nuevo!»: en Eventos, lo de sus categorías (música, fiestas, deporte…); en Teatro, solo teatro; en Cine, ninguno. El punto
+  rojo de la barra, igual: Eventos y Teatro, cada uno lo suyo.
+
 ## v99 · Dibujo de Música a tamaño completo (2026-11-30)
 - `icons/cat/musica.webp`: recorte cuadrado con zoom (cascos en el centro, micrófono y disco cortados por los lados) que llena
   la tarjeta de arriba abajo, sin el borde ni el rótulo (pedido del usuario).
