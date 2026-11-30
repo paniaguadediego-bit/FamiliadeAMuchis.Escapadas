@@ -590,3 +590,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v103) `catSello(s)` (eventos.js): dibujo diminuto `.mini-cat` (o emoji) en la esquina de `.mini-foto` y `.hoja-foto`; `miniFicha` de eventos = foto o recuadro vacío + sello. `.ev-cats-g` sin marco ni bordes; sin `ev-cats-pie`.
 - (v104) `RANGOS.dos` (62 días), por defecto y guardado en `esc.evrango`. `#yo`: `.yo-g` y `.yo-u` en dos círculos, sin superponer.
 - (v105) `ordenarEventos` y la rueda sin `favSitio` (los 💛 no reordenan eventos). `content-visibility: auto` en `details.ficha:not([open])` y `details.ev-sem`.
+- (v106) `.rueda-marco`: fondo `--card`, borde `--line`, sin tinte verde ni sombra interior.

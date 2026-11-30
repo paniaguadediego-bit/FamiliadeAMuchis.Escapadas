@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v106 · Rueda con fondo limpio (2026-11-30)
+- El marco de la rueda de Planes deja el tinte verde y la sombra interior («se veía sucio»): fondo del color de las tarjetas
+  (blanco en claro, gris oscuro en oscuro), borde fino neutro y una sombra suave hacia fuera.
+
 ## v105 · Favoritos sin reordenar y fichas que abren más rápido (2026-11-30)
 - Los 💛 ya no cambian el orden de los eventos (Eventos, Teatro, rueda): solo llevan el corazón (pedido del usuario).
 - Rendimiento: `content-visibility: auto` en las fichas cerradas y las semanas: el navegador no maqueta ni pinta lo que no
