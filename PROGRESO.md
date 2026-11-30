@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v112 · 🌿 Modo sencillo (2026-11-30)
+- Interruptor «🌿 Modo sencillo» en el menú ⋮ y arriba en ☰ Más (se recuerda en este móvil; se quita igual).
+- Barra de 5 pestañas: Planes, Explorar, Eventos, Grupo y Más. Mapa, Teatro y Cine se abren desde Más.
+- Planes: solo la portada y la rueda de este finde (sin calendario, «¿Algo más?» ni otros findes).
+- Fichas: foto, descripción, quién del grupo fue o quiere ir, las 3 marcas y 🌐 Google Maps (sin estrellas, niños, nota,
+  compartir ni fuente). Eventos: sin ¡Nuevo!, dibujos ni filtros; solo este finde y el siguiente.
+
 ## v111 · Sin huecos vacíos al desplazar Eventos (2026-11-30)
 - Al bajar por Eventos, a veces la lista se cortaba y quedaba un hueco negro: las semanas llevaban `content-visibility` (v105)
   y en algunos móviles se quedaban con el alto estimado. Ahora solo lo llevan las fichas cerradas (pequeñas); abrir una ficha

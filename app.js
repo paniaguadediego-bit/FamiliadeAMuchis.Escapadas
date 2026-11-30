@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v111';
+const VERSION = 'v112';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -114,14 +114,23 @@ const LETRAS = { compacta: 'Compacta', normal: 'Normal', grande: 'Grande' };
 function applyLetra() { const l = load('esc.letra', 'compacta'); if (l === 'compacta') delete document.documentElement.dataset.letra; else document.documentElement.dataset.letra = l; }
 applyLetra();
 
+// ---------- 🌿 Modo sencillo (v112, pedido del usuario: para quien se satura con tanta información) ----------
+// Lo esencial a la vista; lo secundario, guardado. Se activa y desactiva en el menú ⋮ y en ☰ Más (esc.sencillo, solo en el móvil).
+const sencillo = () => load('esc.sencillo', false) === true;
+function applySencillo() { if (sencillo()) document.documentElement.dataset.sencillo = '1'; else delete document.documentElement.dataset.sencillo; }
+applySencillo();
+function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo(); if (sencillo() && ['mapa', 'cultura'].includes(tab)) tab = 'mas'; render(); }
+
 // ---------- pestañas ----------
 // 5 pestañas (como las apps más valoradas). «Explorar» es Sitios y Mapa en una sola pestaña con «Lista ⇄ Mapa»;
 // el Tiempo se abre desde Planes. Las vistas internas siguen siendo: finde, tiempo, eventos, sitios, mapa, grupo, mas.
 // (v57) El Tiempo ya no es pestaña: va plegado al final de Planes (con un mapita). El Mapa, pestaña propia (fuera de Explorar).
 // (v66) El Tiempo vuelve a ser pestaña, entre Cultura y Grupo (pedido del usuario).
 const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['teatro', 'Teatro', '🎭'], ['cine', 'Cine', '🎬'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
+const TABS_SENCILLO = ['finde', 'explorar', 'eventos', 'grupo', 'mas']; // (v112) Mapa, Teatro y Cine, desde ☰ Más
+const tabsVisibles = () => sencillo() ? TABS.filter(t => TABS_SENCILLO.includes(t[0])) : TABS;
 const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', mas: 'Más' };
-const pestañaDe = t => t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
+const pestañaDe = t => sencillo() && (t === 'mapa' || t === 'cultura') ? 'mas' : t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
 let tab = load('esc.tab', 'finde');
 if (!VISTAS[tab]) tab = 'finde';
 function ir(t) {
@@ -130,8 +139,8 @@ function ir(t) {
   tab = t; save('esc.tab', t); window.scrollTo(0, 0); render();
 }
 function pintarTabs() {
-  const nov = k => (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
-  $('#tabs').innerHTML = TABS.map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
+  const nov = k => !sencillo() && (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
+  $('#tabs').innerHTML = tabsVisibles().map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ir(b.dataset.tab); });
 $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en todo, no solo sitios
@@ -205,7 +214,7 @@ function miniFicha(s) {
   return fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`;
 }
 function fichaHTML(s) {
-  const m = marca(s.id), e = m.estado;
+  const m = marca(s.id), e = m.estado, sen = sencillo(); // (v112) modo sencillo: foto, descripción y las 3 marcas
   const datos = [s.km && `🥾 ${String(s.km).replace('.', ',')} km · ⛰️ +${s.desnivel} m${s.circular ? ' · 🔁 circular' : ' · lineal'}`, s.ninos && `🧸 Con niños: ${esc(s.ninos)}`, s.lugar && `📍 ${esc(s.lugar)}`, distTxt(s) && esc(distTxt(s)), s.duracion && `⏱️ ${esc(s.duracion)}`, s.dificultad && `💪 ${esc(s.dificultad)}`, s.acceso && `🚗 ${esc(s.acceso)}`].filter(Boolean);
   const sala = s.tipo === 'evento' && typeof salaFoto === 'function' ? salaFoto(s) : ''; // (v67) foto de su sala, muy suave
   // (v94) Tu marca se ve de un vistazo: tinte y etiqueta (🔖 Quiero ir · ✅ Visitado · ✖️ No me interesa, apagada) y 📅 si hay plan.
@@ -218,19 +227,19 @@ function fichaHTML(s) {
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}
       ${cuandoHTML(s)}
       <p>${esc(s.desc)}</p>
-      ${datos.length ? `<div class="datos">${datos.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
+      ${!sen && datos.length ? `<div class="datos">${datos.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
       ${s.verificar ? (typeof s.verificar === 'string' ? `<details class="ver-mini"><summary>⚠️ Verificar</summary><span>${esc(s.verificar)}</span></details>` : '<span class="ver-mini sola">⚠️ Verificar</span>') : ''}
       ${grupoEnFicha(s.id)}
       <div class="marcas">${Object.entries(ESTADOS).map(([k, [ic, n]]) => `<button class="${e === k ? 'on' : ''}" data-est="${k}" data-id="${esc(s.id)}">${ic} ${n}</button>`).join('')}</div>
-      ${e || m.estrellas || m.ninos || m.nota ? `${e === 'fuimos' || m.estrellas ? `<div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>` : ''}
+      ${!sen && (e || m.estrellas || m.ninos || m.nota) ? `${e === 'fuimos' || m.estrellas ? `<div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>` : ''}
       <div class="ficha-extra">${s.tipo !== 'evento' ? `<button class="sec mini ${m.ninos ? 'on' : ''}" data-ninos="${esc(s.id)}" aria-pressed="${!!m.ninos}">🧸 ${m.ninos ? 'Bien con niños ✓' : 'Bien con niños'}</button>` : ''}${m.nota || notasAbiertas.has(s.id) ? '' : `<button class="sec mini" data-notaabrir="${esc(s.id)}">📝 Añadir nota</button>`}</div>
       ${s.tipo !== 'evento' && enGrupo() && quienNinos(s.id).length ? `<div class="muted mini-nota">🧸 También: ${quienNinos(s.id).map(u => esc(perfilDe(u).emoji + ' ' + perfilDe(u).nombre)).join(', ')}</div>` : ''}
       ${m.nota || notasAbiertas.has(s.id) ? `<textarea class="nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>` : ''}` : ''}
-      ${e === 'fuimos' ? fechaFuimosHTML(s) : m.fecha ? `<div class="muted">Marcado el ${esc(new Date(m.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }))}</div>` : ''}
+      ${sen ? '' : e === 'fuimos' ? fechaFuimosHTML(s) : m.fecha ? `<div class="muted">Marcado el ${esc(new Date(m.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }))}</div>` : ''}
       ${planesEnFicha(s.id)}
-      <div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
+      ${sen ? `<div class="ficha-pie"><span></span><span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a></span></div>` : `<div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
         : `<span class="fuente">📚 ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</span>`}
-        <span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a><button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>
+        <span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a><button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>`}
       ${accionesPropio(s) ? `<div class="acciones">${accionesPropio(s)}</div>` : ''}
     </div></details>`;
 }
@@ -643,6 +652,7 @@ let masSec = '';
 function viewMas() {
   const secs = [
     ['tiempo', '🌤️', 'El tiempo', null], // (v81) ya no es pestaña: abre su página
+    ...(sencillo() ? [['mapa', '🗺️', 'Mapa', null], ['teatro', '🎭', 'Teatro', null], ['cine', '🎬', 'Cine', null]] : []), // (v112) fuera de la barra
     !grupoEsperado() && ['pasaporte', '🛂', 'Pasaporte y con ganas de ir', () => pasaporteHTML() + ganasHTML()],
     ['favoritos', '💛', 'Favoritos', () => favoritosHTML()],
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
@@ -659,12 +669,17 @@ function viewMas() {
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
     ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas de este móvil (no se puede deshacer, salvo con una copia).</p><button class="danger" data-borrar>Borrar todas mis marcas de este móvil</button></div>`],
   ].filter(Boolean);
-  return `<h2>🔠 Letra</h2>
+  return `${sencilloHTML()}<h2>🔠 Letra</h2>
     <div class="chips">${Object.entries(LETRAS).map(([k, n]) => `<button class="chip ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" style="font-size:${k === 'compacta' ? '.78rem' : k === 'normal' ? '.88rem' : '1rem'}">Aa ${n}</button>`).join('')}</div>
     ${[secs.filter(x => x[0] !== 'borrar'), secs.filter(x => x[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}">${f ? `<button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '›'}</i></button>` : `<button class="mas-btn" data-tab="${k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>›</i></button>`}
       ${masSec === k ? `<div class="mas-panel">${f()}</div>` : ''}</div>`).join('')}</div>`).join('')}
     <p class="muted" style="text-align:center">Escapadas · Familia de A Muchis · ${VERSION}</p>`;
 }
+function sencilloHTML() {
+  const on = sencillo();
+  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-sencillo role="switch" aria-checked="${on}"><span class="mas-ic">🌿</span><span><b>Modo sencillo</b><small>${on ? 'Activado: solo lo esencial. Tócalo para verlo todo.' : 'Menos cosas en pantalla, para no saturarse.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-sencillo]')) { cerrarMenu(); alternarSencillo(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-massec]'); if (!b) return; masSec = masSec === b.dataset.massec ? '' : b.dataset.massec; render();
   if (masSec) setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x) x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 40); });
 document.addEventListener('click', async e => {
@@ -724,6 +739,7 @@ function menuHTML() {
   return `<div class="menu-pop" role="menu">
     ${yo ? `<button class="menu-fila" data-menuir="grupo">${carita(yo)}<span><b>${esc(yo.nombre || 'Tú')}</b><small>Tu perfil</small></span><i>›</i></button>` : `<button class="menu-fila" data-menuir="grupo"><span class="menu-ic">👥</span><span><b>Entrar en un grupo</b><small>Para compartir marcas y planes</small></span><i>›</i></button>`}
     ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">${esc(grupoIc(x))}</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
+    <div class="menu-tit">Vista</div>${sencilloHTML()}
     <div class="menu-tit">Tema</div>
     <div class="menu-temas">${Object.entries(TEMAS).map(([k, [ic, n]]) => `<button class="sec ${t === k ? 'on' : ''}" data-tema="${k}" aria-pressed="${t === k}">${ic}<small>${n}</small></button>`).join('')}</div>
     <div class="menu-tit">Letra</div>

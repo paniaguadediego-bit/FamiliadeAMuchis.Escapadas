@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v111"; }
+:root { --css-ver: "v112"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1330,3 +1330,15 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 /* v111 · Sin content-visibility en las semanas: en algunos móviles la semana se quedaba con el alto estimado y cortaba la lista */
 #view details.ev-sem { content-visibility: visible; contain-intrinsic-size: none; }
 #view details.ficha:not([open]) { contain-intrinsic-size: auto 5.2rem; }
+
+/* (v112) 🌿 Modo sencillo: interruptor en Más y en el menú ⋮ */
+.sencillo-sw { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .85rem; margin: 0 0 1rem; box-shadow: var(--sombra); font: inherit; cursor: pointer; }
+.sencillo-sw > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.sencillo-sw small { color: var(--muted); font-size: .78rem; }
+.sencillo-sw .sw { flex: none; width: 2.6rem; height: 1.5rem; border-radius: 99px; background: var(--line); position: relative; }
+.sencillo-sw .sw::after { content: ''; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.sencillo-sw.on .sw { background: var(--pri); }
+.sencillo-sw.on .sw::after { left: 1.25rem; }
+.menu-pop .sencillo-sw { margin: 0 0 .4rem; box-shadow: none; padding: .5rem .6rem; }
+/* En modo sencillo, la barra de 5 pestañas respira más */
+[data-sencillo] nav#tabs button { font-size: .7rem; }

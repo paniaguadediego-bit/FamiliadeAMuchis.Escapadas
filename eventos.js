@@ -285,6 +285,7 @@ function viewEventos() {
   if (!evRango || !RANGOS[evRango]) evRango = load('esc.evrango', 'dos');
   const [a, b] = evRango === 'finde' ? [isoMas(sab, -1), isoMas(sab, 1)] : evRango === 'siguiente' ? [isoMas(sab, 6), isoMas(sab, 8)] : [hoy, isoMas(hoy, evRango === 'mes' ? 31 : evRango === 'dos' ? 62 : evRango === 'anio' ? 366 : 124)];
   leerCats();
+  if (sencillo()) return eventosSencillo(sab);
   const lista = eventosEntre(a, b).filter(([s]) => evCats.has(catDe(s)) && (!evZona || (typeof zonaDe === 'function' && zonaDe(s) === evZona)) && (!evSoloFav() || esFav(s)));
   // Agrupados por semana (lunes a domingo), con el finde de cada una como título.
   const semanas = {};
@@ -305,6 +306,14 @@ function viewEventos() {
       : sinFavHTML() || `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca arriba las que quieras ver.'}</div>`}
     ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
     `; // (v94) Sin «Por revisar» ni «Sin fecha»: los avisos con fecha ya son eventos
+}
+// (v112) Modo sencillo: sin ¡Nuevo!, sin dibujos de categorías ni filtros; este finde y el siguiente, todo (menos cine y teatro).
+function eventosSencillo(sab) {
+  const hoy = hoyISO(), a = hoy < isoMas(sab, -1) ? hoy : isoMas(sab, -1), lista = eventosEntre(a, isoMas(sab, 8)).filter(([s]) => !CULTURA.includes(catDe(s)));
+  const bloques = [[a, isoMas(sab, 1), 'Este finde y estos días'], [isoMas(sab, 2), isoMas(sab, 8), 'El finde que viene']];
+  const html = bloques.map(([x, y, t]) => { const l = lista.filter(([, f]) => (f[0] < a ? a : f[0]) >= x && (f[0] < a ? a : f[0]) <= y); if (!l.length) return '';
+    return `<h2>📅 ${t}</h2>${ordenarEventos(l, x).map(([s]) => fichaHTML(s)).join('')}`; }).join('');
+  return html || '<div class="card muted">No hay eventos para estos dos findes.</div>';
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }

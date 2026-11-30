@@ -377,6 +377,7 @@ function viewFindeS5() {
   if (panelPlanes === 'plan' && !(planForm && planForm.rapido)) panelPlanes = ''; // el plan ya se creó o se cerró
   // (v65) Cada sección en su panel, con una franja de color arriba: se nota al pasar de una a otra.
   const sec = (k, html) => html && html.trim() ? `<section class="pl-sec pl-${k}">${html}</section>` : '';
+  if (sencillo()) { paginaFinde = 0; return `<div class="planes">${portadaHTML()}${sec('findes', `<div class="findes-pager" data-pager><section class="finde-pag">${carruselFindeHTML(0)}</section></div>`)}</div>`; } // (v112) solo este finde
   return `<div class="planes">${portadaHTML()}
     ${sec('findes', paginadorFindes())}
     ${sec('cal', typeof enGrupo === 'function' && enGrupo() ? calendarioHTML() : '')}
