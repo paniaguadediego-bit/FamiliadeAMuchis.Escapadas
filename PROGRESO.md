@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v114 · Sin trozos en negro al desplazar (2026-11-30)
+- Fuera `content-visibility` también de las fichas cerradas: al bajar rápido, el móvil dejaba zonas negras hasta pintarlas.
+  Ahora la lista entera se pinta de una vez (abrir una ficha sigue siendo instantáneo).
+- La foto de fondo de las salas y cines, sin filtro de color (una capa menos que pintar por tarjeta).
+
 ## v113 · El modo sencillo, por defecto (2026-11-30)
 - La app arranca en 🌿 modo sencillo (también para quien ya la tenía, salvo que lo hubiera apagado). El modo completo se
   pone a mano: menú ⋮ o ☰ Más → desactivar «Modo sencillo». Se recuerda en cada móvil.

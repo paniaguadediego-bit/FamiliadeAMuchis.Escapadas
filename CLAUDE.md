@@ -595,7 +595,7 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v108) Semanas de Eventos/Teatro: `semAbierta(k, primera)` = `evAbiertas` o la de este finde (salvo que la cierres); el salto a ficha abre su `details.ev-sem`.
 - (v109) `ordenarEventos`: por fecha de inicio y luego `pesoEvento`. Filtro `esc.evsolofav` (`[data-evsolofav]`, `esFav(s)` = `favIc(s)` no vacío) en Eventos y Teatro; `sinFavHTML()`.
 - (v110) `.cat-esquina` con `catSello(s)` en la esquina inferior derecha de `details.ficha` (summary) y de `.hoja-fila`; `miniFicha` de eventos sin sello. `.fila-lista` = `favBotonHTML()` + `.plegar-todo`.
-- (v111) `content-visibility` SOLO en `details.ficha:not([open])` (alto 5,2 rem); nunca en contenedores grandes como `details.ev-sem` (cortaba la lista en móviles).
+- (v111/v114) NADA de `content-visibility` (ni en semanas ni en fichas): en el móvil del usuario dejaba trozos en negro al desplazar. Fondos de sala sin `filter`.
 - (v112) 🌿 Modo sencillo: `sencillo()` = `esc.sencillo`, `data-sencillo` en <html>, `sencilloHTML()` (interruptor `[data-sencillo]` en el menú ⋮ y en Más).
   `tabsVisibles()` (`TABS_SENCILLO`: finde, explorar, eventos, grupo, mas); `pestañaDe` lleva mapa y cultura a 'mas'; filas de Mapa, Teatro y Cine en Más.
   Planes = portada + `carruselFindeHTML(0)`; `fichaHTML` sin datos, extras, fecha ni pie (solo 🌐); `eventosSencillo(sab)` (hoy → finde siguiente, sin cine ni teatro); sin punto de novedades.

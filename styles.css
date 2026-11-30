@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v113"; }
+:root { --css-ver: "v114"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1300,8 +1300,6 @@ header #yo .yo-g { background: color-mix(in srgb, var(--pri) 14%, var(--card, #f
 header #yo .yo-u { background: var(--card, #fff); box-shadow: 0 0 0 2px var(--cc, #475569); }
 
 /* v105 · Rendimiento: el navegador se salta la maquetación y el pintado de las fichas y semanas que no están en pantalla */
-#view details.ficha:not([open]) { content-visibility: auto; contain-intrinsic-size: auto 4.6rem; }
-#view details.ev-sem { content-visibility: auto; contain-intrinsic-size: auto 30rem; }
 
 /* v106 · Rueda con fondo limpio (sin el tinte verde ni la sombra interior) */
 .rueda-marco { background: var(--card, #fff); border: 1.5px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,.06); }
@@ -1328,8 +1326,7 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 .hoja-fila .cat-esquina { right: 0; bottom: 8px; }
 
 /* v111 · Sin content-visibility en las semanas: en algunos móviles la semana se quedaba con el alto estimado y cortaba la lista */
-#view details.ev-sem { content-visibility: visible; contain-intrinsic-size: none; }
-#view details.ficha:not([open]) { contain-intrinsic-size: auto 5.2rem; }
+/* v114 · Tampoco en las fichas: al desplazar rápido el móvil dejaba trozos en negro hasta pintarlas. Sin content-visibility en ningún sitio. */
 
 /* (v112) 🌿 Modo sencillo: interruptor en Más y en el menú ⋮ */
 .sencillo-sw { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .85rem; margin: 0 0 1rem; box-shadow: var(--sombra); font: inherit; cursor: pointer; }
@@ -1342,3 +1339,5 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 .menu-pop .sencillo-sw { margin: 0 0 .4rem; box-shadow: none; padding: .5rem .6rem; }
 /* En modo sencillo, la barra de 5 pestañas respira más */
 [data-sencillo] nav#tabs button { font-size: .7rem; }
+/* v114 · Menos trabajo al desplazar: la foto de la sala y de los cines, sin filtro (cada filtro es una capa más para el móvil) */
+.ficha.con-sala > summary::before, .peli-d.con-foto::before { filter: none; }
