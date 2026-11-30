@@ -47,16 +47,16 @@ function fechaCorta(f) {
 const muniCorto = m => (m || '').replace('San Cristóbal de ', '').replace(' de Tenerife', '').replace(' de Chasna', '');
 // (v89) «Hoja de calendario»: la fecha como una hojita (día grande, mes debajo) a la izquierda de cada fila de Nuevo,
 // Por revisar y Sin fecha. Sin fecha: «?».
-// (v101) 1 día: una hojita · 2-3 días: una hojita por día, en abanico · más días: inicio → fin.
+// (v101) 1 día: una hojita · (v102) 2 días: taco «23 • 24» · 3 o más: inicio → fin.
 function hojaHTML(f) {
   if (!f || !f[0]) return '<span class="hoja sin"><b>?</b><small>sin fecha</small></span>';
   const una = iso => { const d = new Date(iso + 'T12:00'); return `<span class="hoja"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', ''))}</small></span>`; };
   const fin = f[1] && f[1] > f[0] ? f[1] : f[0], n = Math.round((new Date(fin + 'T12:00') - new Date(f[0] + 'T12:00')) / 864e5) + 1;
   if (n === 1) return una(f[0]);
-  if (n <= 3) { // un taco de 2-3 hojas: los días seguidos («4·5·6») y las hojas de debajo asomando
+  if (n === 2) { // (v102) solo 2 días: un taco con los dos («23 • 24»); 3 o más, inicio → fin
     const dias = Array.from({ length: n }, (_, i) => +masDias(f[0], i).slice(8)), m = (a, b) => new Date(a + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
     const mes = m(f[0]) === m(fin) ? m(f[0]) : `${m(f[0])}-${m(fin)}`;
-    return `<span class="hoja taco n${n}" title="${n} días"><b>${dias.join('·')}</b><small>${esc(mes)}</small></span>`; }
+    return `<span class="hoja taco n${n}" title="${n} días"><b>${dias.join('<i>•</i>')}</b><small>${esc(mes)}</small></span>`; }
   return `<span class="hojas rango" title="Del ${esc(fechaCorta([f[0], f[0]]))} al ${esc(fechaCorta([fin, fin]))}">${una(f[0])}<i aria-hidden="true">→</i>${una(fin)}</span>`;
 }
 // (v101) Dibujo de la categoría (si lo hay) para las miniaturas de los eventos.

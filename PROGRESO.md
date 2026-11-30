@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v102 · Taco solo para 2 días (2026-11-30)
+- 2 días: un taco con los dos días y un punto en medio («19 • 20»); 3 días o más: hojita de inicio → hojita de fin
+  (con 3 días y dos puntos no cabía).
+
 ## v101 · Fechas de varios días, miniaturas con categoría, plegar todo y aire bajo la franja (2026-11-30)
 - Fecha de los eventos: 1 día = una hojita; 2-3 días = un taco con los días seguidos («4·5·6») y hojas asomando detrás;
   más días = hojita de inicio → hojita de fin. En las fichas, la fecha ocupa siempre el mismo hueco (miniaturas alineadas).

@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v101"; }
+:root { --css-ver: "v102"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1269,3 +1269,8 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 .hoja.taco b { font-size: .9rem; letter-spacing: -.02em; line-height: 1.55; }
 .ficha > summary > .hoja.taco { width: 2.75rem; margin-right: calc(3.6rem - 2.75rem - 2px); }
 .ficha > summary > .hoja.taco b { font-size: .82rem; }
+/* v102 · Taco de 2 días «23 • 24» */
+.hoja.taco b { display: flex; align-items: center; justify-content: center; gap: 2px; font-size: .86rem; }
+.hoja.taco b i { font-style: normal; font-size: .55em; opacity: .6; }
+.ficha > summary > .hoja.taco { width: 2.9rem; margin-right: calc(3.6rem - 2.9rem - 2px); }
+.ficha > summary > .hoja.taco b { font-size: .8rem; }

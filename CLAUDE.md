@@ -586,3 +586,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v98) `ir('cine'|'teatro')` pone `culSec` y abre la vista `cultura`; `pestañaDe('cultura')` = culSec; título por culSec. `CAT_IMG` con `musica` (dibujo del usuario).
 - (v100) `areaDe(s)` = 'teatro' | 'cine' | 'eventos'; «¡Nuevo!» en Eventos y Teatro (`novedadesHTML('teatro')`), nunca en Cine; `novVisto` por 'eventos'/'teatro'.
 - (v101) `hojaHTML(f)`: 1 día `.hoja`, 2-3 días `.hoja.taco.n2|n3` («4·5·6»), más `.hojas.rango` (inicio → fin). `miniFicha(s)` + `catDibujo(s)` (`.mini-cat`). `[data-plegar]` en Eventos y Teatro. `#view` padding-top 14px.
+- (v102) `hojaHTML`: taco solo con 2 días (`.hoja.taco.n2`, «19 • 20»); 3 o más, `.hojas.rango`.
