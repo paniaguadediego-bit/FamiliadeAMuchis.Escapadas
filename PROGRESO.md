@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v119 · Filtros del Mapa en 3 filas fijas (2026-11-30)
+- Los tipos del Mapa ya no van en una fila que se desliza de lado: rejilla de 4 por fila (3 filas), quietos. Era la única fila
+  más ancha que la pantalla en el Mapa y la sospechosa de descuadrarlo en modo sencillo.
+
 ## v118 · Eventos sin trozos en negro (miniaturas propias) y palabras hasta fin de 2027 (2026-11-30)
 - Causa real de que Eventos se pintara a trozos: las miniaturas eran las fotos originales de las agendas (1200 px o más, hasta
   700 KB). Con 80-260 en la lista, el móvil se quedaba sin memoria al desplazar. Ahora cada evento tiene su miniatura de 160 px
