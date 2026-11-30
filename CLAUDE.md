@@ -572,3 +572,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v86) Categorías de Eventos (`.ev-cats-g`) con borde 2px `--pri` como `.conmutador.cultura`. Grupo: código para invitar tras `resumenGrupoHTML()`.
 - (v87) `ICONOS_GRUPO` y `grupoIc(g)` (nube.js); `data-grupoic` en Ajustes del grupo. Planes sin `selectorGruposHTML`; rueda 25 rem (padding 9,75 rem).
 - (v88) `.ev-cats-g` sin ✓ (`::after` fuera). Rueda: `.rueda-btn` «⤢ Expandir» / «⤡ Contraer» dentro de la esquina; sin «Todos los eventos ›» en Planes.
+- (v89) Filas `.hoja-fila` con `hojaHTML(f)` (hojita de calendario) y `hastaTxt(f)` en Nuevo (agrupado por `hace(visto)`, `.hoja-grupo`), Por revisar y Sin fecha (`revItemHTML`).

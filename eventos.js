@@ -45,6 +45,14 @@ function fechaCorta(f) {
   return f[1] > f[0] ? `${t(f[0])} – ${t(f[1])}` : t(f[0]);
 }
 const muniCorto = m => (m || '').replace('San Cristóbal de ', '').replace(' de Tenerife', '').replace(' de Chasna', '');
+// (v89) «Hoja de calendario»: la fecha como una hojita (día grande, mes debajo) a la izquierda de cada fila de Nuevo,
+// Por revisar y Sin fecha. Sin fecha: «?».
+function hojaHTML(f) {
+  if (!f || !f[0]) return '<span class="hoja sin"><b>?</b><small>sin fecha</small></span>';
+  const d = new Date(f[0] + 'T12:00'), mes = d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+  return `<span class="hoja"><b>${d.getDate()}</b><small>${esc(mes)}</small></span>`;
+}
+const hastaTxt = f => f && f[1] && f[1] > f[0] ? 'hasta ' + fechaCorta([f[1], f[1]]) : '';
 function fechaEventoTxt(f) {
   const t = iso => new Date(iso + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   const y = f[0].slice(0, 4) !== hoyISO().slice(0, 4) ? ' de ' + f[0].slice(0, 4) : '';
@@ -319,11 +327,13 @@ function novedadesHTML(area) {
   const dias = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
   const falta = f => { const d = dias(hoy, f), m = Math.round(d / 30.4); return d < 31 ? `en ${d} días` : m === 1 ? 'en 1 mes' : `en ${m} meses`; };
   const hace = v => { const d = dias(v, hoy); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`; };
-  return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary>🆕 Nuevo en la agenda <small>${nuevas ? `<b>${nuevas} sin ver</b> · ` : ''}anunciado esta semana · ${l.length}</small></summary>
-    ${l.slice(0, 30).map(x => `<div class="nov ${x.visto > novPrev[area] ? 'sin-ver' : ''}"><span class="nov-ic">${catIc(x.s || x.a)}</span><div class="nov-tx">${x.s ? `<button class="enlace" data-irficha="${esc(x.s.id)}">${esc(x.nombre)}</button>` : `<a class="enlace" href="${esc(x.url)}" target="_blank" rel="noopener">📰 ${esc(x.nombre)}</a>`}
-        <small class="muted"><b class="nov-hace">${hace(x.visto)}</b> · ${esc(fechaCorta(x.f))} (${falta(x.f[0])})${x.municipio ? ' · ' + esc(muniCorto(x.municipio)) : ''}</small></div>
-        <a class="btn sec mini" href="${esc(x.url)}" target="_blank" rel="noopener">${x.s ? 'Entradas ›' : 'Ver ›'}</a></div>`).join('')}
-    <p class="muted mini-nota">Lo que las agendas (Turismo de Tenerife, Auditorio, Tickety y Fever) y las webs de los ayuntamientos han publicado en los últimos 7 días y aún no ha empezado. Se revisa cada mañana. 📰 = aviso de un ayuntamiento sin revisar.</p></details>`;
+  const grupos = []; l.slice(0, 40).forEach(x => { const h = hace(x.visto), g = grupos.find(y => y[0] === h); if (g) g[1].push(x); else grupos.push([h, [x]]); });
+  const fila = x => { const sub = [muniCorto(x.municipio), hastaTxt(x.f), x.a ? '📰 ayuntamiento' : ''].filter(Boolean).join(' · ');
+    const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span><i class="hoja-ir">›</i>`;
+    return `<div class="hoja-fila nov ${x.visto > novPrev[area] ? 'sin-ver' : ''}">${x.s ? `<button class="hoja-toque" data-irficha="${esc(x.s.id)}">${dentro}</button>` : `<a class="hoja-toque" href="${esc(x.url)}" target="_blank" rel="noopener">${dentro}</a>`}</div>`; };
+  return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary>🆕 Nuevo en la agenda <small>${nuevas ? `<b>${nuevas} sin ver</b> · ` : ''}${l.length}</small></summary>
+    ${grupos.map(([h, xs]) => `<div class="hoja-grupo">Anunciado ${esc(h)}</div>${xs.map(fila).join('')}`).join('')}
+    <p class="muted mini-nota">Lo que las agendas y los ayuntamientos han publicado en los últimos 7 días y aún no ha empezado. Toca uno para ver su ficha y las entradas.</p></details>`;
 }
 document.addEventListener('toggle', e => { if (e.target.dataset && 'novcaja' in e.target.dataset) save('esc.novabierta', e.target.open); }, true); // (v62) cerrado por defecto: arriba del todo no tapa lo demás
 // Al abrir la pestaña, lo de hoy queda visto (el contador se apaga; lo nuevo sigue resaltado hasta salir).
@@ -364,8 +374,9 @@ function seguirRevision(gid) {
 }
 const revFm = m => typeof favMuni === 'function' && favMuni(m);
 function revItemHTML(a, acciones) {
-  return `<div class="rev-item"><div class="rev-tx"><small>${esc(a.municipio.replace('San Cristóbal de ', ''))} · ${a.clase === 'agenda' ? 'Agenda' : 'Noticia'}${a.desde ? ` · <b>${esc(revFechaTxt(a))}</b>` : ''}</small>
-      <a href="${esc(a.url)}" target="_blank" rel="noopener">${revFm(a.municipio) ? '💛 ' : ''}${catIc(a)} ${esc(a.titulo)}</a>${a.lugar ? `<small class="muted">${esc(a.lugar)}</small>` : ''}${a.extracto && !a.extracto.includes('|') ? `<p class="muted">${esc(a.extracto)}</p>` : ''}</div>
+  const f = a.desde ? [a.desde, a.hasta || a.desde] : null;
+  const sub = [muniCorto(a.municipio), a.lugar, hastaTxt(f), a.clase === 'agenda' ? 'agenda' : 'noticia'].filter(Boolean).join(' · ');
+  return `<div class="hoja-fila rev-item"><a class="hoja-toque" href="${esc(a.url)}" target="_blank" rel="noopener">${hojaHTML(f)}<span class="hoja-tx"><b>${revFm(a.municipio) ? '💛 ' : ''}${esc(a.titulo)}</b><small>${esc(sub)}</small></span></a>
     <div class="rev-acc">${acciones}</div></div>`;
 }
 // (v77) Botones pequeños: ✓ añadir, ✕ descartar.
@@ -390,7 +401,7 @@ function sinFechaHTML() {
   return `<details class="card rev rev-sinf-caja" ${load('esc.sinfabierta', false) ? 'open' : ''} data-revcaja="esc.sinfabierta"><summary>📰 Sin fecha <b>${pend.length + ok.length}</b> <small class="muted">· avisos de los ayuntamientos sin día concreto</small></summary>
     <p class="muted rev-ayuda">No traen un día claro (programas, rutas, concursos…): mira la web antes de ir.</p>
     ${pend.map(a => revItemHTML(a, revBotones(a))).join('')}
-    ${ok.length ? `<p class="rev-ayuda"><b>Añadidos</b></p>${ok.map(a => revItemHTML(a, `<button class="sec mini" data-rev="no" data-id="${esc(a.id)}">🗑️ Quitar</button>`)).join('')}` : ''}</details>`;
+    ${ok.length ? `<p class="rev-ayuda"><b>Añadidos</b></p>${ok.map(a => revItemHTML(a, `<button class="rev-b no" data-rev="no" data-id="${esc(a.id)}" aria-label="Quitar" title="Quitar">✕</button>`)).join('')}` : ''}</details>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-rev]'); if (b) { decidirRevision(b.dataset.id, b.dataset.rev); return; }

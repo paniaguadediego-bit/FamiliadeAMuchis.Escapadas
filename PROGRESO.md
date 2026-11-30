@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v89 · «Hoja de calendario» en Nuevo, Por revisar y Sin fecha (2026-11-30)
+- Cada fila lleva a la izquierda la fecha como una hojita de calendario (mes en rojo arriba, día grande; «?» sin fecha), el título
+  en negrita sin subrayar (máx. 2 líneas) y debajo una sola línea gris (municipio · lugar · hasta… · 📰 ayuntamiento / agenda).
+- Nuevo en la agenda: agrupado por «Anunciado hoy / ayer / hace N días»; toda la fila se toca (ficha con entradas, o la web del
+  aviso); punto rojo en lo que no has visto. Sin el botón «Ver ›» ni dos iconos por fila.
+- Por revisar y Sin fecha: mismas filas, con ✓ y ✕ a la derecha. Se siguen mostrando todos los avisos (decisión del usuario).
+
 ## v88 · Retoques de Eventos y la rueda (2026-11-30)
 - Categorías de Eventos sin el circulito con ✓: la marcada se ve en color y las demás apagadas.
 - Rueda: «⤢ Ver todos» pasa a «⤢ Expandir» (y «⤡ Contraer»), más visible (verde, con sombra) y dentro de la esquina superior izquierda.

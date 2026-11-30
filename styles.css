@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v88"; }
+:root { --css-ver: "v89"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1120,3 +1120,22 @@ header #yo .yo-u { font-size: .95rem; width: 1.55rem; height: 1.55rem; display: 
 .ev-cats-g button.fm.on::after, .ev-cats-g button.fm.on:has(.cat-img)::after { content: none; display: none; }
 .rueda-btn { top: 8px; left: 8px; padding: 5px 12px; font-size: .8rem; background: var(--pri); color: var(--pri-fg, #fff); border: 0;
   border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.22); }
+
+/* v89 · Filas «hoja de calendario» (Nuevo en la agenda, Por revisar, Sin fecha) */
+.hoja-fila { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-top: 1px solid var(--line); }
+.hoja-grupo + .hoja-fila { border-top: 0; }
+.hoja-toque { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 2px 0; margin: 0; background: none; border: 0; box-shadow: none;
+  text-align: left; color: inherit; text-decoration: none; min-height: 0; font: inherit; }
+.hoja { flex: none; width: 2.7rem; border-radius: 9px; overflow: hidden; text-align: center; background: var(--card, #fff);
+  border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.08); display: flex; flex-direction: column; }
+.hoja b { font-size: 1.15rem; line-height: 1.3; padding-top: 2px; }
+.hoja small { font-size: .58rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; background: #c0392b; color: #fff; padding: 1px 0 2px; order: -1; }
+.hoja.sin b { color: var(--muted, #888); } .hoja.sin small { background: var(--muted, #888); font-size: .5rem; }
+.hoja-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.hoja-tx b { font-size: .88rem; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hoja-tx small { font-size: .72rem; color: var(--muted, #777); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hoja-ir { font-style: normal; color: var(--muted, #999); font-size: 1.1rem; flex: none; }
+.hoja-grupo { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #777); margin: 10px 0 2px; }
+.nov.sin-ver .hoja-tx b::before { content: ''; display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: #dc2626; margin-right: 5px; vertical-align: middle; }
+.rev-item.hoja-fila { padding: 5px 0; }
+.rev-item .rev-acc { flex-direction: row; gap: 6px; }
