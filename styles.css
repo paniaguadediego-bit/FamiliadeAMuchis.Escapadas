@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v125"; }
+:root { --css-ver: "v126"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1384,3 +1384,7 @@ details.ev-sem[open] > summary, section.ev-sem > .sem-cab { margin-left: -12px; 
 .cat-esquina .mini-ic { font-size: 1.8rem; }
 details.ficha > summary:has(.cat-esquina), .hoja-fila:has(.cat-esquina) { padding-right: 3rem; }
 .hoja-fila .cat-esquina { right: 4px; bottom: 6px; }
+/* v126 · En tema oscuro, la regla general de los h2 (gris) ganaba a la franja de la semana en modo sencillo: siempre en blanco */
+.ev-sem > h2.sem-cab, :root[data-theme="dark"] .ev-sem > h2.sem-cab { color: #fff; text-transform: none; letter-spacing: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ev-sem > h2.sem-cab { color: #fff; } }
+.ev-sem > .sem-cab small, details.ev-sem > summary small { color: #fff; opacity: .92; }

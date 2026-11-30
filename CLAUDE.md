@@ -617,3 +617,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v124) Semanas: `.ev-sem.sem-hoy|sem-0|sem-1` (`--sem`: #c2410c, #0768A9, #a16207); su summary (o `.sem-cab` en sencillo, `section.ev-sem`) es `position: sticky`
   con `top: var(--cab-h)` (`altoCab()` en render y resize = alto de la cabecera + franja). Raya izquierda del color en la semana abierta.
 - (v125) `.cat-esquina .mini-cat` 2,3 rem (emoji 1,8 rem); summary y `.hoja-fila` con `padding-right: 3rem` si llevan `.cat-esquina`.
+- (v126) `.ev-sem > h2.sem-cab` en blanco también en tema oscuro (la regla `:root[data-theme="dark"] h2` gris le ganaba).
