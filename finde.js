@@ -388,6 +388,6 @@ function viewFindeS5() {
   return `<div class="planes">${portadaHTML()}
     ${sec('findes', paginadorFindes())}
     ${sec('cal', typeof enGrupo === 'function' && enGrupo() ? calendarioHTML() : '')}
-    ${sec('mas', rapidosHTML())}</div>`;
+    </div>`; // (v127, pedido del usuario) sin «¿Algo más?» (rapidosHTML) por ahora, para simplificar
 }
 addEventListener('online', () => { if (typeof tab !== 'undefined' && (tab === 'finde')) { if (leerTiempo()) tiempo.t = 0; pedirTiempo(); } });

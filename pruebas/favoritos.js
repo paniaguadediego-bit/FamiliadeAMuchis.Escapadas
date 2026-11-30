@@ -20,7 +20,7 @@ const P = require('./comun');
   console.log('Primer cine en la cartelera:', await p.$eval('.cine-rueda .pantalla', b => b.textContent.trim()));
   await P.tab(p, 'finde'); await p.waitForTimeout(300);
   const orden = await p.evaluate(() => [...document.querySelector('.planes').children].map(x => x.className || x.tagName).join(' > '));
-  console.log('Botones al final de Planes:', /rapidos|pl-mas/.test(orden.split(' > ').slice(-3).join(' ')));
+  console.log('Sin «¿Algo más?» en Planes (v127):', !/rapidos|pl-mas/.test(orden));
   // Área Santa Cruz – La Laguna: sus eventos llevan 💛 en Eventos y Cultura
   await P.tab(p, 'mas'); if (!(await p.locator('[data-fav="esc.favareas"]').count())) await p.click('[data-massec="favoritos"]'); await p.click('[data-fav="esc.favareas"][data-v="metro"]'); await p.waitForTimeout(150);
   console.log('Área metro: La Laguna y Santa Cruz favoritos:', await p.evaluate(() => favMuni('San Cristóbal de La Laguna') && favMuni('Santa Cruz de Tenerife')), '| Arafo no:', await p.evaluate(() => !favMuni('Arafo')));

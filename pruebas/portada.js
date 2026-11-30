@@ -4,13 +4,8 @@ const P = require('./comun');
   const { p, errores, cerrar } = await P.abrir();
   console.log('Sin grupo:', (await p.textContent('.portada-tx')).replace(/\s+/g, ' ').trim());
   await P.conGrupo(p); await P.tab(p, 'finde');
-  for (const k of ['plan', 'sorp', 'agenda']) {
-    await p.click(`[data-panel="${k}"]`); await p.waitForTimeout(200);
-    console.log(`Botón ${k}:`, await p.evaluate(() => { const x = document.querySelector('.panel-rapido'); return x ? x.firstElementChild.className : 'nada'; }));
-  }
-  await p.click('[data-panel="agenda"]'); await p.waitForTimeout(150); console.log('Se cierra al tocar otra vez:', await p.locator('.panel-rapido').count() === 0);
-  await p.click('[data-panel="plan"]'); await p.fill('#pl-destino', 'Merienda'); await p.click('[data-plan="crear"]'); await p.waitForTimeout(400);
-  console.log('Plan rápido creado:', await p.evaluate(() => Object.values(__store.planes || {}).some(x => x.destino === 'Merienda')), '| panel cerrado:', await p.locator('.panel-rapido').count() === 0);
+  // (v127) «¿Algo más?» (➕ Plan, 🎲, 🎭) oculto por ahora: no debe salir.
+  console.log('Sin «¿Algo más?»:', await p.locator('.pl-mas, [data-panel]').count() === 0);
   console.log('Calendario (esta semana y 4 más):', await p.locator('.cal-d').count(), 'días');
   console.log('Captura:', await P.captura(p, 'portada'));
   console.log('Errores de página:', errores.length ? errores.join(' | ') : 'ninguno');

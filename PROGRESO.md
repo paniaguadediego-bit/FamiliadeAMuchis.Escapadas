@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v127 · Planes sin «¿Algo más?» (2026-11-30)
+- Para simplificar, el bloque final de Planes «¿Algo más?» (➕ Plan, 🎲 Sorpréndeme, 🎭 ¿Qué hay?) no sale por ahora. El código
+  sigue (`rapidosHTML`); los planes se proponen desde el calendario («＋ Plan este día»).
+
 ## v126 · Franjas de las semanas legibles en tema oscuro (2026-11-30)
 - En modo sencillo con tema oscuro, el título de cada semana salía en gris sobre la franja de color (le ganaba la regla
   general de los títulos). Ahora siempre en blanco, también el número de eventos.
