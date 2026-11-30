@@ -10,8 +10,10 @@ const P = require('./comun');
   await P.tab(p, 'sitios'); await p.waitForTimeout(300);
   console.log('Primer municipio en Explorar:', await p.$eval('#lista details.muni', d => d.dataset.muni));
   // El corazón del banner no abre el municipio
-  await p.click('details.muni[data-muni="Adeje"] .fav-ban'); await p.waitForTimeout(150);
-  console.log('Adeje favorito:', await p.evaluate(() => favMuni('Adeje')), '| sigue cerrado:', await p.$eval('details.muni[data-muni="Adeje"]', d => !d.open));
+  console.log('Corazones para tocar fuera de Más (v95):', await p.locator('#view [data-fav]').count(), '| Garachico lleva 💛:', await p.locator('details.muni[data-muni="Garachico"] .fav-ban').count());
+  await P.tab(p, 'mas'); if (!(await p.locator('[data-fav="esc.favteatros"]').count())) await p.click('[data-massec="favoritos"]');
+  await p.click('[data-fav="esc.favteatros"][data-v="leal"]'); await p.waitForTimeout(150);
+  console.log('Teatro Leal favorito:', await p.evaluate(() => load('esc.favteatros', [])), '| un evento del Leal lleva 💛:', await p.evaluate(() => { const s = SITIOS.find(x => teatroDe(x) === 'leal'); return !!s && favIc(s) !== ''; }));
   console.log('Zona primera en el Tiempo:', await p.evaluate(() => zonasOrden()[0][0]));
   console.log('Sorpréndeme: peso de un sitio de Garachico:', await p.evaluate(() => favSitio(SITIOS.find(s => s.municipio === 'Garachico'))));
   await P.tab(p, 'cultura'); await p.waitForTimeout(300);

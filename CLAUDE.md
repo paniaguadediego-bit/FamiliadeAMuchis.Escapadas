@@ -581,3 +581,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v94) `aplicarRevision`: todo aviso con fecha (y sin `revEstado` 'no' antiguo) entra como evento 'ayto' con su `visto`; sin bandeja (`revisionHTML` no se usa).
   Nuevo: `summary.nuevo-ban` «¡Nuevo!». Fichas: `.est-pill.p-quiero|p-fuimos|p-no|p-plan`, `.con-plan`, `.e-no` apagada y tachada.
   `cargarAgenda`: `vistos` es Map clave→fuente; reglas de parecido (2 palabras, `dentro()`) solo entre fuentes distintas.
+- (v95) Favoritos solo en Más (sin `data-fav` fuera de `favoritosHTML`). `TEATROS` [id, nombre, regex], `teatroDe(s)` (ids `au-` = auditorio), `favTeatro(s)` con `esc.favteatros`; entran en `favSitio` (2) y `favIc`.

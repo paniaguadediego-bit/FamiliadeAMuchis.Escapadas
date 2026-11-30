@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v94';
+const VERSION = 'v95';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -304,8 +304,16 @@ function favs() {
   return FAV;
 }
 const favMuni = m => favs().munis.has(m) || favs().enArea.has(m); // el municipio o un área que lo incluye
-const favSitio = s => !!s && (favMuni(s.municipio) ? 2 : favs().zonas.has(zonaNom(s)) ? 1 : 0); // 2 dentro de tus 💛, 1 misma zona
-const favIc = s => s && favMuni(s.municipio) ? '<span class="fav-ic" title="En tus favoritos">💛</span>' : '';
+// (v95) Teatros y salas favoritos (esc.favteatros): se reconocen por el lugar, el nombre o la descripción del evento.
+const TEATROS = [['leal', 'Teatro Leal', /teatro leal|obispo rey redondo/i], ['guimera', 'Teatro Guimerá', /teatro guimer[aá]/i],
+  ['auditorio', 'Auditorio de Tenerife', /auditorio de tenerife|auditorio ad[aá]n mart[ií]n/i], ['sauzal', 'Teatro El Sauzal', /teatro (de )?el sauzal|teatro amateur (de )?el sauzal/i],
+  ['mutua', 'Espacio Mutua Tinerfeña', /mutua tinerfe/i], ['rayuela', 'Café Teatro Rayuela', /rayuela/i], ['tejina', 'Teatro Unión Tejina', /uni[oó]n tejina/i],
+  ['principe', 'Teatro Príncipe Felipe', /pr[ií]ncipe felipe/i], ['infanta', 'Auditorio Infanta Leonor', /infanta leonor/i]];
+const teatroDe = s => { if (!s || s.tipo !== 'evento') return ''; if (String(s.id).startsWith('au-')) return 'auditorio';
+  const t = `${s.lugar || ''} ${s.nombre || ''} ${(s.desc || '').slice(0, 220)}`; return (TEATROS.find(([, , re]) => re.test(t)) || [])[0] || ''; };
+const favTeatro = s => { const t = teatroDe(s); return !!t && load('esc.favteatros', []).includes(t); };
+const favSitio = s => !!s && (favMuni(s.municipio) || favTeatro(s) ? 2 : favs().zonas.has(zonaNom(s)) ? 1 : 0); // 2 dentro de tus 💛, 1 misma zona
+const favIc = s => s && (favMuni(s.municipio) || favTeatro(s)) ? '<span class="fav-ic" title="En tus favoritos">💛</span>' : '';
 function alternarFav(clave, v) {
   const l = load(clave, []), i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v);
   save(clave, l); FAV = null; render();
@@ -318,6 +326,7 @@ function favoritosHTML() {
   return `<div class="card fav"><p class="muted">Lo que está en tus 💛 sale primero y marcado con 💛 en Eventos y Cartelera; también sube en Explorar, el tiempo de su zona va arriba, Sorpréndeme lo elige más y tu cine abre la cartelera. Solo en este móvil.</p>
     <div class="fav-zona"><small>🗺️ Áreas</small><div class="chips">${Object.entries(AREAS_EXTRA).map(([k, [ic, n]]) => bArea(k, ic, n)).join('')}${Object.entries(ZONAS).map(([k, Z]) => bArea(k, Z.ic, Z.nom)).join('')}</div></div>
     ${zonasM.map(([Z, ms]) => ms.length ? `<div class="fav-zona"><small>${Z.ic} ${esc(Z.nom)}</small><div class="chips">${ms.map(m => `<button class="chip ${favMuni(m) ? 'on' : ''}" data-fav="esc.favmunis" data-v="${esc(m)}">${favs().munis.has(m) ? '💛' : favs().enArea.has(m) ? '💛' : '🤍'} ${esc(m.replace('San Cristóbal de ', ''))}</button>`).join('')}</div></div>` : '').join('')}
+    <div class="fav-zona"><small>🎭 Teatros y salas</small><div class="chips">${TEATROS.map(([id, n]) => { const on = load('esc.favteatros', []).includes(id); return `<button class="chip ${on ? 'on' : ''}" data-fav="esc.favteatros" data-v="${id}">${on ? '💛' : '🤍'} ${esc(n)}</button>`; }).join('')}</div></div>
     <div class="fav-zona"><small>🎬 Cines</small><div class="chips">${cines.map(([id, n]) => `<button class="chip ${favs().cines.includes(id) ? 'on' : ''}" data-fav="esc.favcines" data-v="${id}">${favs().cines.includes(id) ? '💛' : '🤍'} ${n}</button>`).join('')}</div></div></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (b) { e.preventDefault(); e.stopPropagation(); alternarFav(b.dataset.fav, b.dataset.v); } }, true);
@@ -410,7 +419,7 @@ function viewSitios() {
   return cab + `<div id="lista">${grupos.map(([m, ss]) => `<details class="muni" data-muni="${esc(m)}" ${filtro || muniAbiertos.has(m) ? 'open' : ''}>
       <summary class="banner" style="${varsMuni(m)}">${portadaDe(m) ? fotoImg(portadaDe(m), 'banner-foto') : ''}<span class="banner-tx"><span class="banner-ic">${muniTema(m).ic}</span>
         <span class="banner-n"><b>${esc(m)}</b><small>${esc(muniTema(m).lema)}</small></span>
-        <span class="n">${ss.filter(s => marca(s.id).estado === 'fuimos').length} ✅ · ${ss.length}</span><span class="fav-ban" role="button" data-fav="esc.favmunis" data-v="${esc(m)}" aria-label="Favorito">${favMuni(m) ? '💛' : '🤍'}</span></span></summary>
+        <span class="n">${ss.filter(s => marca(s.id).estado === 'fuimos').length} ✅ · ${ss.length}</span>${favMuni(m) ? '<span class="fav-ban" title="En tus favoritos (se cambian en ☰ Más)">💛</span>' : ''}</span></summary>
       <div class="fichas">${ss.map(fichaHTML).join('')}</div></details>`).join('')}</div>`;
 }
 document.addEventListener('click', e => {

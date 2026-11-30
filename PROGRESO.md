@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v95 · Favoritos solo desde Más y teatros favoritos (2026-11-30)
+- Los favoritos se marcan solo en ☰ Más → 💛 Favoritos. Fuera «🤍 Marcar como favorito» de la cartelera (queda « · 💛 tu cine»
+  si lo es) y el corazón tocable de los banners de Explorar (sale 💛 solo si el municipio es favorito).
+- Nuevo grupo «🎭 Teatros y salas» en Favoritos: Teatro Leal, Guimerá, Auditorio de Tenerife, Teatro El Sauzal, Espacio Mutua
+  Tinerfeña, Café Teatro Rayuela, Unión Tejina, Príncipe Felipe y Auditorio Infanta Leonor (`esc.favteatros`). Sus eventos
+  (por lugar, nombre o descripción) llevan 💛 y salen primero en Eventos, Cartelera y la rueda.
+
 ## v94 · ¡Nuevo!, avisos como eventos y marcas bien visibles (2026-11-30)
 - «Nuevo en la agenda» se abre desde un banner rojo centrado con fondo de destellos que solo dice «¡Nuevo!» (punto blanco si hay sin ver).
 - Fuera la bandeja «Por revisar»: los avisos de los ayuntamientos con fecha entran directamente como eventos (con VERIFICAR y
