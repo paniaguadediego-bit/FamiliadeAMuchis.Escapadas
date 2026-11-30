@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v105 · Favoritos sin reordenar y fichas que abren más rápido (2026-11-30)
+- Los 💛 ya no cambian el orden de los eventos (Eventos, Teatro, rueda): solo llevan el corazón (pedido del usuario).
+- Rendimiento: `content-visibility: auto` en las fichas cerradas y las semanas: el navegador no maqueta ni pinta lo que no
+  está en pantalla. Abrir una ficha pasa de ~130 a ~65 ms en el ordenador de pruebas (en el móvil, proporcionalmente); el salto
+  directo a una ficha lejana sigue funcionando. Lo que tarda además es la foto grande, que se descarga al abrirla la primera vez.
+
 ## v104 · Eventos a 2 meses y cabecera más clara (2026-11-30)
 - Eventos se abre en «Próximos 2 meses» (antes «Próximo mes»: llegaba hasta el finde del 2-3 de enero) y recuerda el periodo
   que elijas (`esc.evrango`). Los datos ya llegan a un año vista: «Próximo año» enseña todo.

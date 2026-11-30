@@ -90,7 +90,8 @@ function proximosEventosHTML(sab, n = 4) {
 const durDias = f => Math.round((new Date(f[1] + 'T12:00') - new Date(f[0] + 'T12:00')) / 864e5);
 const pesoEvento = (s, f, desde) => (s.destacado ? 0 : 2) + (FOTOS[s.id] || (typeof FOTOS_AG !== 'undefined' && FOTOS_AG[s.id]) ? 0 : 1)
   + (durDias(f) > 14 ? 4 : durDias(f) > 4 ? 1 : 0) + (desde && f[0] < desde ? 2 : 0);
-const ordenarEventos = (l, desde) => l.slice().sort((a, b) => (typeof favSitio === 'function' ? favSitio(b[0]) - favSitio(a[0]) : 0) || pesoEvento(a[0], a[1], desde) - pesoEvento(b[0], b[1], desde) || a[1][0].localeCompare(b[1][0])); // 💛 primero
+// (v105) Los 💛 ya no cambian el orden de los eventos (pedido del usuario): solo llevan el corazón.
+const ordenarEventos = (l, desde) => l.slice().sort((a, b) => pesoEvento(a[0], a[1], desde) - pesoEvento(b[0], b[1], desde) || a[1][0].localeCompare(b[1][0])); // 💛 primero
 // Este finde: lo que hay (viernes a domingo).
 function eventosFindeHTML(sab) {
   const ev = eventosEntre(isoMas(sab, -1), isoMas(sab, 1));

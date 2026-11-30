@@ -340,7 +340,7 @@ function carruselFindeHTML(i) {
       ${acc ? `<div class="ev-acc">${acc}</div>` : ''}</div>`;
   };
   // (v48) Sin ideas; planes y eventos juntos por orden cronológico (a igual día, los planes primero).
-  const fv = s => typeof favSitio === 'function' ? favSitio(s) : 0; // a igual día, lo de tus 💛 antes
+  const fv = () => 0; // (v105) los 💛 ya no cambian el orden de la rueda, solo llevan el corazón
   const tarjetas = [...ps.map(p => [p.fecha, '', tPlan(p), 9]), ...evs.map(e => [e[1][0], e[1][1], tEv(e), fv(e[0])])]
     .sort((a, b) => a[0].localeCompare(b[0]) || b[3] - a[3] || a[1].localeCompare(b[1])).map(x => x[2]);
   const abierto = verMasFinde.has(i), MAX = 4;
