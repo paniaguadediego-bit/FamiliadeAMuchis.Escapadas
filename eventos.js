@@ -207,8 +207,10 @@ function carteleraHTML() {
     .sort(([a], [b]) => cineOrden === 'publico' ? nota(b, 'usuarios') - nota(a, 'usuarios') : cineOrden === 'prensa' ? nota(b, 'prensa') - nota(a, 'prensa')
       : cineOrden === 'titulo' ? a.titulo.localeCompare(b.titulo, 'es') : (!!b.estreno - !!a.estreno) || a.titulo.localeCompare(b.titulo, 'es'));
   const nVO = x => x.peliculas.filter(p => p.sesiones.some(s => s.v !== 'Doblada')).length;
-  return `<div class="cine-cab"><b>🎬 Cartelera ${cineHoy() ? 'de hoy' : 'del ' + esc(fechaTxt)}</b>
-      <span class="muted">${cineHoy() ? esc(fechaTxt) : 'se actualiza cada mañana'}</span></div>
+  // (v96) El título en una sola fila (fecha corta) y debajo la nota de cuándo se actualiza.
+  const fCorta = new Date(CINE.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+  return `<div class="cine-cab"><b>🎬 Cartelera ${cineHoy() ? 'de hoy · ' : 'del '}${esc(fCorta)}</b>
+      <span class="muted">Se actualiza cada mañana</span></div>
     <div class="cine-rueda" data-cinerueda role="tablist" aria-label="Cines (desliza)">${cines.map(x => `<button class="pantalla ${x.id === c.id ? 'on' : ''}" data-cine="${x.id}" role="tab" aria-selected="${x.id === c.id}">
       <b>${fc.includes(x.id) ? '💛 ' : ''}${esc(CINE_CORTO[x.id] || x.nombre)}</b><small>${esc(x.municipio.replace('San Cristóbal de ', '').replace(' de Tenerife', ''))}${nVO(x) ? ' · VOSE' : ''}</small></button>`).join('')}</div>
     <div data-cinecuerpo><div class="chips"><button class="chip ${cineVO ? 'on' : ''}" data-cinevo>🗣️ Solo versión original (VOSE)</button>

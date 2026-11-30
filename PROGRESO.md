@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v96 · Cabecera de la cartelera en una fila (2026-11-30)
+- «🎬 Cartelera de hoy · lun 30 nov» (o «del dom, 29 nov» si aún no se ha leído la de hoy) en una sola fila, y debajo
+  «Se actualiza cada mañana». GitHub retrasa mucho las lecturas programadas (ayer, de 6:41 a 15:50 UTC).
+
 ## v95 · Favoritos solo desde Más y teatros favoritos (2026-11-30)
 - Los favoritos se marcan solo en ☰ Más → 💛 Favoritos. Fuera «🤍 Marcar como favorito» de la cartelera (queda « · 💛 tu cine»
   si lo es) y el corazón tocable de los banners de Explorar (sale 💛 solo si el municipio es favorito).

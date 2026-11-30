@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v95"; }
+:root { --css-ver: "v96"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1231,3 +1231,8 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 .ficha.e-no:not([open]) > summary { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
 .ficha.e-no:not([open]) > summary .nom { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent); }
 .ficha.e-no:not([open]) .mini-foto, .ficha.e-no:not([open]) > summary > .hoja { transform: scale(.85); }
+
+/* v96 · Cabecera de la cartelera: título en una fila y la nota debajo */
+.cine-cab { display: block; margin: 6px 2px 4px; }
+.cine-cab b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; }
+.cine-cab .muted { display: block; font-size: .72rem; margin-top: 1px; }
