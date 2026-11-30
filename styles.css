@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v108"; }
+:root { --css-ver: "v109"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1309,3 +1309,8 @@ header #yo .yo-u { background: var(--card, #fff); box-shadow: 0 0 0 2px var(--cc
 
 /* v107 · Favoritos: municipio que entra por un área marcada (sin corazón propio) */
 .chip.por-area { border-style: dashed; border-color: #e0a100; }
+
+/* v109 · «💛 Solo mis favoritos» en Eventos y Teatro */
+.fav-fila { display: flex; justify-content: flex-start; margin: 2px 0 6px; }
+.fm.fav-filtro { font-size: .8rem; padding: 5px 12px; border-radius: 999px; }
+.fm.fav-filtro.on { background: color-mix(in srgb, #e0a100 18%, var(--card, #fff)); border-color: #e0a100; color: var(--fg); }

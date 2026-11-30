@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v109 · Orden por fecha y «Solo mis favoritos» (2026-11-30)
+- Eventos y Teatro, en orden cronológico dentro de cada semana (por el día en que empiezan; a igual día, primero lo destacado
+  y con foto). Antes mandaba la «importancia» y, p. ej., algo del 1 de diciembre salía detrás de lo del 6.
+- Botón «💛 Solo mis favoritos» en Eventos y Teatro (municipios, áreas y teatros de Más → Favoritos; se recuerda). Sin
+  favoritos marcados, un aviso para marcarlos y «Ver todo».
+
 ## v108 · Eventos y Teatro plegados de entrada (2026-11-30)
 - En Eventos y Teatro solo sale abierta «Este finde y estos días»; el resto de semanas, plegadas (para no saturar). Lo que
   abras o cierres se recuerda mientras usas la app; «Desplegar todo» / «Plegar todo» siguen. Al saltar a un evento (desde la
