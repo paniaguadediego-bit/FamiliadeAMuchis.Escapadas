@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v113 · El modo sencillo, por defecto (2026-11-30)
+- La app arranca en 🌿 modo sencillo (también para quien ya la tenía, salvo que lo hubiera apagado). El modo completo se
+  pone a mano: menú ⋮ o ☰ Más → desactivar «Modo sencillo». Se recuerda en cada móvil.
+- Las pruebas (`pruebas/comun.js`) abren en modo completo salvo `abrir({ sencillo: true })`.
+
 ## v112 · 🌿 Modo sencillo (2026-11-30)
 - Interruptor «🌿 Modo sencillo» en el menú ⋮ y arriba en ☰ Más (se recuerda en este móvil; se quita igual).
 - Barra de 5 pestañas: Planes, Explorar, Eventos, Grupo y Más. Mapa, Teatro y Cine se abren desde Más.

@@ -1,10 +1,13 @@
 // v112: 🌿 modo sencillo (5 pestañas, Planes corto, fichas simples, Eventos limpio). Uso: node pruebas/sencillo.js
 const P = require('./comun');
 (async () => {
-  const { p, errores, cerrar } = await P.abrir();
+  const { p, errores, cerrar } = await P.abrir({ sencillo: true });
   await P.conGrupo(p);
   const tabs = () => p.$$eval('#tabs button', b => b.map(x => x.dataset.tab).join(','));
-  console.log('Normal, pestañas:', await tabs());
+  console.log('Primera vez (por defecto), pestañas:', await tabs());
+  await p.click('#menubtn'); await p.waitForTimeout(150);
+  await p.click('.menu-pop [data-sencillo]'); await p.waitForTimeout(300);
+  console.log('Completo a mano, pestañas:', await tabs());
   await p.click('#menubtn'); await p.waitForTimeout(150);
   await p.click('.menu-pop [data-sencillo]'); await p.waitForTimeout(300);
   console.log('Sencillo:', await p.evaluate(() => document.documentElement.dataset.sencillo), '| pestañas:', await tabs());

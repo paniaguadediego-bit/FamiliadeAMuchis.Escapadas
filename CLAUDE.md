@@ -599,3 +599,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v112) 🌿 Modo sencillo: `sencillo()` = `esc.sencillo`, `data-sencillo` en <html>, `sencilloHTML()` (interruptor `[data-sencillo]` en el menú ⋮ y en Más).
   `tabsVisibles()` (`TABS_SENCILLO`: finde, explorar, eventos, grupo, mas); `pestañaDe` lleva mapa y cultura a 'mas'; filas de Mapa, Teatro y Cine en Más.
   Planes = portada + `carruselFindeHTML(0)`; `fichaHTML` sin datos, extras, fecha ni pie (solo 🌐); `eventosSencillo(sab)` (hoy → finde siguiente, sin cine ni teatro); sin punto de novedades.
+- (v113) El modo sencillo es el de por defecto: `sencillo()` = `esc.sencillo` !== false; el completo se elige a mano. `abrir()` de las pruebas pone el completo (`{ sencillo: true }` para el otro).

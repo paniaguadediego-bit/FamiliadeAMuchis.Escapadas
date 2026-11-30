@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v112';
+const VERSION = 'v113';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -116,7 +116,7 @@ applyLetra();
 
 // ---------- 🌿 Modo sencillo (v112, pedido del usuario: para quien se satura con tanta información) ----------
 // Lo esencial a la vista; lo secundario, guardado. Se activa y desactiva en el menú ⋮ y en ☰ Más (esc.sencillo, solo en el móvil).
-const sencillo = () => load('esc.sencillo', false) === true;
+const sencillo = () => load('esc.sencillo', true) !== false; // (v113) por defecto, sencillo; el completo se elige a mano
 function applySencillo() { if (sencillo()) document.documentElement.dataset.sencillo = '1'; else delete document.documentElement.dataset.sencillo; }
 applySencillo();
 function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo(); if (sencillo() && ['mapa', 'cultura'].includes(tab)) tab = 'mas'; render(); }
@@ -677,7 +677,7 @@ function viewMas() {
 }
 function sencilloHTML() {
   const on = sencillo();
-  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-sencillo role="switch" aria-checked="${on}"><span class="mas-ic">🌿</span><span><b>Modo sencillo</b><small>${on ? 'Activado: solo lo esencial. Tócalo para verlo todo.' : 'Menos cosas en pantalla, para no saturarse.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-sencillo role="switch" aria-checked="${on}"><span class="mas-ic">🌿</span><span><b>Modo sencillo</b><small>${on ? 'Activado: solo lo esencial. Desactívalo para el modo completo.' : 'Modo completo. Actívalo para ver solo lo esencial.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-sencillo]')) { cerrarMenu(); alternarSencillo(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-massec]'); if (!b) return; masSec = masSec === b.dataset.massec ? '' : b.dataset.massec; render();

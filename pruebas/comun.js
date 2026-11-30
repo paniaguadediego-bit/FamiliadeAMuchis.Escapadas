@@ -28,7 +28,7 @@ function tiempoFalso() {
     hourly: { time: horas, weather_code: horas.map(() => 2), temperature_2m: horas.map(() => mx - 3), precipitation_probability: horas.map(() => 10), wind_speed_10m: horas.map(() => 15) } });
   return JSON.stringify([z(false, 24), z(false, 25), z(false, 23), z(true, 18), z(true, 20), z(false, 11)]);
 }
-async function abrir({ dispositivo = 'Pixel 7' } = {}) {
+async function abrir({ dispositivo = 'Pixel 7', sencillo = false } = {}) { // (v113) las pruebas, en modo completo salvo que se pida
   const srv = await servidor(), url = `http://127.0.0.1:${srv.address().port}/index.html`;
   const b = await chromium.launch(), ctx = await b.newContext({ ...devices[dispositivo], serviceWorkers: 'block' });
   const p = await ctx.newPage(), errores = [];
@@ -38,7 +38,7 @@ async function abrir({ dispositivo = 'Pixel 7' } = {}) {
   await p.route('**/vendor/**', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
   await p.route(/wikimedia\.org|webtenerife\.com\/-\/media|tile\.openstreetmap\.org/, r => r.fulfill({ contentType: 'image/png', body: PIXEL }));
   await p.route('https://api.open-meteo.com/**', r => r.fulfill({ contentType: 'application/json', body: tiempoFalso() }));
-  await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.reload();
+  await p.goto(url); await p.evaluate(sen => { localStorage.clear(); if (!sen) localStorage.setItem('esc.sencillo', 'false'); }, sencillo); await p.reload();
   await p.waitForFunction(() => typeof SITIOS !== 'undefined' && SITIOS.length > 100, null, { timeout: 15000 });
   await p.waitForTimeout(500);
   const cerrar = async () => { await b.close(); srv.close(); };
