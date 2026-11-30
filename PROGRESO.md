@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v83 · El pasaporte ya no aparece y desaparece en Más (2026-11-30)
+- Al abrir la app, hasta que llega el grupo de la nube, la app creía que no había grupo y sacaba el pasaporte en Más; al
+  cargar el grupo, lo quitaba (con grupo va en Grupo). Ahora, si el móvil recuerda un grupo (`esc.grupo`), cuenta como «en
+  grupo» desde el principio (`grupoEsperado()`): el pasaporte solo sale en Más si de verdad no hay grupo.
+
 ## v82 · «Favoritos» en Más (2026-11-30)
 - La fila «Mis lugares y cines» de ☰ Más pasa a llamarse «💛 Favoritos» (pedido del usuario). Dentro, lo mismo.
 

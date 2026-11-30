@@ -558,3 +558,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v79) Fondo de las películas (`.peli-d::before`): máscara de izquierda a derecha 5 % → 15 % (30 %) → 50 % (65 %) → 100 %.
 - (v80) Portada de Planes compacta (`.portada-hola` con `.portada-f` en línea; `lineas` unidas con « · » en un `.portada-l`); rueda 23 rem (padding 8,75 rem).
 - (v81) Tiempo fuera de `TABS`: fila de Más con `data-tab="tiempo"` (secs con `f = null`), `pestañaDe('tiempo') = 'mas'`, «‹ Más» en `viewTiempo`. `ganasHTML()` (finde.js) bajo el pasaporte en Grupo (nube.js) y en Más sin grupo.
+- (v83) `grupoEsperado()` (nube.js) = `enGrupo()` o grupo guardado en `esc.grupo`: úsalo para mostrar u ocultar cosas «solo sin grupo» y evitar el parpadeo al arrancar.

@@ -200,6 +200,9 @@ async function compartirCodigo() {
 const K_BORRADAS = 'esc.borradas'; // { sitioId: cuándo la quitaste } (solo hace falta hasta subirla)
 const vacia = m => !m || (!m.estado && !m.estrellas && !m.nota && !m.ninos);
 const enGrupo = () => !!(NUBE.user && NUBE.grupo && NUBE.db);
+// (v83) Con grupo guardado en el móvil, mientras carga la nube se cuenta como «en grupo»: así el pasaporte no sale un
+// momento en Más y luego desaparece (al abrir la app, enGrupo() es falso hasta que llega el grupo).
+const grupoEsperado = () => { if (enGrupo()) return true; try { return !!localStorage.getItem(K_GRUPO); } catch { return false; } };
 const refMarca = id => NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('marcas').doc(NUBE.user.uid + '_' + id);
 function datosMarca(id) {
   const m = marcas[id], b = load(K_BORRADAS, {});
