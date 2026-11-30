@@ -575,3 +575,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v89) Filas `.hoja-fila` con `hojaHTML(f)` (hojita de calendario) y `hastaTxt(f)` en Nuevo (agrupado por `hace(visto)`, `.hoja-grupo`), Por revisar y Sin fecha (`revItemHTML`).
 - (v90) Animaciones: todo dentro de `@media (prefers-reduced-motion: no-preference)`, solo transform/opacity. `#view.entra` (lo pone `render()` solo si cambia
   `dataset.vista`), `details.abre` (solo tras tocar un summary, `toqueSummary`). Nada de `transition: transform` en `.pantalla` ni en las tarjetas de la rueda.
+- (v91) `fichaHTML`: `hojaHTML(proximaVez(s))` delante en los eventos; `subFicha` sin fecha (día de la semana · `hastaTxt` · municipio). Nuevo: `.hoja-foto` (fotoSrc mini o `a.foto`).

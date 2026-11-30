@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v90';
+const VERSION = 'v91';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -188,7 +188,8 @@ const icFicha = s => s.tipo === 'evento' && typeof catIc === 'function' ? catIc(
 function subFicha(s) {
   if (s.tipo === 'evento' && typeof proximaVez === 'function') {
     const f = proximaVez(s), d = x => new Date(x + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
-    if (f) return [f[1] > f[0] ? fechaCorta(f) : d(f[0]), muniCorto(s.municipio)].filter(Boolean).join(' · '); // (v77) más corto
+    // (v91) La fecha ya va en la hojita de calendario: aquí el día de la semana, «hasta …» si dura varios días y el municipio.
+    if (f) return [new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long' }), hastaTxt(f), muniCorto(s.municipio)].filter(Boolean).join(' · ');
   }
   return `${tipoNom(s.tipo)} · ${s.municipio}`;
 }
@@ -199,7 +200,7 @@ function fichaHTML(s) {
   const datos = [s.km && `🥾 ${String(s.km).replace('.', ',')} km · ⛰️ +${s.desnivel} m${s.circular ? ' · 🔁 circular' : ' · lineal'}`, s.ninos && `🧸 Con niños: ${esc(s.ninos)}`, s.lugar && `📍 ${esc(s.lugar)}`, distTxt(s) && esc(distTxt(s)), s.duracion && `⏱️ ${esc(s.duracion)}`, s.dificultad && `💪 ${esc(s.dificultad)}`, s.acceso && `🚗 ${esc(s.acceso)}`].filter(Boolean);
   const sala = s.tipo === 'evento' && typeof salaFoto === 'function' ? salaFoto(s) : ''; // (v67) foto de su sala, muy suave
   return `<details class="ficha ${e ? 'e-' + e : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:url('${esc(sala)}')"` : ''}>
-    <summary>${fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
+    <summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
       <span class="est">${caritasMini(s.id)}${e ? ESTADOS[e][0] : ''}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}</span></summary>
     <div class="cuerpo">
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}

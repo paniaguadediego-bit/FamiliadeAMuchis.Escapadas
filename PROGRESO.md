@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v91 · Hojita de calendario en los eventos y fotos en Nuevo (2026-11-30)
+- Cada evento (Eventos, Teatro, Música, búsquedas…) lleva al principio de su cabecera la hojita con el día y el mes de su
+  próxima fecha; debajo del nombre, el día de la semana, «hasta …» si dura varios días y el municipio (sin repetir la fecha).
+- Nuevo en la agenda: a la derecha, la foto o cartel del evento (agendas: su imagen; avisos: la de la noticia) con su icono
+  de categoría encima; sin foto, solo el icono.
+
 ## v90 (sin cambio de versión) · Tickety vuelve a leerse (2026-11-30)
 - La lectura automática de hoy sí recibió las listas de Tickety (1.702 tarjetas, 49 eventos de Tenerife): el vacío de ayer fue
   pasajero, y ahora ya no borraría nada. La lista «fiestas y clubes» de Tickety ya no existe (404): fuera del lector.

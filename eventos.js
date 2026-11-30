@@ -329,7 +329,9 @@ function novedadesHTML(area) {
   const hace = v => { const d = dias(v, hoy); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`; };
   const grupos = []; l.slice(0, 40).forEach(x => { const h = hace(x.visto), g = grupos.find(y => y[0] === h); if (g) g[1].push(x); else grupos.push([h, [x]]); });
   const fila = x => { const sub = [muniCorto(x.municipio), hastaTxt(x.f), x.a ? '📰 ayuntamiento' : ''].filter(Boolean).join(' · ');
-    const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span><i class="hoja-ir">›</i>`;
+    // (v91) Con foto o cartel del evento (agendas: su imagen; avisos: la de la noticia), a la derecha como en un banner pequeño.
+    const foto = x.s ? fotoSrc(x.s.id, true) : (x.a.foto || '');
+    const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span>${foto ? `<span class="hoja-foto"><img src="${esc(foto)}" alt="" loading="lazy" onerror="this.parentNode.remove()"><i>${catIc(x.s || x.a)}</i></span>` : `<i class="hoja-ir">${catIc(x.s || x.a)}</i>`}`;
     return `<div class="hoja-fila nov ${x.visto > novPrev[area] ? 'sin-ver' : ''}">${x.s ? `<button class="hoja-toque" data-irficha="${esc(x.s.id)}">${dentro}</button>` : `<a class="hoja-toque" href="${esc(x.url)}" target="_blank" rel="noopener">${dentro}</a>`}</div>`; };
   return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary>🆕 Nuevo en la agenda <small>${nuevas ? `<b>${nuevas} sin ver</b> · ` : ''}${l.length}</small></summary>
     ${grupos.map(([h, xs]) => `<div class="hoja-grupo">Anunciado ${esc(h)}</div>${xs.map(fila).join('')}`).join('')}
