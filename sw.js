@@ -1,11 +1,11 @@
 // Sube CACHE en cada sesión (y VERSION en app.js y --css-ver en styles.css) para que el móvil coja la versión nueva.
-const CACHE = 'escapadas-v128';
+const CACHE = 'escapadas-v129';
 // Calles del mapa (OpenStreetMap): solo las zonas que se han visto; no se borra al actualizar.
 const MAPA = 'escapadas-mapa';
 // Fotos de Wikimedia Commons: las que se han visto (o descargado en Más); tampoco se borra al actualizar.
 const FOTOS = 'escapadas-fotos';
 const FILES = [
-  './', './index.html', './styles.css', './app.js', './nube.js', './finde.js', './palabras.js', './diario.js', './islas.js', './eventos.js', './planes.js', './propios.js', './agenda.js', './festivos.js', './data/fotos.json', './data/miniaturas.json', './data/agenda.json', './data/agenda_auditorio.json', './data/revision.json', './data/agenda_tickety.json', './data/agenda_fever.json', './fotos/cines/E0627.jpg', './fotos/cines/E0284.jpg', './fotos/cines/E0622.jpg', './fotos/cines/E0541.jpg', './fotos/cines/E0700.jpg', './icons/cat/fiestas.webp', './icons/cat/deporte.webp', './icons/cat/expo.webp', './icons/cat/feria.webp', './icons/cat/musica.webp', './icons/cat/otros.webp', './data/festivos.json', './data/cine.json', './data/senderos.json', './firebase-config.js', './manifest.json', './data/sitios.json',
+  './', './index.html', './styles.css', './app.js', './nube.js', './finde.js', './palabras.js', './diario.js', './islas.js', './eventos.js', './planes.js', './propios.js', './agenda.js', './festivos.js', './data/fotos.json', './data/miniaturas.json', './data/agenda.json', './data/agenda_auditorio.json', './data/revision.json', './data/agenda_tickety.json', './data/agenda_fever.json', './fotos/cines/E0627.jpg', './fotos/cines/E0284.jpg', './fotos/cines/E0622.jpg', './fotos/cines/E0541.jpg', './fotos/cines/E0700.jpg', './icons/cat/fiestas.webp', './icons/cat/deporte.webp', './icons/cat/expo.webp', './icons/cat/feria.webp', './icons/cat/musica.webp', './fotos/salas/candlelight.webp', './icons/cat/otros.webp', './data/festivos.json', './data/cine.json', './data/senderos.json', './firebase-config.js', './manifest.json', './data/sitios.json',
   './vendor/firebase-10.14.1/firebase-app-compat.js', './vendor/firebase-10.14.1/firebase-auth-compat.js', './vendor/firebase-10.14.1/firebase-firestore-compat.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];

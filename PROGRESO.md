@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v129 · Foto de fondo en los conciertos Candlelight (2026-11-30)
+- Los eventos «Candlelight: …» (14 ahora, de Fever y de Turismo de Tenerife) llevan de fondo la foto del piano entre velas que
+  dio el usuario, suave y con la misma máscara que las salas (Auditorio, Leal, Guimerá). `fotos/salas/candlelight.webp`
+  (960 px, sin EXIF), precacheada.
+
 ## v128 · «Modo pateo» (2026-11-30)
 - En el Mapa, «🥾 Modo senderista» pasa a llamarse «🥾 Modo pateo».
 

@@ -159,6 +159,7 @@ function salaFoto(s) {
   const t = `${s.lugar || ''} ${s.nombre || ''} ${(s.desc || '').slice(0, 220)}`;
   let id = (SALAS.find(([re]) => re.test(t)) || [])[1];
   if (!id && String(s.id).startsWith('au-') && /^\s*\(?sala|^\s*$/i.test(s.lugar || '')) id = 'auditorio'; // programación del Auditorio, en sus salas
+  if (!id && /candlelight/i.test(s.nombre || '')) return 'fotos/salas/candlelight.webp'; // (v129) foto que dio el usuario para los conciertos Candlelight
   return id ? fotoSrc(id) : '';
 }
 // (v62) Ruleta horizontal de cines (como la rueda de Planes, de lado): la del centro es la elegida.
