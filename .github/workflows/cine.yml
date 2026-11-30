@@ -1,10 +1,12 @@
 # Actualiza data/cine.json con la cartelera de HOY de los cines principales de Tenerife (SensaCine) y lo sube a main.
-# Cada mañana (≈ 7:41 hora de Canarias en invierno), a mano desde Actions, o al cambiar el lector.
+# Cada mañana y, de repesca, a mediodía (v97: GitHub retrasa o salta a veces las programadas; los viernes hay estrenos).
+# Si la cartelera del día ya estaba, la segunda lectura no sube nada. También a mano desde Actions o al cambiar el lector.
 name: Actualizar cartelera de cine
 
 on:
   schedule:
-    - cron: '41 6 * * *'
+    - cron: '41 5 * * *'   # ≈ 5:41 en Canarias (invierno)
+    - cron: '17 11 * * *'  # repesca ≈ 11:17
   workflow_dispatch:
   push:
     branches: [main]
