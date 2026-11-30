@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v122"; }
+:root { --css-ver: "v123"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1342,7 +1342,7 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 /* v114 · Menos trabajo al desplazar: la foto de la sala y de los cines, sin filtro (cada filtro es una capa más para el móvil) */
 .ficha.con-sala > summary::before, .peli-d.con-foto::before { filter: none; }
 /* v115 · Modo sencillo: la rueda ocupa el hueco que deja el resto de Planes (alto de la pantalla menos cabecera, portada y pestañas) */
-[data-sencillo] .rueda { --rh: max(25rem, calc(100svh - 23rem)); height: var(--rh); padding: calc((var(--rh) - 5.5rem) / 2) 0; }
+[data-sencillo] .rueda { --rh: max(25rem, calc(100svh - 24.5rem)); height: var(--rh); padding: calc((var(--rh) - 5.5rem) / 2) 0; }
 /* v117 · Portada: saludo y 📖 palabra canaria de la semana (se toca para ver la definición) */
 .portada-h[data-palabra] { cursor: pointer; }
 .portada-l.palabra { font-size: .88rem; }

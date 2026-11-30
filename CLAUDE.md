@@ -598,7 +598,7 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v111/v114) NADA de `content-visibility` (ni en semanas ni en fichas): en el móvil del usuario dejaba trozos en negro al desplazar. Fondos de sala sin `filter`.
 - (v112) 🌿 Modo sencillo: `sencillo()` = `esc.sencillo`, `data-sencillo` en <html>, `sencilloHTML()` (interruptor `[data-sencillo]` en el menú ⋮ y en Más).
   `tabsVisibles()` (`TABS_SENCILLO`: finde, explorar, eventos, grupo, mas); `pestañaDe` lleva mapa y cultura a 'mas'; filas de Mapa, Teatro y Cine en Más.
-  Planes = portada + `carruselFindeHTML(0)`; `fichaHTML` sin datos, extras, fecha ni pie (solo 🌐); `eventosSencillo(sab)` (hoy → finde siguiente, sin cine ni teatro); sin punto de novedades.
+  Planes = portada + rueda (v123: los 3 findes); `fichaHTML` sin datos, extras, fecha ni pie (solo 🌐); `eventosSencillo(sab)` (hoy → finde siguiente, sin cine ni teatro); sin punto de novedades.
 - (v113) El modo sencillo es el de por defecto: `sencillo()` = `esc.sencillo` !== false; el completo se elige a mano. `abrir()` de las pruebas pone el completo (`{ sencillo: true }` para el otro).
 - (v115) Interruptor = `[data-alternasencillo]` (NUNCA `[data-sencillo]`: es el atributo de <html> y cualquier clic lo encontraba con `closest`). En sencillo, `.rueda` con `--rh` = max(25rem, 100svh − 23rem).
 - (v116) `cuentaTicks(ss)`: el «N ✅ · total» de los banners de municipio en Explorar no cuenta tipo `evento` ni `sendero`.
@@ -613,3 +613,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v121) `TABS_SENCILLO` = finde, mapa, eventos, grupo, mas; en sencillo, `pestañaDe` lleva sitios (Explorar) y cultura a 'mas'; Más ofrece Explorar, Teatro y Cine.
 - (v122) Atrás → Planes: `ir()` hace `history.pushState({escTab:1})` al salir de Planes y `history.back()` al volver con la barra; `popstate` (sin hash) pone `tab = 'finde'`.
   Al arrancar fuera de Planes también se añade la entrada. No meter más entradas de historial por pestaña.
+- (v123) En sencillo, Planes = portada + `paginadorFindes()` (3 findes); `--rh` = max(25rem, 100svh − 24,5rem).

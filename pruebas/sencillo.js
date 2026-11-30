@@ -14,7 +14,7 @@ const P = require('./comun');
   await p.click('.menu-pop [data-alternasencillo]'); await p.waitForTimeout(300);
   console.log('Sencillo:', await p.evaluate(() => document.documentElement.dataset.sencillo), '| pestañas:', await tabs());
   await P.tab(p, 'finde'); await p.waitForTimeout(400);
-  console.log('Planes: páginas', await p.locator('.finde-pag').count(), '| calendario', await p.locator('.pl-cal').count(), '| ¿algo más?', await p.locator('.pl-mas').count());
+  console.log('Planes: páginas (3)', await p.locator('.finde-pag').count(), '| calendario', await p.locator('.pl-cal').count(), '| ¿algo más?', await p.locator('.pl-mas').count());
   console.log('Captura Planes:', await P.captura(p, 'sencillo-planes'));
   await P.tab(p, 'eventos'); await p.waitForTimeout(400);
   console.log('Eventos: categorías', await p.locator('.ev-cats').count(), '| filtros', await p.locator('.filtros-barra').count(), '| nuevo', await p.locator('.nuevo-ban').count(), '| fichas', await p.locator('details.ficha').count(), '|', await p.$$eval('#view h2', h => h.map(x => x.textContent).join(' / ')));

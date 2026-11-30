@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v123 · Modo sencillo: los 3 findes en la rueda (2026-11-30)
+- En modo sencillo, la rueda de Planes también se desliza a la derecha dos veces: este finde, el que viene y en 2 semanas (con
+  sus puntitos). La rueda, algo más baja para que quepan los puntitos sin tapar la barra.
+
 ## v122 · El botón «atrás» del móvil lleva a Planes (2026-11-30)
 - Desde cualquier pestaña (o desde Explorar, Teatro, Cine y el Tiempo abiertos desde Más), «atrás» vuelve a Planes. Desde
   Planes, «atrás» sale de la app como siempre. También al abrir la app en otra pestaña.
