@@ -1,10 +1,10 @@
 # Actualiza data/agenda.json (agenda pública de Turismo de Tenerife) y data/agenda_auditorio.json (Auditorio de Tenerife) y los sube a main.
-# Lunes y jueves de madrugada (hora de Canarias ≈ UTC), a mano desde Actions, o al cambiar el lector.
+# Cada mañana (hora de Canarias ≈ UTC; v85, antes lunes y jueves), a mano desde Actions, o al cambiar el lector. También Tickety y Fever.
 name: Actualizar eventos (agenda de Tenerife)
 
 on:
   schedule:
-    - cron: '23 4 * * 1,4'
+    - cron: '23 4 * * *'  # (v85) cada mañana: enterarse pronto de lo que se anuncia
   workflow_dispatch:
   push:
     branches: [main]

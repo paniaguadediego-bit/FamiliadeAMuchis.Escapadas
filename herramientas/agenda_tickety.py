@@ -38,7 +38,8 @@ def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=20) as r:
                 return r.read().decode('utf-8', 'replace')
-        except Exception:
+        except Exception as e:  # (v85) que quede en el registro por qué no responde (sin saltarse nada)
+            print('  ! ', url[-60:], '→', getattr(e, 'code', '') or type(e).__name__, flush=True)
             time.sleep(6 * (i + 1))
     return ''
 
@@ -106,6 +107,8 @@ def main():
         for s2 in sub: ORIGEN.setdefault(s2, ORIGEN.get(g, ''))
         urls += sub
     print(total, 'tarjetas en las listas;', len(set(urls)), 'de Tenerife', flush=True)
+    if not total:  # (v85) la web no dio sus listas (caída o no responde a este equipo): se conserva la última lectura buena
+        print('Sin listas de Tickety: se deja data/agenda_tickety.json como estaba'); return
     ruta = os.path.join(REPO, 'data', 'agenda_tickety.json')
     previos = {e['id']: e.get('visto', '') for e in json.load(open(ruta)).get('eventos', [])} if os.path.exists(ruta) else None
     centros = {}

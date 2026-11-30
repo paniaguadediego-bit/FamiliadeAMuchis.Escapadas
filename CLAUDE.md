@@ -566,3 +566,6 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - `abrirBusca()` / `buscaResHTML(texto)`: capa `.busca-capa`; todas las palabras (sin tildes) tienen que estar. Grupos: Municipios (`data-buscamuni`),
   Sitios y Eventos (`data-irficha`, ordenados con `nota()` = nombre > municipio > descripción), Películas hoy (`data-buscacine`, una por título),
   Planes (`data-buscaplan`), Festivos (`data-buscadia`) y `OPCIONES_BUSCA` (`data-buscaop`: masSec o vista). 6 por grupo.
+- (v85) Novedades: `NOV_DIAS = 7`, `NOV_MARGEN = 3` (fuera lo empezado o que empieza en < 3 días); `novedades(area)` devuelve {s|a, f, visto, nombre, url,
+  municipio} e incluye avisos de `REVISION` con fecha y sin decidir. eventos.yml cada mañana. Lectores de Tickety y Fever: sin listas → no tocan su JSON.
+  Al añadir una fuente nueva, su primera lectura va con `visto: ''` (no son anuncios nuevos).

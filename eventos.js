@@ -294,27 +294,36 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cul]
 
 // ---------- 🆕 Novedades (v42): eventos que la agenda encontró hace poco, aunque sean para dentro de meses ----------
 // `visto` = día en que el lector los encontró por primera vez. Por pestaña (Eventos / Cultura), lo nuevo desde tu última visita.
-const NOV_DIAS = 21;
+// (v85) «Nuevo en la agenda» = recién anunciado, para poder apuntarse (y pillar entradas) a tiempo: lo encontrado por primera
+// vez en los últimos 7 días, que aún no ha empezado ni empieza en menos de 3 días. Incluye los avisos de los ayuntamientos
+// con fecha que nadie ha descartado. Lo más reciente arriba.
+const NOV_DIAS = 7, NOV_MARGEN = 3;
 const novVisto = () => load('esc.novvisto', {});
 const novPrev = {}; // lo que había visto al entrar en la pestaña en esta visita (para resaltar lo nuevo)
 const areaDe = s => CULTURA.includes(catDe(s)) ? 'cultura' : 'eventos';
 function novedades(area) {
-  const desde = isoMas(hoyISO(), -NOV_DIAS);
-  return AGENDA_SITIOS.filter(s => s.visto && s.visto >= desde && areaDe(s) === area && proximaVez(s))
-    .sort((a, b) => b.visto.localeCompare(a.visto) || proximaVez(a)[0].localeCompare(proximaVez(b)[0]));
+  const hoy = hoyISO(), desde = isoMas(hoy, -NOV_DIAS), pronto = isoMas(hoy, NOV_MARGEN);
+  const l = AGENDA_SITIOS.filter(s => s.visto && s.visto >= desde && areaDe(s) === area).map(s => ({ s, f: proximaVez(s), visto: s.visto, nombre: s.nombre, url: s.url, municipio: s.municipio }));
+  const vistos = new Set(l.map(x => x.s.id));
+  if (typeof REVISION !== 'undefined' && REVISION) (REVISION.avisos || []).forEach(a => {
+    if (a.desde && a.visto && a.visto >= desde && !vistos.has(a.id) && !revEstado(a.id) && areaDe(a) === area)
+      l.push({ a, f: [a.desde, a.hasta || a.desde], visto: a.visto, nombre: a.titulo, url: a.url, municipio: a.municipio });
+  });
+  return l.filter(x => x.f && x.f[0] >= pronto).sort((a, b) => b.visto.localeCompare(a.visto) || a.f[0].localeCompare(b.f[0]));
 }
-const novNuevas = area => { const v = novVisto()[area] || ''; return novedades(area).filter(s => s.visto > v).length; };
+const novNuevas = area => { const v = novVisto()[area] || ''; return novedades(area).filter(x => x.visto > v).length; };
 function novedadesHTML(area) {
   const l = novedades(area); if (!l.length) return '';
   if (!(area in novPrev)) novPrev[area] = novVisto()[area] || '';
-  const nuevas = l.filter(s => s.visto > novPrev[area]).length, hoy = hoyISO();
-  const meses = f => { const d = Math.round((new Date(f + 'T12:00') - new Date(hoy + 'T12:00')) / 864e5); return d <= 0 ? 'ya' : d < 31 ? `en ${d} días` : `en ${Math.round(d / 30.4)} meses`; };
-  return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary>🆕 Nuevo en la agenda <small>${nuevas ? `<b>${nuevas} sin ver</b> · ` : ''}últimas 3 semanas · ${l.length}</small></summary>
-    ${l.slice(0, 25).map(s => { const f = proximaVez(s);
-      return `<div class="nov ${s.visto > novPrev[area] ? 'sin-ver' : ''}"><span class="nov-ic">${catIc(s)}</span><div class="nov-tx"><button class="enlace" data-irficha="${esc(s.id)}">${esc(s.nombre)}</button>
-        <small class="muted">${esc(fechaCorta(f))} · ${meses(f[0])}${s.municipio ? ' · ' + esc(muniCorto(s.municipio)) : ''}</small></div>
-        <a class="btn sec mini" href="${esc(s.url)}" target="_blank" rel="noopener">Entradas ›</a></div>`; }).join('')}
-    <p class="muted mini-nota">Lo publicado en la agenda de Turismo de Tenerife en las últimas 3 semanas (se revisa lunes y jueves, hasta un año vista).</p></details>`;
+  const nuevas = l.filter(x => x.visto > novPrev[area]).length, hoy = hoyISO();
+  const dias = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+  const falta = f => { const d = dias(hoy, f), m = Math.round(d / 30.4); return d < 31 ? `en ${d} días` : m === 1 ? 'en 1 mes' : `en ${m} meses`; };
+  const hace = v => { const d = dias(v, hoy); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`; };
+  return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary>🆕 Nuevo en la agenda <small>${nuevas ? `<b>${nuevas} sin ver</b> · ` : ''}anunciado esta semana · ${l.length}</small></summary>
+    ${l.slice(0, 30).map(x => `<div class="nov ${x.visto > novPrev[area] ? 'sin-ver' : ''}"><span class="nov-ic">${catIc(x.s || x.a)}</span><div class="nov-tx">${x.s ? `<button class="enlace" data-irficha="${esc(x.s.id)}">${esc(x.nombre)}</button>` : `<a class="enlace" href="${esc(x.url)}" target="_blank" rel="noopener">📰 ${esc(x.nombre)}</a>`}
+        <small class="muted"><b class="nov-hace">${hace(x.visto)}</b> · ${esc(fechaCorta(x.f))} (${falta(x.f[0])})${x.municipio ? ' · ' + esc(muniCorto(x.municipio)) : ''}</small></div>
+        <a class="btn sec mini" href="${esc(x.url)}" target="_blank" rel="noopener">${x.s ? 'Entradas ›' : 'Ver ›'}</a></div>`).join('')}
+    <p class="muted mini-nota">Lo que las agendas (Turismo de Tenerife, Auditorio, Tickety y Fever) y las webs de los ayuntamientos han publicado en los últimos 7 días y aún no ha empezado. Se revisa cada mañana. 📰 = aviso de un ayuntamiento sin revisar.</p></details>`;
 }
 document.addEventListener('toggle', e => { if (e.target.dataset && 'novcaja' in e.target.dataset) save('esc.novabierta', e.target.open); }, true); // (v62) cerrado por defecto: arriba del todo no tapa lo demás
 // Al abrir la pestaña, lo de hoy queda visto (el contador se apaga; lo nuevo sigue resaltado hasta salir).

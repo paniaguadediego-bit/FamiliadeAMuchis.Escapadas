@@ -22,7 +22,8 @@ def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=25) as r:
                 return r.read().decode('utf-8', 'replace')
-        except Exception:
+        except Exception as e:
+            print('  ! ', url[-60:], '→', getattr(e, 'code', '') or type(e).__name__, flush=True)
             time.sleep(6 * (i + 1))
     return ''
 
@@ -52,6 +53,8 @@ def main():
                     if re.match(r'https://feverup\.com/m/\d+$', u):
                         origen.setdefault(u, cat)
         time.sleep(1)
+    if not origen:  # (v85) sin listas (web caída o no responde): se conserva la última lectura buena
+        print('Sin listas de Fever: se deja data/agenda_fever.json como estaba'); return
     ruta = os.path.join(REPO, 'data', 'agenda_fever.json')
     previos = {e['id']: e.get('visto', '') for e in json.load(open(ruta)).get('eventos', [])} if os.path.exists(ruta) else None
     salida = []

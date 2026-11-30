@@ -1,5 +1,14 @@
 # PROGRESO
 
+## v85 · «Nuevo en la agenda» = recién anunciado (2026-11-30)
+- Objetivo (usuario): enterarse en cuanto se anuncia algo (p. ej. un concierto) para apuntarse y pillar entradas.
+- Las agendas (Turismo, Auditorio, Tickety, Fever) se leen cada mañana, no solo lunes y jueves.
+- «Nuevo» = encontrado por primera vez en los últimos 7 días (antes 21), que aún no ha empezado ni empieza en menos de 3 días;
+  cada uno dice «hoy / ayer / hace N días» y cuánto falta. Incluye los avisos de los ayuntamientos con fecha sin decidir (📰).
+- Tickety: desde GitHub sus listas llegaron vacías (0 tarjetas) y el lector guardó una agenda vacía. Ahora, si una web no da sus
+  listas, se conserva la última lectura buena (Tickety y Fever) y el registro apunta el código de respuesta. Sin saltarse nada.
+- data/agenda_tickety.json repuesto (49 eventos) sin fecha de novedad: el 28 fue el primer día de Tickety, no el de sus anuncios.
+
 ## v84 · Menú ⋮ en la cabecera y buscador de todo (2026-11-30)
 - ⋮ en la fila de «Escapadas» (en lugar del botón 🌓): un desplegable con tu perfil, tus grupos (tocar uno = cambiar a él),
   el tema (🌓 Auto · ☀️ Claro · 🌙 Oscuro), «Más opciones» y la versión. Se cierra al tocar fuera o con Escape.
