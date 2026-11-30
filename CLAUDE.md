@@ -594,3 +594,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v107) Favoritos: chip de municipio `.on` solo si está en `esc.favmunis`; por área `.por-area` (borde de puntos). Cartelera sin orden por cines 💛. Menú: `pointerdown` (captura) fuera, `scroll` y `touchmove` lo cierran.
 - (v108) Semanas de Eventos/Teatro: `semAbierta(k, primera)` = `evAbiertas` o la de este finde (salvo que la cierres); el salto a ficha abre su `details.ev-sem`.
 - (v109) `ordenarEventos`: por fecha de inicio y luego `pesoEvento`. Filtro `esc.evsolofav` (`[data-evsolofav]`, `esFav(s)` = `favIc(s)` no vacío) en Eventos y Teatro; `sinFavHTML()`.
+- (v110) `.cat-esquina` con `catSello(s)` en la esquina inferior derecha de `details.ficha` (summary) y de `.hoja-fila`; `miniFicha` de eventos sin sello. `.fila-lista` = `favBotonHTML()` + `.plegar-todo`.

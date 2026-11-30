@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v109';
+const VERSION = 'v110';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -201,7 +201,7 @@ const notasAbiertas = new Set();
 // (v101) Miniatura: la foto con el dibujo de su categoría en la esquina; sin foto, el dibujo de la categoría (eventos) o el icono.
 function miniFicha(s) {
   // (v103) Eventos: foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha. Sitios: como siempre.
-  if (s.tipo === 'evento' && typeof catSello === 'function') return `<span class="mini-foto">${fotoSrc(s.id) ? fotoImg(s.id, '', true) : ''}${catSello(s)}</span>`;
+  if (s.tipo === 'evento') return `<span class="mini-foto">${fotoSrc(s.id) ? fotoImg(s.id, '', true) : ''}</span>`; // (v110) la categoría va en la esquina del recuadro
   return fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`;
 }
 function fichaHTML(s) {
@@ -213,7 +213,7 @@ function fichaHTML(s) {
   const pill = e ? `<span class="est-pill p-${e}">${ESTADOS[e][0]} ${e === 'no' ? 'No me interesa' : ESTADOS[e][1]}</span>` : conPlan ? '<span class="est-pill p-plan">📅 Plan</span>' : '';
   return `<details class="ficha ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:url('${esc(sala)}')"` : ''}>
     <summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${miniFicha(s)}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
-      <span class="est">${caritasMini(s.id)}${pill}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}</span></summary>
+      ${s.tipo === 'evento' && typeof catSello === 'function' ? `<span class="cat-esquina">${catSello(s)}</span>` : ''}<span class="est">${caritasMini(s.id)}${pill}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}</span></summary>
     <div class="cuerpo">
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}
       ${cuandoHTML(s)}

@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v110 · Categoría en la esquina del recuadro y favoritos junto a plegar (2026-11-30)
+- El dibujo de la categoría (Música, Fiestas, Teatro…) ya no va encima de la foto: va en la esquina inferior derecha de cada
+  recuadro, en la lista de Eventos y Teatro y en ¡Nuevo! (al abrir una ficha se oculta).
+- «💛 Solo mis favoritos» va en la misma fila que «Desplegar todo / Plegar todo» (a la izquierda), en Eventos y Teatro.
+
 ## v109 · Orden por fecha y «Solo mis favoritos» (2026-11-30)
 - Eventos y Teatro, en orden cronológico dentro de cada semana (por el día en que empiezan; a igual día, primero lo destacado
   y con foto). Antes mandaba la «importancia» y, p. ej., algo del 1 de diciembre salía detrás de lo del 6.

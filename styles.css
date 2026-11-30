@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v109"; }
+:root { --css-ver: "v110"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1314,3 +1314,15 @@ header #yo .yo-u { background: var(--card, #fff); box-shadow: 0 0 0 2px var(--cc
 .fav-fila { display: flex; justify-content: flex-start; margin: 2px 0 6px; }
 .fm.fav-filtro { font-size: .8rem; padding: 5px 12px; border-radius: 999px; }
 .fm.fav-filtro.on { background: color-mix(in srgb, #e0a100 18%, var(--card, #fff)); border-color: #e0a100; color: var(--fg); }
+
+/* v110 · Categoría del evento en la esquina inferior derecha de su recuadro (no sobre la foto); favoritos y plegar en una fila */
+details.ficha, .hoja-fila { position: relative; }
+.cat-esquina { position: absolute; right: 8px; bottom: 6px; line-height: 0; pointer-events: none; }
+.cat-esquina .mini-cat { position: static; width: 1.15rem; height: 1.15rem; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--card, #fff); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.cat-esquina .mini-ic { position: static; font-style: normal; font-size: .95rem; line-height: 1; filter: none; }
+details.ficha[open] > summary .cat-esquina { display: none; }
+.hoja-fila .cat-esquina { right: 2px; bottom: 4px; }
+.fila-lista { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 2px 6px; flex-wrap: wrap; }
+.fila-lista .plegar-todo { display: flex; gap: 12px; margin: 0; font-size: .78rem; }
+.hoja-fila { padding-right: 1.55rem; }
+.hoja-fila .cat-esquina { right: 0; bottom: 8px; }
