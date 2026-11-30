@@ -1,5 +1,8 @@
 # PROGRESO
 
+## v128 · «Modo pateo» (2026-11-30)
+- En el Mapa, «🥾 Modo senderista» pasa a llamarse «🥾 Modo pateo».
+
 ## v127 · Planes sin «¿Algo más?» (2026-11-30)
 - Para simplificar, el bloque final de Planes «¿Algo más?» (➕ Plan, 🎲 Sorpréndeme, 🎭 ¿Qué hay?) no sale por ahora. El código
   sigue (`rapidosHTML`); los planes se proponen desde el calendario («＋ Plan este día»).

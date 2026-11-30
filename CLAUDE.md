@@ -619,3 +619,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v125) `.cat-esquina .mini-cat` 2,3 rem (emoji 1,8 rem); summary y `.hoja-fila` con `padding-right: 3rem` si llevan `.cat-esquina`.
 - (v126) `.ev-sem > h2.sem-cab` en blanco también en tema oscuro (la regla `:root[data-theme="dark"] h2` gris le ganaba).
 - (v127) Planes (completo) sin `rapidosHTML()` («¿Algo más?»), pedido del usuario: la función queda para volver a ponerla.
+- (v128) El modo de senderos del Mapa se llama «🥾 Modo pateo» (clave `sendero` en `MP_MODOS`).

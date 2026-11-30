@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v127';
+const VERSION = 'v128';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -495,9 +495,9 @@ const ISLA = [[-16.923, 28.342], [-16.84, 28.37], [-16.765, 28.375], [-16.72, 28
   [-16.72, 28.05], [-16.74, 28.08], [-16.82, 28.18], [-16.84, 28.245], [-16.9, 28.3]];
 const MP = { z: null, c: [28.29, -16.6], sel: null, yo: null };
 // Tipos que se ven en el mapa: ninguno elegido = todos; se pueden elegir uno o varios.
-// (v120, pedido del usuario) Senderos y guachinches llenan el mapa: van aparte, en «🥾 Modo senderista» y «🍷 Modo guachincheo»
+// (v120, pedido del usuario) Senderos y guachinches llenan el mapa: van aparte, en «🥾 Modo pateo» y «🍷 Modo guachincheo»
 // (debajo del mapa). Sin modo, el mapa enseña el resto (con los filtros de arriba); con un modo, solo ese tipo.
-const MP_MODOS = { sendero: ['🥾', 'Modo senderista'], guachinche: ['🍷', 'Modo guachincheo'] };
+const MP_MODOS = { sendero: ['🥾', 'Modo pateo'], guachinche: ['🍷', 'Modo guachincheo'] };
 const mpTipos = new Set(load('esc.mptipos', []).filter(t => !MP_MODOS[t]));
 let mpModo = MP_MODOS[load('esc.mpmodo', '')] ? load('esc.mpmodo', '') : '';
 const mpVe = t => mpModo ? t === mpModo : !MP_MODOS[t] && (!mpTipos.size || mpTipos.has(t));
