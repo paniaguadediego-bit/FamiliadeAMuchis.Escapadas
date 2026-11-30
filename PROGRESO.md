@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v125 · Dibujo de la categoría más grande en cada evento (2026-11-30)
+- El dibujo de la esquina inferior derecha de cada evento (Música, Fiestas, Deporte, Expos, Ferias, Otros) pasa de 1,15 a 2,3 rem,
+  en Eventos, Teatro y ¡Nuevo!; el texto deja su hueco a la derecha para no meterse debajo.
+
 ## v124 · Semanas bien separadas en Eventos y Teatro (2026-11-30)
 - Cada semana empieza con una franja de color con su nombre y cuántos eventos tiene: «Este finde y estos días» en rojo
   canario y las siguientes alternando azul y amarillo oscuro, con una raya del mismo color a la izquierda de sus eventos.

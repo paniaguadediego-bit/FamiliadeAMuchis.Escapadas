@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v124"; }
+:root { --css-ver: "v125"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1378,3 +1378,9 @@ details.ev-sem > summary::after { color: #fff; }
 details.ev-sem[open], section.ev-sem { padding-left: 8px; border-left: 4px solid color-mix(in srgb, var(--sem) 55%, transparent); border-radius: 0 0 0 10px; }
 details.ev-sem[open] > summary, section.ev-sem > .sem-cab { margin-left: -12px; }
 .cine-lista details.ev-sem > summary { background: var(--sem); backdrop-filter: none; }
+/* v125 · El dibujo de la categoría, bien grande en la esquina de cada evento (se distingue de un vistazo) y el texto no se le mete debajo */
+.cat-esquina { right: 8px; bottom: 8px; }
+.cat-esquina .mini-cat { width: 2.3rem; height: 2.3rem; border-width: 2px; box-shadow: 0 2px 5px rgba(0,0,0,.3); }
+.cat-esquina .mini-ic { font-size: 1.8rem; }
+details.ficha > summary:has(.cat-esquina), .hoja-fila:has(.cat-esquina) { padding-right: 3rem; }
+.hoja-fila .cat-esquina { right: 4px; bottom: 6px; }
