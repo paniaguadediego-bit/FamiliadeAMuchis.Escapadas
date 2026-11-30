@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v119"; }
+:root { --css-ver: "v120"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1358,3 +1358,11 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 .mp-tipos { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; padding-bottom: 0; }
 .mp-tipos > .mp-tipo { min-width: 0; justify-content: center; padding: 4px 2px; font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mp-tipos > .mp-tipo span { margin-right: 2px; }
+/* v120 · Mapa: filtros de arriba centrados (sin senderos ni guachinches) y, debajo del mapa, los dos modos, uno bajo otro */
+.mp-tipos { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px; overflow: visible; }
+.mp-tipos > .mp-tipo { flex: 0 0 calc(25% - 3px); }
+.mp-tipos.apagados .mp-tipo { opacity: .45; }
+.mp-modos { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px 0 4px; }
+button.mp-modo { width: min(100%, 17rem); margin: 0; justify-content: center; display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; padding: 8px 14px;
+  border-radius: 999px; background: var(--card); color: var(--fg); border: 1.5px solid var(--line); box-shadow: var(--sombra); }
+button.mp-modo.on { background: var(--pri); color: var(--pri-fg); border-color: var(--pri); }

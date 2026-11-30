@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v120 · Mapa: Modo senderista y Modo guachincheo (2026-11-30)
+- Senderos (159) y guachinches (97) llenaban el mapa: salen de los filtros de arriba y van debajo del mapa como
+  «🥾 Modo senderista» y «🍷 Modo guachincheo» (uno bajo el otro, centrados). Con un modo, solo ese tipo (en senderista, con
+  sus trazados al acercar); sin modo, el resto con los filtros de arriba (centrados, 4 por fila). Tocar un filtro de arriba
+  quita el modo. «Ver en el mapa» de un sendero o guachinche abre su modo.
+
 ## v119 · Filtros del Mapa en 3 filas fijas (2026-11-30)
 - Los tipos del Mapa ya no van en una fila que se desliza de lado: rejilla de 4 por fila (3 filas), quietos. Era la única fila
   más ancha que la pantalla en el Mapa y la sospechosa de descuadrarlo en modo sencillo.

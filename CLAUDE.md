@@ -608,4 +608,5 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v118) Miniaturas de eventos: `herramientas/miniaturas_eventos.py` → `fotos/ev/<id>.webp` (160 px, WebP, sin EXIF) y `data/miniaturas.json` (ids); en eventos.yml y
   noticias.yml (pillow). App: `MINIS`, `miniNombre(id)`; `fotoSrc(id, true)` de un evento = su miniatura o '' (NUNCA la original en listas: agotaba la memoria del
   móvil y Eventos se pintaba a trozos). sw.js: fotos/ev en la caché de fotos. Palabras: cada una con `lunes` (5 `extra` para dic. 2026 + 52 de 2027); luego se repiten las 52.
-- (v119) `.mp-tipos` = rejilla de 4 columnas (3 filas fijas), sin desplazamiento lateral.
+- (v120) `MP_MODOS` (sendero, guachinche) y `mpModo` (`esc.mpmodo`, `ponerModo`): botones `[data-mpmodo]` en `.mp-modos` debajo del mapa. `mpVe(t)` = con modo, solo ese
+  tipo; sin modo, el resto según `mpTipos` (que ya no guarda los de modo). Trazados de senderos con `mpModo === 'sendero'`. `.mp-tipos` centrado (flex, 4 por fila).
