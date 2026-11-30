@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v85"; }
+:root { --css-ver: "v86"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1103,3 +1103,8 @@ body.con-capa { overflow: hidden; }
 .busca-fila .carita { flex: none; }
 .menu-temas button.sec { background: transparent; color: var(--fg); border: 1px solid var(--line); }
 .menu-temas button.sec.on { background: color-mix(in srgb, var(--pri) 14%, transparent); border: 2px solid var(--pri); color: var(--fg); font-weight: 700; }
+
+/* v86 · Categorías de Eventos dentro de un recuadro como el de Cultura, dibujos algo más pequeños */
+.ev-cats.ev-cats-g { border: 2px solid var(--pri); border-radius: 16px; padding: 8px 12px; gap: 9px; background: var(--card, #fff); }
+.ev-cats-g button.fm:has(.cat-img) { font-size: .54rem; }
+.menu-letras button span { line-height: 1.2; font-weight: 700; }

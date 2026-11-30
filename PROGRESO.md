@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v86 · Cabecera más limpia, letra en ⋮ y recuadro en Eventos (2026-11-30)
+- Cabecera: solo 🔍 y ⋮ (el botón con tu nombre se quita: tu perfil ya está en el menú ⋮).
+- Menú ⋮: sin «Más opciones»; nuevo «Letra» con 3 botones (Compacta · Normal · Grande), como los del tema.
+- Eventos: las categorías dentro de un recuadro verde como el selector de Cultura, con los dibujos algo más pequeños.
+- Grupo: «Código para invitar» va debajo de «Nadie ha ido todavía».
+
 ## v85 · «Nuevo en la agenda» = recién anunciado (2026-11-30)
 - Objetivo (usuario): enterarse en cuanto se anuncia algo (p. ej. un concierto) para apuntarse y pillar entradas.
 - Las agendas (Turismo, Auditorio, Tickety, Fever) se leen cada mañana, no solo lunes y jueves.

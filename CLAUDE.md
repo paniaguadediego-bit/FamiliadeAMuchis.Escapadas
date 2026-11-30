@@ -561,11 +561,12 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v83) `grupoEsperado()` (nube.js) = `enGrupo()` o grupo guardado en `esc.grupo`: úsalo para mostrar u ocultar cosas «solo sin grupo» y evitar el parpadeo al arrancar.
 
 ## Menú ⋮ y buscador de todo (v84, pedido del usuario)
-- Cabecera: 🔍 · Yo · ⋮ (`#menubtn`, ya no hay `#tema`). `menuHTML()` (app.js): perfil (→ Grupo), `NUBE.misGrupos` con `data-cambiagrupo`,
-  `data-tema` (auto|light|dark, guarda `K_THEME`), «Más opciones» y `VERSION`. `cerrarMenu()` al tocar fuera o Escape.
+- Cabecera: 🔍 · ⋮ (`#menubtn`; v86: sin `#yo` ni `#tema`; `pintarYo` no hace nada si falta). `menuHTML()` (app.js): perfil (→ Grupo), `NUBE.misGrupos` con `data-cambiagrupo`,
+  `data-tema` (auto|light|dark, guarda `K_THEME`), (v86) letra con `data-setletra` y `VERSION` (sin «Más opciones»). `cerrarMenu()` al tocar fuera o Escape.
 - `abrirBusca()` / `buscaResHTML(texto)`: capa `.busca-capa`; todas las palabras (sin tildes) tienen que estar. Grupos: Municipios (`data-buscamuni`),
   Sitios y Eventos (`data-irficha`, ordenados con `nota()` = nombre > municipio > descripción), Películas hoy (`data-buscacine`, una por título),
   Planes (`data-buscaplan`), Festivos (`data-buscadia`) y `OPCIONES_BUSCA` (`data-buscaop`: masSec o vista). 6 por grupo.
 - (v85) Novedades: `NOV_DIAS = 7`, `NOV_MARGEN = 3` (fuera lo empezado o que empieza en < 3 días); `novedades(area)` devuelve {s|a, f, visto, nombre, url,
   municipio} e incluye avisos de `REVISION` con fecha y sin decidir. eventos.yml cada mañana. Lectores de Tickety y Fever: sin listas → no tocan su JSON.
   Al añadir una fuente nueva, su primera lectura va con `visto: ''` (no son anuncios nuevos).
+- (v86) Categorías de Eventos (`.ev-cats-g`) con borde 2px `--pri` como `.conmutador.cultura`. Grupo: código para invitar tras `resumenGrupoHTML()`.

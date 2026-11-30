@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v85';
+const VERSION = 'v86';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -701,7 +701,8 @@ function menuHTML() {
     ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">👥</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
     <div class="menu-tit">Tema</div>
     <div class="menu-temas">${Object.entries(TEMAS).map(([k, [ic, n]]) => `<button class="sec ${t === k ? 'on' : ''}" data-tema="${k}" aria-pressed="${t === k}">${ic}<small>${n}</small></button>`).join('')}</div>
-    <button class="menu-fila" data-menuir="mas"><span class="menu-ic">☰</span><span>Más opciones</span><i>›</i></button>
+    <div class="menu-tit">Letra</div>
+    <div class="menu-temas menu-letras">${Object.entries(LETRAS).map(([k, n]) => `<button class="sec ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" aria-pressed="${load('esc.letra', 'compacta') === k}"><span style="font-size:${k === 'compacta' ? '.85rem' : k === 'normal' ? '1.05rem' : '1.3rem'}">Aa</span><small>${n}</small></button>`).join('')}</div>
     <div class="menu-pie">Escapadas · ${VERSION}</div></div>`;
 }
 function cerrarMenu() { const m = document.querySelector('.menu-pop'); if (m) m.remove(); $('#menubtn').setAttribute('aria-expanded', 'false'); }
@@ -714,6 +715,7 @@ document.addEventListener('click', e => {
   const m = document.querySelector('.menu-pop'); if (!m) return;
   const t = e.target.closest('[data-tema]');
   if (t && m.contains(t)) { save(K_THEME, t.dataset.tema); applyTheme(); m.outerHTML = menuHTML(); return; }
+  if (e.target.closest('[data-setletra]') && m.contains(e.target)) { setTimeout(() => { const x = document.querySelector('.menu-pop'); if (x) x.outerHTML = menuHTML(); }); return; }
   const r = e.target.closest('[data-menuir]');
   if (r && m.contains(r)) { cerrarMenu(); ir(r.dataset.menuir); return; }
   if (!m.contains(e.target) || e.target.closest('[data-menucierra]')) cerrarMenu();
