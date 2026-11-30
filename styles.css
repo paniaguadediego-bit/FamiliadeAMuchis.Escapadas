@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v92"; }
+:root { --css-ver: "v93"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1192,3 +1192,15 @@ header #yo .yo-u { font-size: .95rem; width: 1.55rem; height: 1.55rem; display: 
 .hoja-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hoja-foto i { position: absolute; right: 2px; bottom: 1px; font-style: normal; font-size: .8rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
 .hoja-ir { font-size: 1.05rem; }
+
+/* v93 · Pestaña «Cartelera»: 🎬 y 🎭 uno medio encima del otro; Música en Eventos sin dibujo (su emoji en una tarjeta igual) */
+nav#tabs button span .ic2 { font-style: normal; display: inline-block; }
+nav#tabs button span .ic2-b { margin-left: -.55em; transform: translateY(.22em) scale(.8); filter: drop-shadow(0 0 1.5px var(--bg, #fff)); }
+.ev-cats-g button.fm:not(:has(.cat-img)) { padding: 0 0 3px; gap: 2px; border-radius: 10px; border: 1.5px solid transparent; font-size: .54rem; font-weight: 700;
+  line-height: 1.1; background: #12352e; color: #fff; overflow: hidden; min-height: 0; }
+.ev-cats-g button.fm:not(:has(.cat-img)) > span { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 0; display: grid; place-items: center;
+  font-size: 1.9rem; background: radial-gradient(circle at 50% 40%, #2c6e5d, #12352e 75%); }
+.ev-cats-g button.fm:not(:has(.cat-img)):not(.on) { color: rgba(255,255,255,.7); }
+.ev-cats-g button.fm:not(:has(.cat-img)):not(.on) > span { filter: grayscale(.85) brightness(.75); opacity: .75; }
+.ev-cats-g button.fm.on:not(:has(.cat-img)) { border-color: #34d399; box-shadow: 0 0 0 1px rgba(52,211,153,.35), 0 2px 8px rgba(0,0,0,.25); }
+.rueda-btn { left: auto; right: 8px; }

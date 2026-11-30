@@ -99,7 +99,7 @@ Rambla, San Miguel de Abona, Santa Cruz de Tenerife, Santa Úrsula,
 Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 
 ## Iconos (uno por significado)
-- Pestañas (v81, 7): 🏠 Planes · 🧭 Explorar (lista) · 🗺️ Mapa · 🎟️ Eventos · 🎨 Cultura · 👥 Grupo · ☰ Más (🌤️ Tiempo se abre desde Más).
+- Pestañas (v93, 7): 🏠 Planes · 🧭 Explorar (lista) · 🗺️ Mapa · 🎟️ Eventos · 🎬🎭 Cartelera (vista `cultura`: cine y teatro) · 👥 Grupo · ☰ Más (🌤️ Tiempo se abre desde Más).
 - 🕐 media jornada (Sorpréndeme); 🌤️ es solo el tiempo.
 - Marcas: 🔖 Quiero ir · ✅ Visitado (en datos sigue siendo `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 - 🎬 cine (cartelera y categoría de eventos) · 🗣️ versión original.
@@ -577,3 +577,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   `dataset.vista`), `details.abre` (solo tras tocar un summary, `toqueSummary`). Nada de `transition: transform` en `.pantalla` ni en las tarjetas de la rueda.
 - (v91) `fichaHTML`: `hojaHTML(proximaVez(s))` delante en los eventos; `subFicha` sin fecha (día de la semana · `hastaTxt` · municipio). Nuevo: `.hoja-foto` (fotoSrc mini o `a.foto`).
 - (v92) Sin «Sin fecha»: `viewEventos` ya no llama a `sinFechaHTML()` (la función queda). «Por revisar» plegado por defecto (`esc.revabierta` false).
+- (v93) `CULTURA = ['cine','teatro']`; `CAT_EV` empieza por `musica` y no tiene `ninos` (`catDe` lo convierte en `otros`); `esc.evmusica` marca la música una vez. Pestaña «Cartelera» (`.ic2`). `.rueda-btn` arriba a la derecha.

@@ -93,11 +93,13 @@ function eventosSemanaHTML(lun, dom) {
 
 // ---------- 📰 agenda automática (data/agenda.json, la actualiza GitHub Actions dos veces por semana) ----------
 let AGENDA_SITIOS = [], FOTOS_AG = {}, AGENDA_INFO = null;
-const CAT_EV = { fiestas: ['🎉', 'Fiestas'], musica: ['🎵', 'Música'], cine: ['🎬', 'Cine'], teatro: ['🎭', 'Teatro y espectáculos'], deporte: ['🏃', 'Deporte'],
-  expo: ['🖼️', 'Exposiciones'], feria: ['🛍️', 'Ferias y mercados'], ninos: ['🧸', 'Con niños'], otros: ['🎟️', 'Otros'] };
+// (v93) Música va primero y en Eventos (sale de Cultura). «Con niños» deja de ser categoría: cada uno decide si es para niños;
+// los eventos que la traían de las agendas pasan a «Otros» (ver catDe).
+const CAT_EV = { musica: ['🎵', 'Música'], fiestas: ['🎉', 'Fiestas'], cine: ['🎬', 'Cine'], teatro: ['🎭', 'Teatro y espectáculos'], deporte: ['🏃', 'Deporte'],
+  expo: ['🖼️', 'Exposiciones'], feria: ['🛍️', 'Ferias y mercados'], otros: ['🎟️', 'Otros'] };
 // (v75) Dibujos de las categorías de Eventos (aportados por el usuario): icons/cat/<clave>.webp
-const CAT_IMG = new Set(['fiestas', 'deporte', 'expo', 'feria', 'ninos', 'otros']);
-const catDe = s => s.categoria || (s.tipo === 'evento' ? 'fiestas' : 'otros');
+const CAT_IMG = new Set(['fiestas', 'deporte', 'expo', 'feria', 'otros']); // (v93) Música, sin dibujo todavía: su emoji
+const catDe = s => { const c = s.categoria || (s.tipo === 'evento' ? 'fiestas' : 'otros'); return c === 'ninos' ? 'otros' : c; };
 const catIc = s => (CAT_EV[catDe(s)] || CAT_EV.otros)[0];
 // Varias agendas (Turismo de Tenerife y, desde v44, Auditorio de Tenerife): se juntan y se quitan los repetidos
 // (mismo nombre y misma fecha de inicio; se queda la primera fuente).
@@ -231,10 +233,15 @@ document.addEventListener('click', e => {
 // ---------- 🎟️ pestaña Eventos ----------
 let evZona = '', evRango = 'mes';
 // Categorías elegidas (una a una; «Todas» / «Ninguna»). Solo cine = cartelera completa.
-let evCats = null; const leerCats = () => evCats || (evCats = new Set(load('esc.evcats', catsEventos()).filter(k => !CULTURA.includes(k))));
+let evCats = null; const leerCats = () => {
+  if (evCats) return evCats;
+  const l = load('esc.evcats', catsEventos()).filter(k => !CULTURA.includes(k) && k !== 'ninos');
+  if (!load('esc.evmusica', false)) { if (!l.includes('musica')) l.unshift('musica'); save('esc.evmusica', true); save('esc.evcats', l); } // (v93) la música, marcada al llegar
+  return evCats = new Set(l);
+};
 const evSoloCine = () => false; // (v39) el cine tiene su sitio en la pestaña Cultura
 // 🎨 Cultura (v39): cine, teatro y música tienen su pestaña; Eventos se queda con lo demás.
-const CULTURA = ['cine', 'teatro', 'musica'];
+const CULTURA = ['cine', 'teatro']; // (v93) la música pasa a Eventos
 const catsEventos = () => Object.keys(CAT_EV).filter(k => !CULTURA.includes(k));
 const evCerradas = new Set(); // semanas plegadas (en esta visita)
 function ponerCats(ks) { evCats = new Set(ks); save('esc.evcats', [...evCats]); }
@@ -281,7 +288,8 @@ document.addEventListener('change', e => { if (e.target.id === 'cine-orden') { c
 let culSec = null;
 function viewCultura() {
   if (!culSec) culSec = load('esc.cultura', 'cine');
-  const sw = `<div class="conmutador cultura" role="tablist">${[['cine', '🎬', 'Cine'], ['teatro', '🎭', 'Teatro'], ['musica', '🎵', 'Música']].map(([k, ic, n]) =>
+  if (!CULTURA.includes(culSec)) culSec = 'cine'; // (v93) la música ya no está aquí
+  const sw = `<div class="conmutador cultura" role="tablist">${[['cine', '🎬', 'Cine'], ['teatro', '🎭', 'Teatro']].map(([k, ic, n]) =>
     `<button class="${culSec === k ? 'on' : ''}" data-cul="${k}" role="tab"><span>${ic}</span>${n}</button>`).join('')}</div>`;
   const nov = novedadesHTML('cultura');
   if (culSec === 'cine') return nov + sw + carteleraHTML();

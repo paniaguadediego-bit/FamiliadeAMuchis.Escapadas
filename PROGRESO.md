@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v93 · Música a Eventos, pestaña «Cartelera» y sin «Con niños» en eventos (2026-11-30)
+- Eventos: «🎵 Música» es la primera categoría (sale de Cultura; sin dibujo todavía, su emoji en una tarjeta del mismo estilo;
+  a quien ya tenía categorías guardadas se le marca sola una vez). Fuera la categoría «Con niños»: sus eventos pasan a «Otros»
+  (cada uno decide si es para niños). El filtro 🧸 de Explorar (sitios) sigue.
+- La pestaña Cultura pasa a llamarse «Cartelera», con 🎬 y 🎭 uno medio encima del otro; dentro, solo Cine y Teatro.
+- Rueda de Planes: «⤢ Expandir» / «⤡ Contraer» en la esquina superior derecha.
+- Pruebas `cultura`, `novedades` y `favoritos` al día.
+
 ## v92 · Fuera «Sin fecha» (2026-11-30)
 - Decisión del usuario (opción B): se quita la caja «Sin fecha» del final de Eventos (avisos de ayuntamientos sin día concreto).
 - «📰 Por revisar» se queda, al final de Eventos y plegado de entrada: ✓ lleva un aviso con fecha a Eventos para todo el grupo.
