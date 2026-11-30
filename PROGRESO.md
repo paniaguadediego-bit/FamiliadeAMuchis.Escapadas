@@ -1,5 +1,8 @@
 # PROGRESO
 
+## v121 · Modo sencillo: Mapa en la barra, Explorar en Más (2026-11-30)
+- Barra de abajo del modo sencillo: Planes · Mapa · Eventos · Grupo · Más. Explorar (la lista) pasa a ☰ Más, con Teatro y Cine.
+
 ## v120 · Mapa: Modo senderista y Modo guachincheo (2026-11-30)
 - Senderos (159) y guachinches (97) llenaban el mapa: salen de los filtros de arriba y van debajo del mapa como
   «🥾 Modo senderista» y «🍷 Modo guachincheo» (uno bajo el otro, centrados). Con un modo, solo ese tipo (en senderista, con

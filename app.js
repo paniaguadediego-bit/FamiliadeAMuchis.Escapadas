@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v120';
+const VERSION = 'v121';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -126,7 +126,7 @@ applyLetra();
 const sencillo = () => load('esc.sencillo', true) !== false; // (v113) por defecto, sencillo; el completo se elige a mano
 function applySencillo() { if (sencillo()) document.documentElement.dataset.sencillo = '1'; else delete document.documentElement.dataset.sencillo; }
 applySencillo();
-function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo(); if (sencillo() && ['mapa', 'cultura'].includes(tab)) tab = 'mas'; render(); }
+function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo(); if (sencillo() && ['sitios', 'cultura'].includes(tab)) tab = 'mas'; render(); }
 
 // ---------- pestañas ----------
 // 5 pestañas (como las apps más valoradas). «Explorar» es Sitios y Mapa en una sola pestaña con «Lista ⇄ Mapa»;
@@ -134,10 +134,10 @@ function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo()
 // (v57) El Tiempo ya no es pestaña: va plegado al final de Planes (con un mapita). El Mapa, pestaña propia (fuera de Explorar).
 // (v66) El Tiempo vuelve a ser pestaña, entre Cultura y Grupo (pedido del usuario).
 const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['teatro', 'Teatro', '🎭'], ['cine', 'Cine', '🎬'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
-const TABS_SENCILLO = ['finde', 'explorar', 'eventos', 'grupo', 'mas']; // (v112) Mapa, Teatro y Cine, desde ☰ Más
+const TABS_SENCILLO = ['finde', 'mapa', 'eventos', 'grupo', 'mas']; // (v112) Teatro y Cine, desde ☰ Más; (v121) el Mapa en la barra y Explorar en Más
 const tabsVisibles = () => sencillo() ? TABS.filter(t => TABS_SENCILLO.includes(t[0])) : TABS;
 const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', mas: 'Más' };
-const pestañaDe = t => sencillo() && (t === 'mapa' || t === 'cultura') ? 'mas' : t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
+const pestañaDe = t => sencillo() && (t === 'sitios' || t === 'cultura') ? 'mas' : t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
 let tab = load('esc.tab', 'finde');
 if (!VISTAS[tab]) tab = 'finde';
 function ir(t) {
@@ -669,7 +669,7 @@ let masSec = '';
 function viewMas() {
   const secs = [
     ['tiempo', '🌤️', 'El tiempo', null], // (v81) ya no es pestaña: abre su página
-    ...(sencillo() ? [['mapa', '🗺️', 'Mapa', null], ['teatro', '🎭', 'Teatro', null], ['cine', '🎬', 'Cine', null]] : []), // (v112) fuera de la barra
+    ...(sencillo() ? [['explorar', '🧭', 'Explorar', null], ['teatro', '🎭', 'Teatro', null], ['cine', '🎬', 'Cine', null]] : []), // (v112/v121) fuera de la barra
     !grupoEsperado() && ['pasaporte', '🛂', 'Pasaporte y con ganas de ir', () => pasaporteHTML() + ganasHTML()],
     ['favoritos', '💛', 'Favoritos', () => favoritosHTML()],
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],

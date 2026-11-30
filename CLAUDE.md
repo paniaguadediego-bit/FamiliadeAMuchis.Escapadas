@@ -610,3 +610,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   móvil y Eventos se pintaba a trozos). sw.js: fotos/ev en la caché de fotos. Palabras: cada una con `lunes` (5 `extra` para dic. 2026 + 52 de 2027); luego se repiten las 52.
 - (v120) `MP_MODOS` (sendero, guachinche) y `mpModo` (`esc.mpmodo`, `ponerModo`): botones `[data-mpmodo]` en `.mp-modos` debajo del mapa. `mpVe(t)` = con modo, solo ese
   tipo; sin modo, el resto según `mpTipos` (que ya no guarda los de modo). Trazados de senderos con `mpModo === 'sendero'`. `.mp-tipos` centrado (flex, 4 por fila).
+- (v121) `TABS_SENCILLO` = finde, mapa, eventos, grupo, mas; en sencillo, `pestañaDe` lleva sitios (Explorar) y cultura a 'mas'; Más ofrece Explorar, Teatro y Cine.

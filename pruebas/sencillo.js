@@ -19,7 +19,7 @@ const P = require('./comun');
   await P.tab(p, 'eventos'); await p.waitForTimeout(400);
   console.log('Eventos: categorías', await p.locator('.ev-cats').count(), '| filtros', await p.locator('.filtros-barra').count(), '| nuevo', await p.locator('.nuevo-ban').count(), '| fichas', await p.locator('details.ficha').count(), '|', await p.$$eval('#view h2', h => h.map(x => x.textContent).join(' / ')));
   console.log('Captura Eventos:', await P.captura(p, 'sencillo-eventos'));
-  await P.tab(p, 'explorar'); await p.waitForTimeout(300);
+  await p.evaluate(() => ir('explorar')); await p.waitForTimeout(300);
   await p.evaluate(() => { abiertas.add('teide'); setMarca('teide', { estado: 'fuimos', estrellas: 4, nota: 'hola' }); irFicha = 'teide'; render(); }); await p.waitForTimeout(500);
   console.log('Ficha: marcas', await p.locator('#f-teide .marcas button').count(), '| estrellas', await p.locator('#f-teide .estrellas').count(), '| nota', await p.locator('#f-teide textarea.nota').count(), '| compartir', await p.locator('#f-teide [data-compartir]').count(), '| fuente', await p.locator('#f-teide .fuente').count());
   console.log('Captura ficha:', await P.captura(p, 'sencillo-ficha'));
