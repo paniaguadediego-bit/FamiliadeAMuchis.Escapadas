@@ -352,6 +352,7 @@ function viewNube() {
     <h2>👥 ${esc(g.nombre)}</h2>
     <div class="card">${ms.map(([id, m]) => `<div class="row miembro">${carita(m)}<span>${esc((m && m.nombre) || '…')}${id === NUBE.user.uid ? ' <span class="muted">(tú)</span>' : ''}</span></div>`).join('')}</div>
     ${typeof pasaporteHTML === 'function' ? pasaporteHTML() : ''}
+    ${typeof ganasHTML === 'function' ? ganasHTML() : ''}
     <div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
       <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>
     ${resumenGrupoHTML()}

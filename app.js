@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v80';
+const VERSION = 'v81';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -122,9 +122,9 @@ applyLetra();
 // el Tiempo se abre desde Planes. Las vistas internas siguen siendo: finde, tiempo, eventos, sitios, mapa, grupo, mas.
 // (v57) El Tiempo ya no es pestaña: va plegado al final de Planes (con un mapita). El Mapa, pestaña propia (fuera de Explorar).
 // (v66) El Tiempo vuelve a ser pestaña, entre Cultura y Grupo (pedido del usuario).
-const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['cultura', 'Cultura', '🎨'], ['tiempo', 'Tiempo', '🌤️'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
+const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['cultura', 'Cultura', '🎨'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
 const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cultura', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', mas: 'Más' };
-const pestañaDe = t => t === 'sitios' ? 'explorar' : t;
+const pestañaDe = t => t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t; // (v81) el Tiempo vive en Más
 let tab = load('esc.tab', 'finde');
 if (!VISTAS[tab]) tab = 'finde';
 function ir(t) {
@@ -620,7 +620,8 @@ function confirmar({ ic = '❓', titulo = '¿Seguro?', texto = '', si = 'Sí', n
 let masSec = '';
 function viewMas() {
   const secs = [
-    !enGrupo() && ['pasaporte', '🛂', 'Pasaporte de municipios', () => pasaporteHTML()],
+    ['tiempo', '🌤️', 'El tiempo', null], // (v81) ya no es pestaña: abre su página
+    !enGrupo() && ['pasaporte', '🛂', 'Pasaporte y con ganas de ir', () => pasaporteHTML() + ganasHTML()],
     ['favoritos', '💛', 'Mis lugares y cines', () => favoritosHTML()],
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
     ['diario', '📔', 'Mi diario', () => diarioHTML()],
@@ -638,7 +639,7 @@ function viewMas() {
   ].filter(Boolean);
   return `<h2>🔠 Letra</h2>
     <div class="chips">${Object.entries(LETRAS).map(([k, n]) => `<button class="chip ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" style="font-size:${k === 'compacta' ? '.78rem' : k === 'normal' ? '.88rem' : '1rem'}">Aa ${n}</button>`).join('')}</div>
-    ${[secs.filter(x => x[0] !== 'borrar'), secs.filter(x => x[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}"><button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '›'}</i></button>
+    ${[secs.filter(x => x[0] !== 'borrar'), secs.filter(x => x[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}">${f ? `<button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '›'}</i></button>` : `<button class="mas-btn" data-tab="${k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>›</i></button>`}
       ${masSec === k ? `<div class="mas-panel">${f()}</div>` : ''}</div>`).join('')}</div>`).join('')}
     <p class="muted" style="text-align:center">Escapadas · Familia de A Muchis · ${VERSION}</p>`;
 }

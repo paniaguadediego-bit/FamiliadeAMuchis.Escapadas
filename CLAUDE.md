@@ -99,7 +99,7 @@ Rambla, San Miguel de Abona, Santa Cruz de Tenerife, Santa Úrsula,
 Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 
 ## Iconos (uno por significado)
-- Pestañas (v66, 8): 🏠 Planes · 🧭 Explorar (lista) · 🗺️ Mapa · 🎟️ Eventos · 🎨 Cultura · 🌤️ Tiempo · 👥 Grupo · ☰ Más.
+- Pestañas (v81, 7): 🏠 Planes · 🧭 Explorar (lista) · 🗺️ Mapa · 🎟️ Eventos · 🎨 Cultura · 👥 Grupo · ☰ Más (🌤️ Tiempo se abre desde Más).
 - 🕐 media jornada (Sorpréndeme); 🌤️ es solo el tiempo.
 - Marcas: 🔖 Quiero ir · ✅ Visitado (en datos sigue siendo `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 - 🎬 cine (cartelera y categoría de eventos) · 🗣️ versión original.
@@ -557,3 +557,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - Grupo: `<details data-ajustesg>` (`NUBE.ajustesAbiertos`) con unirse, salir y cerrar sesión; «Nadie ha ido» solo si `nadie < total`.
 - (v79) Fondo de las películas (`.peli-d::before`): máscara de izquierda a derecha 5 % → 15 % (30 %) → 50 % (65 %) → 100 %.
 - (v80) Portada de Planes compacta (`.portada-hola` con `.portada-f` en línea; `lineas` unidas con « · » en un `.portada-l`); rueda 23 rem (padding 8,75 rem).
+- (v81) Tiempo fuera de `TABS`: fila de Más con `data-tab="tiempo"` (secs con `f = null`), `pestañaDe('tiempo') = 'mas'`, «‹ Más» en `viewTiempo`. `ganasHTML()` (finde.js) bajo el pasaporte en Grupo (nube.js) y en Más sin grupo.

@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v81 · Tiempo en Más y «Con ganas de ir» en Grupo (2026-11-30)
+- 🌤️ Tiempo deja de ser pestaña (quedan 7): es la primera fila de ☰ Más y abre su página de siempre (mapita, finde y
+  próximos días) con «‹ Más» para volver; la pestaña Más queda marcada mientras tanto.
+- 🔖 Con ganas de ir (y el contador) sale de Planes y pasa a Grupo, justo debajo del pasaporte (`ganasHTML()`). Sin grupo,
+  en Más → «Pasaporte y con ganas de ir».
+- Pruebas `tiempo_planes` y `favoritos` al día.
+
 ## v80 · Portada compacta y rueda más grande (2026-11-30)
 - Tarjeta de bienvenida de Planes en dos líneas: «Buenas tardes, … 👋 · ESTE FINDE · 4-6 DIC» y, debajo, planes · eventos ·
   mejor día seguidos. Pasa de unos 150 px a unos 90 px de alto.

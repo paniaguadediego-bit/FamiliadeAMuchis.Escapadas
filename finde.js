@@ -174,7 +174,7 @@ function proximosDiasHTML() {
 }
 function viewTiempo() {
   pedirTiempo();
-  return `<div class="card tiempo-mapa"><h2>🗺️ Por zonas</h2>${mapaTiempoHTML()}</div>
+  return `<button class="enlace volver-mas" data-tab="mas">‹ Más</button><div class="card tiempo-mapa"><h2>🗺️ Por zonas</h2>${mapaTiempoHTML()}</div>
     <h2>🌤️ El fin de semana</h2>${tiempoHTML()}
     <h2>📆 Los próximos días</h2>${proximosDiasHTML() || '<div class="card muted">Sin previsión todavía.</div>'}
     <p class="muted">Previsión de Open-Meteo en seis puntos de la isla, uno por zona: ${Object.values(ZONAS).map(Z => `${esc(Z.lugar)} (${esc(Z.nom)})`).join(', ')}. En la montaña y en el norte el tiempo cambia rápido: miradlo otra vez antes de salir.</p>`;
@@ -359,24 +359,27 @@ document.addEventListener('click', e => {
     const b2 = document.querySelector(`[data-panel="${b.dataset.panel}"]`); if (b2) scrollBy(0, b2.getBoundingClientRect().top - y); return; }
   const c = e.target.closest('[data-ircal]'); if (c) setTimeout(() => { const x = document.querySelector('.dia-sel'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
 });
-function viewFindeS5() {
-  if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando sitios…</div>';
-  pedirTiempo(); // para el resumen del tiempo, el aviso de lluvia del calendario y Sorpréndeme
-  if (panelPlanes === 'plan' && !(planForm && planForm.rapido)) panelPlanes = ''; // el plan ya se creó o se cerró
+// (v81) «Con ganas de ir» (tuyas y del grupo) y el contador: se movió de Planes a Grupo, debajo del pasaporte (pedido del usuario).
+function ganasHTML() {
   const quiero = SITIOS.filter(s => marca(s.id).estado === 'quiero');
   const grupoQuiere = typeof enGrupo === 'function' && enGrupo()
     ? SITIOS.filter(s => marca(s.id).estado !== 'fuimos' && marca(s.id).estado !== 'quiero' && otrosEn(s.id).quiero.length).slice(0, 6) : [];
   const ganas = [...quiero, ...grupoQuiere];
+  return `<section class="pl-sec pl-ganas"><h2>🔖 Con ganas de ir</h2>
+    ${ganas.length ? `<div class="ev-carrusel ganas">${ganas.map(s => `<div class="ev-tarjeta"><button class="ev-ban banner-plano" data-irficha="${esc(s.id)}" style="${varsMuni(s.municipio)}">${fotoImg(s.id, 'banner-foto')}
+      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta c-idea">${marca(s.id).estado === 'quiero' ? '🔖 Tú' : `🔖 ${otrosEn(s.id).quiero.map(([u]) => esc(perfilDe(u).emoji)).join('')}`}</span><b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b><small>${esc(s.municipio)}</small></span></span></button></div>`).join('')}</div>`
+      : '<p class="muted mini-nota">Todavía nada: en Explorar, toca «Quiero ir» en una ficha.</p>'}
+    ${Object.values(load('esc.marcas', {})).some(m => m && m.estado) ? cuentaHTML() : ''}</section>`;
+}
+function viewFindeS5() {
+  if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando sitios…</div>';
+  pedirTiempo(); // para el resumen del tiempo, el aviso de lluvia del calendario y Sorpréndeme
+  if (panelPlanes === 'plan' && !(planForm && planForm.rapido)) panelPlanes = ''; // el plan ya se creó o se cerró
   // (v65) Cada sección en su panel, con una franja de color arriba: se nota al pasar de una a otra.
   const sec = (k, html) => html && html.trim() ? `<section class="pl-sec pl-${k}">${html}</section>` : '';
   return `<div class="planes">${typeof selectorGruposHTML === 'function' ? selectorGruposHTML('en-planes') : ''}${portadaHTML()}
     ${sec('findes', paginadorFindes())}
     ${sec('cal', typeof enGrupo === 'function' && enGrupo() ? calendarioHTML() : '')}
-    <section class="pl-sec pl-ganas"><h2>🔖 Con ganas de ir</h2>
-    ${ganas.length ? `<div class="ev-carrusel ganas">${ganas.map(s => `<div class="ev-tarjeta"><button class="ev-ban banner-plano" data-irficha="${esc(s.id)}" style="${varsMuni(s.municipio)}">${fotoImg(s.id, 'banner-foto')}
-      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta c-idea">${marca(s.id).estado === 'quiero' ? '🔖 Tú' : `🔖 ${otrosEn(s.id).quiero.map(([u]) => esc(perfilDe(u).emoji)).join('')}`}</span><b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b><small>${esc(s.municipio)}</small></span></span></button></div>`).join('')}</div>`
-      : '<p class="muted mini-nota">Todavía nada: en Explorar, toca «Quiero ir» en una ficha.</p>'}
-    ${Object.values(load('esc.marcas', {})).some(m => m && m.estado) ? cuentaHTML() : ''}</section>
     ${sec('mas', rapidosHTML())}</div>`;
 }
 addEventListener('online', () => { if (typeof tab !== 'undefined' && (tab === 'finde')) { if (leerTiempo()) tiempo.t = 0; pedirTiempo(); } });
