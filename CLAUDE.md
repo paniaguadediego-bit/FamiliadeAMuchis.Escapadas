@@ -605,3 +605,6 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v117) Portada = saludo + nombre y 📖 palabra canaria de la semana (`palabraSemana()`, `palabraAbierta`, `[data-palabra]` despliega `.palabra-def`; crédito de la foto dentro).
   `palabras.js` (`PALABRAS` [{id, lema, d:[{t, ej}], url}], 52, en orden de semanas desde el lunes 2024-01-01), lo genera `herramientas/palabras_acl.py`
   desde academiacanarialengua.org (robots lo permite; pausas; definiciones literales). 📖 = palabra canaria (solo ese significado). Se carga antes de finde.js y va precacheado.
+- (v118) Miniaturas de eventos: `herramientas/miniaturas_eventos.py` → `fotos/ev/<id>.webp` (160 px, WebP, sin EXIF) y `data/miniaturas.json` (ids); en eventos.yml y
+  noticias.yml (pillow). App: `MINIS`, `miniNombre(id)`; `fotoSrc(id, true)` de un evento = su miniatura o '' (NUNCA la original en listas: agotaba la memoria del
+  móvil y Eventos se pintaba a trozos). sw.js: fotos/ev en la caché de fotos. Palabras: cada una con `lunes` (5 `extra` para dic. 2026 + 52 de 2027); luego se repiten las 52.

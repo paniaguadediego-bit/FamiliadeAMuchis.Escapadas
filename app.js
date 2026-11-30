@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v117';
+const VERSION = 'v118';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -58,7 +58,14 @@ fetch('data/agenda_auditorio.json').then(r => r.json()).then(d => { cargarAgenda
 fetch('data/agenda_fever.json').then(r => r.json()).then(d => { cargarAgenda(d, 'fever'); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/agenda_tickety.json').then(r => r.json()).then(d => { cargarAgenda(d, 'tickety'); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/revision.json').then(r => r.json()).then(d => { cargarRevision(d); mezclarSitios(); render(); }).catch(() => {});
-const fotoSrc = (id, mini) => { const f = FOTOS[id] || FOTOS_AG[id]; if (!f) return ''; return mini ? f.src.replace('/960px-', '/330px-') : f.src; };
+// (v118) Eventos: en las listas, su miniatura propia de 160 px (fotos/ev, herramientas/miniaturas_eventos.py); las originales
+// (1200 px o más) agotaban la memoria del móvil y Eventos se pintaba a trozos al desplazar. La grande, solo al abrir la ficha.
+let MINIS = new Set();
+const miniNombre = id => id.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 90);
+fetch('data/miniaturas.json').then(r => r.json()).then(d => { MINIS = new Set(d || []); render(); }).catch(() => {});
+const fotoSrc = (id, mini) => { const f = FOTOS[id] || FOTOS_AG[id]; if (!f) return '';
+  if (mini && !FOTOS[id]) return MINIS.has(id) ? `fotos/ev/${miniNombre(id)}.webp` : ''; // sin miniatura, mejor sin foto que la enorme
+  return mini ? f.src.replace('/960px-', '/330px-') : f.src; };
 const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 Wikimedia Commons</a>` : '';
 // <img> perezosa; la miniatura, si no existe en ese tamaño, prueba la grande; si tampoco, desaparece.
 function fotoImg(id, cls = '', mini = false) {

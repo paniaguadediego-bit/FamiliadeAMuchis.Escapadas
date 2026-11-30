@@ -2,6 +2,83 @@
 // «Diccionario básico de canarismos». Definiciones y ejemplos literales; cada entrada enlaza a la suya.
 const PALABRAS = [
 {
+"id": "pejin",
+"lema": "pejín",
+"d": [
+{
+"t": "Pez pequeño, como el longarón o el guelde.",
+"ej": ""
+},
+{
+"t": "Pescado pequeño, salado y seco, para comer. U. m. en pl.",
+"ej": "Pedimos una cuarta de vino y de tapa nos pusieron unos pejines"
+}
+],
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/pejin/",
+"lunes": "2026-11-30",
+"extra": true
+},
+{
+"id": "alpispa",
+"lema": "alpispa",
+"d": [
+{
+"t": "(Motacilla cinerea canariensis) Pájaro de unos 18 centímetros de longitud, que tiene las partes superiores de color gris azulado, y amarillos el pecho y el vientre. Vive en parajes húmedos y mueve su larga cola sin cesar. En este pueblo no se ven muchas alpispas, no sé si es porque es una zona muy seca. En algunas zonas de Canarias se conoce también con los nombres de banderita, tamasma y pispa.",
+"ej": ""
+},
+{
+"t": "Mujer avispada y vivaracha.",
+"ej": "Ella era una alpispa desde pequeñita"
+}
+],
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/alpispa/",
+"lunes": "2026-12-07",
+"extra": true
+},
+{
+"id": "rancho",
+"lema": "rancho",
+"d": [
+{
+"t": "Especie de potaje cuyos principales ingredientes son fideos, garbanzos y papas. Ocasionalmente se emplea la denominación equivalente rancho canario.",
+"ej": "Todos los lunes comía su platito de rancho, hecho con garbanzos que él mismo cosechaba"
+},
+{
+"t": "Cantidad indeterminada de personas o animales.",
+"ej": ""
+}
+],
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/rancho/",
+"lunes": "2026-12-14",
+"extra": true
+},
+{
+"id": "trucha",
+"lema": "trucha",
+"d": [
+{
+"t": "Especie de empanadilla dulce que se suele rellenar de almendra molida, batata guisada o cabello de ángel.",
+"ej": "Las truchas se suelen hacer por Navidades"
+}
+],
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/trucha/",
+"lunes": "2026-12-21",
+"extra": true
+},
+{
+"id": "rosquete",
+"lema": "rosquete",
+"d": [
+{
+"t": "Dulce en forma de rosca, de diferentes tamaños, hecho con una masa compuesta de harina y agua, cocida al horno. Como ingredientes de dicha masa pueden entrar huevos, leche, aceite, azúcar, manteca o matalahúva. Al final, normalmente se almibaran.",
+"ej": "Si pasas por la dulcería, cómprame seis rosquetes de limón"
+}
+],
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/rosquete/",
+"lunes": "2026-12-28",
+"extra": true
+},
+{
 "id": "guagua",
 "lema": "guagua",
 "d": [
@@ -14,7 +91,9 @@ const PALABRAS = [
 "ej": "Alquilaron una guagua para ir de excursión"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/guagua/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/guagua/",
+"lunes": "2027-01-04",
+"extra": false
 },
 {
 "id": "gofio",
@@ -29,7 +108,9 @@ const PALABRAS = [
 "ej": "En épocas de escasez, en algunos sitios hacían gofio con raíces de helecho"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/gofio/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/gofio/",
+"lunes": "2027-01-11",
+"extra": false
 },
 {
 "id": "baifo",
@@ -44,7 +125,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/baifo/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/baifo/",
+"lunes": "2027-01-18",
+"extra": false
 },
 {
 "id": "chacho",
@@ -55,7 +138,9 @@ const PALABRAS = [
 "ej": "Chacho, a ver si me devuelves el libro que te presté"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/chacho/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/chacho/",
+"lunes": "2027-01-25",
+"extra": false
 },
 {
 "id": "magua",
@@ -66,7 +151,9 @@ const PALABRAS = [
 "ej": "Le quedó magua de no haber ido a la fiesta, pero no pudo porque tenía a los niños agripados"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/magua/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/magua/",
+"lunes": "2027-02-01",
+"extra": false
 },
 {
 "id": "enyesque",
@@ -77,7 +164,9 @@ const PALABRAS = [
 "ej": "De enyesque no había sino unos platitos de queso, aceitunas y almendras"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/enyesque/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/enyesque/",
+"lunes": "2027-02-08",
+"extra": false
 },
 {
 "id": "majalulo",
@@ -92,7 +181,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/majalulo/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/majalulo/",
+"lunes": "2027-02-15",
+"extra": false
 },
 {
 "id": "mojo",
@@ -103,7 +194,9 @@ const PALABRAS = [
 "ej": "A las lapas, cuando se asan, se les pone un mojito de perejil o de cilantro"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/mojo/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/mojo/",
+"lunes": "2027-02-22",
+"extra": false
 },
 {
 "id": "timple",
@@ -114,7 +207,9 @@ const PALABRAS = [
 "ej": "El timple se emplea en muchos cantos tradicionales del folclore canario"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/timple/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/timple/",
+"lunes": "2027-03-01",
+"extra": false
 },
 {
 "id": "pelete",
@@ -125,7 +220,9 @@ const PALABRAS = [
 "ej": "Por las noches hacía un pelete, que no había quien saliera a la calle"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/pelete/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/pelete/",
+"lunes": "2027-03-08",
+"extra": false
 },
 {
 "id": "fisco",
@@ -136,7 +233,9 @@ const PALABRAS = [
 "ej": "Apenas desayuna un fisco de pan con queso"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/fisco/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/fisco/",
+"lunes": "2027-03-15",
+"extra": false
 },
 {
 "id": "bochinche",
@@ -147,7 +246,9 @@ const PALABRAS = [
 "ej": "Él es más de bochinches que de restaurantes finos"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/bochinche/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/bochinche/",
+"lunes": "2027-03-22",
+"extra": false
 },
 {
 "id": "tabaiba",
@@ -162,7 +263,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/tabaiba/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/tabaiba/",
+"lunes": "2027-03-29",
+"extra": false
 },
 {
 "id": "tenderete",
@@ -173,7 +276,9 @@ const PALABRAS = [
 "ej": "Celebró su cumpleaños con un gran tenderete"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/tenderete/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/tenderete/",
+"lunes": "2027-04-05",
+"extra": false
 },
 {
 "id": "millo",
@@ -188,7 +293,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/millo/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/millo/",
+"lunes": "2027-04-12",
+"extra": false
 },
 {
 "id": "cotufa",
@@ -199,7 +306,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/cotufa/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/cotufa/",
+"lunes": "2027-04-19",
+"extra": false
 },
 {
 "id": "sancocho",
@@ -214,7 +323,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/sancocho/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/sancocho/",
+"lunes": "2027-04-26",
+"extra": false
 },
 {
 "id": "totorota",
@@ -229,7 +340,9 @@ const PALABRAS = [
 "ej": "Hay que usar esa totorota: piensa un poco antes de responder"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/totorota/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/totorota/",
+"lunes": "2027-05-03",
+"extra": false
 },
 {
 "id": "fechillo",
@@ -240,7 +353,9 @@ const PALABRAS = [
 "ej": "Se le trabó el fechillo, y no podía abrir la puerta"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/fechillo/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/fechillo/",
+"lunes": "2027-05-10",
+"extra": false
 },
 {
 "id": "malpais",
@@ -251,7 +366,9 @@ const PALABRAS = [
 "ej": "En Lanzarote, las erupciones del siglo XVIII dejaron muchos caseríos enterrados debajo de los malpaíses"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/malpais/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/malpais/",
+"lunes": "2027-05-17",
+"extra": false
 },
 {
 "id": "chola",
@@ -266,7 +383,9 @@ const PALABRAS = [
 "ej": "Con el calor que hacía, no se podía andar por la playa sin cholas"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/chola/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/chola/",
+"lunes": "2027-05-24",
+"extra": false
 },
 {
 "id": "parranda",
@@ -281,7 +400,9 @@ const PALABRAS = [
 "ej": "Por los días de fiesta, formábamos una parranda y salíamos tocando por la calle, y todo el mundo nos invitaba"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/parranda/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/parranda/",
+"lunes": "2027-05-31",
+"extra": false
 },
 {
 "id": "cardon",
@@ -292,7 +413,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/cardon/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/cardon/",
+"lunes": "2027-06-07",
+"extra": false
 },
 {
 "id": "arretranco",
@@ -307,7 +430,9 @@ const PALABRAS = [
 "ej": "Fueron a juicio porque la hija del jefe lo llamó arretranco"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/arretranco/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/arretranco/",
+"lunes": "2027-06-14",
+"extra": false
 },
 {
 "id": "bubango",
@@ -318,7 +443,9 @@ const PALABRAS = [
 "ej": "El bubango se distingue del calabacín por la forma y el tamaño"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/bubango/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/bubango/",
+"lunes": "2027-06-21",
+"extra": false
 },
 {
 "id": "almogrote",
@@ -329,7 +456,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/almogrote/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/almogrote/",
+"lunes": "2027-06-28",
+"extra": false
 },
 {
 "id": "alongarse",
@@ -344,7 +473,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/alongarse/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/alongarse/",
+"lunes": "2027-07-05",
+"extra": false
 },
 {
 "id": "tolete",
@@ -359,7 +490,9 @@ const PALABRAS = [
 "ej": "El tolete ese se cree más que nadie"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/tolete/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/tolete/",
+"lunes": "2027-07-12",
+"extra": false
 },
 {
 "id": "guarapo",
@@ -374,7 +507,9 @@ const PALABRAS = [
 "ej": "Por la mañana temprano, suben a lo alto de la palmera para recoger el guarapo"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/guarapo/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/guarapo/",
+"lunes": "2027-07-19",
+"extra": false
 },
 {
 "id": "sorimba",
@@ -389,7 +524,9 @@ const PALABRAS = [
 "ej": "Lleva con esa sorimba más de una semana, y no hay manera de que este hombre se anime"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/sorimba/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/sorimba/",
+"lunes": "2027-07-26",
+"extra": false
 },
 {
 "id": "gaveta",
@@ -404,7 +541,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/gaveta/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/gaveta/",
+"lunes": "2027-08-02",
+"extra": false
 },
 {
 "id": "tuno",
@@ -415,7 +554,9 @@ const PALABRAS = [
 "ej": "Las porretas se hacen secando los tunos"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/tuno/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/tuno/",
+"lunes": "2027-08-09",
+"extra": false
 },
 {
 "id": "fanoso",
@@ -426,7 +567,9 @@ const PALABRAS = [
 "ej": "Cogió un catarro y todavía está algo fañoso"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/fanoso/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/fanoso/",
+"lunes": "2027-08-16",
+"extra": false
 },
 {
 "id": "cambullon",
@@ -441,7 +584,9 @@ const PALABRAS = [
 "ej": "En el cambullón era donde únicamente se conseguían productos extranjeros y, además, a buen precio"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/cambullon/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/cambullon/",
+"lunes": "2027-08-23",
+"extra": false
 },
 {
 "id": "jeito",
@@ -456,7 +601,9 @@ const PALABRAS = [
 "ej": "Hay gente que, si tiene un jeito, prefiere ir al curandero"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/jeito/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/jeito/",
+"lunes": "2027-08-30",
+"extra": false
 },
 {
 "id": "escaldon",
@@ -471,7 +618,9 @@ const PALABRAS = [
 "ej": "Cuando no disponía de mucho tiempo, hacía un escaldón"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/escaldon/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/escaldon/",
+"lunes": "2027-09-06",
+"extra": false
 },
 {
 "id": "tea",
@@ -482,7 +631,9 @@ const PALABRAS = [
 "ej": "Todo el maderamen de la casa era de tea"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/tea/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/tea/",
+"lunes": "2027-09-13",
+"extra": false
 },
 {
 "id": "arrorro",
@@ -493,7 +644,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/arrorro/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/arrorro/",
+"lunes": "2027-09-20",
+"extra": false
 },
 {
 "id": "tunera",
@@ -504,7 +657,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/tunera/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/tunera/",
+"lunes": "2027-09-27",
+"extra": false
 },
 {
 "id": "machango",
@@ -519,7 +674,9 @@ const PALABRAS = [
 "ej": "Hay unos machangos chicos haciendo bulla en la calle"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/machango/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/machango/",
+"lunes": "2027-10-04",
+"extra": false
 },
 {
 "id": "queque",
@@ -534,7 +691,9 @@ const PALABRAS = [
 "ej": "Los domingos desayunaban con queque"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/queque/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/queque/",
+"lunes": "2027-10-11",
+"extra": false
 },
 {
 "id": "mago",
@@ -549,7 +708,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/mago/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/mago/",
+"lunes": "2027-10-18",
+"extra": false
 },
 {
 "id": "trinque",
@@ -564,7 +725,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/trinque/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/trinque/",
+"lunes": "2027-10-25",
+"extra": false
 },
 {
 "id": "cherne",
@@ -579,7 +742,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/cherne/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/cherne/",
+"lunes": "2027-11-01",
+"extra": false
 },
 {
 "id": "fleje",
@@ -594,7 +759,9 @@ const PALABRAS = [
 "ej": "A la entrada del estadio había un fleje de policías"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/fleje/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/fleje/",
+"lunes": "2027-11-08",
+"extra": false
 },
 {
 "id": "folia",
@@ -609,7 +776,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/folia/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/folia/",
+"lunes": "2027-11-15",
+"extra": false
 },
 {
 "id": "rapadura",
@@ -624,7 +793,9 @@ const PALABRAS = [
 "ej": "La Policía desvió el tráfico con unas rapaduras rojas y blancas que ponía en el suelo"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/rapadura/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/rapadura/",
+"lunes": "2027-11-22",
+"extra": false
 },
 {
 "id": "tenique",
@@ -639,7 +810,9 @@ const PALABRAS = [
 "ej": ""
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/tenique/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/tenique/",
+"lunes": "2027-11-29",
+"extra": false
 },
 {
 "id": "cachimba",
@@ -650,7 +823,9 @@ const PALABRAS = [
 "ej": "No probaba el cigarro, pero se pasaba el día con la cachimba en la boca"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/cachimba/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/cachimba/",
+"lunes": "2027-12-06",
+"extra": false
 },
 {
 "id": "guirre",
@@ -665,7 +840,9 @@ const PALABRAS = [
 "ej": "Si lo ves ahora, te da hasta pena, porque está hecho un guirre"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/guirre/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/guirre/",
+"lunes": "2027-12-13",
+"extra": false
 },
 {
 "id": "frangollo",
@@ -680,7 +857,9 @@ const PALABRAS = [
 "ej": "Hace algunos años, el frangollo era un plato frecuente"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/frangollo/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/frangollo/",
+"lunes": "2027-12-20",
+"extra": false
 },
 {
 "id": "zurron",
@@ -691,6 +870,8 @@ const PALABRAS = [
 "ej": "El gofio queda mejor hecho si lo amasas en el zurrón"
 }
 ],
-"url": "https://www.academiacanarialengua.org/diccionario/entrada/zurron/"
+"url": "https://www.academiacanarialengua.org/diccionario/entrada/zurron/",
+"lunes": "2027-12-27",
+"extra": false
 }
 ];

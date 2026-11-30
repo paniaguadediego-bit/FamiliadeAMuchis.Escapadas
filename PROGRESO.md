@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v118 · Eventos sin trozos en negro (miniaturas propias) y palabras hasta fin de 2027 (2026-11-30)
+- Causa real de que Eventos se pintara a trozos: las miniaturas eran las fotos originales de las agendas (1200 px o más, hasta
+  700 KB). Con 80-260 en la lista, el móvil se quedaba sin memoria al desplazar. Ahora cada evento tiene su miniatura de 160 px
+  (WebP, ~6 KB, sin EXIF) en `fotos/ev/`, hecha por `herramientas/miniaturas_eventos.py` (eventos.yml y noticias.yml; borra las de
+  eventos que ya no están). La foto grande solo al abrir la ficha. Sin miniatura todavía → sin foto en la lista.
+- Palabra canaria: 5 más para lo que queda de 2026 (pejín, alpispa, rancho, trucha —semana de Nochebuena— y rosquete) y las 52
+  para cada semana de 2027 (desde el lunes 4 de enero). Cada palabra lleva su lunes; después se repiten las de 2027.
+
 ## v117 · Portada con saludo y palabra canaria de la semana (2026-11-30)
 - La portada de Planes solo lleva «Buenos días / Buenas tardes / Buenas noches, <nombre>» y «📖 Palabra canaria de la semana»
   sobre el pase de fotos. Fuera las líneas de planes, eventos, tiempo y mejor día.

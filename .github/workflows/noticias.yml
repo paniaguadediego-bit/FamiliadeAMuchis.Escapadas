@@ -33,12 +33,17 @@ jobs:
       - name: Leer las webs de los ayuntamientos
         run: python3 herramientas/noticias_aytos.py
 
+      - name: Miniaturas de las fotos de los eventos (v118)
+        run: |
+          pip install --quiet pillow==12.3.0
+          python3 herramientas/miniaturas_eventos.py
+
       - name: Subir si hay avisos nuevos o cambiados
         run: |
-          if git diff --quiet -I '"actualizado"' data/revision.json; then echo "Sin cambios"; exit 0; fi
+          if git diff --quiet -I '"actualizado"' data/revision.json && [ -z "$(git status --porcelain fotos/ev data/miniaturas.json)" ]; then echo "Sin cambios"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/revision.json
+          git add data/revision.json data/miniaturas.json fotos/ev
           git commit -m "Avisos de los ayuntamientos actualizados"
           # Si mientras tanto otra ejecución subió datos, gana lo recién leído (es lo más nuevo); hasta 3 intentos.
           for i in 1 2 3; do

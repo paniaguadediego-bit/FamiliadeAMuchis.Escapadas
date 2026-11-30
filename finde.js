@@ -308,10 +308,14 @@ let panelPlanes = ''; // '' | 'plan' | 'sorp' | 'agenda': lo que se despliega ba
 // Lengua, palabras.js); al tocarla se despliega su definición. Del resto queda la foto de fondo (con su crédito al abrir).
 let palabraAbierta = false;
 function palabraSemana() {
+  // (v118) Cada palabra lleva su lunes (5 para lo que queda de 2026 y 52 para 2027); después se repiten las 52 de 2027.
   if (typeof PALABRAS === 'undefined' || !PALABRAS.length) return null;
-  const hoy = new Date(hoyISO() + 'T12:00'), lunes = new Date(hoy); lunes.setDate(hoy.getDate() - (hoy.getDay() + 6) % 7);
-  const n = Math.round((lunes - new Date('2024-01-01T12:00')) / (7 * 864e5)); // semanas desde un lunes fijo: igual para todos
-  return PALABRAS[((n % PALABRAS.length) + PALABRAS.length) % PALABRAS.length];
+  const hoy = new Date(hoyISO() + 'T12:00'), l = new Date(hoy); l.setDate(hoy.getDate() - (hoy.getDay() + 6) % 7);
+  const lunes = `${l.getFullYear()}-${String(l.getMonth() + 1).padStart(2, '0')}-${String(l.getDate()).padStart(2, '0')}`;
+  const fija = PALABRAS.find(p => p.lunes === lunes); if (fija) return fija;
+  const ciclo = PALABRAS.filter(p => !p.extra); if (!ciclo.length) return PALABRAS[0];
+  const n = Math.round((l - new Date('2027-01-04T12:00')) / (7 * 864e5)); // semanas desde el primer lunes de 2027: igual para todos
+  return ciclo[((n % ciclo.length) + ciclo.length) % ciclo.length];
 }
 function portadaHTML() {
   const g = typeof enGrupo === 'function' && enGrupo(), hora = new Date().getHours();

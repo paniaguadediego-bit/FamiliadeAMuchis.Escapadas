@@ -385,7 +385,7 @@ function novedadesHTML(area) {
   const grupos = []; l.slice(0, 40).forEach(x => { const h = hace(x.visto), g = grupos.find(y => y[0] === h); if (g) g[1].push(x); else grupos.push([h, [x]]); });
   const fila = x => { const sub = [muniCorto(x.municipio), hastaTxt(x.f), x.a || (x.s && x.s.id.startsWith('rv-')) ? '📰 ayuntamiento' : ''].filter(Boolean).join(' · ');
     // (v91) Con foto o cartel del evento (agendas: su imagen; avisos: la de la noticia), a la derecha como en un banner pequeño.
-    const foto = x.s ? fotoSrc(x.s.id, true) : (x.a.foto || '');
+    const foto = x.s ? fotoSrc(x.s.id, true) : (x.a.id && MINIS.has(x.a.id) ? `fotos/ev/${miniNombre(x.a.id)}.webp` : ''); // (v118) siempre la miniatura
     // (v103) Foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha, como en la lista.
     const sello = catSello(x.s || x.a);
     const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span><span class="hoja-foto">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cat-esquina">${sello}</span>`;
