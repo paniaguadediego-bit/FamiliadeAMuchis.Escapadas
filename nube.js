@@ -4,6 +4,9 @@
 
 const FB_DIR = 'vendor/firebase-10.14.1/';
 const K_GRUPO = 'esc.grupo';
+// (v87) Icono de cada grupo (lo elige cualquiera del grupo; va en la cabecera junto a tu emoji).
+const ICONOS_GRUPO = ['👨‍👩‍👧‍👦', '👫', '🏠', '🌋', '🌴', '🏖️', '⛰️', '🥾', '🍷', '🎉', '🚗', '⚽', '🐢', '🦜', '🌻', '⭐'];
+const grupoIc = g => (g && g.icono) || '👥';
 const EMOJIS = ['😀', '😎', '🤠', '🥳', '🤓', '😺', '🐶', '🦊', '🐼', '🐢', '🦜', '🐬', '🌋', '🌴', '🌻', '⛰️'];
 const COLORES = ['#0b6e4f', '#1f5fbf', '#c0392b', '#d97706', '#7c3aed', '#db2777', '#0f766e', '#475569'];
 const NUBE = { estado: 'apagada', user: null, perfil: null, editarPerfil: false, grupo: null, miembros: {}, msg: '', ocupado: false,
@@ -19,7 +22,8 @@ function pintarYo() {
   const b = document.getElementById('yo'); if (!b) return;
   const p = NUBE.user && NUBE.perfil && !NUBE.editarPerfil ? NUBE.perfil : null;
   b.hidden = !p; if (!p) return;
-  b.innerHTML = `<span>${esc(p.emoji || '👤')}</span><span class="yo-n">${esc(p.nombre || '')}</span>`;
+  b.innerHTML = `${NUBE.grupo ? `<span class="yo-g">${esc(grupoIc(NUBE.grupo))}</span>` : ''}<span class="yo-u">${esc(p.emoji || '👤')}</span>`;
+  b.setAttribute('aria-label', (NUBE.grupo ? 'Grupo ' + NUBE.grupo.nombre + ' · ' : '') + (p.nombre || '') + ': cambiar de grupo y opciones');
   b.title = 'Estás usando la app como ' + (p.nombre || '') + (NUBE.grupo ? ' · ' + NUBE.grupo.nombre : '');
   b.style.setProperty('--cc', p.color || '#475569');
 }
@@ -105,7 +109,7 @@ async function buscarGrupo() {
   try {
     const q = await NUBE.db.collection('grupos').where('miembros', 'array-contains', NUBE.user.uid).get();
     const ids = q.docs.map(d => d.id);
-    NUBE.misGrupos = q.docs.map(d => ({ id: d.id, nombre: d.data().nombre || 'Grupo', n: (d.data().miembros || []).length }));
+    NUBE.misGrupos = q.docs.map(d => ({ id: d.id, nombre: d.data().nombre || 'Grupo', icono: d.data().icono || '', n: (d.data().miembros || []).length }));
     let gid = null; try { gid = localStorage.getItem(K_GRUPO); } catch {}
     if (!ids.includes(gid)) gid = ids[0] || null;
     if (gid) seguirGrupo(gid);
@@ -116,7 +120,7 @@ async function buscarGrupo() {
 function seguirMisGrupos() {
   if (NUBE.offMisGrupos) NUBE.offMisGrupos();
   NUBE.offMisGrupos = NUBE.db.collection('grupos').where('miembros', 'array-contains', NUBE.user.uid).onSnapshot(q => {
-    NUBE.misGrupos = q.docs.map(d => ({ id: d.id, nombre: d.data().nombre || 'Grupo', n: (d.data().miembros || []).length })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    NUBE.misGrupos = q.docs.map(d => ({ id: d.id, nombre: d.data().nombre || 'Grupo', icono: d.data().icono || '', n: (d.data().miembros || []).length })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     repintarNube(); refrescarVista();
   }, () => {});
 }
@@ -132,9 +136,14 @@ function cambiarGrupo(gid) {
 function selectorGruposHTML(donde) {
   const l = NUBE.misGrupos || [];
   if (l.length < 2 || !NUBE.grupo) return '';
-  return `<div class="grupos-sel ${donde}" role="tablist" aria-label="Tus grupos">${l.map(g => `<button class="chip ${g.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${g.id}" role="tab" aria-selected="${g.id === NUBE.grupo.id}">👥 ${esc(g.nombre)}</button>`).join('')}</div>`;
+  return `<div class="grupos-sel ${donde}" role="tablist" aria-label="Tus grupos">${l.map(g => `<button class="chip ${g.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${g.id}" role="tab" aria-selected="${g.id === NUBE.grupo.id}">${esc(grupoIc(g))} ${esc(g.nombre)}</button>`).join('')}</div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cambiagrupo]'); if (b) cambiarGrupo(b.dataset.cambiagrupo); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-grupoic]'); if (!b || !NUBE.grupo || !NUBE.db) return;
+  const ic = b.dataset.grupoic; NUBE.grupo.icono = ic; pintarYo(); refrescarVista();
+  NUBE.db.collection('grupos').doc(NUBE.grupo.id).update({ icono: ic }).catch(err => avisoNube('No se pudo guardar el icono (' + (err.code || err.message) + ').'));
+});
 // Escucha el grupo al momento: si entra alguien, aparece sin recargar.
 function seguirGrupo(gid) {
   try { localStorage.setItem(K_GRUPO, gid); } catch {}
@@ -352,7 +361,7 @@ function viewNube() {
       <button class="sec" data-nube="crear" ${NUBE.ocupado ? 'disabled' : ''}>Crear grupo</button></details>`;
   return `${yo}${aviso}
     ${mis.length > 1 ? `<h2>👥 Tus grupos</h2>${selectorGruposHTML('en-grupo')}<p class="muted grupos-ayuda">Toca uno para cambiar: Planes, calendario y marcas del grupo pasan a ser los de ese.</p>` : ''}
-    <h2>👥 ${esc(g.nombre)}</h2>
+    <h2>${esc(grupoIc(g))} ${esc(g.nombre)}</h2>
     <div class="card">${ms.map(([id, m]) => `<div class="row miembro">${carita(m)}<span>${esc((m && m.nombre) || '…')}${id === NUBE.user.uid ? ' <span class="muted">(tú)</span>' : ''}</span></div>`).join('')}</div>
     ${typeof pasaporteHTML === 'function' ? pasaporteHTML() : ''}
     ${typeof ganasHTML === 'function' ? ganasHTML() : ''}
@@ -360,6 +369,7 @@ function viewNube() {
     <div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
       <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>
     <details class="card ajustes-g" data-ajustesg ${NUBE.ajustesAbiertos ? 'open' : ''}><summary>⚙️ Ajustes del grupo</summary>
+    <p class="muted">Icono de «${esc(g.nombre)}» (lo ve todo el grupo)</p><div class="elige">${ICONOS_GRUPO.map(e => `<button class="${grupoIc(g) === e ? 'on' : ''}" data-grupoic="${e}">${e}</button>`).join('')}</div>
     ${otros}
     <div class="row"><button class="sec" data-nube="salirgrupo">Salir de «${esc(g.nombre)}»</button><button class="sec" data-nube="salir">Cerrar sesión</button></div></details>`;
 }

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v86';
+const VERSION = 'v87';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -698,7 +698,7 @@ function menuHTML() {
   const yo = g && NUBE.perfil ? NUBE.perfil : null;
   return `<div class="menu-pop" role="menu">
     ${yo ? `<button class="menu-fila" data-menuir="grupo">${carita(yo)}<span><b>${esc(yo.nombre || 'Tú')}</b><small>Tu perfil</small></span><i>›</i></button>` : `<button class="menu-fila" data-menuir="grupo"><span class="menu-ic">👥</span><span><b>Entrar en un grupo</b><small>Para compartir marcas y planes</small></span><i>›</i></button>`}
-    ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">👥</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
+    ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">${esc(grupoIc(x))}</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
     <div class="menu-tit">Tema</div>
     <div class="menu-temas">${Object.entries(TEMAS).map(([k, [ic, n]]) => `<button class="sec ${t === k ? 'on' : ''}" data-tema="${k}" aria-pressed="${t === k}">${ic}<small>${n}</small></button>`).join('')}</div>
     <div class="menu-tit">Letra</div>
@@ -706,6 +706,7 @@ function menuHTML() {
     <div class="menu-pie">Escapadas · ${VERSION}</div></div>`;
 }
 function cerrarMenu() { const m = document.querySelector('.menu-pop'); if (m) m.remove(); $('#menubtn').setAttribute('aria-expanded', 'false'); }
+const yoBtn = document.getElementById('yo'); if (yoBtn) yoBtn.addEventListener('click', e => { e.stopPropagation(); $('#menubtn').click(); });
 $('#menubtn').addEventListener('click', e => {
   e.stopPropagation();
   if (document.querySelector('.menu-pop')) return cerrarMenu();

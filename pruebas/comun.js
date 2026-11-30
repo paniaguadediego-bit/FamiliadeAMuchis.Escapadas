@@ -55,7 +55,7 @@ async function conGrupo(p) {
       doc: id => ({ set: async d => { (store[c] = store[c] || {})[id] = d; emit(c); }, delete: async () => { delete store[c][id]; emit(c); },
         update: async u => { const d = store[c][id]; for (const [k0, v] of Object.entries(u)) { const ps = k0.split('.'), k = ps.pop(), o = ps.reduce((a, x) => (a[x] = a[x] || {}), d);
           if (v && v.del) delete o[k]; else o[k] = v && v.u ? [...new Set([...(o[k] || []), v.u])] : v && v.r ? (o[k] || []).filter(x => x !== v.r) : v; } emit(c); } }) });
-    NUBE.db = { collection: () => ({ doc: () => ({ collection: c => col(c) }) }) }; window.__store = store;
+    NUBE.db = { collection: top => ({ doc: id => ({ collection: c => col(c), update: async u => { const t = store[top] = store[top] || {}; t[id] = Object.assign(t[id] || {}, u); } }) }) }; window.__store = store;
     NUBE.estado = 'lista'; NUBE.user = { uid: 'u1', email: 'x' }; NUBE.perfil = { nombre: 'Yo', emoji: '🌋', color: '#d97706' };
     NUBE.grupo = { id: 'PRUEBA23', nombre: 'Familia', miembros: ['u1', 'u2', 'u3'] };
     NUBE.miembros = { u1: NUBE.perfil, u2: { nombre: 'Ana', emoji: '🐢', color: '#db2777' }, u3: { nombre: 'Leo', emoji: '🦎', color: '#2563eb' } };

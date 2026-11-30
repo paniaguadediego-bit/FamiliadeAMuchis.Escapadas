@@ -136,7 +136,7 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   `vendor/`, versión fija y precacheada), sin CDN.
 - Datos en Firestore:
   - `perfiles/{uid}`: nombre, emoji, color
-  - `grupos/{gid}`: nombre, codigoInvitacion, miembros [uid], creadoPor, creado.
+  - `grupos/{gid}`: nombre, codigoInvitacion, miembros [uid], creadoPor, creado, icono? (v87, emoji; cualquier miembro).
     El id del grupo ES el código de invitación (8 caracteres al azar de
     `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, se muestra ABCD-2345): no se puede
     listar ni adivinar; con él uno se añade a sí mismo (arrayUnion).
@@ -561,7 +561,7 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v83) `grupoEsperado()` (nube.js) = `enGrupo()` o grupo guardado en `esc.grupo`: úsalo para mostrar u ocultar cosas «solo sin grupo» y evitar el parpadeo al arrancar.
 
 ## Menú ⋮ y buscador de todo (v84, pedido del usuario)
-- Cabecera: 🔍 · ⋮ (`#menubtn`; v86: sin `#yo` ni `#tema`; `pintarYo` no hace nada si falta). `menuHTML()` (app.js): perfil (→ Grupo), `NUBE.misGrupos` con `data-cambiagrupo`,
+- Cabecera: (v87) `#yo` = icono del grupo (`grupoIc`) + tu emoji, abre el menú · 🔍 · ⋮ (`#menubtn`; sin `#tema`). `menuHTML()` (app.js): perfil (→ Grupo), `NUBE.misGrupos` con `data-cambiagrupo`,
   `data-tema` (auto|light|dark, guarda `K_THEME`), (v86) letra con `data-setletra` y `VERSION` (sin «Más opciones»). `cerrarMenu()` al tocar fuera o Escape.
 - `abrirBusca()` / `buscaResHTML(texto)`: capa `.busca-capa`; todas las palabras (sin tildes) tienen que estar. Grupos: Municipios (`data-buscamuni`),
   Sitios y Eventos (`data-irficha`, ordenados con `nota()` = nombre > municipio > descripción), Películas hoy (`data-buscacine`, una por título),
@@ -570,3 +570,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   municipio} e incluye avisos de `REVISION` con fecha y sin decidir. eventos.yml cada mañana. Lectores de Tickety y Fever: sin listas → no tocan su JSON.
   Al añadir una fuente nueva, su primera lectura va con `visto: ''` (no son anuncios nuevos).
 - (v86) Categorías de Eventos (`.ev-cats-g`) con borde 2px `--pri` como `.conmutador.cultura`. Grupo: código para invitar tras `resumenGrupoHTML()`.
+- (v87) `ICONOS_GRUPO` y `grupoIc(g)` (nube.js); `data-grupoic` en Ajustes del grupo. Planes sin `selectorGruposHTML`; rueda 25 rem (padding 9,75 rem).

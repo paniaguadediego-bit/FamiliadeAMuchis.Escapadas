@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v87 · Icono de cada grupo en la cabecera (2026-11-30)
+- Cada grupo tiene su icono (16 para elegir en Grupo → ⚙️ Ajustes del grupo; lo cambia cualquiera del grupo y lo ven todos).
+  Se guarda en `grupos/{gid}.icono`; reglas: `icono` permitido al crear y como único cambio de un miembro (texto de 1-16).
+- Cabecera: el icono del grupo y tu emoji juntos, delante de la lupa; al tocarlos se abre el menú (para cambiar de grupo).
+- Planes ya no lleva los botones de grupos bajo la bandera; la rueda crece a 25 rem (≈ 363 px).
+- Menú ⋮, selector de Grupo y título del grupo con su icono. Pruebas: comun.js sabe actualizar el documento del grupo.
+
 ## v86 · Cabecera más limpia, letra en ⋮ y recuadro en Eventos (2026-11-30)
 - Cabecera: solo 🔍 y ⋮ (el botón con tu nombre se quita: tu perfil ya está en el menú ⋮).
 - Menú ⋮: sin «Más opciones»; nuevo «Letra» con 3 botones (Compacta · Normal · Grande), como los del tema.

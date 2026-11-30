@@ -35,7 +35,7 @@ service cloud.firestore {
     match /grupos/{gid} {
       allow read: if dentro() && yo() in resource.data.miembros;
       allow create: if dentro() && gid.size() >= 8
-        && request.resource.data.keys().hasOnly(['nombre', 'codigoInvitacion', 'miembros', 'creadoPor', 'creado'])
+        && request.resource.data.keys().hasOnly(['nombre', 'codigoInvitacion', 'miembros', 'creadoPor', 'creado', 'icono'])
         && request.resource.data.codigoInvitacion == gid
         && request.resource.data.miembros == [yo()]
         && request.resource.data.creadoPor == yo()
@@ -50,6 +50,9 @@ service cloud.firestore {
         // Cambiar el nombre del grupo: cualquier miembro.
         || (soloCambia(['nombre']) && yo() in resource.data.miembros
           && nombreValido(request.resource.data.nombre, 60))
+        // (v87) Cambiar el icono del grupo (un emoji): cualquier miembro.
+        || (soloCambia(['icono']) && yo() in resource.data.miembros
+          && request.resource.data.icono is string && request.resource.data.icono.size() > 0 && request.resource.data.icono.size() <= 16)
       );
 
       match /marcas/{marcaId} {
