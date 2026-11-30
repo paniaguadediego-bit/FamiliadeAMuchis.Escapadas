@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v130 · Iconos del Mapa desde el zoom 11 (2026-11-30)
+- Sin Modo pateo ni guachincheo hay muchos menos puntos, así que los iconos de cada tipo se ven ya desde el zoom 11 (antes 12).
+  En los dos modos sigue siendo desde el 12. La etiqueta del zoom lo dice.
+
 ## v129 · Foto de fondo en los conciertos Candlelight (2026-11-30)
 - Los eventos «Candlelight: …» (14 ahora, de Fever y de Turismo de Tenerife) llevan de fondo la foto del piano entre velas que
   dio el usuario, suave y con la misma máscara que las salas (Auditorio, Leal, Guimerá). `fotos/salas/candlelight.webp`

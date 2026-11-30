@@ -621,3 +621,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v127) Planes (completo) sin `rapidosHTML()` («¿Algo más?»), pedido del usuario: la función queda para volver a ponerla.
 - (v128) El modo de senderos del Mapa se llama «🥾 Modo pateo» (clave `sendero` en `MP_MODOS`).
 - (v129) `salaFoto(s)`: nombre con «Candlelight» → `fotos/salas/candlelight.webp` (foto del usuario, sin EXIF, precacheada), como las salas.
+- (v130) `mpzIconos()` = 11 sin modo, `MPZ_ICONOS` (12) en Modo pateo o guachincheo.
