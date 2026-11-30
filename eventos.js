@@ -266,7 +266,10 @@ const evSoloCine = () => false; // (v39) el cine tiene su sitio en la pestaña C
 // 🎨 Cultura (v39): cine, teatro y música tienen su pestaña; Eventos se queda con lo demás.
 const CULTURA = ['cine', 'teatro']; // (v93) la música pasa a Eventos
 const catsEventos = () => Object.keys(CAT_EV).filter(k => !CULTURA.includes(k));
-const evCerradas = new Set(); // semanas plegadas (en esta visita)
+const evCerradas = new Set(); // semanas plegadas a mano (en esta visita)
+// (v108) Todo plegado menos «Este finde y estos días» (para no saturar); se recuerda lo que abras o cierres en esta visita.
+const evAbiertas = new Set();
+const semAbierta = (k, primera) => evAbiertas.has(k) || (primera && !evCerradas.has(k));
 function ponerCats(ks) { evCats = new Set(ks); save('esc.evcats', [...evCats]); }
 const RANGOS = { finde: 'Este finde', siguiente: 'El finde que viene', mes: 'Próximo mes', dos: 'Próximos 2 meses', todo: 'Próximos 4 meses', anio: 'Próximo año' };
 // (v77) Pie plegado: de dónde salen los eventos y la búsqueda en Tomaticket, en una sola línea.
@@ -293,7 +296,7 @@ function viewEventos() {
     ${evSoloCine() && !lista.length ? '' : `<p class="muted cuenta-lista">${lista.length} evento${lista.length === 1 ? '' : 's'}${act ? ` · agenda de Turismo de Tenerife del ${esc(act)}` : ''}</p>`}
     ${evSoloCine() ? carteleraHTML() + (lista.length ? '<h2>🎟️ Otros eventos de cine</h2>' : '') : CINE && false ? `<button class="card ev-enlace" data-evcats="cine">🎬 Cartelera ${cineHoy() ? 'de hoy' : 'del día'}: ${CINE.cines.filter(c => c.peliculas.length).length} cines${CINE.cines.some(c => c.peliculas.some(p => p.sesiones.some(s => s.v !== 'Doblada'))) ? ', con VOSE' : ''} · <span class="tr-ver">Ver ›</span></button>` : ''}
     ${lista.length > 1 ? '<div class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></div>' : ''}
-    ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map(sb => `<details class="ev-sem" data-sem="${sb}" ${evCerradas.has(sb) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
+    ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map(sb => `<details class="ev-sem" data-sem="${sb}" ${semAbierta(sb, sb === sab) ? 'open' : ''}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
       : `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca arriba las que quieras ver.'}</div>`}
     ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
     `; // (v94) Sin «Por revisar» ni «Sin fecha»: los avisos con fecha ya son eventos
@@ -303,8 +306,8 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-evcats]'); if (t) { const v = t.dataset.evcats; ponerCats(v === 'todas' ? catsEventos() : []); render(); }
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-plegar]'); if (!b) return; const cerrar = b.dataset.plegar === '1';
-  document.querySelectorAll('#view details.ev-sem').forEach(d => { d.open = !cerrar; if (cerrar) evCerradas.add(d.dataset.sem); else evCerradas.delete(d.dataset.sem); }); });
-document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sem) { if (d.open) evCerradas.delete(d.dataset.sem); else evCerradas.add(d.dataset.sem); } }, true);
+  document.querySelectorAll('#view details.ev-sem').forEach(d => { const k = d.dataset.sem; d.open = !cerrar; if (cerrar) { evCerradas.add(k); evAbiertas.delete(k); } else { evCerradas.delete(k); evAbiertas.add(k); } }); });
+document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sem) { const k = d.dataset.sem; if (d.open) { evCerradas.delete(k); evAbiertas.add(k); } else { evCerradas.add(k); evAbiertas.delete(k); } } }, true);
 document.addEventListener('change', e => {
   if (e.target.id === 'ev-rango') { evRango = e.target.value; save('esc.evrango', evRango); render(); } else if (e.target.id === 'ev-zona') { evZona = e.target.value; render(); }
 });
@@ -331,7 +334,7 @@ function viewCultura() {
     <p class="muted cuenta-lista">${lista.length} ${lista.length === 1 ? que[0] : que[1]} en el próximo año</p>
     <div class="cine-lista cul-fondo">
     ${lista.length > 1 ? '<div class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></div>' : ''}
-    ${lista.length ? Object.keys(semanas).sort().map(sb => { const k = culSec + ':' + sb; return `<details class="ev-sem" data-sem="${k}" ${evCerradas.has(k) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`; }).join('')
+    ${lista.length ? Object.keys(semanas).sort().map(sb => { const k = culSec + ':' + sb; return `<details class="ev-sem" data-sem="${k}" ${semAbierta(k, sb === sab) ? 'open' : ''}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`; }).join('')
       : `<div class="card muted">No hay ${que[2]} en la agenda para esa zona. La agenda de Turismo de Tenerife se actualiza dos veces por semana.</div>`}</div>
     ${fuentesHTML('De las agendas de Turismo de Tenerife, el Auditorio, Tickety y Fever, y de los eventos del grupo. Confirma horarios y entradas en la web de cada uno. Fondos: fotos de cada sala (Wikimedia Commons).', tomaticketHTML(culSec === 'teatro' ? 'teatro' : 'concierto'))}`;
 }

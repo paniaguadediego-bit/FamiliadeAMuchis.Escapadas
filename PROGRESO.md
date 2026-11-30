@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v108 · Eventos y Teatro plegados de entrada (2026-11-30)
+- En Eventos y Teatro solo sale abierta «Este finde y estos días»; el resto de semanas, plegadas (para no saturar). Lo que
+  abras o cierres se recuerda mientras usas la app; «Desplegar todo» / «Plegar todo» siguen. Al saltar a un evento (desde la
+  búsqueda, ¡Nuevo! o la rueda) se abre su semana.
+
 ## v107 · Favoritos sin corazones «pegados» y menú que se cierra solo (2026-11-30)
 - Favoritos: los municipios de un área marcada (p. ej. Santa Cruz + La Laguna) salían con 💛 aunque no los hubieras marcado y
   no se podían desmarcar. Ahora el 💛 solo sale en lo que marcas tú; lo que entra por un área va con borde de puntos.

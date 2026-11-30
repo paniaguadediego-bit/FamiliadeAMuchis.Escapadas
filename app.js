@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v107';
+const VERSION = 'v108';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -153,7 +153,9 @@ function render() {
   if ((tab === 'sitios' || tab === 'eventos' || tab === 'cultura') && irFicha) {
     // Directo a la ficha (también si las fotos de encima tardan en cargar y la empujan).
     const id = irFicha; irFicha = null; let y = null;
-    const ver = () => { const el = document.getElementById('f-' + id); if (!el || (y !== null && Math.abs(scrollY - y) > 4)) return; el.scrollIntoView({ block: 'start' }); y = scrollY; };
+    const ver = () => { const el = document.getElementById('f-' + id); if (!el || (y !== null && Math.abs(scrollY - y) > 4)) return;
+      const sem = el.closest('details.ev-sem'); if (sem && !sem.open) { sem.open = true; if (typeof evAbiertas !== 'undefined') evAbiertas.add(sem.dataset.sem); } // (v108) su semana, abierta
+      el.scrollIntoView({ block: 'start' }); y = scrollY; };
     requestAnimationFrame(ver); setTimeout(ver, 350); setTimeout(ver, 900);
   }
 }
