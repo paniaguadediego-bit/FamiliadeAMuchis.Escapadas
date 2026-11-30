@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v123"; }
+:root { --css-ver: "v124"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1366,3 +1366,15 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 button.mp-modo { width: min(100%, 17rem); margin: 0; justify-content: center; display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; padding: 8px 14px;
   border-radius: 999px; background: var(--card); color: var(--fg); border: 1.5px solid var(--line); box-shadow: var(--sombra); }
 button.mp-modo.on { background: var(--pri); color: var(--pri-fg); border-color: var(--pri); }
+/* v124 · Semanas de Eventos y Teatro bien separadas: cada semana con su franja de color, que se queda pegada arriba mientras
+   bajas por sus eventos (la empuja la siguiente). Este finde en rojo canario; las demás alternan azul y amarillo oscuro. */
+.ev-sem { --sem: #0768A9; margin: 14px 0 6px; }
+.ev-sem.sem-hoy { --sem: #c2410c; } .ev-sem.sem-0 { --sem: #0768A9; } .ev-sem.sem-1 { --sem: #a16207; }
+details.ev-sem > summary, .ev-sem > .sem-cab { position: sticky; top: var(--cab-h, 56px); z-index: 3; margin: 0 0 8px; padding: 9px 12px;
+  border: 0; border-radius: 12px; background: var(--sem); color: #fff; font-size: 1rem; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,.18);
+  display: flex; align-items: center; gap: 8px; }
+.ev-sem > .sem-cab small, details.ev-sem > summary small { margin-left: auto; color: rgba(255,255,255,.88); font-weight: 600; font-size: .78rem; }
+details.ev-sem > summary::after { color: #fff; }
+details.ev-sem[open], section.ev-sem { padding-left: 8px; border-left: 4px solid color-mix(in srgb, var(--sem) 55%, transparent); border-radius: 0 0 0 10px; }
+details.ev-sem[open] > summary, section.ev-sem > .sem-cab { margin-left: -12px; }
+.cine-lista details.ev-sem > summary { background: var(--sem); backdrop-filter: none; }

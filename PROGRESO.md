@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v124 · Semanas bien separadas en Eventos y Teatro (2026-11-30)
+- Cada semana empieza con una franja de color con su nombre y cuántos eventos tiene: «Este finde y estos días» en rojo
+  canario y las siguientes alternando azul y amarillo oscuro, con una raya del mismo color a la izquierda de sus eventos.
+- La franja se queda pegada arriba mientras bajas por esa semana y la empuja la siguiente: siempre se ve en qué semana estás.
+  También en el modo sencillo.
+
 ## v123 · Modo sencillo: los 3 findes en la rueda (2026-11-30)
 - En modo sencillo, la rueda de Planes también se desliza a la derecha dos veces: este finde, el que viene y en 2 semanas (con
   sus puntitos). La rueda, algo más baja para que quepan los puntitos sin tapar la barra.

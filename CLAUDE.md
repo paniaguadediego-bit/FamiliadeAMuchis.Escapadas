@@ -614,3 +614,5 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v122) Atrás → Planes: `ir()` hace `history.pushState({escTab:1})` al salir de Planes y `history.back()` al volver con la barra; `popstate` (sin hash) pone `tab = 'finde'`.
   Al arrancar fuera de Planes también se añade la entrada. No meter más entradas de historial por pestaña.
 - (v123) En sencillo, Planes = portada + `paginadorFindes()` (3 findes); `--rh` = max(25rem, 100svh − 24,5rem).
+- (v124) Semanas: `.ev-sem.sem-hoy|sem-0|sem-1` (`--sem`: #c2410c, #0768A9, #a16207); su summary (o `.sem-cab` en sencillo, `section.ev-sem`) es `position: sticky`
+  con `top: var(--cab-h)` (`altoCab()` en render y resize = alto de la cabecera + franja). Raya izquierda del color en la semana abierta.

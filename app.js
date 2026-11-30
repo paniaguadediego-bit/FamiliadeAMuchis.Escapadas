@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v123';
+const VERSION = 'v124';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -164,8 +164,11 @@ $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en 
 
 // (hasta v56) Explorar llevaba «📋 Lista ⇄ 🗺️ Mapa» arriba; desde v57 el Mapa es pestaña propia.
 const conmutador = () => MP.elegir ? '' : `<div class="conmutador" role="tablist"><button class="${tab === 'sitios' ? 'on' : ''}" data-tab="sitios" role="tab"><span>📋</span>Lista</button><button class="${tab === 'mapa' ? 'on' : ''}" data-tab="mapa" role="tab"><span>🗺️</span>Mapa</button></div>`;
+// (v124) Alto de la cabecera (con la franja), para que el título de cada semana se quede pegado justo debajo al desplazar.
+const altoCab = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--cab-h', (h.offsetHeight + 14) + 'px'); };
+addEventListener('resize', altoCab);
 function render() {
-  pintarTabs();
+  pintarTabs(); altoCab();
   $('#title').textContent = (tab === 'cultura' ? VISTAS[culSec || load('esc.cultura', 'cine')] : VISTAS[tab]) || 'Escapadas';
   const v = $('#view');
   // (v90) Al cambiar de pestaña (no al repintar dentro de ella), la vista entra con un fundido corto y las tarjetas en cascada.
