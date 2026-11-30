@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v99 · Dibujo de Música a tamaño completo (2026-11-30)
+- `icons/cat/musica.webp`: recorte cuadrado con zoom (cascos en el centro, micrófono y disco cortados por los lados) que llena
+  la tarjeta de arriba abajo, sin el borde ni el rótulo (pedido del usuario).
+
 ## v98 · Dibujo de Música y Cine y Teatro por separado (2026-11-30)
 - Música lleva el dibujo del usuario (micrófono, cascos, disco y notas, sin el rótulo): `icons/cat/musica.webp`, cuadrado de
   240 px con el verde del dibujo arriba y abajo; precacheado (sale `ninos.webp` de la caché).
