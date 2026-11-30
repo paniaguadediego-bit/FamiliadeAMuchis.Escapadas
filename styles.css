@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v118"; }
+:root { --css-ver: "v119"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1354,3 +1354,7 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 .palabra-pie { display: block; font-size: .68rem; opacity: .85; }
 .palabra-pie a { color: #fde68a; }
 .pf-cred { white-space: nowrap; }
+/* v119 · Mapa: los tipos en 3 filas fijas (sin deslizar de lado), 4 por fila; el ✕ ocupa su hueco al final */
+.mp-tipos { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; padding-bottom: 0; }
+.mp-tipos > .mp-tipo { min-width: 0; justify-content: center; padding: 4px 2px; font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-tipos > .mp-tipo span { margin-right: 2px; }
