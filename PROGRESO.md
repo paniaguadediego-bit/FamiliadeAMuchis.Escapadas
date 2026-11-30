@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v97 · Cartelera: cada mañana y repesca a mediodía (2026-11-30)
+- SensaCine solo deja leer las sesiones del día (los demás días están cerrados a programas): la cartelera se sigue leyendo cada
+  día, ahora a las 5:41 y, de repesca, a las 11:17 (UTC ≈ Canarias en invierno), por si GitHub retrasa o salta la primera
+  (pasa: el 29 se hizo a las 15:50 y el 30 no se hizo sola). Si la del día ya estaba, la repesca no sube nada.
+- Cabecera: «🎬 Sesiones de hoy · lun 30 nov» o, si aún no ha llegado, «Sesiones del domingo 29 nov» con el aviso.
+- Decisión del usuario: diaria con repesca (no dos veces por semana: las horas cambian de un día a otro).
+
 ## v96 · Cabecera de la cartelera en una fila (2026-11-30)
 - «🎬 Cartelera de hoy · lun 30 nov» (o «del dom, 29 nov» si aún no se ha leído la de hoy) en una sola fila, y debajo
   «Se actualiza cada mañana». GitHub retrasa mucho las lecturas programadas (ayer, de 6:41 a 15:50 UTC).
