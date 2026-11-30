@@ -59,8 +59,10 @@ function hojaHTML(f) {
     return `<span class="hoja taco n${n}" title="${n} días"><b>${dias.join('<i>•</i>')}</b><small>${esc(mes)}</small></span>`; }
   return `<span class="hojas rango" title="Del ${esc(fechaCorta([f[0], f[0]]))} al ${esc(fechaCorta([fin, fin]))}">${una(f[0])}<i aria-hidden="true">→</i>${una(fin)}</span>`;
 }
+// (v103) Sello diminuto de la categoría (su dibujo; si no tiene, su emoji) para la esquina de las miniaturas.
+const catSello = s => { const d = catDibujo(s); return d ? `<img class="mini-cat" src="${d}" alt="" title="${esc((CAT_EV[catDe(s)] || [])[1] || '')}">` : `<i class="mini-ic">${catIc(s)}</i>`; };
 // (v101) Dibujo de la categoría (si lo hay) para las miniaturas de los eventos.
-const catDibujo = s => s && s.tipo === 'evento' && typeof CAT_IMG !== 'undefined' && CAT_IMG.has(catDe(s)) ? `icons/cat/${catDe(s)}.webp` : '';
+const catDibujo = s => s && (s.tipo === 'evento' || !s.tipo) && typeof CAT_IMG !== 'undefined' && CAT_IMG.has(catDe(s)) ? `icons/cat/${catDe(s)}.webp` : '';
 const hastaTxt = f => f && f[1] && f[1] > f[0] ? 'hasta ' + fechaCorta([f[1], f[1]]) : '';
 function fechaEventoTxt(f) {
   const t = iso => new Date(iso + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -280,7 +282,7 @@ function viewEventos() {
   const titulo = sb => sb === sab ? 'Este finde y estos días' : sb === isoMas(sab, 7) ? 'La semana que viene' : `Semana del finde ${+isoMas(sb, 0).slice(8)}-${+isoMas(sb, 1).slice(8)} de ${new Date(sb + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`;
   const act = AGENDA_INFO && AGENDA_INFO.actualizado ? new Date(AGENDA_INFO.actualizado).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : '';
   return novedadesHTML('eventos') + `<div class="ev-cats ev-cats-g">${Object.entries(CAT_EV).filter(([k]) => !CULTURA.includes(k)).map(([k, [ic, n]]) => `<button class="fm ${evCats.has(k) ? 'on' : ''}" data-evcat="${k}" aria-pressed="${evCats.has(k)}">${CAT_IMG.has(k) ? `<img class="cat-img" src="icons/cat/${k}.webp" alt="" loading="lazy">` : `<span>${ic}</span>`}${esc(n.replace(' y espectáculos', '').replace(' y mercados', '').replace('Exposiciones', 'Expos'))}</button>`).join('')}
-      <div class="ev-cats-pie"><button class="enlace" data-evcats="todas">✓ Todas</button><button class="enlace" data-evcats="ninguna">✕ Ninguna</button></div></div>
+</div>
     <div class="filtros-barra">
       <label class="orden-sel"><span class="vh">Cuándo</span><select id="ev-rango">${Object.entries(RANGOS).map(([k, n]) => `<option value="${k}" ${evRango === k ? 'selected' : ''}>📅 ${n}</option>`).join('')}</select></label>
       <label class="orden-sel"><span class="vh">Zona</span><select id="ev-zona"><option value="">🗺️ Toda la isla</option>${Object.entries(ZONAS).map(([k, z]) => `<option value="${k}" ${evZona === k ? 'selected' : ''}>${z.ic} ${esc(z.nom)}</option>`).join('')}</select></label>
@@ -290,7 +292,7 @@ function viewEventos() {
     ${evSoloCine() ? carteleraHTML() + (lista.length ? '<h2>🎟️ Otros eventos de cine</h2>' : '') : CINE && false ? `<button class="card ev-enlace" data-evcats="cine">🎬 Cartelera ${cineHoy() ? 'de hoy' : 'del día'}: ${CINE.cines.filter(c => c.peliculas.length).length} cines${CINE.cines.some(c => c.peliculas.some(p => p.sesiones.some(s => s.v !== 'Doblada'))) ? ', con VOSE' : ''} · <span class="tr-ver">Ver ›</span></button>` : ''}
     ${lista.length > 1 ? '<div class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></div>' : ''}
     ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map(sb => `<details class="ev-sem" data-sem="${sb}" ${evCerradas.has(sb) ? '' : 'open'}><summary><span>📅 ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
-      : `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca las que quieras ver o «✓ Todas».'}</div>`}
+      : `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca arriba las que quieras ver.'}</div>`}
     ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
     `; // (v94) Sin «Por revisar» ni «Sin fecha»: los avisos con fecha ya son eventos
 }
@@ -364,7 +366,9 @@ function novedadesHTML(area) {
   const fila = x => { const sub = [muniCorto(x.municipio), hastaTxt(x.f), x.a || (x.s && x.s.id.startsWith('rv-')) ? '📰 ayuntamiento' : ''].filter(Boolean).join(' · ');
     // (v91) Con foto o cartel del evento (agendas: su imagen; avisos: la de la noticia), a la derecha como en un banner pequeño.
     const foto = x.s ? fotoSrc(x.s.id, true) : (x.a.foto || '');
-    const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span>${foto ? `<span class="hoja-foto"><img src="${esc(foto)}" alt="" loading="lazy" onerror="this.parentNode.remove()"><i>${catIc(x.s || x.a)}</i></span>` : `<i class="hoja-ir">${catIc(x.s || x.a)}</i>`}`;
+    // (v103) Foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha, como en la lista.
+    const sello = catSello(x.s || x.a);
+    const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span><span class="hoja-foto">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${sello}</span>`;
     return `<div class="hoja-fila nov ${x.visto > novPrev[area] ? 'sin-ver' : ''}">${x.s ? `<button class="hoja-toque" data-irficha="${esc(x.s.id)}">${dentro}</button>` : `<a class="hoja-toque" href="${esc(x.url)}" target="_blank" rel="noopener">${dentro}</a>`}</div>`; };
   return `<details class="novedades" data-novcaja ${load('esc.novabierta', false) ? 'open' : ''}><summary class="nuevo-ban" aria-label="Nuevo en la agenda: ${l.length}${nuevas ? `, ${nuevas} sin ver` : ''}"><span>¡Nuevo!</span>${nuevas ? '<i class="nuevo-pto"></i>' : ''}</summary>
     ${grupos.map(([h, xs]) => `<div class="hoja-grupo">Anunciado ${esc(h)}</div>${xs.map(fila).join('')}`).join('')}

@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v102"; }
+:root { --css-ver: "v103"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1274,3 +1274,20 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 .hoja.taco b i { font-style: normal; font-size: .55em; opacity: .6; }
 .ficha > summary > .hoja.taco { width: 2.9rem; margin-right: calc(3.6rem - 2.9rem - 2px); }
 .ficha > summary > .hoja.taco b { font-size: .8rem; }
+
+/* v103 · Categorías de Eventos sin marcos ni recuadro; sello de categoría diminuto en la esquina de las miniaturas */
+.ev-cats.ev-cats-g { border: 0; background: none; padding: 0; box-shadow: none; margin: 4px 0 8px; }
+.ev-cats-g button.fm:has(.cat-img), .ev-cats-g button.fm.on:has(.cat-img), .ev-cats-g button.fm:not(:has(.cat-img)) { border: 0 !important; box-shadow: none !important; }
+.mini-foto .mini-cat, .hoja-foto .mini-cat { position: absolute; right: 2px; bottom: 2px; width: 1.05rem; height: 1.05rem; border-radius: 50%; object-fit: cover;
+  border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.mini-foto > i.mini-ic, .hoja-foto > i.mini-ic { position: absolute; right: 2px; bottom: 0; font-style: normal; font-size: .9rem; filter: drop-shadow(0 0 2px #fff); }
+.hoja-foto { position: relative; background: var(--line); }
+/* Nuevo: la fecha en un hueco fijo (el título no se mueve con 2 días o con inicio → fin) */
+.hoja-toque > .hoja { margin-right: calc(3.6rem - 2.7rem - 10px); }
+.hoja-toque > .hoja.taco { width: 2.9rem; margin-right: calc(3.6rem - 2.9rem - 10px); }
+.hoja-toque > .hojas.rango { width: 3.6rem; margin-right: -10px; }
+.hoja-toque > .hojas.rango .hoja { width: 1.55rem; } .hoja-toque > .hojas.rango .hoja b { font-size: .8rem; }
+.hoja-toque > .hojas.rango .hoja small { font-size: .45rem; } .hoja-toque > .hojas.rango > i { font-size: .65rem; }
+.hoja-toque > .hoja { margin-right: calc(3.85rem - 2.7rem); }
+.hoja-toque > .hoja.taco { margin-right: calc(3.85rem - 2.9rem); }
+.hoja-toque > .hojas.rango { width: auto; margin-right: 0; }

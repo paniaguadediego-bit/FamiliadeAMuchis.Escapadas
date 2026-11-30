@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v102';
+const VERSION = 'v103';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -198,10 +198,9 @@ function subFicha(s) {
 const notasAbiertas = new Set();
 // (v101) Miniatura: la foto con el dibujo de su categoría en la esquina; sin foto, el dibujo de la categoría (eventos) o el icono.
 function miniFicha(s) {
-  const dib = typeof catDibujo === 'function' ? catDibujo(s) : '', sello = dib ? `<img class="mini-cat" src="${dib}" alt="">` : `<span class="mini-ic">${icFicha(s)}</span>`;
-  if (fotoSrc(s.id)) return `<span class="mini-foto">${fotoImg(s.id, '', true)}${sello}</span>`;
-  if (dib) return `<span class="mini-foto mini-dib"><img src="${dib}" alt="" loading="lazy"></span>`;
-  return s.tipo === 'evento' ? `<span class="mini-foto mini-vacia"><span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`;
+  // (v103) Eventos: foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha. Sitios: como siempre.
+  if (s.tipo === 'evento' && typeof catSello === 'function') return `<span class="mini-foto">${fotoSrc(s.id) ? fotoImg(s.id, '', true) : ''}${catSello(s)}</span>`;
+  return fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`;
 }
 function fichaHTML(s) {
   const m = marca(s.id), e = m.estado;

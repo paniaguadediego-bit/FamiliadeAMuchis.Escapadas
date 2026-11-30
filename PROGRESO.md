@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v103 · Categorías sin marcos y sello diminuto en las miniaturas (2026-11-30)
+- Categorías de Eventos: sin el recuadro que las contenía, sin los bordes de cada dibujo y sin «Todas / Ninguna».
+- Miniaturas de eventos (lista y ¡Nuevo!): la foto (o un recuadro vacío) con el dibujo de su categoría muy pequeño, en un
+  circulito abajo a la derecha (antes un fallo de estilo lo estiraba a toda la miniatura). Los avisos de ayuntamiento también.
+- ¡Nuevo!: la fecha en un hueco fijo; los títulos empiezan todos a la misma altura.
+
 ## v102 · Taco solo para 2 días (2026-11-30)
 - 2 días: un taco con los dos días y un punto en medio («19 • 20»); 3 días o más: hojita de inicio → hojita de fin
   (con 3 días y dos puntos no cabía).
