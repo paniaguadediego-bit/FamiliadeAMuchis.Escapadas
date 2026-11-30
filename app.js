@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v121';
+const VERSION = 'v122';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -143,8 +143,18 @@ if (!VISTAS[tab]) tab = 'finde';
 function ir(t) {
   if (t === 'explorar') t = 'sitios';
   if (t === 'cine' || t === 'teatro') { culSec = t; save('esc.cultura', t); t = 'cultura'; } // (v98) dos pestañas, una vista
+  const antes = tab;
   tab = t; save('esc.tab', t); window.scrollTo(0, 0); render();
+  // (v122) Botón «atrás» del móvil: desde cualquier pestaña vuelve a Planes (y desde Planes, sale de la app como siempre).
+  // Fuera de Planes hay una sola entrada de más en el historial; al volver a Planes con la barra, se gasta.
+  if (antes === 'finde' && t !== 'finde') history.pushState({ escTab: 1 }, '');
+  else if (antes !== 'finde' && t === 'finde' && history.state && history.state.escTab) history.back();
 }
+addEventListener('popstate', () => {
+  if (location.hash || tab === 'finde') return; // los enlaces #f= / #d= los atiende abrirEnlace
+  cerrarMenu(); if (typeof cerrarBusca === 'function') cerrarBusca();
+  tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render();
+});
 function pintarTabs() {
   const nov = k => !sencillo() && (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
   $('#tabs').innerHTML = tabsVisibles().map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
@@ -738,6 +748,7 @@ $('#file').addEventListener('change', async e => {
 // ---------- arranque ----------
 // (v77) La versión ya no va en la cabecera: solo al pie de ☰ Más.
 render();
+if (tab !== 'finde' && !(history.state && history.state.escTab)) history.pushState({ escTab: 1 }, ''); // (v122) atrás → Planes
 iniciarNube();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator) {

@@ -611,3 +611,5 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v120) `MP_MODOS` (sendero, guachinche) y `mpModo` (`esc.mpmodo`, `ponerModo`): botones `[data-mpmodo]` en `.mp-modos` debajo del mapa. `mpVe(t)` = con modo, solo ese
   tipo; sin modo, el resto según `mpTipos` (que ya no guarda los de modo). Trazados de senderos con `mpModo === 'sendero'`. `.mp-tipos` centrado (flex, 4 por fila).
 - (v121) `TABS_SENCILLO` = finde, mapa, eventos, grupo, mas; en sencillo, `pestañaDe` lleva sitios (Explorar) y cultura a 'mas'; Más ofrece Explorar, Teatro y Cine.
+- (v122) Atrás → Planes: `ir()` hace `history.pushState({escTab:1})` al salir de Planes y `history.back()` al volver con la barra; `popstate` (sin hash) pone `tab = 'finde'`.
+  Al arrancar fuera de Planes también se añade la entrada. No meter más entradas de historial por pestaña.

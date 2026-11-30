@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v122 · El botón «atrás» del móvil lleva a Planes (2026-11-30)
+- Desde cualquier pestaña (o desde Explorar, Teatro, Cine y el Tiempo abiertos desde Más), «atrás» vuelve a Planes. Desde
+  Planes, «atrás» sale de la app como siempre. También al abrir la app en otra pestaña.
+
 ## v121 · Modo sencillo: Mapa en la barra, Explorar en Más (2026-11-30)
 - Barra de abajo del modo sencillo: Planes · Mapa · Eventos · Grupo · Más. Explorar (la lista) pasa a ☰ Más, con Teatro y Cine.
 
