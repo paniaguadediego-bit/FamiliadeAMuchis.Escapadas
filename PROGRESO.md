@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v98 · Dibujo de Música y Cine y Teatro por separado (2026-11-30)
+- Música lleva el dibujo del usuario (micrófono, cascos, disco y notas, sin el rótulo): `icons/cat/musica.webp`, cuadrado de
+  240 px con el verde del dibujo arriba y abajo; precacheado (sale `ninos.webp` de la caché).
+- Pestañas (8): 🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos · 🎬 Cine · 🎭 Teatro · 👥 Grupo · ☰ Más. Por dentro siguen
+  siendo la vista «cultura» con `culSec`; sin el conmutador Cine/Teatro. El punto de novedades va en Teatro.
+- Buscador: opciones «Cine» y «Teatro». Prueba `cultura` al día.
+
 ## v97 · Cartelera: cada mañana y repesca a mediodía (2026-11-30)
 - SensaCine solo deja leer las sesiones del día (los demás días están cerrados a programas): la cartelera se sigue leyendo cada
   día, ahora a las 5:41 y, de repesca, a las 11:17 (UTC ≈ Canarias en invierno), por si GitHub retrasa o salta la primera

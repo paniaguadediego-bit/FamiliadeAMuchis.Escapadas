@@ -98,7 +98,7 @@ let AGENDA_SITIOS = [], FOTOS_AG = {}, AGENDA_INFO = null;
 const CAT_EV = { musica: ['🎵', 'Música'], fiestas: ['🎉', 'Fiestas'], cine: ['🎬', 'Cine'], teatro: ['🎭', 'Teatro y espectáculos'], deporte: ['🏃', 'Deporte'],
   expo: ['🖼️', 'Exposiciones'], feria: ['🛍️', 'Ferias y mercados'], otros: ['🎟️', 'Otros'] };
 // (v75) Dibujos de las categorías de Eventos (aportados por el usuario): icons/cat/<clave>.webp
-const CAT_IMG = new Set(['fiestas', 'deporte', 'expo', 'feria', 'otros']); // (v93) Música, sin dibujo todavía: su emoji
+const CAT_IMG = new Set(['musica', 'fiestas', 'deporte', 'expo', 'feria', 'otros']); // (v98) Música con el dibujo del usuario
 const catDe = s => { const c = s.categoria || (s.tipo === 'evento' ? 'fiestas' : 'otros'); return c === 'ninos' ? 'otros' : c; };
 const catIc = s => (CAT_EV[catDe(s)] || CAT_EV.otros)[0];
 // Varias agendas (Turismo de Tenerife y, desde v44, Auditorio de Tenerife): se juntan y se quitan los repetidos
@@ -300,7 +300,8 @@ let culSec = null;
 function viewCultura() {
   if (!culSec) culSec = load('esc.cultura', 'cine');
   if (!CULTURA.includes(culSec)) culSec = 'cine'; // (v93) la música ya no está aquí
-  const sw = `<div class="conmutador cultura" role="tablist">${[['cine', '🎬', 'Cine'], ['teatro', '🎭', 'Teatro']].map(([k, ic, n]) =>
+  // (v98) Cine y Teatro son pestañas propias: sin conmutador (la vista interna sigue siendo «cultura» con culSec).
+  const sw = '', swViejo = `<div class="conmutador cultura" role="tablist">${[['cine', '🎬', 'Cine'], ['teatro', '🎭', 'Teatro']].map(([k, ic, n]) =>
     `<button class="${culSec === k ? 'on' : ''}" data-cul="${k}" role="tab"><span>${ic}</span>${n}</button>`).join('')}</div>`;
   const nov = novedadesHTML('cultura');
   if (culSec === 'cine') return nov + sw + carteleraHTML();

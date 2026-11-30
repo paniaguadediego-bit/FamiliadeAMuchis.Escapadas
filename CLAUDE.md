@@ -99,7 +99,7 @@ Rambla, San Miguel de Abona, Santa Cruz de Tenerife, Santa Úrsula,
 Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 
 ## Iconos (uno por significado)
-- Pestañas (v93, 7): 🏠 Planes · 🧭 Explorar (lista) · 🗺️ Mapa · 🎟️ Eventos · 🎬🎭 Cartelera (vista `cultura`: cine y teatro) · 👥 Grupo · ☰ Más (🌤️ Tiempo se abre desde Más).
+- Pestañas (v98, 8): 🏠 Planes · 🧭 Explorar (lista) · 🗺️ Mapa · 🎟️ Eventos · 🎬 Cine · 🎭 Teatro (las dos = vista `cultura` con `culSec`) · 👥 Grupo · ☰ Más (🌤️ Tiempo se abre desde Más).
 - 🕐 media jornada (Sorpréndeme); 🌤️ es solo el tiempo.
 - Marcas: 🔖 Quiero ir · ✅ Visitado (en datos sigue siendo `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 - 🎬 cine (cartelera y categoría de eventos) · 🗣️ versión original.
@@ -583,3 +583,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   `cargarAgenda`: `vistos` es Map clave→fuente; reglas de parecido (2 palabras, `dentro()`) solo entre fuentes distintas.
 - (v95) Favoritos solo en Más (sin `data-fav` fuera de `favoritosHTML`). `TEATROS` [id, nombre, regex], `teatroDe(s)` (ids `au-` = auditorio), `favTeatro(s)` con `esc.favteatros`; entran en `favSitio` (2) y `favIc`.
 - (v97) cine.yml: dos crons (5:41 y 11:17 UTC, repesca). Cabecera «Sesiones de hoy · …» / «Sesiones del <día>» (decisión del usuario: diaria, no semanal).
+- (v98) `ir('cine'|'teatro')` pone `culSec` y abre la vista `cultura`; `pestañaDe('cultura')` = culSec; título por culSec. `CAT_IMG` con `musica` (dibujo del usuario).
