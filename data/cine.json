@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-11-29",
-"actualizado": "2026-11-29T15:51Z",
+"fecha": "2026-11-30",
+"actualizado": "2026-11-30T16:26Z",
 "cines": [
 {
 "id": "E0627",
@@ -16,10 +16,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "11:45",
-"v": "VOSE"
-},
 {
 "h": "14:45",
 "v": "Doblada"
@@ -44,7 +40,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.0
+"usuarios": 3.2
 }
 },
 {
@@ -55,18 +51,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "11:00",
-"v": "Doblada"
-},
-{
-"h": "12:00",
-"v": "VOSE"
-},
-{
-"h": "13:25",
-"v": "Doblada"
-},
 {
 "h": "15:00",
 "v": "Doblada"
@@ -109,10 +93,6 @@
 "Fantasía"
 ],
 "sesiones": [
-{
-"h": "11:00",
-"v": "VOSE"
-},
 {
 "h": "17:00",
 "v": "VOSE"
@@ -181,6 +161,10 @@
 ],
 "sesiones": [
 {
+"h": "18:20",
+"v": "Doblada"
+},
+{
 "h": "19:05",
 "v": "Doblada"
 },
@@ -231,6 +215,10 @@
 "v": "Doblada"
 },
 {
+"h": "16:10",
+"v": "Doblada"
+},
+{
 "h": "21:35",
 "v": "Doblada"
 }
@@ -250,10 +238,6 @@
 "Drama"
 ],
 "sesiones": [
-{
-"h": "11:20",
-"v": "Doblada"
-},
 {
 "h": "16:30",
 "v": "Doblada"
@@ -279,22 +263,6 @@
 "Ciencia ficción"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
-{
-"h": "11:40",
-"v": "VOSE"
-},
-{
-"h": "12:10",
-"v": "Doblada"
-},
-{
-"h": "13:20",
-"v": "Doblada"
-},
 {
 "h": "15:20",
 "v": "Doblada"
@@ -362,6 +330,10 @@
 ],
 "sesiones": [
 {
+"h": "16:50",
+"v": "Doblada"
+},
+{
 "h": "17:25",
 "v": "Doblada"
 }
@@ -382,10 +354,6 @@
 "Fantasía"
 ],
 "sesiones": [
-{
-"h": "11:05",
-"v": "Doblada"
-},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -409,23 +377,22 @@
 }
 },
 {
-"titulo": "SuperThings: La película",
+"titulo": "Wild Horse Nine",
 "generos": [
-"Animación",
-"Familia"
+"Suspense"
 ],
 "sesiones": [
 {
-"h": "11:10",
+"h": "16:10",
 "v": "Doblada"
 }
 ],
-"original": "SuperThings",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bb/f6/bbf66052699284e0fd6b58ec45252c2f.jpg",
-"sinopsis": "Tres niños viajan a Kaboom City para impedir un complot y encontrar las seis piezas de Kazoom puro antes que los villanos. En el camino, enfrentan desafíos que fortalecen su amistad, ingenio y trabajo en equipo.",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/d2/50d2cf49b7b405477b6b32630ecc3560.jpg",
+"sinopsis": "Antes del Golpe de Estado en Chile de 1973, dos agentes de la CIA son enviados a la Isla de Pascua, donde enfrentan conspiraciones y sus propios pasados. El vínculo de uno de ellos con dos jóvenes rebeldes pone en riesgo la misión y altera el rumbo de todos.",
 "notas": {
-"prensa": 2.8
+"prensa": 4.0,
+"usuarios": 3.3
 }
 },
 {
@@ -465,10 +432,6 @@
 ],
 "sesiones": [
 {
-"h": "11:15",
-"v": "Doblada"
-},
-{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -492,7 +455,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.0
+"usuarios": 3.2
 }
 },
 {
@@ -503,10 +466,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -526,7 +485,8 @@
 "estreno": true,
 "sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
-"prensa": 3.0
+"prensa": 3.0,
+"usuarios": 2.9
 }
 },
 {
@@ -547,7 +507,10 @@
 "edad": "Película no recomendada a menores de 16",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/1d/8a/1d8a21f3fd803d0dc0e39c535aa56963.jpg",
 "estreno": true,
-"sinopsis": "Chelo y Marta ven sus vidas alteradas cuando Lucas, hijo de Marta, es acusado de agredir a su prima. La denuncia rompe lazos familiares y enfrenta pasado, justicia y lealtades difíciles de conciliar."
+"sinopsis": "Chelo y Marta ven sus vidas alteradas cuando Lucas, hijo de Marta, es acusado de agredir a su prima. La denuncia rompe lazos familiares y enfrenta pasado, justicia y lealtades difíciles de conciliar.",
+"notas": {
+"prensa": 3.4
+}
 },
 {
 "titulo": "Oro sin ley",
@@ -557,10 +520,6 @@
 "Suspense"
 ],
 "sesiones": [
-{
-"h": "11:00",
-"v": "Doblada"
-},
 {
 "h": "18:00",
 "v": "Doblada"
@@ -587,10 +546,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "17:00",
 "v": "Doblada"
 },
@@ -609,7 +564,7 @@
 "estreno": true,
 "sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
 "notas": {
-"prensa": 3.0
+"prensa": 3.1
 }
 },
 {
@@ -621,16 +576,15 @@
 {
 "h": "16:00",
 "v": "Doblada"
-},
-{
-"h": "18:15",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/22/62/22623ab79e9ce32dc4432615fc7ac9db.jpg",
 "estreno": true,
-"sinopsis": "Andrés se refugia en un coche de lujo para escapar de un virus que se propaga rápidamente. Al regresar a su pueblo natal, enfrenta su pasado y encuentra la oportunidad de reconciliarse consigo mismo."
+"sinopsis": "Andrés se refugia en un coche de lujo para escapar de un virus que se propaga rápidamente. Al regresar a su pueblo natal, enfrenta su pasado y encuentra la oportunidad de reconciliarse consigo mismo.",
+"notas": {
+"prensa": 2.8
+}
 },
 {
 "titulo": "El director",
@@ -642,10 +596,6 @@
 {
 "h": "15:30",
 "v": "Doblada"
-},
-{
-"h": "18:30",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 7",
@@ -653,7 +603,7 @@
 "sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
 "notas": {
 "prensa": 3.2,
-"usuarios": 2.7
+"usuarios": 3.0
 }
 },
 {
@@ -664,10 +614,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -758,10 +704,6 @@
 ],
 "sesiones": [
 {
-"h": "11:15",
-"v": "Doblada"
-},
-{
 "h": "15:30",
 "v": "Doblada"
 }
@@ -783,10 +725,6 @@
 "Ciencia ficción"
 ],
 "sesiones": [
-{
-"h": "10:45",
-"v": "Doblada"
-},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -817,10 +755,6 @@
 "Familia"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -862,15 +796,11 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
+"h": "18:00",
 "v": "Doblada"
 },
 {
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "20:30",
+"h": "21:00",
 "v": "Doblada"
 }
 ],
@@ -891,10 +821,6 @@
 ],
 "sesiones": [
 {
-"h": "11:15",
-"v": "Doblada"
-},
-{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -909,7 +835,27 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.3
+"usuarios": 3.4
+}
+},
+{
+"titulo": "Sospecha",
+"generos": [
+"Crimen",
+"Drama"
+],
+"sesiones": [
+{
+"h": "18:00",
+"v": "Doblada"
+}
+],
+"original": "Suspicion",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/14/03/06/13/16/108799.jpg",
+"sinopsis": "Lina McLaidlaw (Joan Fontaine), es una joven de buena familia que decide realizar un viaje hacia una zona rural de Inglaterra. En el tren conoce por casualidad a un atractivo hombre llamado Johnnie Aysgarth (Cary Grant). Durante el trayecto, Lina habla con su padre sobre su extenso patrimonio, conversación que escucha el avispado Johnnie. Pronto ...",
+"notas": {
+"prensa": 4.6,
+"usuarios": 3.8
 }
 },
 {
@@ -919,15 +865,7 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "21:00",
+"h": "15:30",
 "v": "Doblada"
 }
 ],
@@ -976,10 +914,6 @@
 ],
 "sesiones": [
 {
-"h": "14:45",
-"v": "Doblada"
-},
-{
 "h": "17:00",
 "v": "Doblada"
 },
@@ -1011,14 +945,6 @@
 ],
 "sesiones": [
 {
-"h": "15:00",
-"v": "Doblada"
-},
-{
-"h": "15:15",
-"v": "Doblada"
-},
-{
 "h": "16:15",
 "v": "Doblada"
 },
@@ -1041,7 +967,8 @@
 "estreno": true,
 "sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
-"prensa": 3.0
+"prensa": 3.0,
+"usuarios": 2.9
 }
 },
 {
@@ -1111,7 +1038,7 @@
 "estreno": true,
 "sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
 "notas": {
-"prensa": 3.0
+"prensa": 3.1
 }
 },
 {
@@ -1122,7 +1049,7 @@
 ],
 "sesiones": [
 {
-"h": "18:10",
+"h": "18:20",
 "v": "Doblada"
 },
 {
@@ -1135,7 +1062,7 @@
 "sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
 "notas": {
 "prensa": 3.2,
-"usuarios": 2.7
+"usuarios": 3.0
 }
 },
 {
@@ -1146,10 +1073,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "15:50",
-"v": "Doblada"
-},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -1274,28 +1197,6 @@
 }
 },
 {
-"titulo": "Ratones al ataque: Operación Navidad",
-"generos": [
-"Animación",
-"Comedia",
-"Familia"
-],
-"sesiones": [
-{
-"h": "15:10",
-"v": "Doblada"
-}
-],
-"original": "Hvis Ingen Går I Fella",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/8f/e8/8fe8b608ec20d98ec4e84941dece21dd.jpg",
-"sinopsis": "Una familia de ratones ve amenazada su Navidad perfecta cuando una familia humana irrumpe en su acogedora casa, desencadenando una épica batalla por el control del hogar. Para erradicar a los diminutos inquilinos, los humanos contratan a un ocurrente exterminador de plagas, convirtiendo la estancia en una disparatada contienda de ingenio y unión ...",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.0
-}
-},
-{
 "titulo": "Ruega por nosotras",
 "generos": [
 "Drama"
@@ -1306,7 +1207,7 @@
 "v": "Doblada"
 },
 {
-"h": "20:40",
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1327,10 +1228,6 @@
 ],
 "sesiones": [
 {
-"h": "16:00",
-"v": "Doblada"
-},
-{
 "h": "16:10",
 "v": "Doblada"
 },
@@ -1349,48 +1246,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.3
-}
-},
-{
-"titulo": "SuperThings: La película",
-"generos": [
-"Animación",
-"Familia"
-],
-"sesiones": [
-{
-"h": "14:50",
-"v": "Doblada"
-}
-],
-"original": "SuperThings",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bb/f6/bbf66052699284e0fd6b58ec45252c2f.jpg",
-"sinopsis": "Tres niños viajan a Kaboom City para impedir un complot y encontrar las seis piezas de Kazoom puro antes que los villanos. En el camino, enfrentan desafíos que fortalecen su amistad, ingenio y trabajo en equipo.",
-"notas": {
-"prensa": 2.8
-}
-},
-{
-"titulo": "Wildwood",
-"generos": [
-"Animación",
-"Aventura",
-"Familia"
-],
-"sesiones": [
-{
-"h": "14:45",
-"v": "Doblada"
-}
-],
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bb/9e/bb9e0b0fd1d0aa920597d9dc358b2688.jpg",
-"sinopsis": "Prue y Curtis se adentran en un bosque mágico para rescatar a Mac, secuestrado por cuervos al servicio de la enigmática Alexandra. En un mundo lleno de criaturas y peligros, deberán enfrentarse a la misteriosa líder antes de que el pequeño desaparezca para siempre.",
-"notas": {
-"prensa": 4.3,
-"usuarios": 4.1
+"usuarios": 3.4
 }
 }
 ]
@@ -1432,7 +1288,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.0
+"usuarios": 3.2
 }
 },
 {
@@ -1491,6 +1347,10 @@
 "sesiones": [
 {
 "h": "11:00",
+"v": "Doblada"
+},
+{
+"h": "18:00",
 "v": "Doblada"
 }
 ],
@@ -1862,10 +1722,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -1897,10 +1753,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -1930,10 +1782,6 @@
 "Ciencia ficción"
 ],
 "sesiones": [
-{
-"h": "11:00",
-"v": "Doblada"
-},
 {
 "h": "15:45",
 "v": "Doblada"
@@ -1981,10 +1829,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "17:15",
 "v": "Doblada"
 }
@@ -2016,7 +1860,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.3
+"usuarios": 3.4
 }
 }
 ]
