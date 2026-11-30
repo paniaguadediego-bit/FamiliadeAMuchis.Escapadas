@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v103"; }
+:root { --css-ver: "v104"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1291,3 +1291,10 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 .hoja-toque > .hoja { margin-right: calc(3.85rem - 2.7rem); }
 .hoja-toque > .hoja.taco { margin-right: calc(3.85rem - 2.9rem); }
 .hoja-toque > .hojas.rango { width: auto; margin-right: 0; }
+
+/* v104 · Cabecera: icono del grupo y tu emoji uno al lado del otro (sin superponer) */
+header #yo { padding: 0 5px; gap: 4px; border-width: 1.5px; }
+header #yo .yo-g, header #yo .yo-u { width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; margin: 0; transform: none;
+  font-size: 1rem; line-height: 1; }
+header #yo .yo-g { background: color-mix(in srgb, var(--pri) 14%, var(--card, #fff)); box-shadow: none; }
+header #yo .yo-u { background: var(--card, #fff); box-shadow: 0 0 0 2px var(--cc, #475569); }

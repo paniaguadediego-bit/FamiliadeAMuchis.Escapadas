@@ -253,7 +253,7 @@ document.addEventListener('click', e => {
 });
 
 // ---------- 🎟️ pestaña Eventos ----------
-let evZona = '', evRango = 'mes';
+let evZona = '', evRango = null; // (v104) se recuerda en esc.evrango; por defecto, 2 meses
 // Categorías elegidas (una a una; «Todas» / «Ninguna»). Solo cine = cartelera completa.
 let evCats = null; const leerCats = () => {
   if (evCats) return evCats;
@@ -267,13 +267,14 @@ const CULTURA = ['cine', 'teatro']; // (v93) la música pasa a Eventos
 const catsEventos = () => Object.keys(CAT_EV).filter(k => !CULTURA.includes(k));
 const evCerradas = new Set(); // semanas plegadas (en esta visita)
 function ponerCats(ks) { evCats = new Set(ks); save('esc.evcats', [...evCats]); }
-const RANGOS = { finde: 'Este finde', siguiente: 'El finde que viene', mes: 'Próximo mes', todo: 'Próximos 4 meses', anio: 'Próximo año' };
+const RANGOS = { finde: 'Este finde', siguiente: 'El finde que viene', mes: 'Próximo mes', dos: 'Próximos 2 meses', todo: 'Próximos 4 meses', anio: 'Próximo año' };
 // (v77) Pie plegado: de dónde salen los eventos y la búsqueda en Tomaticket, en una sola línea.
 const fuentesHTML = (nota, extra) => `<details class="ag-fuentes"><summary>📚 De dónde salen los eventos ›</summary><p class="muted ag-nota">${nota}</p>${extra}</details>`;
 function viewEventos() {
   if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando eventos…</div>';
   const sab = proximoSabado(), hoy = hoyISO();
-  const [a, b] = evRango === 'finde' ? [isoMas(sab, -1), isoMas(sab, 1)] : evRango === 'siguiente' ? [isoMas(sab, 6), isoMas(sab, 8)] : [hoy, isoMas(hoy, evRango === 'mes' ? 31 : evRango === 'anio' ? 366 : 124)];
+  if (!evRango || !RANGOS[evRango]) evRango = load('esc.evrango', 'dos');
+  const [a, b] = evRango === 'finde' ? [isoMas(sab, -1), isoMas(sab, 1)] : evRango === 'siguiente' ? [isoMas(sab, 6), isoMas(sab, 8)] : [hoy, isoMas(hoy, evRango === 'mes' ? 31 : evRango === 'dos' ? 62 : evRango === 'anio' ? 366 : 124)];
   leerCats();
   const lista = eventosEntre(a, b).filter(([s]) => evCats.has(catDe(s)) && (!evZona || (typeof zonaDe === 'function' && zonaDe(s) === evZona)));
   // Agrupados por semana (lunes a domingo), con el finde de cada una como título.
@@ -304,7 +305,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-pleg
   document.querySelectorAll('#view details.ev-sem').forEach(d => { d.open = !cerrar; if (cerrar) evCerradas.add(d.dataset.sem); else evCerradas.delete(d.dataset.sem); }); });
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sem) { if (d.open) evCerradas.delete(d.dataset.sem); else evCerradas.add(d.dataset.sem); } }, true);
 document.addEventListener('change', e => {
-  if (e.target.id === 'ev-rango') { evRango = e.target.value; render(); } else if (e.target.id === 'ev-zona') { evZona = e.target.value; render(); }
+  if (e.target.id === 'ev-rango') { evRango = e.target.value; save('esc.evrango', evRango); render(); } else if (e.target.id === 'ev-zona') { evZona = e.target.value; render(); }
 });
 
 document.addEventListener('change', e => { if (e.target.id === 'cine-orden') { cineOrden = e.target.value; save('esc.cineorden', cineOrden); render(); } });

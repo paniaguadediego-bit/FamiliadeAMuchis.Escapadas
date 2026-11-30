@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v104 · Eventos a 2 meses y cabecera más clara (2026-11-30)
+- Eventos se abre en «Próximos 2 meses» (antes «Próximo mes»: llegaba hasta el finde del 2-3 de enero) y recuerda el periodo
+  que elijas (`esc.evrango`). Los datos ya llegan a un año vista: «Próximo año» enseña todo.
+- Cabecera: el icono del grupo y tu emoji, cada uno en su circulito y uno al lado del otro (antes superpuestos).
+
 ## v103 · Categorías sin marcos y sello diminuto en las miniaturas (2026-11-30)
 - Categorías de Eventos: sin el recuadro que las contenía, sin los bordes de cada dibujo y sin «Todas / Ninguna».
 - Miniaturas de eventos (lista y ¡Nuevo!): la foto (o un recuadro vacío) con el dibujo de su categoría muy pequeño, en un
