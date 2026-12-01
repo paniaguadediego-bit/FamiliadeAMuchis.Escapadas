@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-11-30T21:59Z",
+"actualizado": "2026-12-01T23:09Z",
 "eventos": [
 {
 "id": "tk-premios-canarios-de-la-musica-2026-teatro-leal-de-la-lag",
@@ -451,6 +451,22 @@
 "visto": ""
 },
 {
+"id": "tk-danza-en-breve-aleksandar-georgiev-fantastic-futures",
+"nombre": "Danza en breve - Aleksandar Georgiev: FANTASTIC FUTURES - Teatro Leal",
+"desde": "2026-12-27",
+"hasta": "2026-12-27",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "teatro",
+"extracto": "Danza en breve - Aleksandar Georgiev: FANTASTIC FUTURES - Teatro Leal",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/GlDBQBgkxXg4.jpg",
+"url": "https://tickety.es/event/danza-en-breve-aleksandar-georgiev-fantastic-futures",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-01"
+},
+{
 "id": "tk-feel-the-talent-teatro-leal-de-la-laguna",
 "nombre": "Feel the talent - Teatro Leal de La Laguna",
 "desde": "2026-12-29",
@@ -513,6 +529,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-rocio-durcal-es-inolvidable-teatro-leal-de-la-laguna",
+"nombre": "Rocío Dúrcal es inolvidable - Teatro Leal de La Laguna",
+"desde": "2027-01-14",
+"hasta": "2027-01-15",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "teatro",
+"extracto": "Carmen Morales ha recibido una inesperada oferta: ser protagonista de un musical en el que se repasan la vida y las canciones más famosas de su madre. Carmen no tiene del todo claro si este proyecto debe salir adelante. Se cumplen veinte…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/Xe6UHGm2fncX.jpg",
+"url": "https://tickety.es/event/rocio-durcal-es-inolvidable-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-01"
 },
 {
 "id": "tk-acantha-lang-en-concierto-en-el-teatro-el-sauzal",

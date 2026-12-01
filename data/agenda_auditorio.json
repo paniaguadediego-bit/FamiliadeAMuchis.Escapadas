@@ -1,6 +1,6 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-11-30T21:57Z",
+"actualizado": "2026-12-01T23:07Z",
 "eventos": [
 {
 "id": "au-chaarts",
@@ -1841,6 +1841,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": "2026-11-26"
+},
+{
+"id": "au-el-ano-1917",
+"nombre": "El año 1917",
+"desde": "2027-10-30",
+"hasta": "2027-10-30",
+"lugar": "Auditorio de Tenerife (Sala Sinfónica)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "Música/Sinfónica de Tenerife · 30 oct 19:30. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/02/20231124151748_SIMON%20TRPC%CC%8CESKP_WEB.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/el-ano-1917/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-01"
 }
 ]
 }
