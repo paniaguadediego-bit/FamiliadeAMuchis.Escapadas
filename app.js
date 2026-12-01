@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v131';
+const VERSION = 'v132';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -263,6 +263,16 @@ function fichaHTML(s) {
       ${accionesPropio(s) ? `<div class="acciones">${accionesPropio(s)}</div>` : ''}
     </div></details>`;
 }
+// (v132) Al abrir una ficha tocándola, se queda donde estaba: durante medio segundo se deshace cualquier salto (el navegador
+// reajustando el scroll al crecer la lista, la franja de la semana pegada arriba, la foto al cargar o un repintado del grupo).
+let dedoMovido = 0; addEventListener('touchmove', () => { dedoMovido = Date.now(); }, { passive: true });
+function fijarFicha(id) {
+  const el0 = document.getElementById(id); if (!el0) return;
+  const y0 = el0.getBoundingClientRect().top, t0 = Date.now();
+  const fijar = () => { if (dedoMovido > t0) return; const el = document.getElementById(id); if (!el) return;
+    const dy = el.getBoundingClientRect().top - y0; if (Math.abs(dy) > 2) scrollBy(0, dy); };
+  requestAnimationFrame(() => { fijar(); requestAnimationFrame(fijar); }); [120, 300, 600].forEach(ms => setTimeout(fijar, ms));
+}
 const repintarFicha = id => {
   const el = document.getElementById('f-' + id), s = sitio(id);
   if (el && s) el.outerHTML = fichaHTML(s);
@@ -271,7 +281,8 @@ const repintarFicha = id => {
 document.addEventListener('toggle', e => {
   const d = e.target; if (!d.dataset) return;
   if (d.dataset.ficha) {
-    if (d.open) { abiertas.add(d.dataset.ficha); const ff = d.querySelector('.ficha-foto[data-pendiente]'); if (ff) { ff.removeAttribute('data-pendiente'); ff.innerHTML = fotoImg(d.dataset.ficha) + fotoCredito(d.dataset.ficha); } }
+    if (d.open) { abiertas.add(d.dataset.ficha); const ff = d.querySelector('.ficha-foto[data-pendiente]'); if (ff) { ff.removeAttribute('data-pendiente'); ff.innerHTML = fotoImg(d.dataset.ficha) + fotoCredito(d.dataset.ficha); }
+      if (Date.now() - toqueSummary < 600) fijarFicha(d.id); }
     else abiertas.delete(d.dataset.ficha);
   }
   if ('fmmas' in d.dataset) save('esc.fmmas', d.open);

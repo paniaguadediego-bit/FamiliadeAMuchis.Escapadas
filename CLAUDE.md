@@ -623,3 +623,4 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v129) `salaFoto(s)`: nombre con «Candlelight» → `fotos/salas/candlelight.webp` (foto del usuario, sin EXIF, precacheada), como las salas.
 - (v130) `mpzIconos()` = 11 sin modo, `MPZ_ICONOS` (12) en Modo pateo o guachincheo.
 - (v131) `sencilloHTML()` = interruptor «Activar modo completo» (encendido = completo, `aria-checked` = !sencillo()).
+- (v132) `fijarFicha(id)` (app.js): al abrir una ficha tocándola, 600 ms deshaciendo saltos (salvo `touchmove`). `.ev-sem`, `.lista-plana` y `#lista` con `overflow-anchor: none`.

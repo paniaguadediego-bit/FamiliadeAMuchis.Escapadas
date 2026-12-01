@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v132 · La ficha que abres se queda en su sitio (2026-12-01)
+- Al abrir un evento, a veces la página daba un salto y la ficha se iba de la vista. Dos arreglos: en las listas el navegador
+  ya no reajusta el scroll por su cuenta (`overflow-anchor: none`; con la franja de la semana pegada arriba elegía mal la
+  referencia), y durante medio segundo tras tocarla la ficha se mantiene donde estaba aunque algo empuje (la foto al cargar,
+  un repintado). Si mueves el dedo, no interfiere.
+
 ## v131 · «Activar modo completo» (2026-11-30)
 - Como la app arranca en modo sencillo, el interruptor del menú ⋮ y de ☰ Más se llama ahora «Activar modo completo»: apagado =
   modo sencillo; encendido = se ve todo.
