@@ -624,3 +624,5 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v130) `mpzIconos()` = 11 sin modo, `MPZ_ICONOS` (12) en Modo pateo o guachincheo.
 - (v131) `sencilloHTML()` = interruptor «Activar modo completo» (encendido = completo, `aria-checked` = !sencillo()).
 - (v132) `fijarFicha(id)` (app.js): al abrir una ficha tocándola, 600 ms deshaciendo saltos (salvo `touchmove`). `.ev-sem`, `.lista-plana` y `#lista` con `overflow-anchor: none`.
+- (v133) Semanas `.sem-hoy` + `.sem-0`…`.sem-4` (`i % 5`) con `--sem` (color) y `--sem-bg` (degradado), textura de puntos y `.sem-ic` (📅 en chapa); en Teatro
+  también (`.cine-lista details.ev-sem > summary`). «¡Nuevo!»: `.pegatina` (número + obras/planes), `summary.nuevo-ban` sticky y marco rojo con `details.novedades[open]`.

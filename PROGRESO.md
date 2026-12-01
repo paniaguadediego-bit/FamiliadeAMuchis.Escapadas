@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v133 · Semanas con personalidad y pegatina de «¡Nuevo!» (2026-12-01)
+- Cada semana de Eventos y Teatro es un paisaje canario en degradado con textura de puntitos: este finde atardecer, y luego
+  laurisilva, malpaís, violeta del Teide, cielo de cumbre y océano (en ciclo). El 📅 va en su chapa blanca y el número de
+  eventos en una pastilla blanca con el color de la semana.
+- «¡Nuevo!» lleva una pegatina amarilla girada con el número de cosas nuevas («15 obras», «8 planes»). Abierto, todo lo nuevo
+  queda dentro de un marco rojo y el banner se queda pegado arriba al desplazar: se ve siempre que estás en lo nuevo.
+
 ## v132 · La ficha que abres se queda en su sitio (2026-12-01)
 - Al abrir un evento, a veces la página daba un salto y la ficha se iba de la vista. Dos arreglos: en las listas el navegador
   ya no reajusta el scroll por su cuenta (`overflow-anchor: none`; con la franja de la semana pegada arriba elegía mal la

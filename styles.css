@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v132"; }
+:root { --css-ver: "v133"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1391,3 +1391,38 @@ details.ficha > summary:has(.cat-esquina), .hoja-fila:has(.cat-esquina) { paddin
 /* v132 · En las listas de eventos, el navegador no reajusta el scroll solo al abrir una ficha (con la franja de la semana pegada
    arriba, a veces elegía otra tarjeta de referencia y desplazaba la que acababas de abrir) */
 .ev-sem, #view .lista-plana, #lista { overflow-anchor: none; }
+/* v133 · Semanas con personalidad: cada una un paisaje canario en degradado, con textura de puntitos y el 📅 en su chapa.
+   Este finde = atardecer; luego océano, laurisilva, malpaís, violeta del Teide y cielo de cumbre (y vuelta a empezar). */
+.ev-sem { --sem: #0369a1; --sem-bg: linear-gradient(115deg, #075985, #0284c7 55%, #22d3ee); }
+.ev-sem.sem-hoy { --sem: #ea580c; --sem-bg: linear-gradient(115deg, #9a3412, #ea580c 45%, #f59e0b 80%, #fbbf24); }
+.ev-sem.sem-0 { --sem: #0284c7; --sem-bg: linear-gradient(115deg, #075985, #0284c7 55%, #22d3ee); }
+.ev-sem.sem-1 { --sem: #15803d; --sem-bg: linear-gradient(115deg, #14532d, #15803d 50%, #65a30d 90%); }
+.ev-sem.sem-2 { --sem: #92400e; --sem-bg: linear-gradient(115deg, #292524, #78350f 50%, #d97706); }
+.ev-sem.sem-3 { --sem: #7c3aed; --sem-bg: linear-gradient(115deg, #4c1d95, #7c3aed 55%, #c026d3); }
+.ev-sem.sem-4 { --sem: #1d4ed8; --sem-bg: linear-gradient(115deg, #1e3a8a, #2563eb 55%, #60a5fa); }
+details.ev-sem > summary, .ev-sem > .sem-cab {
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0 / 22px 20px,
+    radial-gradient(circle at 75% 70%, rgba(255,255,255,.16) 0 1px, transparent 2px) 0 0 / 17px 15px, var(--sem-bg);
+  border: 1px solid rgba(255,255,255,.18); text-shadow: 0 1px 2px rgba(0,0,0,.35); letter-spacing: .01em;
+  box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--sem) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
+.sem-ic { font-style: normal; display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: 4px; border-radius: 9px;
+  background: rgba(255,255,255,.92); box-shadow: 0 1px 3px rgba(0,0,0,.25); text-shadow: none; font-size: 1rem; vertical-align: middle; }
+.ev-sem > .sem-cab small, details.ev-sem > summary small { background: rgba(255,255,255,.92); color: var(--sem); opacity: 1; font-weight: 800;
+  padding: 2px 9px; border-radius: 999px; text-shadow: none; }
+details.ev-sem[open], section.ev-sem { border-left-color: color-mix(in srgb, var(--sem) 70%, transparent); }
+
+/* v133 · «¡Nuevo!»: pegatina con cuántas cosas nuevas hay; abierto, todo su contenido dentro de un marco rojo y el banner pegado arriba */
+details.novedades > summary.nuevo-ban { position: sticky; top: var(--cab-h, 56px); z-index: 4; overflow: visible; }
+.pegatina { position: absolute; right: 12px; top: 50%; transform: translateY(-50%) rotate(8deg); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; width: 3.3rem; height: 3.3rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7b0, #facc15 55%, #eab308);
+  color: #7c2d12; font-size: .58rem; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; line-height: 1; text-shadow: none;
+  border: 2px dashed rgba(124,45,18,.35); box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 0 0 3px #fde047; }
+.pegatina em { font-style: normal; font-size: 1.25rem; letter-spacing: 0; margin-bottom: 1px; }
+details.novedades { overflow: visible; border-radius: 16px; }
+details.novedades[open] { border: 2px solid #ef4444; background: color-mix(in srgb, #ef4444 7%, var(--card)); padding-bottom: 6px; box-shadow: 0 4px 14px -4px rgba(239,68,68,.45); }
+details.novedades[open] > summary.nuevo-ban { border-radius: 14px 14px 0 0; }
+details.novedades[open] .hoja-grupo { color: #dc2626; font-weight: 800; }
+/* v133 · En Teatro las semanas están dentro de .cine-lista, que les ponía un color liso: también el degradado con textura */
+.cine-lista details.ev-sem > summary {
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0 / 22px 20px,
+    radial-gradient(circle at 75% 70%, rgba(255,255,255,.16) 0 1px, transparent 2px) 0 0 / 17px 15px, var(--sem-bg); }
