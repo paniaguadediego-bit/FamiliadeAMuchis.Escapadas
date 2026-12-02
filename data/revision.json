@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-11-30T22:06Z",
+"actualizado": "2026-12-02T00:22Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas"
 ],
@@ -19,54 +19,6 @@
 "foto": "",
 "lat": null,
 "lon": null,
-"visto": "2026-11-28"
-},
-{
-"id": "rv-ade-26119",
-"municipio": "Adeje",
-"clase": "agenda",
-"titulo": "II JORNADAS, Discapacidad: Transformando la comunidad",
-"url": "https://www.adeje.es/evento/26119",
-"desde": "2026-12-01",
-"categoria": "otros",
-"hasta": "2026-12-01",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.adeje.es/website/contenido/default/E26119.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-11-29"
-},
-{
-"id": "rv-aro-91512",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "BebéCuento - Valle San Lorenzo",
-"url": "https://www.arona.org/Agenda?id=91512",
-"desde": "2026-12-01",
-"categoria": "ninos",
-"hasta": "2026-12-01",
-"lugar": "Centro Cultural Valle San Lorenzo",
-"extracto": "El Centro Cultural Valle San Lorenzo acoge la penúltima sesión del año de bebécuento, ofreciendo a las familias un espacio para compartir cuentos, canciones y juegos que estimulan el aprendizaje, la creatividad y el vínculo afectivo con…",
-"foto": "https://www.arona.org/Portals/0/agenda/91502_00000.jpeg",
-"lat": 28.090488,
-"lon": -16.6578,
-"visto": "2026-11-28"
-},
-{
-"id": "rv-aro-91873",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Taller para Familias - Tengo un adolescente en casa",
-"url": "https://www.arona.org/Agenda?id=91873",
-"desde": "2026-12-01",
-"categoria": "ninos",
-"hasta": "2026-12-01",
-"lugar": "Centro Cívico de Cabo Blanco",
-"extracto": "Les invitamos a las madres, padres y toda persona interesada en temas de responsabilidad educativa al Taller para Familias - Tengo un adolescente en casa, que se desarrollará el 01 de diciembre a las 17:30 horas , en el Centro Cívico Cabo…",
-"foto": "https://www.arona.org/Portals/0/agenda/91873_00000.jpg",
-"lat": 28.073638,
-"lon": -16.670617,
 "visto": "2026-11-28"
 },
 {
@@ -102,38 +54,6 @@
 "visto": "2026-11-28"
 },
 {
-"id": "rv-oron-la-orotava-presenta-la-nueva-ruta-de-belenes-con-3",
-"municipio": "La Orotava",
-"clase": "noticia",
-"titulo": "La Orotava presenta la nueva Ruta de Belenes con 32 nacimientos, fomentando la tradición entre las nuevas generaciones",
-"url": "https://www.laorotava.es/es/noticias/la-orotava-presenta-la-nueva-ruta-de-belenes-con-32-nacimientos-fomentando-la-tradicion",
-"desde": "2026-12-01",
-"categoria": "feria",
-"hasta": "2026-12-01",
-"lugar": "",
-"extracto": "Se estima que más de 30.000 personas participen de forma individual o con las rutas guiadas Esta ruta se ha consolidado en el tiempo y es un referente en Canarias Un folleto recoge toda la información con los belenes participantes,…",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-11-29"
-},
-{
-"id": "rv-aro-91726",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Conciertos Íntimos: Rocío Ojuelos",
-"url": "https://www.arona.org/Agenda?id=91726",
-"desde": "2026-12-02",
-"categoria": "musica",
-"hasta": "2026-12-02",
-"lugar": "Casa La Bodega",
-"extracto": "El ciclo Conciertos Íntimos continúa su programación con la actuación de Rocío Ojuelos , que tendrá lugar en Casa La Bodega, en Arona Casco . La cantautora onubense Rocío Ojuelos se mueve dentro del pop de autor y comenzó a hacerse…",
-"foto": "https://www.arona.org/Portals/0/agenda/91724_00000.jpeg",
-"lat": 28.10092,
-"lon": -16.679362,
-"visto": "2026-11-28"
-},
-{
 "id": "rv-oro-taller-de-acuarela-creativa",
 "municipio": "La Orotava",
 "clase": "agenda",
@@ -148,6 +68,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-pue-31251",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Puerto de la Cruz invita a sus vecinos a identificar las barreras de la ciudad en la II Feria de Accesibilidad e Inclusi",
+"url": "https://www.puertodelacruz.es/noticias/2026/12/01/puerto-de-la-cruz-invita-a-sus-vecinos-a-identificar-las-barreras-de-la-ciudad-en-la-ii-feria-de-accesibilidad-e-inclusion/",
+"desde": "2026-12-02",
+"categoria": "feria",
+"hasta": "2026-12-04",
+"lugar": "",
+"extracto": "La Casa de la Juventud acogerá del 2 al 4 de diciembre talleres de lengua de signos, baile adaptado y actividades con nueve entidades. Una ruta por el municipio dará paso a un encuentro abierto para compartir las dificultades detectadas.…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-02"
 },
 {
 "id": "rv-lag-premios-canarios-de-la-musica-2026-00001",
@@ -295,6 +231,22 @@
 "visto": "2026-11-28"
 },
 {
+"id": "rv-oro-xv-edicion-del-festival-de-villancicos-ahoren-al-n",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "XV edición del Festival de Villancicos «Ahorén al Niño Guanche»",
+"url": "https://www.laorotava.es/es/agenda/xv-edicion-del-festival-de-villancicos-ahoren-al-nino-guanche",
+"desde": "2026-12-07",
+"categoria": "musica",
+"hasta": "2026-12-07",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-02"
+},
+{
 "id": "rv-oron-la-orotava-inaugura-la-navidad-con-un-amplio-progr",
 "municipio": "La Orotava",
 "clase": "noticia",
@@ -424,6 +376,22 @@
 "visto": "2026-11-28"
 },
 {
+"id": "rv-oro-concierto-ecos-de-un-maestro",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "Concierto «Ecos de un maestro»",
+"url": "https://www.laorotava.es/es/agenda/concierto-ecos-de-un-maestro",
+"desde": "2026-12-12",
+"categoria": "musica",
+"hasta": "2026-12-12",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-02"
+},
+{
 "id": "rv-aro-91800",
 "municipio": "Arona",
 "clase": "agenda",
@@ -518,6 +486,22 @@
 "lat": 28.052973,
 "lon": -16.713093,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-oro-xliii-muestra-coral-de-navidad",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "XLIII Muestra Coral de Navidad",
+"url": "https://www.laorotava.es/es/agenda/xliii-muestra-coral-de-navidad",
+"desde": "2026-12-19",
+"categoria": "musica",
+"hasta": "2026-12-19",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-02"
 },
 {
 "id": "rv-aro-91926",
@@ -665,36 +649,20 @@
 "visto": "2026-11-28"
 },
 {
-"id": "rv-oro-talleres-corazones-con-huella",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Talleres «Corazones con Huella»",
-"url": "https://www.laorotava.es/es/agenda/talleres-corazones-con-huella",
-"desde": "2027-07-10",
-"categoria": "otros",
-"hasta": "2027-07-10",
+"id": "rv-pue-30703",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Puerto de la Cruz celebra el Día Internacional de la Música con Nat Simons, Fajardo y Naife",
+"url": "https://www.puertodelacruz.es/noticias/2026/10/01/puerto-de-la-cruz-celebra-el-dia-internacional-de-la-musica-con-nat-simons-fajardo-y-naife/",
+"desde": "2027-10-02",
+"categoria": "musica",
+"hasta": "2027-10-02",
 "lugar": "",
-"extracto": "",
+"extracto": "El entorno del Castillo de San Felipe acogerá este viernes 2 de octubre una tarde de conciertos, podcast en directo y sesiones de DJ que continuará durante la noche en Playa Jardín Puerto de la Cruz, 1 de octubre de 2026. — Puerto de la…",
 "foto": "",
 "lat": null,
 "lon": null,
-"visto": "2026-11-28"
-},
-{
-"id": "rv-oro-bonos-consumo-en-la-orotava",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Bonos Consumo en La Orotava",
-"url": "https://www.laorotava.es/es/agenda/bonos-consumo-en-la-orotava",
-"desde": "2027-09-09",
-"categoria": "otros",
-"hasta": "2027-09-09",
-"lugar": "",
-"extracto": "",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-11-28"
+"visto": "2026-12-02"
 },
 {
 "id": "rv-oro-programacion-de-navidad-2026",
