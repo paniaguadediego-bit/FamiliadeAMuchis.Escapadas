@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-11-30",
-"actualizado": "2026-11-30T16:31Z",
+"fecha": "2026-12-02",
+"actualizado": "2026-12-02T00:23Z",
 "cines": [
 {
 "id": "E0627",
@@ -62,6 +62,10 @@
 {
 "h": "19:50",
 "v": "Doblada"
+},
+{
+"h": "21:05",
+"v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
@@ -70,7 +74,8 @@
 "estreno": true,
 "sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
-"prensa": 3.0
+"prensa": 3.0,
+"usuarios": 2.9
 }
 },
 {
@@ -105,6 +110,10 @@
 {
 "h": "21:40",
 "v": "Doblada"
+},
+{
+"h": "21:40",
+"v": "VOSE"
 }
 ],
 "original": "Sanguine",
@@ -158,7 +167,7 @@
 "sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
 "notas": {
 "prensa": 3.2,
-"usuarios": 3.0
+"usuarios": 3.1
 }
 },
 {
@@ -174,6 +183,10 @@
 },
 {
 "h": "20:50",
+"v": "Doblada"
+},
+{
+"h": "21:15",
 "v": "Doblada"
 }
 ],
@@ -297,7 +310,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -340,6 +353,10 @@
 },
 {
 "h": "17:45",
+"v": "Doblada"
+},
+{
+"h": "18:00",
 "v": "Doblada"
 },
 {
@@ -499,6 +516,10 @@
 {
 "h": "15:30",
 "v": "Doblada"
+},
+{
+"h": "18:30",
+"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 7",
@@ -506,7 +527,7 @@
 "sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
 "notas": {
 "prensa": 3.2,
-"usuarios": 3.0
+"usuarios": 3.1
 }
 },
 {
@@ -693,13 +714,36 @@
 }
 },
 {
+"titulo": "Royal Ballet: El cascanueces",
+"generos": [
+"Ballet"
+],
+"sesiones": [
+{
+"h": "18:15",
+"v": "Doblada"
+}
+],
+"original": "Royal Ballet and Opera: The Nutcracker (2026) (B2B)",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/fa/64/fa6426795ac30bb092666b903cc3fe96.jpg",
+"sinopsis": "Guiada por el mago Drosselmeyer, la joven Clara se adentra en un mundo mágico donde su cascanueces cobra vida como Hans-Peter para vencer al ejército de los ratones. Tras cruzar paisajes nevados hasta el Reino de los Dulces, el Hada de Azúcar y el Príncipe festejan su triunfo en un clásico cuento de hadas navideño."
+},
+{
 "titulo": "Ruega por nosotras",
 "generos": [
 "Drama"
 ],
 "sesiones": [
 {
+"h": "17:45",
+"v": "Doblada"
+},
+{
 "h": "18:00",
+"v": "Doblada"
+},
+{
+"h": "20:30",
 "v": "Doblada"
 },
 {
@@ -742,33 +786,17 @@
 }
 },
 {
-"titulo": "Sospecha",
-"generos": [
-"Crimen",
-"Drama"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-}
-],
-"original": "Suspicion",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/14/03/06/13/16/108799.jpg",
-"sinopsis": "Lina McLaidlaw (Joan Fontaine), es una joven de buena familia que decide realizar un viaje hacia una zona rural de Inglaterra. En el tren conoce por casualidad a un atractivo hombre llamado Johnnie Aysgarth (Cary Grant). Durante el trayecto, Lina habla con su padre sobre su extenso patrimonio, conversación que escucha el avispado Johnnie. Pronto ...",
-"notas": {
-"prensa": 4.6,
-"usuarios": 3.8
-}
-},
-{
 "titulo": "Wild Horse Nine",
 "generos": [
 "Suspense"
 ],
 "sesiones": [
 {
-"h": "15:30",
+"h": "16:00",
+"v": "Doblada"
+},
+{
+"h": "21:00",
 "v": "Doblada"
 }
 ],
@@ -822,7 +850,7 @@
 },
 {
 "h": "19:15",
-"v": "Doblada"
+"v": "VOSE"
 },
 {
 "h": "21:30",
@@ -837,6 +865,26 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 3.2
+}
+},
+{
+"titulo": "Entre fronteras",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "18:30",
+"v": "Doblada"
+}
+],
+"original": "Between Borders",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/8e/57/8e579da9b9632472f4cd788095a0873e.jpg",
+"estreno": true,
+"sinopsis": "Tras huir de la violencia étnica en Azerbaiyán y afrontar la hostilidad como refugiados en Rusia, Ivan y Violetta Petrosyan luchan por reconstruir su hogar junto a sus hijas. Amparados por el auxilio de una comunidad de fe, la familia emprenderá un prolongado viaje hacia los Estados Unidos para librar en los tribunales una determinante batalla ...",
+"notas": {
+"prensa": 3.0
 }
 },
 {
@@ -857,10 +905,14 @@
 },
 {
 "h": "18:40",
-"v": "Doblada"
+"v": "VOSE"
 },
 {
 "h": "19:55",
+"v": "Doblada"
+},
+{
+"h": "21:05",
 "v": "Doblada"
 }
 ],
@@ -888,7 +940,7 @@
 },
 {
 "h": "21:25",
-"v": "Doblada"
+"v": "VOSE"
 }
 ],
 "original": "The Weight",
@@ -928,7 +980,7 @@
 "sesiones": [
 {
 "h": "19:10",
-"v": "Doblada"
+"v": "VOSE"
 },
 {
 "h": "21:20",
@@ -953,10 +1005,6 @@
 "sesiones": [
 {
 "h": "18:20",
-"v": "Doblada"
-},
-{
-"h": "21:05",
 "v": "Doblada"
 }
 ],
@@ -1021,7 +1069,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:40",
+"h": "20:40",
 "v": "Doblada"
 }
 ],
@@ -1071,10 +1119,6 @@
 },
 {
 "h": "17:35",
-"v": "Doblada"
-},
-{
-"h": "18:30",
 "v": "Doblada"
 },
 {
@@ -1140,7 +1184,7 @@
 },
 {
 "h": "21:15",
-"v": "Doblada"
+"v": "VOSE"
 }
 ],
 "original": "Ebenezer",
@@ -1168,7 +1212,7 @@
 ],
 "sesiones": [
 {
-"h": "15:10",
+"h": "15:15",
 "v": "Doblada"
 },
 {
@@ -1185,6 +1229,10 @@
 },
 {
 "h": "19:25",
+"v": "Doblada"
+},
+{
+"h": "19:50",
 "v": "Doblada"
 },
 {
@@ -1211,11 +1259,23 @@
 ],
 "sesiones": [
 {
+"h": "15:15",
+"v": "Doblada"
+},
+{
 "h": "15:45",
 "v": "Doblada"
 },
 {
-"h": "18:30",
+"h": "17:15",
+"v": "Doblada"
+},
+{
+"h": "18:35",
+"v": "Doblada"
+},
+{
+"h": "19:15",
 "v": "Doblada"
 }
 ],
@@ -1238,10 +1298,11 @@
 ],
 "sesiones": [
 {
-"h": "18:00",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
+"edad": "Película no recomendada a menores de 7",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/eb/66/eb661b712ea2bfaa7417b0ab15e17c07.jpg",
 "estreno": true,
 "sinopsis": "Para respetar el deseo de Purva de no abandonar a su familia tras casarse, Prem rompe con la tradición patriarcal mudándose al hogar de ella junto a todos sus parientes. En medio del divertido choque doméstico entre ambos clanes con figuras clave como, la pareja luchará por demostrar que el amor conyugal se fundamenta en la igualdad y el ..."
@@ -1310,6 +1371,14 @@
 "v": "Doblada"
 },
 {
+"h": "15:15",
+"v": "Doblada"
+},
+{
+"h": "19:20",
+"v": "Doblada"
+},
+{
 "h": "21:35",
 "v": "Doblada"
 }
@@ -1332,10 +1401,6 @@
 {
 "h": "17:55",
 "v": "Doblada"
-},
-{
-"h": "20:50",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 12",
@@ -1357,7 +1422,11 @@
 "v": "Doblada"
 },
 {
-"h": "20:30",
+"h": "20:20",
+"v": "Doblada"
+},
+{
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1367,6 +1436,27 @@
 "notas": {
 "prensa": 3.7,
 "usuarios": 3.9
+}
+},
+{
+"titulo": "La Odisea",
+"generos": [
+"Acción",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "20:35",
+"v": "Doblada"
+}
+],
+"original": "The Odyssey",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
+"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
+"notas": {
+"prensa": 4.1,
+"usuarios": 4.3
 }
 },
 {
@@ -1405,6 +1495,10 @@
 "v": "Doblada"
 },
 {
+"h": "16:40",
+"v": "Doblada"
+},
+{
 "h": "17:00",
 "v": "VOSE"
 },
@@ -1413,11 +1507,23 @@
 "v": "Doblada"
 },
 {
+"h": "18:00",
+"v": "Doblada"
+},
+{
 "h": "19:00",
 "v": "VOSE"
 },
 {
+"h": "19:35",
+"v": "Doblada"
+},
+{
 "h": "20:40",
+"v": "Doblada"
+},
+{
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1439,7 +1545,7 @@
 ],
 "sesiones": [
 {
-"h": "17:50",
+"h": "17:55",
 "v": "Doblada"
 }
 ],
@@ -1448,7 +1554,8 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/9d/24/9d24a039aaf5c3b642d4a0bb68bcf22a.jpg",
 "sinopsis": "La película explora la figura de Rama, un héroe que vive guiado por el deber, el sacrificio personal y la búsqueda del bien mayor por encima de sus propios deseos. Su inquebrantable legado busca inspirar a la humanidad y demostrar la bondad del espíritu humano para resolver cualquier conflicto y traer la paz al mundo.",
 "notas": {
-"prensa": 3.0
+"prensa": 3.0,
+"usuarios": 3.2
 }
 },
 {
@@ -1460,7 +1567,7 @@
 ],
 "sesiones": [
 {
-"h": "17:00",
+"h": "15:10",
 "v": "Doblada"
 },
 {
@@ -1478,6 +1585,27 @@
 }
 },
 {
+"titulo": "Resident Evil",
+"generos": [
+"Ciencia ficción",
+"Suspense",
+"Terror"
+],
+"sesiones": [
+{
+"h": "21:45",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/40/92/4092e505c00d28878024f17b01002c9c.jpg",
+"sinopsis": "Bryan, un mensajero médico, se ve atrapado inesperadamente en una noche de caos en la que la ciudad empieza a colapsar por una amenaza desconocida. Obligado a sobrevivir, deberá enfrentarse a una peligrosa carrera llena de acción mientras intenta escapar del horror que se desata a su alrededor.",
+"notas": {
+"prensa": 4.3,
+"usuarios": 3.6
+}
+},
+{
 "titulo": "Scrooge y los fantasmas de la Navidad",
 "generos": [
 "Aventura",
@@ -1486,15 +1614,23 @@
 ],
 "sesiones": [
 {
-"h": "15:15",
-"v": "VOSE"
-},
-{
-"h": "17:20",
+"h": "17:15",
 "v": "Doblada"
 },
 {
-"h": "21:05",
+"h": "18:20",
+"v": "Doblada"
+},
+{
+"h": "19:10",
+"v": "VOSE"
+},
+{
+"h": "21:15",
+"v": "Doblada"
+},
+{
+"h": "21:20",
 "v": "Doblada"
 }
 ],
@@ -1505,6 +1641,28 @@
 "notas": {
 "prensa": 3.0,
 "usuarios": 3.4
+}
+},
+{
+"titulo": "Verity: La sombra de un engaño",
+"generos": [
+"Drama",
+"Romántico",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "21:15",
+"v": "Doblada"
+}
+],
+"original": "Verity",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/83/dd/83dd20e842335c1d3f44521e65a3fbe0.jpg",
+"sinopsis": "Lowen Ashleigh, una escritora en crisis, es contratada para continuar la obra de Verity Crawford, una autora incapacitada tras un accidente. Al vivir en su casa, descubre una inquietante autobiografía que revela oscuros secretos familiares.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.1
 }
 },
 {
@@ -1596,7 +1754,8 @@
 "estreno": true,
 "sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
-"prensa": 3.0
+"prensa": 3.0,
+"usuarios": 2.9
 }
 },
 {
