@@ -1,5 +1,17 @@
 # PROGRESO
 
+## v134 · Más ayuntamientos, sitios nuevos y prueba arreglada (2026-12-03)
+- Agendas de 3 ayuntamientos más (`noticias_aytos.py`): Candelaria y El Sauzal (calendario de eventos de WordPress, con
+  fechas, lugar y fotos) y Tacoronte (noticias). Revisadas y descartadas: Santa Úrsula (su robots.txt prohíbe a los
+  programas), Los Realejos (certificado no válido), Granadilla (corta la conexión), Icod (noticias paradas desde 2025) y
+  Güímar, Garachico, Santiago del Teide, Tegueste, San Miguel y Arico (sin agenda legible). De 70 a 173 avisos; los de las
+  fuentes nuevas no salen como «¡Nuevo!» la primera vez.
+- 7 sitios nuevos de Wikipedia en los municipios más flojos: Barranco de Herques (Fasnia), Barranco de Acentejo (La Matanza),
+  lugar de la segunda batalla de Acentejo (La Victoria), Montaña de Taco y Tierra del Trigo (Los Silos), Iglesia de San Pedro
+  Apóstol (Vilaflor) y Playa de Lima (Arafo). Wikipedia no da para más en La Guancha y San Miguel (solo barrios sin datos), y
+  el portal de datos del Cabildo devuelve una página de bloqueo.
+- `pruebas/v36.js` puesta al día (ya no hay conmutador Lista/Mapa ni botones Todas/Ninguna).
+
 ## v133 · Semanas con personalidad y pegatina de «¡Nuevo!» (2026-12-01)
 - Cada semana de Eventos y Teatro es un paisaje canario en degradado con textura de puntitos: este finde atardecer, y luego
   laurisilva, malpaís, violeta del Teide, cielo de cumbre y océano (en ciclo). El 📅 va en su chapa blanca y el número de

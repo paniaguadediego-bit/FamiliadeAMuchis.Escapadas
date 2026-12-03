@@ -626,3 +626,5 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
 - (v132) `fijarFicha(id)` (app.js): al abrir una ficha tocándola, 600 ms deshaciendo saltos (salvo `touchmove`). `.ev-sem`, `.lista-plana` y `#lista` con `overflow-anchor: none`.
 - (v133) Semanas `.sem-hoy` + `.sem-0`…`.sem-4` (`i % 5`) con `--sem` (color) y `--sem-bg` (degradado), textura de puntos y `.sem-ic` (📅 en chapa); en Teatro
   también (`.cine-lista details.ev-sem > summary`). «¡Nuevo!»: `.pegatina` (número + obras/planes), `summary.nuevo-ban` sticky y marco rojo con `details.novedades[open]`.
+- (v134) `noticias_aytos.py`: `tribe(muni, pref, base)` (API «The Events Calendar») para Candelaria (`rv-can-`) y El Sauzal (`rv-sau-`); `wp_noticias()` para Tacoronte
+  (`rv-tac-`). NO leer Santa Úrsula (robots.txt prohíbe), Los Realejos (certificado), Granadilla (corta), Icod (noticias de 2025). Fuente nueva → primera lectura con `visto: ''`.
