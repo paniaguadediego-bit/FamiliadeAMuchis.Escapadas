@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-02T00:22Z",
+"actualizado": "2026-12-03T05:38Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas"
 ],
@@ -86,22 +86,6 @@
 "visto": "2026-12-02"
 },
 {
-"id": "rv-lag-premios-canarios-de-la-musica-2026-00001",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "agenda",
-"titulo": "Premios Canarios de la Música 2026",
-"url": "https://www.aytolalaguna.es/actualidad/eventos/Premios-Canarios-de-la-Musica-2026-00001/",
-"desde": "2026-12-02",
-"categoria": "musica",
-"hasta": "2026-12-02",
-"lugar": "Teatro Leal",
-"extracto": "",
-"foto": "http://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/11/premios.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-11-28"
-},
-{
 "id": "rv-ade-26035",
 "municipio": "Adeje",
 "clase": "agenda",
@@ -118,53 +102,20 @@
 "visto": "2026-11-29"
 },
 {
-"id": "rv-aro-91849",
+"id": "rv-aron-94763",
 "municipio": "Arona",
-"clase": "agenda",
-"titulo": "Concierto Acústico José Ignacio Lapido",
-"url": "https://www.arona.org/Agenda?id=91849",
+"clase": "noticia",
+"titulo": "Exposición pública del Expediente instruido para la aprobación de la Cuenta General del ejercicio 2025",
+"url": "https://www.arona.org/Tu-Ayuntamiento/Prensa/Noticias?id=94763",
 "desde": "2026-12-03",
-"categoria": "musica",
-"hasta": "2026-12-03",
-"lugar": "Centro Cívico Las Galletas",
-"extracto": "La poesía hecha canción llega a Las Galletas de la mano de José Ignacio Lapido, uno de los grandes compositores del rock español y fundador de la mítica banda 091. Una velada íntima y especial para disfrutar de su talento, sus canciones y…",
-"foto": "https://www.arona.org/Portals/0/agenda/91849_00000.jpeg",
-"lat": 28.007263,
-"lon": -16.65461,
-"visto": "2026-11-28"
-},
-{
-"id": "rv-aro-91911",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Festival de Navidad \"Donde Empiezo Yo\" Centro Ocupacional Rosas del Guanche",
-"url": "https://www.arona.org/Agenda?id=91911",
-"desde": "2026-12-03",
-"categoria": "teatro",
-"hasta": "2026-12-03",
-"lugar": "Auditorio Infanta Leonor",
-"extracto": "El Centro Ocupacional Rosas del Guanche nos presenta la obra de teatro \"Donde Empiezo yo\", es un viaje hacia nuestro interior. El Hotelito Rural “El Encuentro” es un lugar para detener el tiempo, respirar profundo y volver a ti. En nuestro…",
-"foto": "https://www.arona.org/Portals/0/agenda/91911_00000.jpg",
-"lat": 28.052973,
-"lon": -16.713093,
-"visto": "2026-11-28"
-},
-{
-"id": "rv-aro-91697",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Folk Fest Arona - 2026/2027",
-"url": "https://www.arona.org/Agenda?id=91697",
-"desde": "2026-12-03",
-"categoria": "feria",
-"hasta": "2026-12-03",
-"lugar": "Plaza La Pescadora",
-"extracto": "Arona Folk Fest 2026-2027 , tradición, artesanía, gastronomía y folclore canario se unen en este evento único que se celebra en el Paseo Marítimo de Los Cristianos. Cada jueves de 16:00 a 21:30 horas , disfruta de un mercado con artesanía…",
-"foto": "https://www.arona.org/Portals/0/agenda/91689_00000.jpg",
-"lat": 28.050612,
-"lon": -16.71951,
-"visto": "2026-11-28",
-"otras": 17
+"categoria": "expo",
+"hasta": "2026-12-24",
+"lugar": "",
+"extracto": "Del 3 al 24 de diciembre de 2026, inclusive.",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-03"
 },
 {
 "id": "rv-lag-habana-1957-00001",
@@ -199,6 +150,22 @@
 "visto": "2026-11-29"
 },
 {
+"id": "rv-pue-31264",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "D’Vinos reúne este viernes a bodegas y puestos gastronómicos en el Mercado Municipal de Puerto de la Cruz",
+"url": "https://www.puertodelacruz.es/noticias/2026/12/02/dvinos-reune-este-viernes-a-bodegas-y-puestos-gastronomicos-en-el-mercado-municipal-de-puerto-de-la-cruz/",
+"desde": "2026-12-04",
+"categoria": "musica",
+"hasta": "2026-12-04",
+"lugar": "",
+"extracto": "La sexta edición ofrecerá degustaciones de vinos de Tacoronte-Acentejo e Islas Canarias y seis horas de música con Ni 1 Pelo de Tonto, Swing Latino, Renzzo el Selector y DJ Dani Méndez. Puerto de la Cruz, 2 de diciembre de 2026. El Mercado…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-03"
+},
+{
 "id": "rv-lag-cinque-cullar-the-international-peace-troupe-bio",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "agenda",
@@ -213,6 +180,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-29"
+},
+{
+"id": "rv-lag-voces-del-patrimonio",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "agenda",
+"titulo": "Voces del Patrimonio",
+"url": "https://www.aytolalaguna.es/actualidad/eventos/Voces-del-Patrimonio/",
+"desde": "2026-12-04",
+"categoria": "otros",
+"hasta": "2026-12-04",
+"lugar": "La Catedral",
+"extracto": "",
+"foto": "http://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/11/WhatsApp-Image-2026-11-20-at-15.42.21.jpeg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-03"
 },
 {
 "id": "rv-aro-91771",
@@ -326,6 +309,23 @@
 "lat": 28.053196,
 "lon": -16.714013,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-aro-91698",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Folk Fest Arona - 2026/2027",
+"url": "https://www.arona.org/Agenda?id=91698",
+"desde": "2026-12-10",
+"categoria": "feria",
+"hasta": "2026-12-10",
+"lugar": "Plaza La Pescadora",
+"extracto": "Arona Folk Fest 2026-2027 , tradición, artesanía, gastronomía y folclore canario se unen en este evento único que se celebra en el Paseo Marítimo de Los Cristianos. Cada jueves de 16:00 a 21:30 horas , disfruta de un mercado con artesanía…",
+"foto": "https://www.arona.org/Portals/0/agenda/91689_00000.jpg",
+"lat": 28.050612,
+"lon": -16.71951,
+"visto": "2026-12-03",
+"otras": 16
 },
 {
 "id": "rv-aro-91731",
@@ -552,22 +552,6 @@
 "visto": "2026-11-28"
 },
 {
-"id": "rv-oro-inscripcion-para-participar-en-la-cabalgata-de-los",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Inscripción para participar en la Cabalgata de los Reyes Magos 2027",
-"url": "https://www.laorotava.es/es/agenda/inscripcion-para-participar-en-la-cabalgata-de-los-reyes-magos-2027",
-"desde": "2027-01-05",
-"categoria": "fiestas",
-"hasta": "2027-01-05",
-"lugar": "",
-"extracto": "",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-11-28"
-},
-{
 "id": "rv-aro-91630",
 "municipio": "Arona",
 "clase": "agenda",
@@ -649,22 +633,6 @@
 "visto": "2026-11-28"
 },
 {
-"id": "rv-pue-30703",
-"municipio": "Puerto de la Cruz",
-"clase": "noticia",
-"titulo": "Puerto de la Cruz celebra el Día Internacional de la Música con Nat Simons, Fajardo y Naife",
-"url": "https://www.puertodelacruz.es/noticias/2026/10/01/puerto-de-la-cruz-celebra-el-dia-internacional-de-la-musica-con-nat-simons-fajardo-y-naife/",
-"desde": "2027-10-02",
-"categoria": "musica",
-"hasta": "2027-10-02",
-"lugar": "",
-"extracto": "El entorno del Castillo de San Felipe acogerá este viernes 2 de octubre una tarde de conciertos, podcast en directo y sesiones de DJ que continuará durante la noche en Playa Jardín Puerto de la Cruz, 1 de octubre de 2026. — Puerto de la…",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-12-02"
-},
-{
 "id": "rv-oro-programacion-de-navidad-2026",
 "municipio": "La Orotava",
 "clase": "agenda",
@@ -679,6 +647,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-oro-taller-de-fotografia-2026-0",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "Taller de Fotografía 2026",
+"url": "https://www.laorotava.es/es/agenda/taller-de-fotografia-2026-0",
+"desde": "",
+"categoria": "expo",
+"hasta": "",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-03"
 },
 {
 "id": "rv-oro-xix-ruta-de-belenes-de-la-villa-de-la-orotava-2026",
