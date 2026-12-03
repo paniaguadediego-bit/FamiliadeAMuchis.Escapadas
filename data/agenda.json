@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-01T22:56Z",
+"actualizado": "2026-12-03T04:03Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -31,22 +31,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/surfest-las-americas-pro/",
 "lat": 28.0675,
 "lon": -16.7325,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-michel-gallero",
-"nombre": "Michel Gallero",
-"desde": "2026-12-01",
-"hasta": "2026-12-01",
-"lugar": "Avenida Manuel Hermoso Rojas 16, 38005, Cine Yelmo Meridiano, Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "El mentalista Michel Gallero llega a Tenerife el 1 de diciembre con El Mentalista, un espectáculo en el que la mente, la magia y lo aparentemente imposible se convierten en",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/michel-gallero-en-tenerife_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/michel-gallero/",
-"lat": 28.56154,
-"lon": -16.21826,
 "aprox": true,
 "visto": ""
 },

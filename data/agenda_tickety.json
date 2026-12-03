@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-01T23:09Z",
+"actualizado": "2026-12-03T04:13Z",
 "eventos": [
-{
-"id": "tk-premios-canarios-de-la-musica-2026-teatro-leal-de-la-lag",
-"nombre": "Premios Canarios de la Música 2026 - Teatro Leal de La Laguna",
-"desde": "2026-12-02",
-"hasta": "2026-12-02",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "teatro",
-"extracto": "Los Premios Canarios de la Música se celebran cada año con la intención de poner en valor y dar visibilidad a los trabajos discográficos que se realizan en el Archipiélago Canario, así como a los profesionales que hacen posible que la…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/xf3LhAHhyznl.jpg",
-"url": "https://tickety.es/event/premios-canarios-de-la-musica-2026-teatro-leal-de-la-laguna",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-mapa-imaginario-de-kumba-spc-en-el-teatro-el-sauzal",
 "nombre": "\"Mapa Imaginario\" de Kumbá SPC, en el Teatro El Sauzal",
@@ -339,6 +323,22 @@
 "visto": ""
 },
 {
+"id": "tk-petite-lorena-especial-teatro-leal-de-la-laguna",
+"nombre": "Petite Lorena - Especial - Teatro Leal de La Laguna",
+"desde": "2026-12-16",
+"hasta": "2026-12-16",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "teatro",
+"extracto": "Cada vez que Petite Lorena se mueve sobre un escenario, recorre con soltura el precipicio que separa lo políticamente correcto de lo incorrecto, por cierto ahora más resbaladizo que nunca. Lo que vivirán en este especial está muy por…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/svOy5WkEbp5G.jpg",
+"url": "https://tickety.es/event/petite-lorena-especial-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-03"
+},
+{
 "id": "tk-veladas-tributo-a-ludovico-einaudi-trio-teatro-leal-de-l",
 "nombre": "Veladas - Tributo a Ludovico Einaudi Trío - Teatro Leal de La Laguna",
 "desde": "2026-12-17",
@@ -433,6 +433,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-la-ultima-cena-25-de-diciembre",
+"nombre": "La Última Cena - 25 de diciembre",
+"desde": "2026-12-25",
+"hasta": "2026-12-25",
+"lugar": "Parque de El Polvorín",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "25 de diciembre - De 16:00h. a 00:00h. Apertura de puertas: De 16:00h a 18:00h.",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/dfEjQvYvlYb7.jpg",
+"url": "https://tickety.es/event/la-ultima-cena-25-de-diciembre",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-03"
 },
 {
 "id": "tk-troveros-de-asieta-festival-de-navidad-2026-teatro-leal-",

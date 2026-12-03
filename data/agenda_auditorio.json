@@ -1,6 +1,6 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-01T23:07Z",
+"actualizado": "2026-12-03T04:11Z",
 "eventos": [
 {
 "id": "au-chaarts",
@@ -93,22 +93,6 @@
 "extracto": "Teatro/La Salita · 06 dic 19:30 h - 08 dic 12:00 h. ",
 "foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/10/RRSS-TEBAS-LAND_WEB-1200x630.jpg",
 "url": "https://www.auditoriodetenerife.com/es/evento/tebas-land/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "au-racba-175-2",
-"nombre": "RACBA 175",
-"desde": "2026-12-10",
-"hasta": "2026-12-10",
-"lugar": "Auditorio de Tenerife (Sala de Cámara)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Música/Ciclo de Cámara · 10 dic 19:30. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/11/RRSS-RACBA_WEB-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/racba-175-2/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
