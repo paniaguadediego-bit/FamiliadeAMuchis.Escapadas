@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""📰 Eventos de las webs de 6 ayuntamientos → data/revision.json, para la bandeja «📰 Por revisar» de la app
+"""📰 Eventos de las webs de 9 ayuntamientos → data/revision.json, para la bandeja «📰 Por revisar» de la app
 (el grupo los añade a Eventos o los descarta; nada entra solo).
 
 Qué lee (todas permiten el acceso en su robots.txt):
@@ -8,6 +8,11 @@ Qué lee (todas permiten el acceso en su robots.txt):
 - La Orotava: agenda (/es/agenda/…) y titulares de noticias.
 - Puerto de la Cruz: noticias (API pública de WordPress del propio sitio).
 - La Laguna: eventos de la portada y de /actualidad/eventos/ («Inicio: …») y titulares de noticias.
+- (v134) Candelaria y El Sauzal: su agenda (API pública «The Events Calendar» de WordPress: fechas, lugar, foto).
+- (v134) Tacoronte: noticias (API pública de WordPress, como Puerto de la Cruz). Icod también la tiene, pero sus noticias
+  no se actualizan desde 2025 y las fechas sin año acababan en el año siguiente: no se lee.
+- NO se leen: Santa Úrsula (su robots.txt prohíbe todo acceso de programas), Los Realejos (certificado de la web no
+  válido) y Granadilla de Abona (corta la conexión). No se evaden esos bloqueos.
 - Santa Cruz de Tenerife: su web corta las conexiones de programas; se intenta y, si no responde, se apunta el aviso.
 Las noticias solo entran si el titular suena a evento (concierto, festival, feria…). La fecha se toma del texto
 («12 y 13 de diciembre de 2026», «del 25 de septiembre al 30 de noviembre», «Fecha: viernes, 4 de diciembre…»);
@@ -29,7 +34,7 @@ EVENTO = re.compile(r'concierto|festival|feria|fiesta|romer[ií]a|carnaval|navid
 NO_EVENTO = re.compile(r'pleno|junta de gobierno|presupuesto|licitaci|subvenci|convocatoria|empleo|obras? |comunicado|'
                        r'bases |ayudas|contrat|tasa|ordenanza|polic[ií]a|vandal|cierre|corte de|tr[aá]fico|'
                        r'busca[n]? (personal|trabajador)|ofertas? de (trabajo|empleo)|selecci[oó]n de personal|vacantes?|'
-                       r'puestos? de trabajo|bolsa de|inserci[oó]n laboral|desemple', re.I)  # (v77) ferias de empleo, no eventos
+                       r'puestos? de trabajo|bolsa de|inserci[oó]n laboral|desemple|empleab|donaci[oó]n de sangre|dnie|pasaporte', re.I)  # (v77) ferias de empleo, no eventos
 CATS = [  # la misma clasificación que la agenda de Turismo de Tenerife (agenda_webtenerife.py)
     ('fiestas', r'romer[ií]a|fiestas? (de|en honor|patronal)|verbena|procesi[oó]n|bajada de|carnaval|baile de magos|cabalgata|encendido|pregón'),
     ('cine', r'\bcine\b|cinema|pel[ií]cula|cortometraje|filmoteca|cinef[oó]rum|\bfilm\b'),
@@ -254,6 +259,47 @@ def puerto():
     return out
 
 
+def wp_noticias(muni, pref, base):
+    """Noticias de un WordPress municipal por su API pública (/wp-json/wp/v2/posts)."""
+    out = []
+    try:
+        posts = json.loads(get(base + '/wp-json/wp/v2/posts?per_page=40&_fields=id,date,link,title,excerpt,content') or '[]')
+    except ValueError:
+        posts = []
+    for p in posts if isinstance(posts, list) else []:
+        n = de_noticia(muni, pref, str(p['id']), limpia(p['title']['rendered']), p['link'],
+                       p.get('content', {}).get('rendered', '') or p.get('excerpt', {}).get('rendered', ''),
+                       datetime.date.fromisoformat(p['date'][:10]) if p.get('date') else None)
+        if n:
+            out.append(n)
+    return out
+
+
+def tribe(muni, pref, base):
+    """(v134) Agenda de un WordPress con «The Events Calendar» (/wp-json/tribe/events/v1/events): eventos con su fecha."""
+    out, pag = [], 1
+    while pag <= 4:
+        try:
+            d = json.loads(get(f'{base}/wp-json/tribe/events/v1/events?per_page=50&page={pag}&start_date={HOY.isoformat()}') or '{}')
+        except ValueError:
+            break
+        for e in d.get('events', []):
+            v = e.get('venue') if isinstance(e.get('venue'), dict) else {}
+            lugar = ', '.join(x for x in [v.get('venue', ''), v.get('city', '')] if x)
+            img = e.get('image') if isinstance(e.get('image'), dict) else {}
+            foto = ((img.get('sizes') or {}).get('medium') or {}).get('url') or img.get('url', '')
+            lat, lon = v.get('geo_lat'), v.get('geo_lng')
+            a = aviso(muni, 'agenda', f'rv-{pref}-{e["id"]}', e.get('title', ''), e.get('url', ''), (e.get('start_date') or '')[:10],
+                      (e.get('end_date') or '')[:10], lugar, e.get('description', ''), foto,
+                      float(lat) if lat else None, float(lon) if lon else None)
+            if not NO_EVENTO.search(a['titulo']):
+                out.append(a)
+        if not d.get('next_rest_url'):
+            break
+        pag += 1; time.sleep(1)
+    return out
+
+
 def laguna():
     out, base = [], 'https://www.aytolalaguna.es'
     urls = re.findall(r'href="(/actualidad/eventos/[^"?#]+/)"', get(base + '/') + get(base + '/actualidad/eventos/'))
@@ -288,7 +334,10 @@ def main():
     ruta = os.path.join(REPO, 'data', 'revision.json')
     previos = {a['id']: a.get('visto', '') for a in json.load(open(ruta)).get('avisos', [])} if os.path.exists(ruta) else {}
     avisos, notas = [], []
-    for nombre, f in [('Arona', arona), ('Adeje', adeje), ('La Orotava', orotava), ('Puerto de la Cruz', puerto), ('La Laguna', laguna)]:
+    for nombre, f in [('Arona', arona), ('Adeje', adeje), ('La Orotava', orotava), ('Puerto de la Cruz', puerto), ('La Laguna', laguna),
+                    ('Candelaria', lambda: tribe('Candelaria', 'can', 'https://www.candelaria.es')),
+                    ('El Sauzal', lambda: tribe('El Sauzal', 'sau', 'https://www.elsauzal.es')),
+                    ('Tacoronte', lambda: wp_noticias('Tacoronte', 'tac', 'https://www.tacoronte.es'))]:
         try:
             r = f(); avisos += r; print(nombre, len(r))
         except Exception as e:  # una web caída no para a las demás

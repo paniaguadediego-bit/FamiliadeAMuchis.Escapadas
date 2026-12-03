@@ -77,6 +77,7 @@
   "iglesia-san-marcos": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/ESP_Tenerife%2C_Icod_de_los_Vinos%2C_Iglesia_de_San_Marcos_0004.jpg/960px-ESP_Tenerife%2C_Icod_de_los_Vinos%2C_Iglesia_de_San_Marcos_0004.jpg", "archivo": "ESP_Tenerife,_Icod_de_los_Vinos,_Iglesia_de_San_Marcos_0004.jpg"},
   "iglesia-san-miguel": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Iglesia_de_San_Miguel_Arc%C3%A1ngel_%28San_Miguel_de_Abona%29.jpg/960px-Iglesia_de_San_Miguel_Arc%C3%A1ngel_%28San_Miguel_de_Abona%29.jpg", "archivo": "Iglesia_de_San_Miguel_Arcángel_(San_Miguel_de_Abona).jpg"},
   "iglesia-san-pedro-sauzal": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Pedro_Sauzal_02.jpg/960px-Pedro_Sauzal_02.jpg", "archivo": "Pedro_Sauzal_02.jpg"},
+  "iglesia-san-pedro-vilaflor": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Iglesia_de_San_Pedro_Apostol_NW.jpg/960px-Iglesia_de_San_Pedro_Apostol_NW.jpg", "archivo": "Iglesia_de_San_Pedro_Apostol_NW.jpg"},
   "iglesia-santa-catalina-tacoronte": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Catalina_Tacoronte_01.jpg/960px-Catalina_Tacoronte_01.jpg", "archivo": "Catalina_Tacoronte_01.jpg"},
   "iglesia-santa-ursula": {"src": "https://upload.wikimedia.org/wikipedia/commons/8/89/Iglesia_Santa_%C3%9Arsula_%28Tenerife%29.jpg", "archivo": "Iglesia_Santa_Úrsula_(Tenerife).jpg"},
   "iglesia-santiago-realejos": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/LosRealejos01.jpg/960px-LosRealejos01.jpg", "archivo": "LosRealejos01.jpg"},
@@ -185,6 +186,7 @@
   "teno-alto": {"src": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Teide_desde_Teno_alto.jpg", "archivo": "Teide_desde_Teno_alto.jpg"},
   "teresitas": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/La_playa_de_Las_Teresitas%2C_en_la_isla_de_Tenerife._Espa%C3%B1a._Spain.jpg/960px-La_playa_de_Las_Teresitas%2C_en_la_isla_de_Tenerife._Espa%C3%B1a._Spain.jpg", "archivo": "La_playa_de_Las_Teresitas,_en_la_isla_de_Tenerife._España._Spain.jpg"},
   "tesoro-concepcion": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Vista_a%C3%A9rea_de_la_Parroquia_de_Ntra._Sra._de_la_Concepci%C3%B3n_de_La_Orotava.jpg/960px-Vista_a%C3%A9rea_de_la_Parroquia_de_Ntra._Sra._de_la_Concepci%C3%B3n_de_La_Orotava.jpg", "archivo": "Vista_aérea_de_la_Parroquia_de_Ntra._Sra._de_la_Concepción_de_La_Orotava.jpg"},
+  "tierra-del-trigo": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Panor%C3%A1mica_de_Tierra_del_Trigo.JPG/960px-Panor%C3%A1mica_de_Tierra_del_Trigo.JPG", "archivo": "Panorámica_de_Tierra_del_Trigo.JPG"},
   "tigaiga": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Risco.jpg/960px-Risco.jpg", "archivo": "Risco.jpg"},
   "vilaflor": {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Vilaflor.jpg/960px-Vilaflor.jpg", "archivo": "Vilaflor.jpg"}
 }
