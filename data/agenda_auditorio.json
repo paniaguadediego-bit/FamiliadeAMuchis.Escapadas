@@ -1,23 +1,7 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-03T04:11Z",
+"actualizado": "2026-12-04T05:36Z",
 "eventos": [
-{
-"id": "au-chaarts",
-"nombre": "Chaarts",
-"desde": "2026-12-03",
-"hasta": "2026-12-03",
-"lugar": "Auditorio de Tenerife (Sala de Cámara)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Música/Ciclo de Cámara · 03 dic 19:30. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/07/RRSS-Chaarts-Bach_web-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/chaarts/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "au-la-verdad-molesta",
 "nombre": "La verdad molesta",
@@ -139,7 +123,7 @@
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "teatro",
 "extracto": "Teatro/La Salita · 12 dic 12:00. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/10/ICTUS_CHEVERE_FotoSabelaEiriz.066-1200x630.jpg",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/11/AAFF_RRSS-CHARLA-ICTUS_WEB_2133X933PX-1200x630.jpg",
 "url": "https://www.auditoriodetenerife.com/es/evento/anatomia-de-la-anatomia/",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -353,6 +337,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "au-orfeo-y-euridice26",
+"nombre": "Orfeo y Eurídice. Un viaje para decir adiós",
+"desde": "2027-01-23",
+"hasta": "2027-01-24",
+"lugar": "Auditorio de Tenerife (La Salita)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "teatro",
+"extracto": "Familias/La Salita · 23 ene 18:00 h y 24 ene 12:00 h. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/12/RRSS-ORFEO-Y-EURIDICE-CIA-GAVIERA_WEB-1-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/orfeo-y-euridice26/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-04"
 },
 {
 "id": "au-42o-fimc-orquesta-swr-de-la-radio-de-stuttgart",

@@ -1,39 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-03T04:13Z",
+"actualizado": "2026-12-04T05:38Z",
 "eventos": [
-{
-"id": "tk-mapa-imaginario-de-kumba-spc-en-el-teatro-el-sauzal",
-"nombre": "\"Mapa Imaginario\" de Kumbá SPC, en el Teatro El Sauzal",
-"desde": "2026-12-03",
-"hasta": "2026-12-03",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "Es una obra que aborda la realidad del diferente y del migrante que, desde la más tierna infancia, debe adaptarse a una sociedad desconocida en el ámbito familiar, mostrando cómo finalmente ambos mundos se fusionan y se enriquecen…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/Slj8vZi4NgdR.jpg",
-"url": "https://tickety.es/event/mapa-imaginario-de-kumba-spc-en-el-teatro-el-sauzal",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-habana-1957-atlantic-jazz-lab-orchestra-con-natanael-ram",
-"nombre": "Habana 1957 - Atlantic Jazz Lab Orchestra con Natanael Ramos y Alain Pérez - Teatro Leal",
-"desde": "2026-12-03",
-"hasta": "2026-12-03",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "La Habana, 1957. Sábado por la noche, el club a reventar y la orquesta arrancando un bolero recién estrenado. Al frente, Benny Moré, y en la sala ya nadie sabe si bailar, aplaudir o quedarse escuchando.",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/6Yx3xlidOssv.jpg",
-"url": "https://tickety.es/event/habana-1957-atlantic-jazz-lab-orchestra-con-natanael-ramos-y-alain-perez-teatro-leal-de-la-lagun",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-21-gospel-canarias-festival-2026-cinque-cullar-the-inter",
 "nombre": "21 Gospel Canarias Festival 2026 - Cinque Cullar & The International Peace Troupe Bio - Teatro Leal",
@@ -387,6 +355,22 @@
 "visto": ""
 },
 {
+"id": "tk-after-cosmico-19-de-diciembre",
+"nombre": "AFTER CÓSMICO - 19 de diciembre",
+"desde": "2026-12-19",
+"hasta": "2026-12-20",
+"lugar": "Rio Tenerife",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/mrvvBIvvdpxR.jpg",
+"url": "https://tickety.es/event/after-cosmico-19-de-diciembre",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-04"
+},
+{
 "id": "tk-el-elfo-habemus-teatro-teatro-leal-de-la-laguna",
 "nombre": "El Elfo - Habemus Teatro - Teatro Leal de La Laguna",
 "desde": "2026-12-19",
@@ -721,6 +705,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-karim-todo-va-a-ir-bien-o-no-teatro-leal-de-la-laguna",
+"nombre": "Karim - \"Todo va a ir bien... O no\" - Teatro Leal de La Laguna",
+"desde": "2027-04-02",
+"hasta": "2027-04-02",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "teatro",
+"extracto": "“Todo va a ir bien… o no” es mucho más que un show de humor: es un alegato optimista sobre la necesidad que tenemos de creer que un mundo mejor nos espera.",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/Ha4kJo4nvJ3P.jpg",
+"url": "https://tickety.es/event/karim-todo-va-a-ir-bien-o-no-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-04"
 },
 {
 "id": "tk-xoel-lopez-teatro-leal-de-la-laguna",

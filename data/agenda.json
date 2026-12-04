@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-03T04:03Z",
+"actualizado": "2026-12-04T05:26Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -31,22 +31,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/surfest-las-americas-pro/",
 "lat": 28.0675,
 "lon": -16.7325,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-maru-candel",
-"nombre": "Maru Candel",
-"desde": "2026-12-03",
-"hasta": "2026-12-03",
-"lugar": "Teatro Unión Tejina, C/ Arriba, 3, 38260 Tejina",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "teatro",
-"extracto": "La actriz, cantante y humorista Maru Candel llega el 3 de diciembre al Teatro Unión Tejina con su espectáculo de stand-up, música e improvisación. La artista andaluza",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/maru-candel_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/maru-candel/",
-"lat": 28.56861,
-"lon": -16.32528,
 "aprox": true,
 "visto": ""
 },

@@ -1,6 +1,6 @@
 {
 "fuente": "Fever · feverup.com",
-"actualizado": "2026-12-03T04:14Z",
+"actualizado": "2026-12-04T05:39Z",
 "eventos": [
 {
 "id": "fv-643415",
@@ -13,22 +13,6 @@
 "extracto": "Hay más fechas en Fever. Vive Candlelight: La ley innata, un tributo en directo rodeado de cientos de velas en el Espacio Mutua Tinerfeña, en La Laguna. Un cuarteto de cuerda reinterpreta las canciones de La ley innata en un concierto…",
 "foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/9d5a5d2a-4976-11f1-84bc-82f2e50db35b.jpg",
 "url": "https://feverup.com/m/643415",
-"lat": 28.48824,
-"lon": -16.31353,
-"aprox": false,
-"visto": ""
-},
-{
-"id": "fv-271131",
-"nombre": "Candlelight: Tributo a Hans Zimmer",
-"desde": "2026-12-04",
-"hasta": "2026-12-04",
-"lugar": "Espacio Mutua Tinerfeña",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Hay más fechas en Fever. Vive las bandas sonoras más icónicas de Hans Zimmer bajo una nueva luz. Rodeado del cálido resplandor de miles de velas, músicos en directo dan vida a melodías inolvidables de Origen, Interstellar, El Rey León,…",
-"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/5c755a1c-0b29-11f0-827c-a2cfe8261701.jpg",
-"url": "https://feverup.com/m/271131",
 "lat": 28.48824,
 "lon": -16.31353,
 "aprox": false,
@@ -253,6 +237,22 @@
 "extracto": "Hay más fechas en Fever. Disfruta de lo mejor de Ennio Morricone en un concierto Candlelight en el Espacio Mutua Tinerfeña, en La Laguna. Un cuarteto de cuerda interpreta en directo su música para el cine en una sala iluminada por velas. Esta…",
 "foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/22120b26-84a2-11ef-b034-32224a8a6812.jpg",
 "url": "https://feverup.com/m/296695",
+"lat": 28.48824,
+"lon": -16.31353,
+"aprox": false,
+"visto": ""
+},
+{
+"id": "fv-271131",
+"nombre": "Candlelight: Tributo a Hans Zimmer",
+"desde": "2027-01-23",
+"hasta": "2027-01-23",
+"lugar": "Espacio Mutua Tinerfeña",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Hay más fechas en Fever. Vive las bandas sonoras más icónicas de Hans Zimmer bajo una nueva luz. Rodeado del cálido resplandor de miles de velas, músicos en directo dan vida a melodías inolvidables de Origen, Interstellar, El Rey León,…",
+"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/5c755a1c-0b29-11f0-827c-a2cfe8261701.jpg",
+"url": "https://feverup.com/m/271131",
 "lat": 28.48824,
 "lon": -16.31353,
 "aprox": false,
