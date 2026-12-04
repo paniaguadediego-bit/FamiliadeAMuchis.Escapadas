@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-03",
-"actualizado": "2026-12-03T13:28Z",
+"fecha": "2026-12-04",
+"actualizado": "2026-12-04T06:25Z",
 "cines": [
 {
 "id": "E0627",
@@ -10,6 +10,104 @@
 "zona": "este",
 "url": "https://www.sensacine.com/cines/cine/E0627/",
 "peliculas": [
+{
+"titulo": "Burundanga",
+"generos": [
+"Comedia",
+"Romántico"
+],
+"sesiones": [
+{
+"h": "17:30",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
+"estreno": true,
+"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias."
+},
+{
+"titulo": "Club Kid",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "16:00",
+"v": "Doblada"
+},
+{
+"h": "18:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
+"estreno": true,
+"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
+"notas": {
+"usuarios": 3.1
+}
+},
+{
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "17:20",
+"v": "Doblada"
+},
+{
+"h": "19:20",
+"v": "Doblada"
+},
+{
+"h": "21:20",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"estreno": true,
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados."
+},
+{
+"titulo": "Noche de paz 2",
+"generos": [
+"Acción",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "16:55",
+"v": "Doblada"
+},
+{
+"h": "19:15",
+"v": "Doblada"
+},
+{
+"h": "21:40",
+"v": "Doblada"
+}
+],
+"original": "Violent Night 2",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
+"estreno": true,
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen."
+},
 {
 "titulo": "Ahora los suegros son ellos",
 "generos": [
@@ -21,22 +119,62 @@
 "v": "Doblada"
 },
 {
-"h": "19:15",
+"h": "19:20",
 "v": "Doblada"
 },
 {
-"h": "21:30",
+"h": "21:35",
 "v": "Doblada"
 }
 ],
 "original": "Focker In-Law",
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"estreno": true,
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.7
+"usuarios": 2.8
+}
+},
+{
+"titulo": "Dune",
+"generos": [
+"Ciencia ficción",
+"Drama"
+],
+"sesiones": [
+{
+"h": "19:15",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/21/08/25/14/35/3349802.jpg",
+"sinopsis": "Nueva adaptación del clásico de la ciencia-ficción de Frank Herbert que nos sitúa en el árido planeta Arrakis, el único lugar donde se encuentra 'la especia', la sustancia más codiciada y valiosa del universo. Cuando la familia Atreides llegue a este peligroso planeta para administrar la extracción de la especia, estará en el punto de mira ...",
+"notas": {
+"prensa": 4.4,
+"usuarios": 4.1
+}
+},
+{
+"titulo": "En el corazón de la bestia",
+"generos": [
+"Acción",
+"Aventura"
+],
+"sesiones": [
+{
+"h": "21:40",
+"v": "Doblada"
+}
+],
+"original": "Heart Of The Beast",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/06/8b/068b23e941178cfd676278b44064f0e9.jpg",
+"sinopsis": "Un ex soldado herido y su perro militar luchan por sobrevivir en la naturaleza salvaje de Alaska. Enfrentando frío, soledad y peligros constantes, su vínculo será clave para regresar a casa.",
+"notas": {
+"prensa": 2.9,
+"usuarios": 3.5
 }
 },
 {
@@ -52,139 +190,21 @@
 "v": "Doblada"
 },
 {
-"h": "17:25",
+"h": "17:10",
 "v": "Doblada"
 },
 {
-"h": "18:40",
-"v": "Doblada"
-},
-{
-"h": "19:50",
+"h": "19:30",
 "v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
 "edad": "Película no recomendada a menores de 7",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
-"estreno": true,
 "sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
 "prensa": 3.0,
 "usuarios": 2.9
-}
-},
-{
-"titulo": "Puella Magi Madoka Magica la película. La noche de Walpurgis: El ascenso",
-"generos": [
-"Animación",
-"Drama",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "17:00",
-"v": "VOSE"
-}
-],
-"original": "Gekijoban Maho Shojo Madoka Magica: Walpurgis no Kaiten",
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d1/3b/d13b70507649d3064d6f8d13f8ca5be1.jpg",
-"estreno": true,
-"sinopsis": "Esta película es la secuela directa de Rebellion y explora el nuevo mundo creado por Homura tras su impactante final. Con un tono oscuro y psicológico, marca un nuevo comienzo para la saga centrado en el enigmático fenómeno de Walpurgisnacht."
-},
-{
-"titulo": "Sanguine (Spieces)",
-"generos": [
-"Terror"
-],
-"sesiones": [
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "21:40",
-"v": "Doblada"
-}
-],
-"original": "Sanguine",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
-"estreno": true,
-"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
-"notas": {
-"prensa": 3.1
-}
-},
-{
-"titulo": "Clayface",
-"generos": [
-"Drama",
-"Suspense",
-"Terror"
-],
-"sesiones": [
-{
-"h": "21:45",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d5/9b/d59b14aafe094bf46d7f4b8eef0e62d3.jpg",
-"sinopsis": "El prometedor actor Matt Hagen ve destruida su carrera en Gotham City cuando un gánster le desfigura gravemente el rostro. Al someterse a un tratamiento reconstructivo experimental, su cuerpo sufre una insólita reacción que lo transforma en una sustancia arcillosa y maleable.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.6
-}
-},
-{
-"titulo": "El director",
-"generos": [
-"Drama",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "18:20",
-"v": "Doblada"
-},
-{
-"h": "21:05",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/ef/c2/efc27aaefa171eb6e27ffd7968d598dd.jpg",
-"sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.1
-}
-},
-{
-"titulo": "En el corazón de la bestia",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "16:10",
-"v": "Doblada"
-},
-{
-"h": "20:50",
-"v": "Doblada"
-}
-],
-"original": "Heart Of The Beast",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/06/8b/068b23e941178cfd676278b44064f0e9.jpg",
-"sinopsis": "Un ex soldado herido y su perro militar luchan por sobrevivir en la naturaleza salvaje de Alaska. Enfrentando frío, soledad y peligros constantes, su vínculo será clave para regresar a casa.",
-"notas": {
-"prensa": 2.9,
-"usuarios": 3.5
 }
 },
 {
@@ -194,11 +214,7 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "19:40",
+"h": "16:00",
 "v": "Doblada"
 }
 ],
@@ -219,7 +235,7 @@
 ],
 "sesiones": [
 {
-"h": "16:40",
+"h": "16:10",
 "v": "Doblada"
 },
 {
@@ -227,16 +243,12 @@
 "v": "Doblada"
 },
 {
-"h": "18:40",
+"h": "18:30",
 "v": "Doblada"
 },
 {
-"h": "19:55",
+"h": "19:25",
 "v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "VOSE"
 },
 {
 "h": "20:55",
@@ -253,22 +265,23 @@
 }
 },
 {
-"titulo": "Ruega por nosotras",
+"titulo": "Sanguine (Spieces)",
 "generos": [
-"Drama"
+"Terror"
 ],
 "sesiones": [
 {
-"h": "16:50",
+"h": "21:45",
 "v": "Doblada"
 }
 ],
+"original": "Sanguine",
 "edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/f8/e9/f8e994e056ddbc25020bdabd07f6e69d.jpg",
-"sinopsis": "Dos jóvenes de orígenes distintos se conocen en un internado para “reformar” a mujeres, donde enfrentan juntas la represión y el abuso del sistema. Su vínculo revela la crueldad de estas instituciones y el impacto que dejaron en miles de vidas.",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
+"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
 "notas": {
-"prensa": 3.2,
-"usuarios": 3.1
+"prensa": 3.1,
+"usuarios": 3.2
 }
 },
 {
@@ -280,15 +293,7 @@
 ],
 "sesiones": [
 {
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "21:20",
+"h": "16:05",
 "v": "Doblada"
 }
 ],
@@ -302,22 +307,28 @@
 }
 },
 {
-"titulo": "Wild Horse Nine",
+"titulo": "Spider-Man: Brand New Day",
 "generos": [
-"Suspense"
+"Acción",
+"Aventura",
+"Ciencia ficción"
 ],
 "sesiones": [
 {
-"h": "16:10",
+"h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "21:30",
 "v": "Doblada"
 }
 ],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/d2/50d2cf49b7b405477b6b32630ecc3560.jpg",
-"sinopsis": "Antes del Golpe de Estado en Chile de 1973, dos agentes de la CIA son enviados a la Isla de Pascua, donde enfrentan conspiraciones y sus propios pasados. El vínculo de uno de ellos con dos jóvenes rebeldes pone en riesgo la misión y altera el rumbo de todos.",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/3c/8d/3c8d5d47099d5dfb44b0187631a32548.jpg",
+"sinopsis": "Tras cuatro años en el anonimato, Peter Parker vive aislado y dedicado por completo a proteger una Nueva York que ya no recuerda quién es Spider-Man. La creciente presión desata una peligrosa transformación en él mientras surge una nueva y poderosa amenaza criminal.",
 "notas": {
-"prensa": 4.0,
-"usuarios": 3.4
+"prensa": 3.5,
+"usuarios": 4.1
 }
 }
 ]
@@ -329,6 +340,214 @@
 "zona": "laguna",
 "url": "https://www.sensacine.com/cines/cine/E0284/",
 "peliculas": [
+{
+"titulo": "Burundanga",
+"generos": [
+"Comedia",
+"Romántico"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "17:30",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
+"estreno": true,
+"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias."
+},
+{
+"titulo": "Club Kid",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "20:15",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
+"estreno": true,
+"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
+"notas": {
+"usuarios": 3.1
+}
+},
+{
+"titulo": "Crawlers (Arácnidos)",
+"generos": [
+"Suspense",
+"Terror"
+],
+"sesiones": [
+{
+"h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "18:30",
+"v": "Doblada"
+}
+],
+"original": "Crawlers",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/a7/f5/a7f521b02728c30ec36af5d8dbd15122.jpg",
+"estreno": true,
+"sinopsis": "Tras descubrirse una extraña muerte en el complejo Paradiso Palms, la administradora Serena y los residentes quedan atrapados en cuarentena por una infestación de arañas altamente venenosas. Sin posibilidad de escapar, la protagonista deberá valerse de su conocimiento del edificio para liderar la lucha por la supervivencia y encarar sus propios ..."
+},
+{
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "17:30",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"estreno": true,
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados."
+},
+{
+"titulo": "Fatherland",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "17:45",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/cd/0f/cd0fdd945834176171e7423cb8aa5f02.jpg",
+"estreno": true,
+"sinopsis": "En 1949, Thomas Mann regresa a Alemania tras la guerra junto a su hija Erika. Viajan en coche por un país devastado del que huyeron al ascenso nazi. Su recorrido atraviesa una Alemania dividida por la Guerra Fría."
+},
+{
+"titulo": "I Want Your Sex",
+"generos": [
+"Comedia",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/21/03/21030f7a477b72970a6b1dbfaa13e47e.jpg",
+"estreno": true,
+"sinopsis": "Elliot consigue un trabajo con la renombrada artista Erika Tracy. Sus fantasías se hacen realidad cuando ella lo elige como su musa. Sin embargo, pronto se ve sobrepasado cuando Erika lo arrastra a un mundo lleno de sexo, obsesión, poder, traición y asesinato."
+},
+{
+"titulo": "Momonsters. La película de Navidad",
+"generos": [
+"Animación",
+"Familia"
+],
+"sesiones": [
+{
+"h": "16:30",
+"v": "Doblada"
+}
+],
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/cb/8d/cb8d56c19a1570cb1ea8166b0b359f30.jpg",
+"estreno": true,
+"sinopsis": "Invitados a Laponia para asistir al nacimiento de nuevos integrantes junto a Papá Noel, Haha, Hehe, Hihi, Hoho y Huhu ven cómo la visita se tuerce cuando las recién creadas criaturas se tornan en los peores compañeros para los niños, apresan al anfitrión y buscan terminar con las fiestas navideñas. Tras conseguir huir, los cinco ..."
+},
+{
+"titulo": "Noche de paz 2",
+"generos": [
+"Acción",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "19:00",
+"v": "Doblada"
+},
+{
+"h": "21:20",
+"v": "Doblada"
+}
+],
+"original": "Violent Night 2",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
+"estreno": true,
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen."
+},
+{
+"titulo": "Primavera",
+"generos": [
+"Biopic",
+"Histórico",
+"Música"
+],
+"sesiones": [
+{
+"h": "18:15",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bd/56/bd56e9a2f0a0da9b514f9bb2f68d5621.jpg",
+"estreno": true,
+"sinopsis": "En la Venecia del siglo XVIII, Cecilia, joven violinista, ve su destino limitado al orfanato hasta que llega Vivaldi como su maestro. A través de la música, descubre su fuerza, desafía su destino y transforma su futuro con talento y pasión."
+},
 {
 "titulo": "Ahora los suegros son ellos",
 "generos": [
@@ -355,11 +574,77 @@
 "original": "Focker In-Law",
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"estreno": true,
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.7
+"usuarios": 2.8
+}
+},
+{
+"titulo": "Dune",
+"generos": [
+"Ciencia ficción",
+"Drama"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/21/08/25/14/35/3349802.jpg",
+"sinopsis": "Nueva adaptación del clásico de la ciencia-ficción de Frank Herbert que nos sitúa en el árido planeta Arrakis, el único lugar donde se encuentra 'la especia', la sustancia más codiciada y valiosa del universo. Cuando la familia Atreides llegue a este peligroso planeta para administrar la extracción de la especia, estará en el punto de mira ...",
+"notas": {
+"prensa": 4.4,
+"usuarios": 4.1
+}
+},
+{
+"titulo": "Dune: Parte dos",
+"generos": [
+"Ciencia ficción",
+"Drama"
+],
+"sesiones": [
+{
+"h": "18:45",
+"v": "Doblada"
+}
+],
+"original": "Dune: Part Two",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
+"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
+"notas": {
+"prensa": 3.8,
+"usuarios": 4.3
+}
+},
+{
+"titulo": "El gato con sombrero",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:45",
+"v": "Doblada"
+},
+{
+"h": "18:00",
+"v": "Doblada"
+}
+],
+"original": "The Cat In The Hat",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
+"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.3
 }
 },
 {
@@ -377,226 +662,15 @@
 {
 "h": "17:45",
 "v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
 "edad": "Película no recomendada a menores de 7",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
-"estreno": true,
 "sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
 "prensa": 3.0,
 "usuarios": 2.9
-}
-},
-{
-"titulo": "Hermanas",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "18:15",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/1d/8a/1d8a21f3fd803d0dc0e39c535aa56963.jpg",
-"estreno": true,
-"sinopsis": "Chelo y Marta ven sus vidas alteradas cuando Lucas, hijo de Marta, es acusado de agredir a su prima. La denuncia rompe lazos familiares y enfrenta pasado, justicia y lealtades difíciles de conciliar.",
-"notas": {
-"prensa": 3.4
-}
-},
-{
-"titulo": "Oro sin ley",
-"generos": [
-"Acción",
-"Aventura",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"original": "The Weight",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
-"estreno": true,
-"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
-"notas": {
-"prensa": 2.9,
-"usuarios": 3.1
-}
-},
-{
-"titulo": "Sanguine (Spieces)",
-"generos": [
-"Terror"
-],
-"sesiones": [
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "19:15",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-}
-],
-"original": "Sanguine",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
-"estreno": true,
-"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
-"notas": {
-"prensa": 3.1
-}
-},
-{
-"titulo": "Un hombre en un puente",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "18:15",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/22/62/22623ab79e9ce32dc4432615fc7ac9db.jpg",
-"estreno": true,
-"sinopsis": "Andrés se refugia en un coche de lujo para escapar de un virus que se propaga rápidamente. Al regresar a su pueblo natal, enfrenta su pasado y encuentra la oportunidad de reconciliarse consigo mismo.",
-"notas": {
-"prensa": 2.8
-}
-},
-{
-"titulo": "Diarios de Ozu",
-"generos": [
-"Documental"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-}
-],
-"original": "Les Carnets d'Ozu",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/89/38/89383df583af5076a11cb75e101bc3ba.jpg",
-"sinopsis": "Tras iniciarse en los estudios Shochiku dirigiendo comedias mudas, la prometedora carrera de Yasujirô Ozu (él mismo en imágenes de archivo) se ve interrumpida al ser movilizado en la guerra sino-japonesa. Esa amarga vivencia bélica transforma radicalmente su mirada y da lugar a sus obras maestras de la posguerra sobre el paso del tiempo y los ...",
-"notas": {
-"prensa": 3.5
-}
-},
-{
-"titulo": "El director",
-"generos": [
-"Drama",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/ef/c2/efc27aaefa171eb6e27ffd7968d598dd.jpg",
-"sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.1
-}
-},
-{
-"titulo": "El gato con sombrero",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:45",
-"v": "Doblada"
-}
-],
-"original": "The Cat In The Hat",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
-"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.3
-}
-},
-{
-"titulo": "El mal padre",
-"generos": [
-"Comedia dramática"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/10/eb/10ebc28d3aed75c58c3211f77de5fd8a.jpg",
-"sinopsis": "Santiago Balmes, un célebre escritor distanciado de sus tres hijos desde hace años, los reúne antes de Navidad en la casa costera de su infancia para proponerles pasar unos días juntos. La invitación se convertirá en la oportunidad de confrontar viejas heridas familiares y reencontrarse.",
-"notas": {
-"prensa": 3.1,
-"usuarios": 3.1
-}
-},
-{
-"titulo": "En el corazón de la bestia",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"original": "Heart Of The Beast",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/06/8b/068b23e941178cfd676278b44064f0e9.jpg",
-"sinopsis": "Un ex soldado herido y su perro militar luchan por sobrevivir en la naturaleza salvaje de Alaska. Enfrentando frío, soledad y peligros constantes, su vínculo será clave para regresar a casa.",
-"notas": {
-"prensa": 2.9,
-"usuarios": 3.5
 }
 },
 {
@@ -606,7 +680,7 @@
 ],
 "sesiones": [
 {
-"h": "18:00",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -616,28 +690,6 @@
 "notas": {
 "prensa": 3.7,
 "usuarios": 3.9
-}
-},
-{
-"titulo": "La isla olvidada",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-}
-],
-"original": "Forgotten Island",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/ee/16/ee161d327f52a9e974075b7c17d32d10.jpg",
-"sinopsis": "Un grupo de personajes se encuentra en una isla mágica de la mitología filipina que había permanecido olvidada durante mucho tiempo.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.6
 }
 },
 {
@@ -671,6 +723,28 @@
 }
 },
 {
+"titulo": "Oro sin ley",
+"generos": [
+"Acción",
+"Aventura",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "20:30",
+"v": "Doblada"
+}
+],
+"original": "The Weight",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
+"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
+"notas": {
+"prensa": 2.9,
+"usuarios": 3.1
+}
+},
+{
 "titulo": "Ratones al ataque: Operación Navidad",
 "generos": [
 "Animación",
@@ -693,26 +767,6 @@
 }
 },
 {
-"titulo": "Rose",
-"generos": [
-"Drama",
-"Histórico"
-],
-"sesiones": [
-{
-"h": "20:15",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/6d/77/6d770d2094f80b2eefb91feb39f6fbf0.jpg",
-"sinopsis": "En la Alemania de comienzos del siglo XVII, un soldado marcado por una cicatriz llega a una aldea protestante y asegura ser heredero de una granja abandonada, mostrando papeles que despiertan sospechas. Con trabajo, fe y disciplina logra integrarse y ganarse la confianza de la comunidad. Pero su identidad es falsa: en realidad es una estafadora que ...",
-"notas": {
-"prensa": 3.7,
-"usuarios": 3.2
-}
-},
-{
 "titulo": "Ruega por nosotras",
 "generos": [
 "Drama"
@@ -720,10 +774,6 @@
 "sesiones": [
 {
 "h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "21:00",
 "v": "Doblada"
 }
 ],
@@ -733,6 +783,26 @@
 "notas": {
 "prensa": 3.2,
 "usuarios": 3.1
+}
+},
+{
+"titulo": "Sanguine (Spieces)",
+"generos": [
+"Terror"
+],
+"sesiones": [
+{
+"h": "20:30",
+"v": "Doblada"
+}
+],
+"original": "Sanguine",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
+"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
+"notas": {
+"prensa": 3.1,
+"usuarios": 3.2
 }
 },
 {
@@ -760,46 +830,6 @@
 "prensa": 3.0,
 "usuarios": 3.4
 }
-},
-{
-"titulo": "Wild Horse Nine",
-"generos": [
-"Suspense"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/d2/50d2cf49b7b405477b6b32630ecc3560.jpg",
-"sinopsis": "Antes del Golpe de Estado en Chile de 1973, dos agentes de la CIA son enviados a la Isla de Pascua, donde enfrentan conspiraciones y sus propios pasados. El vínculo de uno de ellos con dos jóvenes rebeldes pone en riesgo la misión y altera el rumbo de todos.",
-"notas": {
-"prensa": 4.0,
-"usuarios": 3.4
-}
-},
-{
-"titulo": "Wildwood",
-"generos": [
-"Animación",
-"Aventura",
-"Familia"
-],
-"sesiones": [
-{
-"h": "17:45",
-"v": "Doblada"
-}
-],
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bb/9e/bb9e0b0fd1d0aa920597d9dc358b2688.jpg",
-"sinopsis": "Prue y Curtis se adentran en un bosque mágico para rescatar a Mac, secuestrado por cuervos al servicio de la enigmática Alexandra. En un mundo lleno de criaturas y peligros, deberán enfrentarse a la misteriosa líder antes de que el pequeño desaparezca para siempre.",
-"notas": {
-"prensa": 4.3,
-"usuarios": 4.1
-}
 }
 ]
 },
@@ -811,13 +841,14 @@
 "url": "https://www.sensacine.com/cines/cine/E0622/",
 "peliculas": [
 {
-"titulo": "Ahora los suegros son ellos",
+"titulo": "Burundanga",
 "generos": [
-"Comedia"
+"Comedia",
+"Romántico"
 ],
 "sesiones": [
 {
-"h": "17:05",
+"h": "17:20",
 "v": "Doblada"
 },
 {
@@ -825,34 +856,48 @@
 "v": "Doblada"
 },
 {
-"h": "21:35",
+"h": "21:20",
 "v": "Doblada"
 }
 ],
-"original": "Focker In-Law",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
 "estreno": true,
-"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.2
-}
+"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias."
 },
 {
-"titulo": "Hechizo: Bienvenidos a Hexe",
+"titulo": "Desposados",
 "generos": [
-"Animación",
-"Aventura",
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "16:15",
+"h": "16:50",
 "v": "Doblada"
 },
 {
-"h": "17:30",
+"h": "18:45",
+"v": "Doblada"
+},
+{
+"h": "20:40",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"estreno": true,
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados."
+},
+{
+"titulo": "Noche de paz 2",
+"generos": [
+"Acción",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "16:20",
 "v": "Doblada"
 },
 {
@@ -860,30 +905,21 @@
 "v": "Doblada"
 },
 {
-"h": "19:55",
-"v": "Doblada"
-},
-{
-"h": "21:05",
+"h": "21:00",
 "v": "Doblada"
 }
 ],
-"original": "Disney's Hexed",
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
+"original": "Violent Night 2",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
 "estreno": true,
-"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 2.9
-}
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen."
 },
 {
-"titulo": "Oro sin ley",
+"titulo": "Trinidad",
 "generos": [
 "Acción",
-"Aventura",
-"Suspense"
+"Aventura"
 ],
 "sesiones": [
 {
@@ -895,57 +931,57 @@
 "v": "Doblada"
 }
 ],
-"original": "The Weight",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f7/03/f7037d9284803dac6901237da56da27f.jpg",
 "estreno": true,
-"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
-"notas": {
-"prensa": 2.9,
-"usuarios": 3.1
-}
+"sinopsis": "Una joven española llega al Salvaje Oeste y descubre su talento con las armas, enfrentando enemigos y prejuicios. Tras ser acusada injustamente, se convierte en fugitiva y lidera una banda para vengarse y buscar justicia."
 },
 {
-"titulo": "Puella Magi Madoka Magica la película. La noche de Walpurgis: El ascenso",
+"titulo": "Ahora los suegros son ellos",
 "generos": [
-"Animación",
-"Drama",
-"Fantasía"
+"Comedia"
 ],
 "sesiones": [
 {
 "h": "17:00",
-"v": "VOSE"
-}
-],
-"original": "Gekijoban Maho Shojo Madoka Magica: Walpurgis no Kaiten",
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d1/3b/d13b70507649d3064d6f8d13f8ca5be1.jpg",
-"estreno": true,
-"sinopsis": "Esta película es la secuela directa de Rebellion y explora el nuevo mundo creado por Homura tras su impactante final. Con un tono oscuro y psicológico, marca un nuevo comienzo para la saga centrado en el enigmático fenómeno de Walpurgisnacht."
+"v": "Doblada"
 },
 {
-"titulo": "Sanguine (Spieces)",
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "21:45",
+"v": "Doblada"
+}
+],
+"original": "Focker In-Law",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
+"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 2.8
+}
+},
+{
+"titulo": "Dune",
 "generos": [
-"Terror"
+"Ciencia ficción",
+"Drama"
 ],
 "sesiones": [
 {
-"h": "19:10",
-"v": "Doblada"
-},
-{
-"h": "21:20",
+"h": "19:15",
 "v": "Doblada"
 }
 ],
-"original": "Sanguine",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
-"estreno": true,
-"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/21/08/25/14/35/3349802.jpg",
+"sinopsis": "Nueva adaptación del clásico de la ciencia-ficción de Frank Herbert que nos sitúa en el árido planeta Arrakis, el único lugar donde se encuentra 'la especia', la sustancia más codiciada y valiosa del universo. Cuando la familia Atreides llegue a este peligroso planeta para administrar la extracción de la especia, estará en el punto de mira ...",
 "notas": {
-"prensa": 3.1
+"prensa": 4.4,
+"usuarios": 4.1
 }
 },
 {
@@ -956,7 +992,7 @@
 ],
 "sesiones": [
 {
-"h": "18:20",
+"h": "16:40",
 "v": "Doblada"
 }
 ],
@@ -977,7 +1013,7 @@
 ],
 "sesiones": [
 {
-"h": "16:00",
+"h": "16:15",
 "v": "Doblada"
 }
 ],
@@ -991,25 +1027,6 @@
 }
 },
 {
-"titulo": "El mal padre",
-"generos": [
-"Comedia dramática"
-],
-"sesiones": [
-{
-"h": "16:05",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/10/eb/10ebc28d3aed75c58c3211f77de5fd8a.jpg",
-"sinopsis": "Santiago Balmes, un célebre escritor distanciado de sus tres hijos desde hace años, los reúne antes de Navidad en la casa costera de su infancia para proponerles pasar unos días juntos. La invitación se convertirá en la oportunidad de confrontar viejas heridas familiares y reencontrarse.",
-"notas": {
-"prensa": 3.1,
-"usuarios": 3.1
-}
-},
-{
 "titulo": "En el corazón de la bestia",
 "generos": [
 "Acción",
@@ -1017,11 +1034,7 @@
 ],
 "sesiones": [
 {
-"h": "16:50",
-"v": "Doblada"
-},
-{
-"h": "21:40",
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -1035,17 +1048,43 @@
 }
 },
 {
+"titulo": "Hechizo: Bienvenidos a Hexe",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "16:00",
+"v": "Doblada"
+},
+{
+"h": "17:10",
+"v": "Doblada"
+},
+{
+"h": "19:35",
+"v": "Doblada"
+}
+],
+"original": "Disney's Hexed",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
+"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 2.9
+}
+},
+{
 "titulo": "La Bola Negra",
 "generos": [
 "Drama"
 ],
 "sesiones": [
 {
-"h": "17:20",
-"v": "Doblada"
-},
-{
-"h": "20:10",
+"h": "18:30",
 "v": "Doblada"
 }
 ],
@@ -1066,24 +1105,20 @@
 ],
 "sesiones": [
 {
-"h": "16:35",
+"h": "16:10",
 "v": "Doblada"
 },
 {
-"h": "17:35",
+"h": "17:40",
 "v": "Doblada"
 },
 {
-"h": "18:30",
+"h": "18:20",
 "v": "Doblada"
 },
 {
-"h": "19:45",
+"h": "19:25",
 "v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "VOSE"
 },
 {
 "h": "20:50",
@@ -1106,11 +1141,7 @@
 ],
 "sesiones": [
 {
-"h": "16:25",
-"v": "Doblada"
-},
-{
-"h": "20:50",
+"h": "16:30",
 "v": "Doblada"
 }
 ],
@@ -1123,6 +1154,26 @@
 }
 },
 {
+"titulo": "Sanguine (Spieces)",
+"generos": [
+"Terror"
+],
+"sesiones": [
+{
+"h": "21:40",
+"v": "Doblada"
+}
+],
+"original": "Sanguine",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
+"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
+"notas": {
+"prensa": 3.1,
+"usuarios": 3.2
+}
+},
+{
 "titulo": "Scrooge y los fantasmas de la Navidad",
 "generos": [
 "Aventura",
@@ -1131,15 +1182,11 @@
 ],
 "sesiones": [
 {
-"h": "16:10",
+"h": "16:05",
 "v": "Doblada"
 },
 {
-"h": "18:50",
-"v": "Doblada"
-},
-{
-"h": "21:15",
+"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -1150,6 +1197,27 @@
 "notas": {
 "prensa": 3.0,
 "usuarios": 3.4
+}
+},
+{
+"titulo": "Spider-Man: Brand New Day",
+"generos": [
+"Acción",
+"Aventura",
+"Ciencia ficción"
+],
+"sesiones": [
+{
+"h": "18:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/3c/8d/3c8d5d47099d5dfb44b0187631a32548.jpg",
+"sinopsis": "Tras cuatro años en el anonimato, Peter Parker vive aislado y dedicado por completo a proteger una Nueva York que ya no recuerda quién es Spider-Man. La creciente presión desata una peligrosa transformación en él mientras surge una nueva y poderosa amenaza criminal.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 4.1
 }
 }
 ]
@@ -1162,81 +1230,77 @@
 "url": "https://www.sensacine.com/cines/cine/E0700/",
 "peliculas": [
 {
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:15",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "21:40",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"estreno": true,
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados."
+},
+{
+"titulo": "Noche de paz 2",
+"generos": [
+"Acción",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:10",
+"v": "Doblada"
+},
+{
+"h": "18:40",
+"v": "Doblada"
+},
+{
+"h": "21:10",
+"v": "Doblada"
+}
+],
+"original": "Violent Night 2",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
+"estreno": true,
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen."
+},
+{
 "titulo": "Ahora los suegros son ellos",
 "generos": [
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "17:20",
+"h": "15:15",
 "v": "Doblada"
 },
 {
 "h": "19:15",
-"v": "VOSE"
-},
-{
-"h": "19:50",
 "v": "Doblada"
 }
 ],
 "original": "Focker In-Law",
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"estreno": true,
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.7
-}
-},
-{
-"titulo": "Hechizo: Bienvenidos a Hexe",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:45",
-"v": "Doblada"
-},
-{
-"h": "18:35",
-"v": "Doblada"
-}
-],
-"original": "Disney's Hexed",
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
-"estreno": true,
-"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 2.9
-}
-},
-{
-"titulo": "Cómo robar un banco",
-"generos": [
-"Acción",
-"Crimen",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "15:15",
-"v": "Doblada"
-}
-],
-"original": "How To Rob A Bank",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/2c/13/2c132649929b24082edf96619ddfdd66.jpg",
-"sinopsis": "Un grupo de astutos ladrones de bancos transmiten sus atracos en redes sociales, ganando fama mientras evaden a la policía. Su audacia desata una intensa persecución en plena era digital.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.0
+"usuarios": 2.8
 }
 },
 {
@@ -1248,7 +1312,7 @@
 ],
 "sesiones": [
 {
-"h": "15:10",
+"h": "15:15",
 "v": "Doblada"
 }
 ],
@@ -1269,11 +1333,7 @@
 ],
 "sesiones": [
 {
-"h": "15:10",
-"v": "Doblada"
-},
-{
-"h": "19:30",
+"h": "21:20",
 "v": "Doblada"
 }
 ],
@@ -1287,22 +1347,29 @@
 }
 },
 {
-"titulo": "Godzilla Minus Zero",
+"titulo": "Hechizo: Bienvenidos a Hexe",
 "generos": [
-"Ciencia ficción"
+"Animación",
+"Aventura",
+"Comedia"
 ],
 "sesiones": [
 {
-"h": "16:00",
+"h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "17:30",
 "v": "Doblada"
 }
 ],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/8c/27/8c2771ddda56c2e58d3ed57957ac4632.jpg",
-"sinopsis": "Dos años después de la gran batalla anterior, una nueva amenaza devastadora emerge para poner en peligro la frágil paz de la humanidad. Ante el regreso del colosal monstruo en medio de una tormenta, antiguos personajes y nuevos aliados deberán unirse para combatir a una fuerza desconocida.",
+"original": "Disney's Hexed",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
+"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
-"prensa": 2.9,
-"usuarios": 3.4
+"prensa": 3.0,
+"usuarios": 2.9
 }
 },
 {
@@ -1312,11 +1379,7 @@
 ],
 "sesiones": [
 {
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "20:40",
+"h": "15:30",
 "v": "Doblada"
 }
 ],
@@ -1326,27 +1389,6 @@
 "notas": {
 "prensa": 3.7,
 "usuarios": 3.9
-}
-},
-{
-"titulo": "La Odisea",
-"generos": [
-"Acción",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "20:35",
-"v": "Doblada"
-}
-],
-"original": "The Odyssey",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
-"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
-"notas": {
-"prensa": 4.1,
-"usuarios": 4.3
 }
 },
 {
@@ -1362,7 +1404,7 @@
 "v": "Doblada"
 },
 {
-"h": "17:00",
+"h": "16:45",
 "v": "VOSE"
 },
 {
@@ -1384,25 +1426,33 @@
 }
 },
 {
-"titulo": "Ramayana: El nacimiento de una leyenda",
+"titulo": "Oro sin ley",
 "generos": [
 "Acción",
 "Aventura",
-"Fantasía"
+"Suspense"
 ],
 "sesiones": [
 {
-"h": "20:30",
+"h": "17:10",
+"v": "Doblada"
+},
+{
+"h": "19:35",
+"v": "VOSE"
+},
+{
+"h": "20:40",
 "v": "Doblada"
 }
 ],
-"original": "Ramayana: Rise Of A Legend",
+"original": "The Weight",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9d/24/9d24a039aaf5c3b642d4a0bb68bcf22a.jpg",
-"sinopsis": "La película explora la figura de Rama, un héroe que vive guiado por el deber, el sacrificio personal y la búsqueda del bien mayor por encima de sus propios deseos. Su inquebrantable legado busca inspirar a la humanidad y demostrar la bondad del espíritu humano para resolver cualquier conflicto y traer la paz al mundo.",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
+"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
 "notas": {
-"prensa": 3.0,
-"usuarios": 3.2
+"prensa": 2.9,
+"usuarios": 3.1
 }
 },
 {
@@ -1414,7 +1464,7 @@
 ],
 "sesiones": [
 {
-"h": "17:05",
+"h": "17:10",
 "v": "Doblada"
 }
 ],
@@ -1428,27 +1478,6 @@
 }
 },
 {
-"titulo": "Resident Evil",
-"generos": [
-"Ciencia ficción",
-"Suspense",
-"Terror"
-],
-"sesiones": [
-{
-"h": "21:45",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/40/92/4092e505c00d28878024f17b01002c9c.jpg",
-"sinopsis": "Bryan, un mensajero médico, se ve atrapado inesperadamente en una noche de caos en la que la ciudad empieza a colapsar por una amenaza desconocida. Obligado a sobrevivir, deberá enfrentarse a una peligrosa carrera llena de acción mientras intenta escapar del horror que se desata a su alrededor.",
-"notas": {
-"prensa": 4.3,
-"usuarios": 3.6
-}
-},
-{
 "titulo": "Scrooge y los fantasmas de la Navidad",
 "generos": [
 "Aventura",
@@ -1457,11 +1486,7 @@
 ],
 "sesiones": [
 {
-"h": "15:15",
-"v": "VOSE"
-},
-{
-"h": "18:25",
+"h": "17:15",
 "v": "Doblada"
 },
 {
@@ -1479,25 +1504,24 @@
 }
 },
 {
-"titulo": "Verity: La sombra de un engaño",
+"titulo": "Spider-Man: Brand New Day",
 "generos": [
-"Drama",
-"Romántico",
-"Suspense"
+"Acción",
+"Aventura",
+"Ciencia ficción"
 ],
 "sesiones": [
 {
-"h": "17:25",
+"h": "18:20",
 "v": "Doblada"
 }
 ],
-"original": "Verity",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/83/dd/83dd20e842335c1d3f44521e65a3fbe0.jpg",
-"sinopsis": "Lowen Ashleigh, una escritora en crisis, es contratada para continuar la obra de Verity Crawford, una autora incapacitada tras un accidente. Al vivir en su casa, descubre una inquietante autobiografía que revela oscuros secretos familiares.",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/3c/8d/3c8d5d47099d5dfb44b0187631a32548.jpg",
+"sinopsis": "Tras cuatro años en el anonimato, Peter Parker vive aislado y dedicado por completo a proteger una Nueva York que ya no recuerda quién es Spider-Man. La creciente presión desata una peligrosa transformación en él mientras surge una nueva y poderosa amenaza criminal.",
 "notas": {
-"prensa": 2.8,
-"usuarios": 3.1
+"prensa": 3.5,
+"usuarios": 4.1
 }
 },
 {
@@ -1508,7 +1532,7 @@
 ],
 "sesiones": [
 {
-"h": "21:25",
+"h": "19:20",
 "v": "Doblada"
 }
 ],
@@ -1530,32 +1554,72 @@
 "url": "https://www.sensacine.com/cines/cine/E0541/",
 "peliculas": [
 {
+"titulo": "Burundanga",
+"generos": [
+"Comedia",
+"Romántico"
+],
+"sesiones": [
+{
+"h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "18:45",
+"v": "Doblada"
+},
+{
+"h": "20:45",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
+"estreno": true,
+"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias."
+},
+{
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "20:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"estreno": true,
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados."
+},
+{
 "titulo": "Ahora los suegros son ellos",
 "generos": [
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "20:00",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
 "original": "Focker In-Law",
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"estreno": true,
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.2
+"usuarios": 2.8
 }
 },
 {
@@ -1571,18 +1635,13 @@
 "v": "Doblada"
 },
 {
-"h": "17:50",
-"v": "Doblada"
-},
-{
-"h": "20:10",
+"h": "18:00",
 "v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
 "edad": "Película no recomendada a menores de 7",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
-"estreno": true,
 "sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
 "notas": {
 "prensa": 3.0,
@@ -1598,11 +1657,11 @@
 ],
 "sesiones": [
 {
-"h": "15:45",
+"h": "16:15",
 "v": "Doblada"
 },
 {
-"h": "19:00",
+"h": "19:30",
 "v": "Doblada"
 }
 ],
@@ -1613,69 +1672,6 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 3.9
-}
-},
-{
-"titulo": "Ratones al ataque: Operación Navidad",
-"generos": [
-"Animación",
-"Comedia",
-"Familia"
-],
-"sesiones": [
-{
-"h": "15:15",
-"v": "Doblada"
-}
-],
-"original": "Hvis Ingen Går I Fella",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/8f/e8/8fe8b608ec20d98ec4e84941dece21dd.jpg",
-"sinopsis": "Una familia de ratones ve amenazada su Navidad perfecta cuando una familia humana irrumpe en su acogedora casa, desencadenando una épica batalla por el control del hogar. Para erradicar a los diminutos inquilinos, los humanos contratan a un ocurrente exterminador de plagas, convirtiendo la estancia en una disparatada contienda de ingenio y unión ...",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.0
-}
-},
-{
-"titulo": "Ruega por nosotras",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "17:15",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/f8/e9/f8e994e056ddbc25020bdabd07f6e69d.jpg",
-"sinopsis": "Dos jóvenes de orígenes distintos se conocen en un internado para “reformar” a mujeres, donde enfrentan juntas la represión y el abuso del sistema. Su vínculo revela la crueldad de estas instituciones y el impacto que dejaron en miles de vidas.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.1
-}
-},
-{
-"titulo": "Scrooge y los fantasmas de la Navidad",
-"generos": [
-"Aventura",
-"Drama",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "20:00",
-"v": "Doblada"
-}
-],
-"original": "Ebenezer",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
-"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.4
 }
 }
 ]
