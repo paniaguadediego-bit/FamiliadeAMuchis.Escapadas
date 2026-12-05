@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-04T05:38Z",
+"actualizado": "2026-12-05T13:45Z",
 "eventos": [
 {
 "id": "tk-21-gospel-canarias-festival-2026-cinque-cullar-the-inter",
@@ -15,70 +15,6 @@
 "url": "https://tickety.es/event/21-gospel-canarias-festival-2026-cinque-cullar-the-international-peace-troupe-bio-teatro-leal",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-alex-huelves-trio-en-el-cafe-teatro-rayuela",
-"nombre": "Alex Huelves Trío, en el Café Teatro Rayuela",
-"desde": "2026-12-04",
-"hasta": "2026-12-04",
-"lugar": "Café Teatro Rayuela",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "",
-"foto": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/66a2939c3b9967a85961c55dd7cda0287851427a/ALEX_HUELVES_TRIO_Promo_Entradas_Rayuela.jpg?v=1795529753",
-"url": "https://tickety.es/event/alex-huelves-trio-en-el-cafe-teatro-rayuela",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-canarias-calling-tenerife",
-"nombre": "Canarias Calling Tenerife",
-"desde": "2026-12-04",
-"hasta": "2026-12-04",
-"lugar": "Aguere Cultural",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Canarias Calling Tenerife vuelve en su IV edición como un encuentro de resistencia cultural, punk y diversidad en el corazón de Tenerife. Una noche creada desde el espíritu DIY por Canarias Calling Tenerife y Oxfanzine, conectando escenas…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/FlRyUZDZX0kI.jpg",
-"url": "https://tickety.es/event/canarias-calling-tenerife",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-xxii-festival-de-teatro-amateur-el-sauzal-carrusel-de-as",
-"nombre": "XXII Festival de Teatro Amateur El Sauzal - \"Carrusel\" de Asociación Meeting Point Teatro",
-"desde": "2026-12-04",
-"hasta": "2026-12-04",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "Un forzudo, un taumaturgo, una vidente, un malabarista, una trapecista, una mujer barbuda, dos hermanas bromistas, un ventrílocuo y un payaso triste... son los personajes varados en los restos del que fuera un circo itinerante que sueñan…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/irLdfvoDjTux.jpg",
-"url": "https://tickety.es/event/xxii-festival-de-teatro-amateur-el-sauzal-carrusel-de-asociacion-meeting-point-teatro",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-doble-vida-de-asociacion-teatral-tatrum-en-el-teatro-el-",
-"nombre": "XXII Festival de Teatro Amateur El Sauzal - \"Doble vida\" de Asociación Teatral Tatrúm",
-"desde": "2026-12-04",
-"hasta": "2026-12-04",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "En Santa Cruz de Tenerife, Paco García es un taxista aparentemente feliz, casado con Antonella y padre de Vicky, una adolescente explosiva que no se lo pone nada fácil. Pero en La Laguna…también vive Paco García, taxista, felizmente casado…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/QoPz7jheHmEK.jpg",
-"url": "https://tickety.es/event/doble-vida-de-asociacion-teatral-tatrum-en-el-teatro-el-sauzal",
-"lat": 28.47917,
-"lon": -16.43694,
 "aprox": true,
 "visto": ""
 },
@@ -531,6 +467,22 @@
 "visto": ""
 },
 {
+"id": "tk-festival-internacional-flamenco-romi-ciudad-de-la-laguna",
+"nombre": "Festival Internacional Flamenco Romí Ciudad de La Laguna - Flamenco Asere - Teatro Leal de La Laguna",
+"desde": "2027-01-08",
+"hasta": "2027-01-09",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Cuba y el flamenco mantienen una hermandad musical que parte de los marineros y soldados andaluces que durante siglos salieron de Cádiz y Sevilla hacia La Habana, llevando la guitarra española y la décima espinela, ingredientes que se…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/vYO8fAkp5HDo.jpg",
+"url": "https://tickety.es/event/festival-internacional-flamenco-romi-ciudad-de-la-laguna-flamenco-asere-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-05"
+},
+{
 "id": "tk-rocio-durcal-es-inolvidable-teatro-leal-de-la-laguna",
 "nombre": "Rocío Dúrcal es inolvidable - Teatro Leal de La Laguna",
 "desde": "2027-01-14",
@@ -545,6 +497,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": "2026-12-01"
+},
+{
+"id": "tk-presentacion-marchilongas-2026",
+"nombre": "Presentación - Marchilongas 2027",
+"desde": "2027-01-16",
+"hasta": "2027-01-16",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "El Teatro Leal de La Laguna acoge el próximo 16 de enero la Presentación de la Fantasía de Marchilongas a las 21:00 horas.",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/3anoKj8TYf8O.jpg",
+"url": "https://tickety.es/event/presentacion-marchilongas-2026",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-05"
 },
 {
 "id": "tk-acantha-lang-en-concierto-en-el-teatro-el-sauzal",
@@ -641,6 +609,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-homenaje-a-la-jurado-por-carmen-villegas-teatro-leal-de-",
+"nombre": "Homenaje a la Jurado, por Carmen Villegas - Teatro Leal de La Laguna",
+"desde": "2027-02-26",
+"hasta": "2027-02-26",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "El Homenaje a la Jurado, estará compuesto por doce de los temas más exitosos del repertorio de Rocío, una sencilla pero elegante puesta en escena y con una iluminación propia de un recital de estas características, dando protagonismo a las…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/7VtmNO9WNeTO.jpg",
+"url": "https://tickety.es/event/homenaje-a-la-jurado-por-carmen-villegas-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-05"
 },
 {
 "id": "tk-documental-de-fermin-muguruza-muguruza-fm-40-tour-aguere",
@@ -833,6 +817,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-pantomima-full-traje-a-medida-teatro-leal-de-la-laguna",
+"nombre": "Pantomima Full - Traje a medida - Teatro Leal de La Laguna",
+"desde": "2027-09-24",
+"hasta": "2027-09-24",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "teatro",
+"extracto": "Pantomima Full llevan 10 años haciendo trajes a medida. Es imposible que alguna de sus creaciones no te quede como un guante: Canallita, Consultor, Conformista, Emprendedor, Padre, Divorciado, Poliamoroso, Resentido, Healthy o amante del…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/dyl7sxqd0IAH.jpg",
+"url": "https://tickety.es/event/pantomima-full-traje-a-medida-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-05"
 }
 ]
 }

@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-04T05:26Z",
+"actualizado": "2026-12-05T13:33Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -63,22 +63,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/21-gospel-canarias-festival-2026/",
 "lat": 28.56861,
 "lon": -16.32528,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-jaywheeler",
-"nombre": "Jay Wheeler en Tenerife – La Voz Favorita World Tour",
-"desde": "2026-12-04",
-"hasta": "2026-12-04",
-"lugar": "Parking Palmetum, Av. la Constitución, 5, , 38005 Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Jay Wheeler llegará a Tenerife el 4 de diciembre con La Voz Favorita World Tour, la nueva gira internacional del artista puertorriqueño. El cantante presentará en directo",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/jay-wheeler-en-tenerife_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/jaywheeler/",
-"lat": 28.56154,
-"lon": -16.21826,
 "aprox": true,
 "visto": ""
 },
