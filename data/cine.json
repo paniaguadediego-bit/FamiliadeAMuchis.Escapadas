@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-04",
-"actualizado": "2026-12-04T19:43Z",
+"fecha": "2026-12-05",
+"actualizado": "2026-12-05T14:46Z",
 "cines": [
 {
 "id": "E0627",
@@ -11,45 +11,16 @@
 "url": "https://www.sensacine.com/cines/cine/E0627/",
 "peliculas": [
 {
-"titulo": "Ahora los suegros son ellos",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-},
-{
-"h": "21:35",
-"v": "Doblada"
-}
-],
-"original": "Focker In-Law",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"estreno": true,
-"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 2.8
-}
-},
-{
 "titulo": "Burundanga",
 "generos": [
 "Comedia",
 "Romántico"
 ],
 "sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
 {
 "h": "17:30",
 "v": "Doblada"
@@ -66,7 +37,10 @@
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
 "estreno": true,
-"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias."
+"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
+"notas": {
+"prensa": 2.8
+}
 },
 {
 "titulo": "Club Kid",
@@ -75,11 +49,15 @@
 ],
 "sesiones": [
 {
+"h": "11:00",
+"v": "VOSE"
+},
+{
 "h": "16:00",
 "v": "Doblada"
 },
 {
-"h": "18:30",
+"h": "18:35",
 "v": "Doblada"
 }
 ],
@@ -88,6 +66,7 @@
 "estreno": true,
 "sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
 "notas": {
+"prensa": 3.6,
 "usuarios": 3.1
 }
 },
@@ -97,6 +76,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "15:20",
+"v": "Doblada"
+},
 {
 "h": "17:20",
 "v": "Doblada"
@@ -113,7 +96,10 @@
 "edad": "Película no recomendada a menores de 16",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
 "estreno": true,
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados."
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
+"notas": {
+"prensa": 2.5
+}
 },
 {
 "titulo": "Noche de paz 2",
@@ -123,15 +109,19 @@
 ],
 "sesiones": [
 {
-"h": "16:55",
+"h": "11:45",
 "v": "Doblada"
 },
 {
-"h": "19:15",
+"h": "14:55",
 "v": "Doblada"
 },
 {
-"h": "21:40",
+"h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -139,56 +129,53 @@
 "edad": "Película no recomendada a menores de 16",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
 "estreno": true,
-"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen."
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
+"notas": {
+"prensa": 3.0
+}
 },
 {
-"titulo": "Sanguine (Spieces)",
+"titulo": "Ahora los suegros son ellos",
 "generos": [
-"Terror"
+"Comedia"
 ],
 "sesiones": [
 {
-"h": "21:40",
+"h": "11:20",
 "v": "Doblada"
 },
 {
-"h": "21:45",
+"h": "14:45",
+"v": "Doblada"
+},
+{
+"h": "14:50",
+"v": "Doblada"
+},
+{
+"h": "17:00",
+"v": "Doblada"
+},
+{
+"h": "19:20",
+"v": "Doblada"
+},
+{
+"h": "21:35",
 "v": "Doblada"
 }
 ],
-"original": "Sanguine",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
-"estreno": true,
-"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
+"original": "Focker In-Law",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
+"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
-"prensa": 3.1,
-"usuarios": 3.2
+"prensa": 2.8,
+"usuarios": 2.7
 }
 },
 {
-"titulo": "Clayface",
-"generos": [
-"Drama",
-"Suspense",
-"Terror"
-],
-"sesiones": [
-{
-"h": "21:45",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d5/9b/d59b14aafe094bf46d7f4b8eef0e62d3.jpg",
-"sinopsis": "El prometedor actor Matt Hagen ve destruida su carrera en Gotham City cuando un gánster le desfigura gravemente el rostro. Al someterse a un tratamiento reconstructivo experimental, su cuerpo sufre una insólita reacción que lo transforma en una sustancia arcillosa y maleable.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.6
-}
-},
-{
-"titulo": "Dune",
+"titulo": "Dune: Parte dos",
 "generos": [
 "Ciencia ficción",
 "Drama"
@@ -199,12 +186,55 @@
 "v": "Doblada"
 }
 ],
+"original": "Dune: Part Two",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/21/08/25/14/35/3349802.jpg",
-"sinopsis": "Nueva adaptación del clásico de la ciencia-ficción de Frank Herbert que nos sitúa en el árido planeta Arrakis, el único lugar donde se encuentra 'la especia', la sustancia más codiciada y valiosa del universo. Cuando la familia Atreides llegue a este peligroso planeta para administrar la extracción de la especia, estará en el punto de mira ...",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
+"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
 "notas": {
-"prensa": 4.4,
-"usuarios": 4.1
+"prensa": 3.8,
+"usuarios": 4.3
+}
+},
+{
+"titulo": "El director",
+"generos": [
+"Drama",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "13:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/ef/c2/efc27aaefa171eb6e27ffd7968d598dd.jpg",
+"sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
+"notas": {
+"prensa": 3.2,
+"usuarios": 3.1
+}
+},
+{
+"titulo": "El gato con sombrero",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+}
+],
+"original": "The Cat In The Hat",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
+"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.3
 }
 },
 {
@@ -215,7 +245,7 @@
 ],
 "sesiones": [
 {
-"h": "21:40",
+"h": "20:25",
 "v": "Doblada"
 }
 ],
@@ -237,7 +267,27 @@
 ],
 "sesiones": [
 {
-"h": "16:15",
+"h": "11:00",
+"v": "Doblada"
+},
+{
+"h": "11:30",
+"v": "Doblada"
+},
+{
+"h": "12:05",
+"v": "VOSE"
+},
+{
+"h": "14:45",
+"v": "Doblada"
+},
+{
+"h": "14:50",
+"v": "Doblada"
+},
+{
+"h": "16:10",
 "v": "Doblada"
 },
 {
@@ -245,7 +295,7 @@
 "v": "Doblada"
 },
 {
-"h": "19:30",
+"h": "19:35",
 "v": "Doblada"
 }
 ],
@@ -264,6 +314,10 @@
 "Drama"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -286,6 +340,14 @@
 ],
 "sesiones": [
 {
+"h": "11:05",
+"v": "VOSE"
+},
+{
+"h": "11:35",
+"v": "Doblada"
+},
+{
 "h": "16:10",
 "v": "Doblada"
 },
@@ -294,15 +356,15 @@
 "v": "Doblada"
 },
 {
-"h": "18:30",
-"v": "Doblada"
-},
-{
 "h": "19:25",
 "v": "Doblada"
 },
 {
 "h": "20:55",
+"v": "Doblada"
+},
+{
+"h": "21:45",
 "v": "Doblada"
 }
 ],
@@ -316,6 +378,63 @@
 }
 },
 {
+"titulo": "Puella Magi Madoka Magica la película. La noche de Walpurgis: El ascenso",
+"generos": [
+"Animación",
+"Drama",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "12:00",
+"v": "VOSE"
+},
+{
+"h": "15:10",
+"v": "VOSE"
+}
+],
+"original": "Gekijoban Maho Shojo Madoka Magica: Walpurgis no Kaiten",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d1/3b/d13b70507649d3064d6f8d13f8ca5be1.jpg",
+"sinopsis": "Esta película es la secuela directa de Rebellion y explora el nuevo mundo creado por Homura tras su impactante final. Con un tono oscuro y psicológico, marca un nuevo comienzo para la saga centrado en el enigmático fenómeno de Walpurgisnacht."
+},
+{
+"titulo": "Sanguine (Spieces)",
+"generos": [
+"Terror"
+],
+"sesiones": [
+{
+"h": "22:30",
+"v": "Doblada"
+}
+],
+"original": "Sanguine",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
+"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
+"notas": {
+"prensa": 3.1,
+"usuarios": 3.2
+}
+},
+{
+"titulo": "Sansón y Dalila (Ópera en el cine)",
+"generos": [
+"Ópera"
+],
+"sesiones": [
+{
+"h": "16:00",
+"v": "VOSE"
+}
+],
+"original": "The Metropolitan Opera: Samson et Dalila (2026)",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/b0/06/b00691b2e00f6a141a6a601fa4056833.jpg",
+"sinopsis": "Sansón, líder de los hebreos cuya fuerza reside en su cabellera, sucumbe a los encantos de la sacerdotisa Dalila, quien finge amor para descubrir su secreto y entregarlo al Sumo Sacerdote de Dagón. Despojado de su poder y cautivo de sus enemigos, el héroe protagonizará un trágico y apoteósico desenlace para redimir a su pueblo."
+},
+{
 "titulo": "Scrooge y los fantasmas de la Navidad",
 "generos": [
 "Aventura",
@@ -324,11 +443,11 @@
 ],
 "sesiones": [
 {
-"h": "16:05",
+"h": "15:55",
 "v": "Doblada"
 },
 {
-"h": "21:20",
+"h": "16:05",
 "v": "Doblada"
 }
 ],
@@ -349,6 +468,10 @@
 "Ciencia ficción"
 ],
 "sesiones": [
+{
+"h": "11:40",
+"v": "VOSE"
+},
 {
 "h": "18:30",
 "v": "Doblada"
@@ -419,10 +542,6 @@
 "sesiones": [
 {
 "h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "18:30",
 "v": "Doblada"
 },
 {
@@ -651,7 +770,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.8
+"usuarios": 2.7
 }
 },
 {
@@ -1409,7 +1528,7 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
+"h": "14:25",
 "v": "Doblada"
 },
 {
@@ -1417,15 +1536,7 @@
 "v": "Doblada"
 },
 {
-"h": "19:30",
-"v": "Doblada"
-},
-{
 "h": "20:05",
-"v": "Doblada"
-},
-{
-"h": "21:40",
 "v": "Doblada"
 }
 ],
@@ -1449,14 +1560,6 @@
 "v": "Doblada"
 },
 {
-"h": "15:10",
-"v": "Doblada"
-},
-{
-"h": "18:40",
-"v": "Doblada"
-},
-{
 "h": "19:05",
 "v": "Doblada"
 },
@@ -1465,7 +1568,7 @@
 "v": "VOSE"
 },
 {
-"h": "21:10",
+"h": "21:40",
 "v": "Doblada"
 }
 ],
@@ -1489,19 +1592,19 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
-"v": "Doblada"
+"h": "14:20",
+"v": "VOSE"
 },
 {
 "h": "15:20",
 "v": "Doblada"
 },
 {
-"h": "19:15",
+"h": "19:25",
 "v": "Doblada"
 },
 {
-"h": "19:25",
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -1511,7 +1614,28 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.8
+"usuarios": 2.7
+}
+},
+{
+"titulo": "Doraemon: Aventuras en el mundo del arte",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "12:30",
+"v": "Doblada"
+}
+],
+"original": "Eiga Doraemon: Nobita no Esekai Monogatari",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/cf/4d/cf4d74d18085dabd90dfcb404792982d.jpg",
+"sinopsis": "Doraemon, Nobita y sus amigos se adentran en una pintura que los traslada a Artelia, un mundo ilustrado de ambientación medieval. Allí unen fuerzas con Claire, Milo y Chai para embarcarse en una gran aventura con el fin de recuperar una misteriosa piedra azul",
+"notas": {
+"usuarios": 3.0
 }
 },
 {
@@ -1523,6 +1647,10 @@
 ],
 "sesiones": [
 {
+"h": "10:30",
+"v": "Doblada"
+},
+{
 "h": "12:00",
 "v": "Doblada"
 },
@@ -1531,8 +1659,8 @@
 "v": "VOSE"
 },
 {
-"h": "15:15",
-"v": "Doblada"
+"h": "12:20",
+"v": "VOSE"
 },
 {
 "h": "15:35",
@@ -1557,6 +1685,10 @@
 "sesiones": [
 {
 "h": "13:30",
+"v": "Doblada"
+},
+{
+"h": "13:35",
 "v": "Doblada"
 },
 {
@@ -1598,15 +1730,7 @@
 "v": "VOSE"
 },
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
 "h": "16:10",
-"v": "Doblada"
-},
-{
-"h": "17:30",
 "v": "Doblada"
 },
 {
@@ -1631,10 +1755,6 @@
 "sesiones": [
 {
 "h": "14:40",
-"v": "Doblada"
-},
-{
-"h": "15:30",
 "v": "Doblada"
 }
 ],
@@ -1707,15 +1827,7 @@
 "v": "Doblada"
 },
 {
-"h": "15:10",
-"v": "Doblada"
-},
-{
 "h": "16:20",
-"v": "VOSE"
-},
-{
-"h": "16:45",
 "v": "VOSE"
 },
 {
@@ -1723,15 +1835,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:00",
-"v": "Doblada"
-},
-{
 "h": "20:40",
-"v": "Doblada"
-},
-{
-"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1774,19 +1878,7 @@
 ],
 "sesiones": [
 {
-"h": "17:10",
-"v": "Doblada"
-},
-{
 "h": "17:40",
-"v": "Doblada"
-},
-{
-"h": "19:35",
-"v": "VOSE"
-},
-{
-"h": "20:40",
 "v": "Doblada"
 },
 {
@@ -1822,10 +1914,6 @@
 {
 "h": "17:00",
 "v": "Doblada"
-},
-{
-"h": "17:10",
-"v": "Doblada"
 }
 ],
 "original": "Hvis Ingen Går I Fella",
@@ -1856,10 +1944,6 @@
 {
 "h": "21:05",
 "v": "Doblada"
-},
-{
-"h": "21:15",
-"v": "Doblada"
 }
 ],
 "original": "Ebenezer",
@@ -1879,10 +1963,6 @@
 "Ciencia ficción"
 ],
 "sesiones": [
-{
-"h": "18:20",
-"v": "Doblada"
-},
 {
 "h": "18:35",
 "v": "Doblada"
@@ -1925,7 +2005,7 @@
 ],
 "sesiones": [
 {
-"h": "19:20",
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -1954,6 +2034,10 @@
 ],
 "sesiones": [
 {
+"h": "11:00",
+"v": "Doblada"
+},
+{
 "h": "16:30",
 "v": "Doblada"
 },
@@ -1980,6 +2064,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "16:30",
 "v": "Doblada"
@@ -2018,7 +2106,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.8
+"usuarios": 2.7
 }
 },
 {
@@ -2029,6 +2117,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -2055,6 +2147,10 @@
 "Ciencia ficción"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "16:15",
 "v": "Doblada"
