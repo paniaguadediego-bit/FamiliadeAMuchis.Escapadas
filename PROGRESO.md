@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v135 · Noticias de La Laguna que se perdían (2026-12-05)
+- Faltaba la VIII Feria de la Adopción (plaza de la Concepción, 5-6 dic). La web de La Laguna carga el texto de cada noticia
+  con JavaScript, así que el lector no veía la fecha. Ahora usa la lista de noticias (3 páginas), que trae la fecha de
+  publicación, el titular, la entradilla y la foto.
+- El lector entiende «este fin de semana» (sábado y domingo de esa semana) y «hasta el 8 de diciembre» (desde que se publica
+  hasta ese día). Entran la Feria de la Adopción, el belén de las Cofradías (hasta el 5 de enero), la Recovita de Navidad
+  (hasta el 8 de diciembre), el maratón K42 (4-6 dic) y el Suelo Fest.
+
 ## v134 · Más ayuntamientos, sitios nuevos y prueba arreglada (2026-12-03)
 - Agendas de 3 ayuntamientos más (`noticias_aytos.py`): Candelaria y El Sauzal (calendario de eventos de WordPress, con
   fechas, lugar y fotos) y Tacoronte (noticias). Revisadas y descartadas: Santa Úrsula (su robots.txt prohíbe a los

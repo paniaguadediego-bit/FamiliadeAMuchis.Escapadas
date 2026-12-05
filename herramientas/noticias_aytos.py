@@ -119,9 +119,19 @@ DIAS_SEM = {'lunes': 0, 'martes': 1, 'miercoles': 2, 'miércoles': 2, 'jueves': 
 
 
 def relativa(s, publicado):
-    """«este sábado», «el próximo viernes», «mañana» → día, contando desde la fecha de publicación de la noticia."""
+    """«este sábado», «el próximo viernes», «mañana» → día; (v135) «este fin de semana» → «sábado|domingo» (rango),
+    contando desde la fecha de publicación de la noticia."""
     if not publicado:
         return ''
+    m = re.search(r'\b(este|el pr[oó]ximo|este pr[oó]ximo|pr[oó]ximo)\s+fin de semana\b', s, re.I)
+    if m:
+        n = (5 - publicado.weekday()) % 7
+        if n == 0 and 'pr' in m.group(1).lower() and publicado.weekday() == 5:
+            n = 7
+        if publicado.weekday() == 6:  # publicada en domingo: «este fin de semana» es hoy
+            n = -1
+        sab = publicado + datetime.timedelta(days=n)
+        return sab.isoformat() + '|' + (sab + datetime.timedelta(days=1)).isoformat()
     m = re.search(r'\b(?:este|esta|el pr[oó]ximo|este pr[oó]ximo|pr[oó]ximo)\s+(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\b', s, re.I)
     if m:
         n = (DIAS_SEM[m.group(1).lower()] - publicado.weekday()) % 7 or 7
@@ -154,7 +164,7 @@ def es_evento(titulo):
     return bool(EVENTO.search(titulo)) and not NO_EVENTO.search(titulo)
 
 
-def de_noticia(muni, pref, id_, titulo, url, cuerpo='', publicado=None, pagina=False):
+def de_noticia(muni, pref, id_, titulo, url, cuerpo='', publicado=None, pagina=False):  # noqa: C901
     """Noticia con pinta de evento: fecha del titular, del texto o («este sábado») desde el día de publicación.
     Con pagina=True, si el resumen no trae fecha se lee la noticia entera."""
     if not es_evento(titulo):
@@ -169,8 +179,13 @@ def de_noticia(muni, pref, id_, titulo, url, cuerpo='', publicado=None, pagina=F
         tx = resumen(texto(cuerpo)[:6000]); d, h = fechas(tx, True)  # (v78) solo frases: la cabecera de Arona trae la fecha de hoy
     if not d:
         r = relativa(titulo + ' ' + tx, publicado)
-        if r and r >= HOY.isoformat():
-            d = h = r
+        a_, _, b_ = r.partition('|'); b_ = b_ or a_
+        if r and b_ >= HOY.isoformat():
+            d, h = a_, b_
+    # (v135) «… hasta el (próximo) 8 de diciembre» en una noticia publicada antes: va desde la publicación hasta ese día
+    m = re.search(r'\bhasta el (?:pr[oó]ximo )?(\d{1,2} de ' + M + r'(?: de \d{4})?)', titulo + ' ' + tx[:600], re.I)
+    if m and publicado and d and d == h and fechas(m.group(1), True)[0] == d and publicado.isoformat() < d:
+        d = publicado.isoformat()
     if not d and (fechas(titulo)[0] or fechas(tx)[0] or re.search(r'\b(hoy|ayer|este (viernes|s[aá]bado|domingo)|celebr[oó]|reuni[oó]|cerr[oó]|despide)\b', titulo + ' ' + tx[:300], re.I)):
         return None  # solo trae fechas ya pasadas (o habla de algo que ya ocurre/ocurrió): no es un aviso útil
     return aviso(muni, 'noticia', f'rv-{pref}-{id_}', titulo, url, d, h, extracto=texto(cuerpo)[:5000] if cuerpo else '')
@@ -315,14 +330,25 @@ def laguna():
         foto = (re.search(r'<meta property="og:image" content="([^"]+)"', pag) or [None, ''])[1]
         out.append(aviso('San Cristóbal de La Laguna', 'agenda', 'rv-lag-' + slug(u.strip('/').split('/')[-1])[:50], tit, base + u,
                          d, h, lugar, cuerpo, foto))
-    for u, t in re.findall(r'href="(/actualidad/noticias/[^"?#]+/)"[^>]*>\s*([^<]{15,240})<', get(base + '/actualidad/noticias/')):
-        if not es_evento(t):
-            continue
-        pag = get(base + u); time.sleep(1)
-        n = de_noticia('San Cristóbal de La Laguna', 'lagn', slug(u.strip('/').split('/')[-1])[:50], t, base + u,
-                       (re.search(r'<article.*?</article>', pag, re.S) or [pag[:20000]])[0])
-        if n:
-            out.append(n)
+    # (v135) Noticias: la página de cada noticia carga el texto con JavaScript (no se ve), pero la lista trae la fecha de
+    # publicación, el titular y la entradilla («La plaza de la Concepción acoge este fin de semana…»). 3 páginas de la lista.
+    for pagina in (1, 2, 3):
+        lista = get(base + '/actualidad/noticias/' + (f'?searchPage={pagina}' if pagina > 1 else '')); time.sleep(1)
+        for art in re.findall(r'<article>(.*?)</article>', lista, re.S):
+            ut = re.search(r'href="(/actualidad/noticias/[^"?#]+/)"[^>]*title="([^"]{15,300})"', art)
+            u, tit = (ut.group(1), limpia(ut.group(2))) if ut else ('', '')
+            plano = limpia(art)
+            fp = re.search(r'(\d{1,2}) de ' + M + r' de (\d{4})', plano, re.I)
+            if not u or not tit or not fp:
+                continue
+            pub = datetime.date(int(fp.group(3)), MESES[fp.group(2).lower()], int(fp.group(1)))
+            entradilla = plano[plano.find(tit) + len(tit):].strip() if tit in plano else ''
+            foto = (re.search(r'<img[^>]+src="([^"]+)"', art) or [None, ''])[1]
+            n = de_noticia('San Cristóbal de La Laguna', 'lagn', slug(u.strip('/').split('/')[-1])[:50], tit, base + u, entradilla, pub)
+            if n:
+                if foto and not n.get('foto'):
+                    n['foto'] = base + foto if foto.startswith('/') else foto
+                out.append(n)
     return out
 
 
