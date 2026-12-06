@@ -1,23 +1,7 @@
 {
 "fuente": "Fever · feverup.com",
-"actualizado": "2026-12-05T13:46Z",
+"actualizado": "2026-12-06T13:57Z",
 "eventos": [
-{
-"id": "fv-271173",
-"nombre": "Candlelight: Las Cuatro Estaciones de Vivaldi",
-"desde": "2026-12-05",
-"hasta": "2026-12-05",
-"lugar": "Espacio Mutua Tinerfeña",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Hay más fechas en Fever. Adéntrate en el mundo de Vivaldi y descubre la pasión, el drama y la elegancia de la música barroca. Con algunas de sus composiciones más célebres, este concierto Candlelight te invita a vivir siglos de brillantez…",
-"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/9f8fa516-1ab3-11f0-acbb-460e748c3556.jpg",
-"url": "https://feverup.com/m/271173",
-"lat": 28.48824,
-"lon": -16.31353,
-"aprox": false,
-"visto": ""
-},
 {
 "id": "fv-642444",
 "nombre": "The Jury Experience – Muerte por IA",
@@ -189,6 +173,22 @@
 "extracto": "Este concierto Candlelight rinde tributo a Phil Collins: un cuarteto de cuerda reinterpreta sus canciones más conocidas en el Espacio Mutua Tinerfeña, en La Laguna (Tenerife), en una sala iluminada por velas. Esta…",
 "foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/472ba57a-08f4-11f1-ba4c-96135da4558e.jpg",
 "url": "https://feverup.com/m/643414",
+"lat": 28.48824,
+"lon": -16.31353,
+"aprox": false,
+"visto": ""
+},
+{
+"id": "fv-271173",
+"nombre": "Candlelight: Las Cuatro Estaciones de Vivaldi",
+"desde": "2027-01-22",
+"hasta": "2027-01-22",
+"lugar": "Espacio Mutua Tinerfeña",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Hay más fechas en Fever. Adéntrate en el mundo de Vivaldi y descubre la pasión, el drama y la elegancia de la música barroca. Con algunas de sus composiciones más célebres, este concierto Candlelight te invita a vivir siglos de brillantez…",
+"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/9f8fa516-1ab3-11f0-acbb-460e748c3556.jpg",
+"url": "https://feverup.com/m/271173",
 "lat": 28.48824,
 "lon": -16.31353,
 "aprox": false,

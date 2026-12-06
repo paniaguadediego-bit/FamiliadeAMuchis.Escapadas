@@ -1,6 +1,6 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-05T13:42Z",
+"actualizado": "2026-12-06T13:54Z",
 "eventos": [
 {
 "id": "au-la-verdad-molesta",
@@ -19,22 +19,6 @@
 "visto": ""
 },
 {
-"id": "au-transito",
-"nombre": "Tránsito",
-"desde": "2026-12-04",
-"hasta": "2026-12-05",
-"lugar": "Auditorio de Tenerife (Sala Sinfónica)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Ópera/Ópera de Tenerife · 04 dic 19:00 h y 05 dic 19:00 h. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/05/OperaTF2627_Transito_WEB2133x933px-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/transito/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
-{
 "id": "au-adios-a-la-bohemia",
 "nombre": "Adiós a la bohemia",
 "desde": "2026-12-05",
@@ -45,22 +29,6 @@
 "extracto": "Ópera/Ópera de Tenerife · 05 dic 19:30 h y 06 dic 19:30 h. ",
 "foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/04/OperaTF2526_AdiosBohemia_WEB1024x448px.jpg",
 "url": "https://www.auditoriodetenerife.com/es/evento/adios-a-la-bohemia/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "au-concierto-coro-canguro",
-"nombre": "Concierto Coro Canguro",
-"desde": "2026-12-05",
-"hasta": "2026-12-05",
-"lugar": "Auditorio de Tenerife (Sala de Cámara)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "ninos",
-"extracto": "Familias/Educativa y Social · 05 dic 11:30. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/11/CORO_CANGURO_CONCIERTO_WEB.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/concierto-coro-canguro/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,

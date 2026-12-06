@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-05T13:33Z",
+"actualizado": "2026-12-06T13:46Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -95,22 +95,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/festivalamateur/",
 "lat": 28.4597,
 "lon": -16.4214,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-the-rave-kulture-en-tenerife",
-"nombre": "The Rave Kulture en Tenerife",
-"desde": "2026-12-05",
-"hasta": "2026-12-05",
-"lugar": "Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "fiestas",
-"extracto": "The Rave Kulture llega el 5 de diciembre a Tenerife con una fiesta dedicada a la cultura rave y a los sonidos que marcaron este movimiento desde finales de los años ochenta y principios de los",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/the-rave-kulture-en-tenerife_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/the-rave-kulture-en-tenerife/",
-"lat": 28.56154,
-"lon": -16.21826,
 "aprox": true,
 "visto": ""
 },

@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-05T13:45Z",
+"actualizado": "2026-12-06T13:56Z",
 "eventos": [
 {
 "id": "tk-21-gospel-canarias-festival-2026-cinque-cullar-the-inter",
@@ -15,54 +15,6 @@
 "url": "https://tickety.es/event/21-gospel-canarias-festival-2026-cinque-cullar-the-international-peace-troupe-bio-teatro-leal",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-festival-vientos-del-atlantico",
-"nombre": "Festival Vientos del Atlántico",
-"desde": "2026-12-05",
-"hasta": "2026-12-05",
-"lugar": "Ex-Convento de Santo Domingo",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Vientos del Atlántico celebra su tercera edición en La Laguna con un encuentro musical que conecta culturas y tradiciones a través de sus instrumentos y sus sonidos. Desde Canarias, punto de encuentro entre tres continentes, el festival…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/4zQhBmhTulOQ.jpg",
-"url": "https://tickety.es/event/festival-vientos-del-atlantico",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-xxii-festival-de-teatro-amateur-el-sauzal-divertimento-d",
-"nombre": "XXII Festival de Teatro Amateur El Sauzal - \"Divertimento\" de Asociación Cultural Jinamarte Teatro",
-"desde": "2026-12-05",
-"hasta": "2026-12-05",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "XXII Festival de Teatro Amateur El Sauzal - \"Divertimento\" de Asociación Cultural Jinamarte Teatro",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/HASYPT3HUR0V.jpg",
-"url": "https://tickety.es/event/xxii-festival-de-teatro-amateur-el-sauzal-divertimento-de-asociacion-cultural-jinamarte-teatro",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-curie-campoamor-mujeres-que-cambiaron-la-historia-de-aso",
-"nombre": "XXII Festival de Teatro Amateur El Sauzal - “Curie Campoamor...” de Asoc. Sociocultural Cedarpre",
-"desde": "2026-12-05",
-"hasta": "2026-12-05",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "XXII Festival de Teatro Amateur El Sauzal - “Curie Campoamor...” de Asoc. Sociocultural Cedarpre",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/8jbRY2imXO98.jpg",
-"url": "https://tickety.es/event/curie-campoamor-mujeres-que-cambiaron-la-historia-de-asociacion-sociocultural-cedarpre",
-"lat": 28.47917,
-"lon": -16.43694,
 "aprox": true,
 "visto": ""
 },
@@ -193,6 +145,22 @@
 "lon": -16.3625,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-the-up-club-by-hotel-bitacora",
+"nombre": "THE UP! CLUB by Hotel Bitácora",
+"desde": "2026-12-11",
+"hasta": "2026-12-11",
+"lugar": "Hotel Bitácora & UP!",
+"municipio": "Arona",
+"categoria": "musica",
+"extracto": "UP! es el punto de encuentro al atardecer en el hotel: un ambiente animado pero cuidado, con nuestro DJ Residente , bebidas premium y una energía social que invita a disfrutar, desconectar y empezar la noche… en un entorno atractivo,…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/yT1TsoEbxLJD.jpg",
+"url": "https://tickety.es/event/the-up-club-by-hotel-bitacora",
+"lat": 28.09972,
+"lon": -16.68056,
+"aprox": true,
+"visto": "2026-12-06"
 },
 {
 "id": "tk-the-fabric-of-reality-de-en-verde-producciones-en-el-tea",
