@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v137 · Limpieza de código y CLAUDE.md (2026-12-06)
+- Fuera 21 funciones y 9 manejadores de botones que ya no se usaban (restos de «Por revisar», «Sin fecha», el tiempo
+  plegado en Planes, el selector de islas, «Ver más» de la rueda, el antiguo selector de tema…) y unas 100 reglas de CSS
+  de piezas que ya no existen (~9 KB). Comprobado con capturas antes/después de todas las pestañas, en los dos modos:
+  idénticas.
+- CLAUDE.md reescrito como foto del estado actual (de 635 a 162 líneas): la historia de cada versión queda aquí y en git.
+- Fuera SIMULACION.md (informe de la v19, ya superado). `pruebas/revision.js` ya no falla los domingos.
+
 ## v136 · Varias zonas a la vez y sin repetidos (2026-12-06)
 - Zonas en Eventos y Teatro: el selector pasa a ser un desplegable con casillas; se pueden marcar varias (p. ej. Norte y Sur).
   Vacío = toda la isla. Se recuerda en el móvil y se cierra al tocar fuera.

@@ -201,35 +201,8 @@ function mapaTiempoHTML() {
     <svg class="mapa-t" viewBox="-8 -14 ${W + 16} ${H + 30}" role="img" aria-label="Tiempo por zonas el ${esc(nomDiaC(mapaTDia))}">
       <polygon class="mt-isla" points="${isla}"/>${marcas}</svg>`;
 }
-function tiempoPlegadoHTML() {
-  pedirTiempo();
-  const abierto = load('esc.tiempoabierto', false);
-  return `<details class="card tiempo-caja" ${abierto ? 'open' : ''} data-tiempocaja><summary>🌤️ Previsión del tiempo <small class="muted">por zonas</small></summary>
-    ${abierto ? `${mapaTiempoHTML()}
-    <h3>El fin de semana</h3>${tiempoHTML()}
-    <h3>Los próximos días</h3>${proximosDiasHTML() || '<div class="muted">Sin previsión todavía.</div>'}
-    <p class="muted mt-nota">Open-Meteo, un punto por zona: ${Object.values(ZONAS).map(Z => esc(Z.lugar)).join(', ')}. En la montaña y en el norte cambia rápido.</p>` : ''}</details>`;
-}
-document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && 'tiempocaja' in d.dataset) { const era = load('esc.tiempoabierto', false); save('esc.tiempoabierto', d.open); if (d.open && !era) render(); } }, true);
 document.addEventListener('click', e => { const b = e.target.closest('[data-mtdia]'); if (b) { mapaTDia = b.dataset.mtdia; render(); } });
 
-// Resumen para Este finde: qué zonas tienen buen tiempo y cuáles no (viernes tarde a domingo).
-function tiempoResumenHTML() {
-  if (!leerTiempo()) { pedirTiempo(); return `<div class="card muted">⏳ Buscando el tiempo… <button class="sec mini" data-tab="tiempo">Ver el tiempo ›</button></div>`; }
-  const F = findesConTiempo()[0]; if (!F) return '';
-  const grupos = { bueno: [], regular: [], malo: [] };
-  for (const [z, Z] of Object.entries(ZONAS)) {
-    const ts = F.dias.map(([f]) => tiempoDe(z, f)).filter(Boolean); if (!ts.length) continue;
-    const malo = ts.some(x => x.p >= 50 || (x.c >= 51 && x.c !== 45 && x.c !== 48)) || (z === 'teide' && ts.some(x => x.v >= 60));
-    const bueno = ts.every(x => x.c <= 2 && x.p < 30 && x.v < 40);
-    grupos[malo ? 'malo' : bueno ? 'bueno' : 'regular'].push(Z.lugar);
-  }
-  const max = Math.max(...Object.keys(ZONAS).flatMap(z => F.dias.map(([f]) => (tiempoDe(z, f) || {}).max || -99)));
-  const linea = (ic, txt, l) => l.length ? `<div class="tr-l">${ic} <b>${txt}:</b> ${esc(l.join(', '))}</div>` : '';
-  return `<div class="card tiempo-res" data-tab="tiempo" role="button">
-    ${linea('☀️', 'Buen tiempo', grupos.bueno)}${linea('⛅', 'Regular', grupos.regular)}${linea('🌧️', 'Mal tiempo', grupos.malo)}
-    <div class="tr-pie">${max > -99 ? `Hasta ${Math.round(max)}° · ` : ''}${esc(F.dias.map(([, n]) => n.toLowerCase()).join(', '))} <span class="tr-ver">Ver el tiempo ›</span></div></div>`;
-}
 
 // ---------- 🎲 Sorpréndeme ----------
 const RATOS = { rato: ['☕', 'Un rato', 25], media: ['🕐', 'Media jornada', 50], dia: ['🎒', 'Día entero', 999] };
@@ -292,17 +265,6 @@ document.addEventListener('click', e => {
   if (c) { leerSorp(); sorp[c.dataset.sorp] = c.dataset.sorp === 'dia' ? +c.dataset.v : c.dataset.v; save(K_SORP, sorp); sorpVistos = []; if (sorpId) sortear(); render(); return; }
   if (e.target.closest('[data-sortear]')) { sortear(); render(); const r = document.querySelector('.sorp'); if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
 });
-// ---------- la pestaña ----------
-// ---------- 🏠 Portada de Planes (v30): bienvenida, botones rápidos, carruseles y calendario ----------
-// Resumen del tiempo del sábado en una línea: dónde hace mejor y si llueve en algún sitio.
-function tiempoCorto(sab) {
-  if (!leerTiempo()) return '';
-  const zs = Object.entries(ZONAS).map(([z, Z]) => [Z, tiempoDe(z, sab)]).filter(([, t]) => t);
-  if (!zs.length) return '';
-  const mejor = zs.slice().sort((a, b) => a[1].c - b[1].c || b[1].max - a[1].max)[0];
-  const lluvia = zs.filter(([, t]) => t.p >= 50 || (t.c >= 51 && t.c !== 45 && t.c !== 48)).map(([Z]) => Z.nom);
-  return `${cielo(mejor[1].c)[0]} ${Math.round(mejor[1].max)}° en ${mejor[0].nom}${lluvia.length ? ` · 🌧️ lluvia en ${lluvia.slice(0, 2).join(' y ')}` : ''}`;
-}
 let panelPlanes = ''; // '' | 'plan' | 'sorp' | 'agenda': lo que se despliega bajo los botones rápidos
 // (v117, pedido del usuario) Portada: solo el saludo con tu nombre y 📖 la palabra canaria de la semana (Academia Canaria de la
 // Lengua, palabras.js); al tocarla se despliega su definición. Del resto queda la foto de fondo (con su crédito al abrir).
@@ -364,7 +326,6 @@ function rapidosHTML() {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-panel]'); if (b) { panelPlanes = panelPlanes === b.dataset.panel ? '' : b.dataset.panel; if (panelPlanes === 'plan') planForm = { sabado: proximoSabado(), rapido: true }; else if (planForm && planForm.rapido) planForm = null; const y = b.getBoundingClientRect().top; render(); // (v66) la pantalla no se mueve: el botón queda donde estaba
     const b2 = document.querySelector(`[data-panel="${b.dataset.panel}"]`); if (b2) scrollBy(0, b2.getBoundingClientRect().top - y); return; }
-  const c = e.target.closest('[data-ircal]'); if (c) setTimeout(() => { const x = document.querySelector('.dia-sel'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
 });
 // (v81) «Con ganas de ir» (tuyas y del grupo) y el contador: se movió de Planes a Grupo, debajo del pasaporte (pedido del usuario).
 function ganasHTML() {

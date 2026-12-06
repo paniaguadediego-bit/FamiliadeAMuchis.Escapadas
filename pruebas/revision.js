@@ -3,7 +3,7 @@
 const P = require('./comun');
 (async () => {
   const { p, errores, cerrar } = await P.abrir();
-  const sab = await p.evaluate(() => proximoSabado());
+  const sab = await p.evaluate(() => isoMas(proximoSabado(), 7)); // (v137) el sábado que viene: el de «este finde» puede haber pasado si es domingo
   const doc = { notas: [], avisos: [
     { id: 'rv-aro-1', municipio: 'Arona', clase: 'agenda', titulo: 'Festival de Magia de prueba', url: 'https://www.arona.org/Agenda?id=1', desde: sab, hasta: sab, lugar: 'Auditorio Infanta Leonor', extracto: 'Espectáculo de magia.', categoria: 'teatro', foto: '', lat: 28.05, lon: -16.71, visto: sab },
     { id: 'rv-lagn-x', municipio: 'San Cristóbal de La Laguna', clase: 'noticia', titulo: 'La Laguna prepara su gran fiesta navideña', url: 'https://www.aytolalaguna.es/x/', desde: '', hasta: '', lugar: '', extracto: '', categoria: 'feria', foto: '', lat: null, lon: null, visto: sab },
