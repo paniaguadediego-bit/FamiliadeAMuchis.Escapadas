@@ -78,12 +78,6 @@ function cuandoHTML(s) {
   return `<div class="cuando">📅 <b>${ya ? '¡Ahora mismo!' : 'Próxima:'}</b> ${esc(fechaEventoTxt(f))}${!ya ? ` <span class="muted">(${dias === 1 ? 'mañana' : `en ${dias} días`})</span>` : ''}
     ${s.cuandoTxt ? `<div class="muted">${esc(s.cuandoTxt)}</div>` : ''}</div>`;
 }
-// Lo próximo: los siguientes eventos (sin los de este finde), hasta n.
-function proximosEventosHTML(sab, n = 4) {
-  const ev = eventosEntre(isoMas(sab, 2), isoMas(hoyISO(), 120)).slice(0, n);
-  return ev.length ? `<h2>🎟️ Lo próximo</h2><div class="card">${ev.map(([s, f]) => `<button class="reciente" data-irficha="${esc(s.id)}"><span class="d-dia">${+f[0].slice(8)}</span>
-    <span><b>${esc(s.nombre)}</b><br><small class="muted">${esc(fechaCorta(f))} · ${esc(muniCorto(s.municipio))}</small></span></button>`).join('')}</div>` : '';
-}
 // Orden de importancia: destacados de la isla, luego los de la agenda con foto, luego el resto; y por fecha.
 // Primero lo que empieza en el rango que se mira (no lo que ya lleva semanas), lo corto antes que lo largo
 // (una exposición de tres meses no es «el plan del finde»), los destacados de la isla y lo que tiene foto.
@@ -93,16 +87,6 @@ const pesoEvento = (s, f, desde) => (s.destacado ? 0 : 2) + (FOTOS[s.id] || (typ
 // (v105) Los 💛 ya no cambian el orden de los eventos (pedido del usuario): solo llevan el corazón.
 // (v109) Orden cronológico (por el día en que empieza); a igual día, primero lo destacado, con foto y corto.
 const ordenarEventos = (l, desde) => l.slice().sort((a, b) => a[1][0].localeCompare(b[1][0]) || pesoEvento(a[0], a[1], desde) - pesoEvento(b[0], b[1], desde));
-// Este finde: lo que hay (viernes a domingo).
-function eventosFindeHTML(sab) {
-  const ev = eventosEntre(isoMas(sab, -1), isoMas(sab, 1));
-  return ev.length ? `<h2>🎟️ Este finde hay…</h2>${ev.map(([s]) => fichaHTML(s)).join('')}` : '';
-}
-// En el calendario: chips de los eventos de esa semana.
-function eventosSemanaHTML(lun, dom) {
-  const todos = ordenarEventos(eventosEntre(lun, dom), lun), ev = todos.slice(0, 3);
-  return ev.length ? `<div class="ev-chips">${ev.map(([s, f]) => `<button class="chip ev" data-irficha="${esc(s.id)}">🎟️ ${esc(s.nombre)} <small>${esc(new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' }))}</small></button>`).join('')}${todos.length > 3 ? `<button class="chip" data-tab="eventos">+${todos.length - 3} más</button>` : ''}</div>` : '';
-}
 
 // ---------- 📰 agenda automática (data/agenda.json, la actualiza GitHub Actions dos veces por semana) ----------
 let AGENDA_SITIOS = [], FOTOS_AG = {}, AGENDA_INFO = null;
@@ -420,13 +404,11 @@ function novMarcarVisto(area) { const v = novVisto(); if (v[area] !== hoyISO()) 
 // ---------- 📰 Por revisar (v49): avisos de las webs de 6 ayuntamientos (data/revision.json, cada mañana) ----------
 // Nada entra solo: alguien del grupo (o tú, sin grupo) lo añade o lo descarta. Con fecha → a Eventos con ⚠️ VERIFICAR;
 // sin fecha → «📰 Anunciados sin fecha». Con grupo: grupos/{gid}/revision/{id} = { estado: 'si'|'no', uid, actualizado }.
-let REVISION = null, revVerTodo = false;
+let REVISION = null;
 // (v77) Ofertas de empleo y similares no son eventos (el lector ya las quita; esto vale para los datos ya leídos).
 const REV_NO = /busca[n]? (personal|trabajador)|ofertas? de (trabajo|empleo)|selecci[oó]n de personal|vacantes?|puestos? de trabajo|entrevistas de trabajo|exposici[oó]n p[uú]blica del|expediente|cuenta general|informaci[oó]n p[uú]blica/i; // (v136) trámites que no son planes
 function cargarRevision(d) { REVISION = d ? { ...d, avisos: (d.avisos || []).filter(a => !REV_NO.test(a.titulo)) } : d; aplicarRevision(); }
 const revEstado = id => { const g = typeof enGrupo === 'function' && enGrupo(); const r = g ? (NUBE.revision || {})[id] : load('esc.revision', {})[id]; return r ? (r.estado || r) : ''; };
-const revFechaTxt = a => !a.desde ? '⚠️ Sin fecha' : a.desde === a.hasta ? nomDiaLargo(a.desde) : `${nomDiaLargo(a.desde)} – ${nomDiaLargo(a.hasta)}`;
-const nomDiaLargo = f => new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
 function aplicarRevision() {
   if (!REVISION) return;
   const centro = m => (typeof BASE !== 'undefined' ? BASE : []).find(s => s.municipio === m && s.tipo === 'pueblo') || {};
@@ -437,13 +419,6 @@ function aplicarRevision() {
       extracto: a.extracto, foto: a.foto, url: a.url, lat: exacto ? a.lat : c.lat, lon: exacto ? a.lon : c.lon, aprox: !exacto, visto: a.visto || '',
       fuente: 'Web del Ayuntamiento de ' + a.municipio.replace('San Cristóbal de ', ''), verificar: 'Leído de la web del ayuntamiento: confirma fecha y programa' }; }) }, 'ayto');
 }
-function decidirRevision(id, estado) {
-  if (typeof enGrupo === 'function' && enGrupo()) {
-    NUBE.revision = { ...(NUBE.revision || {}), [id]: { estado, uid: NUBE.user.uid } }; // se ve al momento; la nube lo confirma
-    NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('revision').doc(id).set({ estado, uid: NUBE.user.uid, actualizado: Date.now() }).catch(() => {});
-  } else { const m = load('esc.revision', {}); m[id] = estado; save('esc.revision', m); }
-  aplicarRevision(); mezclarSitios(); render();
-}
 function seguirRevision(gid) {
   if (NUBE.offRevision) NUBE.offRevision();
   NUBE.offRevision = NUBE.db.collection('grupos').doc(gid).collection('revision').onSnapshot(q => {
@@ -451,39 +426,3 @@ function seguirRevision(gid) {
     NUBE.revision = r; aplicarRevision(); mezclarSitios(); refrescarVista();
   }, () => {});
 }
-const revFm = m => typeof favMuni === 'function' && favMuni(m);
-function revItemHTML(a, acciones) {
-  const f = a.desde ? [a.desde, a.hasta || a.desde] : null;
-  const sub = [muniCorto(a.municipio), a.lugar, hastaTxt(f), a.clase === 'agenda' ? 'agenda' : 'noticia'].filter(Boolean).join(' · ');
-  return `<div class="hoja-fila rev-item"><a class="hoja-toque" href="${esc(a.url)}" target="_blank" rel="noopener">${hojaHTML(f)}<span class="hoja-tx"><b>${revFm(a.municipio) ? '💛 ' : ''}${esc(a.titulo)}</b><small>${esc(sub)}</small></span></a>
-    <div class="rev-acc">${acciones}</div></div>`;
-}
-// (v77) Botones pequeños: ✓ añadir, ✕ descartar.
-const revBotones = a => `<button class="rev-b si" data-rev="si" data-id="${esc(a.id)}" aria-label="Añadir" title="Añadir">✓</button><button class="rev-b no" data-rev="no" data-id="${esc(a.id)}" aria-label="Descartar" title="Descartar">✕</button>`;
-// Arriba, solo los que tienen fecha; los que no, en «Sin fecha» al final de la página (v52: «que no molesten»).
-function revisionHTML() {
-  if (!REVISION) return '';
-  const pend = (REVISION.avisos || []).filter(a => a.desde && !revEstado(a.id)).sort((a, b) => revFm(b.municipio) - revFm(a.municipio) || a.desde.localeCompare(b.desde));
-  if (!pend.length) return '';
-  const MAX = 8, ver = revVerTodo ? pend : pend.slice(0, MAX);
-  return `<details class="card rev" ${load('esc.revabierta', false) ? 'open' : ''} data-revcaja="esc.revabierta"><summary>📰 Por revisar <b>${pend.length}</b> <small class="muted">· de las webs de los ayuntamientos</small></summary>
-    <p class="muted rev-ayuda">✓ lo lleva a Eventos${typeof enGrupo === 'function' && enGrupo() ? ' para todo el grupo' : ''}; ✕ lo descarta.</p>
-    ${ver.map(a => revItemHTML(a, revBotones(a))).join('')}
-    ${pend.length > MAX ? `<button class="enlace" data-revtodo>${revVerTodo ? '▴ Ver menos' : `▾ Ver los ${pend.length}`}</button>` : ''}
-    ${(REVISION.notas || []).length ? `<p class="muted rev-ayuda">⚠️ ${REVISION.notas.map(esc).join(' · ')}</p>` : ''}</details>`;
-}
-// (v92) Ya no se muestra (el usuario quitó «Sin fecha»); se deja por si se recupera.
-function sinFechaHTML() {
-  if (!REVISION) return '';
-  const sin = (REVISION.avisos || []).filter(a => !a.desde), pend = sin.filter(a => !revEstado(a.id)), ok = sin.filter(a => revEstado(a.id) === 'si');
-  if (!pend.length && !ok.length) return '';
-  return `<details class="card rev rev-sinf-caja" ${load('esc.sinfabierta', false) ? 'open' : ''} data-revcaja="esc.sinfabierta"><summary>📰 Sin fecha <b>${pend.length + ok.length}</b> <small class="muted">· avisos de los ayuntamientos sin día concreto</small></summary>
-    <p class="muted rev-ayuda">No traen un día claro (programas, rutas, concursos…): mira la web antes de ir.</p>
-    ${pend.map(a => revItemHTML(a, revBotones(a))).join('')}
-    ${ok.length ? `<p class="rev-ayuda"><b>Añadidos</b></p>${ok.map(a => revItemHTML(a, `<button class="rev-b no" data-rev="no" data-id="${esc(a.id)}" aria-label="Quitar" title="Quitar">✕</button>`)).join('')}` : ''}</details>`;
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-rev]'); if (b) { decidirRevision(b.dataset.id, b.dataset.rev); return; }
-  if (e.target.closest('[data-revtodo]')) { revVerTodo = !revVerTodo; render(); }
-});
-document.addEventListener('toggle', e => { if (e.target.dataset && e.target.dataset.revcaja) save(e.target.dataset.revcaja, e.target.open); }, true);

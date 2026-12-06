@@ -225,7 +225,7 @@ function bloqueDe(f) {
   return { tipo: 'suelto', sab: f, dias: vale([f]) }; // cualquier otro día (un cumpleaños un miércoles…)
 }
 const planesDelDia = f => proximosPlanes().filter(p => (p.fecha <= f && finPlan(p) >= f) || (enVotacion(p) && p.opciones.includes(f)));
-let calMes = null, calSel = null, calVista = null; // calVista: 'semanas' (franja de 2) o 'mes' // mes que se ve ('AAAA-MM') y día elegido
+let calMes = null, calSel = null; // mes que se ve ('AAAA-MM') y día elegido
 const CAL_DIAS = 7 * SEMANAS_CAL; // hasta dónde se puede decir si puedes y proponer
 // 💫 Mejor día: en las próximas 4 semanas, el día de finde, festivo o víspera en que más gente ha dicho 👍 (y menos 🙅).
 function mejorDia() {
@@ -243,7 +243,6 @@ function calendarioHTML() {
   const hoy = hoyISO(), limite = masDias(hoy, CAL_DIAS);
   if (!calSel || calSel < hoy) calSel = proximoSabado() < hoy ? hoy : proximoSabado();
   if (!calMes) calMes = calSel.slice(0, 7);
-  if (!calVista) calVista = load('esc.calvista', 'semanas');
   const [y, m] = calMes.split('-').map(Number), d1 = `${calMes}-01`, nDias = new Date(y, m, 0).getDate();
   const mej = mejorDia(), hueco = (diaSemana(d1) + 6) % 7, yo = NUBE.user.uid, otros = (NUBE.grupo.miembros || []).filter(u => u !== yo);
   let celdas = '<span class="cal-h">L</span><span class="cal-h">M</span><span class="cal-h">X</span><span class="cal-h">J</span><span class="cal-h">V</span><span class="cal-h">S</span><span class="cal-h">D</span>'
@@ -295,7 +294,6 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-calley]')) { calLey = !calLey; render(); return; }
   const d = e.target.closest('[data-cal]'); if (d) { calSel = d.dataset.cal; if (d.dataset.calmesir) calMes = d.dataset.calmesir; planForm = null; render(); const x = document.querySelector('.dia-sel'); if (x) x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   const m = e.target.closest('[data-calmes]'); if (m) { calMes = m.dataset.calmes; render(); return; }
-  const v = e.target.closest('[data-calvista]'); if (v) { calVista = v.dataset.calvista; save('esc.calvista', calVista); if (calVista === 'mes') calMes = (calSel || hoyISO()).slice(0, 7); render(); }
 });
 
 // (v77) Las pistas «↕ gira aquí» y «desliza ↔» solo las 3 primeras veces que se abre la app.
@@ -304,21 +302,6 @@ function verPistas() {
   if (pistasVer === null) { const n = load('esc.pistas', 0); pistasVer = n < 3; save('esc.pistas', n + 1); }
   return pistasVer;
 }
-// ---------- 🎠 Carruseles de Planes: este finde y el que viene ----------
-// Primero los planes del grupo (quién va, «🙋 Me apunto»), luego los eventos y, al final, 💡 ideas que encajan con el
-// tiempo (que tú no hayas visitado; antes lo que el grupo tiene en 🔖). Sin grupo: eventos e ideas.
-const hashTxt = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-function ideasFinde(sab, n, fuera) {
-  const g = typeof enGrupo === 'function' && enGrupo();
-  return SITIOS.filter(s => s.tipo !== 'evento' && !s.agenda && enIsla(s) && !fuera.has(s.id) && !['fuimos', 'no'].includes(marca(s.id).estado)
-      && (typeof tiempoVale !== 'function' || tiempoVale(s, sab).ok))
-    .map(s => [s, -10 * ganas(s.id) - (g && nadieFue(s.id) ? 3 : 0) - (fotoSrc(s.id) ? 2 : 0) + (hashTxt(s.id + sab) % 100) / 100])
-    .sort((a, b) => a[1] - b[1]).slice(0, n).map(([s]) => s);
-}
-const AZAR = Math.random(); // una semilla por visita: el orden cambia al abrir la app, no en cada toque
-const azarDe = id => { let h = 0; for (const c of String(id) + AZAR) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-const verMasFinde = new Set();
-document.addEventListener('click', e => { const b = e.target.closest('[data-vermas]'); if (b) { const i = +b.dataset.vermas; if (verMasFinde.has(i)) verMasFinde.delete(i); else verMasFinde.add(i); render(); } });
 function carruselFindeHTML(i) {
   const sab = masDias(proximoSabado(), 7 * i), b = bloqueDe(sab), g = typeof enGrupo === 'function' && enGrupo();
   const d0 = b.dias[0] ? b.dias[0].slice(0, 10) : sab, dN = b.dias.length ? b.dias[b.dias.length - 1].slice(0, 10) : masDias(sab, 1);
@@ -343,7 +326,6 @@ function carruselFindeHTML(i) {
   const fv = () => 0; // (v105) los 💛 ya no cambian el orden de la rueda, solo llevan el corazón
   const tarjetas = [...ps.map(p => [p.fecha, '', tPlan(p), 9]), ...evs.map(e => [e[1][0], e[1][1], tEv(e), fv(e[0])])]
     .sort((a, b) => a[0].localeCompare(b[0]) || b[3] - a[3] || a[1].localeCompare(b[1])).map(x => x[2]);
-  const abierto = verMasFinde.has(i), MAX = 4;
   const fests = b.dias.map(k => festivo(k)).filter(Boolean);
   const rango = `${nomDia(d0)} – ${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
   const form = g && planForm && planForm.carrusel === String(i) ? formPlanHTML(planForm) : '';
@@ -371,7 +353,6 @@ function seguirDisponibilidad(gid) {
   }, () => {});
 }
 const dispoDe = (u, k) => { const d = (NUBE.dispo || {})[u]; return !d ? '' : d.no.includes(k) ? 'no' : d.si.includes(k) ? 'si' : ''; };
-const quienNoPuede = sab => (NUBE.grupo && NUBE.grupo.miembros || []).filter(u => dispoDe(u, sab) === 'no');
 function ponerDias(claves, val) {
   const uid = NUBE.user.uid, hoy = hoyISO(), d = (NUBE.dispo || {})[uid] || { no: [], si: [] };
   const no = new Set(d.no.filter(k => k.slice(0, 10) >= hoy)), si = new Set(d.si.filter(k => k.slice(0, 10) >= hoy)); // las pasadas se van solas

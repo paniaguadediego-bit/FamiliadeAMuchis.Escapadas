@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v136';
+const VERSION = 'v137';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -79,15 +79,6 @@ const portadaDe = m => { const t = muniTema(m); return (t.portada && FOTOS[t.por
 // ---------- isla elegida (esqueleto: hoy solo Tenerife tiene catálogo) ----------
 let islaSel = load('esc.isla', 'tenerife'); if (!ISLAS[islaSel] || !ISLAS[islaSel].activa) islaSel = 'tenerife';
 const enIsla = s => islaDe(s) === islaSel;
-function islasHTML() {
-  return `<div class="chips islas">${Object.entries(ISLAS).map(([k, i]) => `<button class="chip ${k === islaSel ? 'on' : ''} ${i.activa ? '' : 'pronto'}" data-isla="${k}">${i.ic} ${esc(i.nombre)}${i.activa ? '' : ' <small>pronto</small>'}</button>`).join('')}</div>`;
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-isla]'); if (!b) return;
-  const i = ISLAS[b.dataset.isla];
-  if (!i.activa) return;
-  islaSel = b.dataset.isla; save('esc.isla', islaSel); render();
-});
 
 // ---------- marcas (solo en este móvil hasta S4) ----------
 // { [sitioId]: { estado: 'quiero'|'fuimos'|'no', estrellas: 0-5, nota, fecha, actualizado } }
@@ -162,8 +153,6 @@ function pintarTabs() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ir(b.dataset.tab); });
 $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en todo, no solo sitios
 
-// (hasta v56) Explorar llevaba «📋 Lista ⇄ 🗺️ Mapa» arriba; desde v57 el Mapa es pestaña propia.
-const conmutador = () => MP.elegir ? '' : `<div class="conmutador" role="tablist"><button class="${tab === 'sitios' ? 'on' : ''}" data-tab="sitios" role="tab"><span>📋</span>Lista</button><button class="${tab === 'mapa' ? 'on' : ''}" data-tab="mapa" role="tab"><span>🗺️</span>Mapa</button></div>`;
 // (v124) Alto de la cabecera (con la franja), para que el título de cada semana se quede pegado justo debajo al desplazar.
 const altoCab = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--cab-h', (h.offsetHeight + 14) + 'px'); };
 addEventListener('resize', altoCab);
@@ -475,7 +464,6 @@ function viewSitios() {
 // (v116, pedido del usuario) El «N ✅ · total» de cada municipio no cuenta fiestas/eventos ni senderos (siguen en la lista).
 const cuentaTicks = ss => { const c = ss.filter(s => s.tipo !== 'evento' && s.tipo !== 'sendero'); return `${c.filter(s => marca(s.id).estado === 'fuimos').length} ✅ · ${c.length}`; };
 document.addEventListener('click', e => {
-  const qq = e.target.closest('[data-quitar]'); if (qq) { if (qq.dataset.quitar === 'fTipo') fTipo = ''; else if (qq.dataset.quitar === 'fEst') fEst = ''; else if (qq.dataset.quitar === 'fGrupo') fGrupo = ''; else fZona = ''; render(); return; }
   const b = e.target.closest('[data-filtro]'); if (!b) return;
   const k = b.dataset.filtro, v = b.dataset.v;
   if (k === 'limpiar') { fTipo = fEst = fGrupo = fZona = fNinos = fCol = ''; }
@@ -727,7 +715,6 @@ document.addEventListener('click', e => { if (e.target.closest('[data-alternasen
 document.addEventListener('click', e => { const b = e.target.closest('[data-massec]'); if (!b) return; masSec = masSec === b.dataset.massec ? '' : b.dataset.massec; render();
   if (masSec) setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x) x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 40); });
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-settema]'); if (t) { save(K_THEME, t.dataset.settema); applyTheme(); render(); return; }
   const lt = e.target.closest('[data-setletra]'); if (lt) { save('esc.letra', lt.dataset.setletra); applyLetra(); render(); if (tab === 'mapa') pintarMapa(); return; }
   if (e.target.closest('[data-exportar]')) {
     const txt = JSON.stringify({ app: 'escapadas', version: VERSION, exportado: new Date().toISOString(), marcas }, null, 1);
