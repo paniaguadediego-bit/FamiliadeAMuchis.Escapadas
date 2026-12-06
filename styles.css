@@ -1012,7 +1012,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 .ev-cats-g .ev-cats-pie { padding-top: 3px; }
-:root { --css-ver: "v135"; }
+:root { --css-ver: "v136"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1426,3 +1426,20 @@ details.novedades[open] .hoja-grupo { color: #dc2626; font-weight: 800; }
 .cine-lista details.ev-sem > summary {
   background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0 / 22px 20px,
     radial-gradient(circle at 75% 70%, rgba(255,255,255,.16) 0 1px, transparent 2px) 0 0 / 17px 15px, var(--sem-bg); }
+/* v136 · Zonas de Eventos y Teatro: desplegable con casillas (varias a la vez), con el mismo aspecto que los selectores */
+details.zonas-sel::after { content: none; }
+details.zonas-sel > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 2.6rem; padding: 0 12px;
+  border-radius: 10px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); cursor: pointer; font-size: .95rem; }
+details.zonas-sel > summary::-webkit-details-marker { display: none; }
+details.zonas-sel > summary i { font-style: normal; color: var(--muted); font-size: .8em; }
+details.zonas-sel.act > summary { border-color: var(--pri); font-weight: 700; }
+details.zonas-sel[open] > summary i { transform: rotate(180deg); }
+.zonas-ops { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); display: grid; gap: 4px; padding: 8px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.orden-sel.ancho .zonas-ops { grid-template-columns: 1fr 1fr; }
+button.zona-op { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; min-height: 0; border-radius: 9px; text-align: left;
+  background: transparent; color: var(--fg); border: 1px solid var(--line); font-size: .9rem; font-weight: 500; }
+button.zona-op .caja { flex: none; display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 5px; border: 2px solid var(--line); font-size: .75rem; font-weight: 900; color: #fff; }
+button.zona-op.on { border-color: var(--pri); background: color-mix(in srgb, var(--pri) 10%, transparent); font-weight: 700; }
+button.zona-op.on .caja { background: var(--pri); border-color: var(--pri); }
+.zonas-ops .enlace { grid-column: 1 / -1; justify-self: center; margin-top: 2px; }

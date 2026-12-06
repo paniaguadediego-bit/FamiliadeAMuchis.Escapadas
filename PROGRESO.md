@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v136 · Varias zonas a la vez y sin repetidos (2026-12-06)
+- Zonas en Eventos y Teatro: el selector pasa a ser un desplegable con casillas; se pueden marcar varias (p. ej. Norte y Sur).
+  Vacío = toda la isla. Se recuerda en el móvil y se cierra al tocar fuera.
+- Repetidos: el mismo día, de agendas distintas, con una palabra-código en común (letras y números como «K42») = el mismo
+  evento. El maratón K42 ya sale una sola vez.
+- Fuera los trámites que no son planes («Exposición pública del expediente… Cuenta General», información pública).
+
 ## v135 · Noticias de La Laguna que se perdían (2026-12-05)
 - Faltaba la VIII Feria de la Adopción (plaza de la Concepción, 5-6 dic). La web de La Laguna carga el texto de cada noticia
   con JavaScript, así que el lector no veía la fecha. Ahora usa la lista de noticias (3 páginas), que trae la fecha de

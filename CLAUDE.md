@@ -630,3 +630,6 @@ Santiago del Teide, Tacoronte, Tegueste, Vilaflor de Chasna.
   (`rv-tac-`). NO leer Santa Úrsula (robots.txt prohíbe), Los Realejos (certificado), Granadilla (corta), Icod (noticias de 2025). Fuente nueva → primera lectura con `visto: ''`.
 - (v135) La Laguna (noticias): la página de cada noticia no trae el texto (JavaScript) → `laguna()` lee la lista `/actualidad/noticias/?searchPage=1..3` (fecha de publicación,
   titular del `title` del enlace, entradilla, foto). `relativa()` devuelve «AAAA-MM-DD|AAAA-MM-DD» para «este fin de semana»; «hasta el N de M» = desde la publicación.
+- (v136) Zonas de Eventos/Teatro: `evZonas()` (Set, `esc.evzonas`; vacío = toda la isla), `enZonas(s)`, `zonasSelHTML(cls)` = `details.zonas-sel` con `[data-evzona]`
+  (casillas; '' = toda la isla), `zonasAbierto` (se cierra al tocar fuera y en `ir()`). `cargarAgenda`: mismo día + otra agenda + palabra-código común (letras y números) = repetido.
+  `REV_NO`/`NO_EVENTO` sin trámites (exposición pública del…, expediente, cuenta general, información pública).

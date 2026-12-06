@@ -137,7 +137,10 @@ function cargarAgenda(d, clave = 'tenerife') {
       // («Cinque Cullar & The International Peace Troupe Bio» dentro de «21 Gospel Canarias Festival 2026 - Cinque Cullar…»).
       const sig = norm(e.nombre).split(' ').filter(w => w.length > 2 && !VACIAS.has(w)), dia = porDia[e.desde] || (porDia[e.desde] = []);
       const dentro = (corto, largo) => corto.length >= 2 && corto.every(w => largo.includes(w));
-      if (dia.some(o => o.k !== k && (dentro(sig, o.ws) || dentro(o.ws, sig)))) continue;
+      // (v136) Mismo día, otra agenda y una palabra-código en común (letras y números: «K42», «4x4») = el mismo evento
+      // («K42 Anaga Marathon» de Turismo y «La K42 Canarias Anaga Maratón entra en escena…» del ayuntamiento).
+      const cod = sig.filter(w => /\d/.test(w) && /[a-z]/.test(w) && w.length >= 3);
+      if (dia.some(o => o.k !== k && (dentro(sig, o.ws) || dentro(o.ws, sig) || cod.some(w => o.ws.includes(w))))) continue;
       dia.push({ ws: sig, k }); vistos.set(clv, k); if (clv2 && !vistos.has(clv2)) vistos.set(clv2, k);
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
       AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: e.lat, lon: e.lon, aprox: !!e.aprox, agenda: true,
@@ -260,7 +263,22 @@ const evSoloFav = () => load('esc.evsolofav', false); // (v109) «💛 Solo mis 
 const esFav = s => typeof favIc === 'function' && favIc(s) !== '';
 const favBotonHTML = () => `<button class="fm fav-filtro ${evSoloFav() ? 'on' : ''}" data-evsolofav aria-pressed="${evSoloFav()}">${evSoloFav() ? '💛' : '🤍'} Solo mis favoritos</button>`;
 const sinFavHTML = () => evSoloFav() ? `<div class="card muted">${load('esc.favmunis', []).length || load('esc.favareas', []).length || load('esc.favteatros', []).length ? 'Nada de tus favoritos en estas fechas.' : 'Aún no tienes favoritos: márcalos en ☰ Más → 💛 Favoritos.'} <button class="enlace" data-evsolofav>Ver todo</button></div>` : '';
-let evZona = '', evRango = null; // (v104) se recuerda en esc.evrango; por defecto, 2 meses
+// (v136) Zonas: varias a la vez (desplegable con casillas); vacío = toda la isla. Se recuerdan en esc.evzonas.
+let evZona = '', evRango = null, zonasAbierto = false;
+const evZonas = () => { if (!evZonas.s) evZonas.s = new Set(load('esc.evzonas', []).filter(z => ZONAS[z])); return evZonas.s; };
+const enZonas = s => !evZonas().size || (typeof zonaDe === 'function' && evZonas().has(zonaDe(s)));
+function zonasSelHTML(cls = '') {
+  const z = evZonas(), txt = !z.size ? '🗺️ Toda la isla' : z.size === 1 ? `${ZONAS[[...z][0]].ic} ${ZONAS[[...z][0]].nom}` : `🗺️ ${z.size} zonas`;
+  return `<details class="orden-sel zonas-sel ${cls} ${z.size ? 'act' : ''}" data-zonassel ${zonasAbierto ? 'open' : ''}><summary>${esc(txt)} <i>▾</i></summary>
+    <div class="zonas-ops">${Object.entries(ZONAS).map(([k, Z]) => `<button class="zona-op ${z.has(k) ? 'on' : ''}" data-evzona="${k}" aria-pressed="${z.has(k)}"><span class="caja">${z.has(k) ? '✓' : ''}</span>${Z.ic} ${esc(Z.nom)}</button>`).join('')}
+      <button class="enlace" data-evzona="">${z.size ? '✕ Toda la isla' : 'Marca una o varias'}</button></div></details>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-evzona]'); if (!b) return; const z = evZonas(), k = b.dataset.evzona;
+  if (!k) { z.clear(); zonasAbierto = false; } else if (z.has(k)) z.delete(k); else z.add(k);
+  save('esc.evzonas', [...z]); render(); });
+document.addEventListener('toggle', e => { if (e.target.dataset && 'zonassel' in e.target.dataset) zonasAbierto = e.target.open; }, true);
+// Se cierra al tocar fuera (como el menú ⋮) y al cambiar de pestaña.
+document.addEventListener('pointerdown', e => { const d = document.querySelector('details.zonas-sel[open]'); if (d && !d.contains(e.target)) { d.open = false; zonasAbierto = false; } }, true); // (v104) se recuerda en esc.evrango; por defecto, 2 meses
 // Categorías elegidas (una a una; «Todas» / «Ninguna»). Solo cine = cartelera completa.
 let evCats = null; const leerCats = () => {
   if (evCats) return evCats;
@@ -287,7 +305,7 @@ function viewEventos() {
   const [a, b] = evRango === 'finde' ? [isoMas(sab, -1), isoMas(sab, 1)] : evRango === 'siguiente' ? [isoMas(sab, 6), isoMas(sab, 8)] : [hoy, isoMas(hoy, evRango === 'mes' ? 31 : evRango === 'dos' ? 62 : evRango === 'anio' ? 366 : 124)];
   leerCats();
   if (sencillo()) return eventosSencillo(sab);
-  const lista = eventosEntre(a, b).filter(([s]) => evCats.has(catDe(s)) && (!evZona || (typeof zonaDe === 'function' && zonaDe(s) === evZona)) && (!evSoloFav() || esFav(s)));
+  const lista = eventosEntre(a, b).filter(([s]) => evCats.has(catDe(s)) && enZonas(s) && (!evSoloFav() || esFav(s)));
   // Agrupados por semana (lunes a domingo), con el finde de cada una como título.
   const semanas = {};
   lista.forEach(([s, f]) => { const ini = f[0] < a ? a : f[0], sb = typeof sabadoDe === 'function' ? sabadoDe(ini) : ini; (semanas[sb] = semanas[sb] || []).push([s, f]); });
@@ -297,7 +315,7 @@ function viewEventos() {
 </div>
     <div class="filtros-barra">
       <label class="orden-sel"><span class="vh">Cuándo</span><select id="ev-rango">${Object.entries(RANGOS).map(([k, n]) => `<option value="${k}" ${evRango === k ? 'selected' : ''}>📅 ${n}</option>`).join('')}</select></label>
-      <label class="orden-sel"><span class="vh">Zona</span><select id="ev-zona"><option value="">🗺️ Toda la isla</option>${Object.entries(ZONAS).map(([k, z]) => `<option value="${k}" ${evZona === k ? 'selected' : ''}>${z.ic} ${esc(z.nom)}</option>`).join('')}</select></label>
+      ${zonasSelHTML()}
     </div>
     ${typeof propioBotonHTML === 'function' && enGrupo() ? propioBotonHTML('evento') : ''}
     ${evSoloCine() && !lista.length ? '' : `<p class="muted cuenta-lista">${lista.length} evento${lista.length === 1 ? '' : 's'}${act ? ` · agenda de Turismo de Tenerife del ${esc(act)}` : ''}</p>`}
@@ -325,7 +343,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-pleg
   document.querySelectorAll('#view details.ev-sem').forEach(d => { const k = d.dataset.sem; d.open = !cerrar; if (cerrar) { evCerradas.add(k); evAbiertas.delete(k); } else { evCerradas.delete(k); evAbiertas.add(k); } }); });
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sem) { const k = d.dataset.sem; if (d.open) { evCerradas.delete(k); evAbiertas.add(k); } else { evCerradas.add(k); evAbiertas.delete(k); } } }, true);
 document.addEventListener('change', e => {
-  if (e.target.id === 'ev-rango') { evRango = e.target.value; save('esc.evrango', evRango); render(); } else if (e.target.id === 'ev-zona') { evZona = e.target.value; render(); }
+  if (e.target.id === 'ev-rango') { evRango = e.target.value; save('esc.evrango', evRango); render(); } 
 });
 
 document.addEventListener('change', e => { if (e.target.id === 'cine-orden') { cineOrden = e.target.value; save('esc.cineorden', cineOrden); render(); } });
@@ -341,12 +359,12 @@ function viewCultura() {
   const nov = culSec === 'teatro' ? novedadesHTML('teatro') : ''; // (v100) en Cine no hay «¡Nuevo!»
   if (culSec === 'cine') return nov + sw + carteleraHTML();
   if (!SITIOS.length) return nov + sw + '<div class="vacio">⏳ Cargando…</div>';
-  const hoy = hoyISO(), lista = eventosEntre(hoy, isoMas(hoy, 366)).filter(([s]) => catDe(s) === culSec && (!evZona || (typeof zonaDe === 'function' && zonaDe(s) === evZona)) && (!evSoloFav() || esFav(s)));
+  const hoy = hoyISO(), lista = eventosEntre(hoy, isoMas(hoy, 366)).filter(([s]) => catDe(s) === culSec && enZonas(s) && (!evSoloFav() || esFav(s)));
   const sab = proximoSabado(), semanas = {};
   lista.forEach(([s, f]) => { const ini = f[0] < hoy ? hoy : f[0], sb = sabadoDe(ini); (semanas[sb] = semanas[sb] || []).push([s, f]); });
   const titulo = sb => sb === sab ? 'Este finde y estos días' : sb === isoMas(sab, 7) ? 'La semana que viene' : `Semana del finde ${+sb.slice(8)}-${+isoMas(sb, 1).slice(8)} de ${new Date(sb + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`;
   const que = culSec === 'teatro' ? ['obra', 'obras', 'teatro y espectáculos'] : ['concierto', 'conciertos', 'música'];
-  return nov + sw + `<div class="filtros-barra"><label class="orden-sel ancho"><span class="vh">Zona</span><select id="ev-zona"><option value="">🗺️ Toda la isla</option>${Object.entries(ZONAS).map(([k, z]) => `<option value="${k}" ${evZona === k ? 'selected' : ''}>${z.ic} ${esc(z.nom)}</option>`).join('')}</select></label></div>
+  return nov + sw + `<div class="filtros-barra">${zonasSelHTML('ancho')}</div>
     <p class="muted cuenta-lista">${lista.length} ${lista.length === 1 ? que[0] : que[1]} en el próximo año</p>
     <div class="cine-lista cul-fondo">
     <div class="fila-lista">${favBotonHTML()}${lista.length > 1 ? '<span class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></span>' : ''}</div>
@@ -404,7 +422,7 @@ function novMarcarVisto(area) { const v = novVisto(); if (v[area] !== hoyISO()) 
 // sin fecha → «📰 Anunciados sin fecha». Con grupo: grupos/{gid}/revision/{id} = { estado: 'si'|'no', uid, actualizado }.
 let REVISION = null, revVerTodo = false;
 // (v77) Ofertas de empleo y similares no son eventos (el lector ya las quita; esto vale para los datos ya leídos).
-const REV_NO = /busca[n]? (personal|trabajador)|ofertas? de (trabajo|empleo)|selecci[oó]n de personal|vacantes?|puestos? de trabajo|entrevistas de trabajo/i;
+const REV_NO = /busca[n]? (personal|trabajador)|ofertas? de (trabajo|empleo)|selecci[oó]n de personal|vacantes?|puestos? de trabajo|entrevistas de trabajo|exposici[oó]n p[uú]blica del|expediente|cuenta general|informaci[oó]n p[uú]blica/i; // (v136) trámites que no son planes
 function cargarRevision(d) { REVISION = d ? { ...d, avisos: (d.avisos || []).filter(a => !REV_NO.test(a.titulo)) } : d; aplicarRevision(); }
 const revEstado = id => { const g = typeof enGrupo === 'function' && enGrupo(); const r = g ? (NUBE.revision || {})[id] : load('esc.revision', {})[id]; return r ? (r.estado || r) : ''; };
 const revFechaTxt = a => !a.desde ? '⚠️ Sin fecha' : a.desde === a.hasta ? nomDiaLargo(a.desde) : `${nomDiaLargo(a.desde)} – ${nomDiaLargo(a.hasta)}`;

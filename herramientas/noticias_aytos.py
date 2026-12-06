@@ -34,7 +34,8 @@ EVENTO = re.compile(r'concierto|festival|feria|fiesta|romer[ií]a|carnaval|navid
 NO_EVENTO = re.compile(r'pleno|junta de gobierno|presupuesto|licitaci|subvenci|convocatoria|empleo|obras? |comunicado|'
                        r'bases |ayudas|contrat|tasa|ordenanza|polic[ií]a|vandal|cierre|corte de|tr[aá]fico|'
                        r'busca[n]? (personal|trabajador)|ofertas? de (trabajo|empleo)|selecci[oó]n de personal|vacantes?|'
-                       r'puestos? de trabajo|bolsa de|inserci[oó]n laboral|desemple|empleab|donaci[oó]n de sangre|dnie|pasaporte', re.I)  # (v77) ferias de empleo, no eventos
+                       r'puestos? de trabajo|bolsa de|inserci[oó]n laboral|desemple|empleab|donaci[oó]n de sangre|dnie|pasaporte|'
+                       r'exposici[oó]n p[uú]blica del|expediente|cuenta general|informaci[oó]n p[uú]blica', re.I)  # (v77) ferias de empleo, no eventos
 CATS = [  # la misma clasificación que la agenda de Turismo de Tenerife (agenda_webtenerife.py)
     ('fiestas', r'romer[ií]a|fiestas? (de|en honor|patronal)|verbena|procesi[oó]n|bajada de|carnaval|baile de magos|cabalgata|encendido|pregón'),
     ('cine', r'\bcine\b|cinema|pel[ií]cula|cortometraje|filmoteca|cinef[oó]rum|\bfilm\b'),
