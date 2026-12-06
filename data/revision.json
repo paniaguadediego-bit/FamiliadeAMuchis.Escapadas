@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-06T14:44Z",
+"actualizado": "2026-12-06T20:00Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas"
 ],
@@ -52,22 +52,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
-},
-{
-"id": "rv-aron-94763",
-"municipio": "Arona",
-"clase": "noticia",
-"titulo": "Exposición pública del Expediente instruido para la aprobación de la Cuenta General del ejercicio 2025",
-"url": "https://www.arona.org/Tu-Ayuntamiento/Prensa/Noticias?id=94763",
-"desde": "2026-12-03",
-"categoria": "expo",
-"hasta": "2026-12-24",
-"lugar": "",
-"extracto": "Del 3 al 24 de diciembre de 2026, inclusive.",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-12-03"
 },
 {
 "id": "rv-lagn-la-laguna-inaugura-la-recovita-de-navidad-una-de-l",
