@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-05",
-"actualizado": "2026-12-05T19:15Z",
+"fecha": "2026-12-06",
+"actualizado": "2026-12-06T14:46Z",
 "cines": [
 {
 "id": "E0627",
@@ -109,15 +109,11 @@
 "v": "Doblada"
 },
 {
-"h": "18:30",
-"v": "Doblada"
-},
-{
 "h": "19:25",
 "v": "Doblada"
 },
 {
-"h": "20:50",
+"h": "21:45",
 "v": "Doblada"
 }
 ],
@@ -145,15 +141,7 @@
 "v": "Doblada"
 },
 {
-"h": "17:00",
-"v": "Doblada"
-},
-{
 "h": "17:05",
-"v": "Doblada"
-},
-{
-"h": "19:20",
 "v": "Doblada"
 },
 {
@@ -161,7 +149,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:35",
+"h": "21:40",
 "v": "Doblada"
 }
 ],
@@ -195,27 +183,6 @@
 }
 },
 {
-"titulo": "Dune: Parte dos",
-"generos": [
-"Ciencia ficción",
-"Drama"
-],
-"sesiones": [
-{
-"h": "19:15",
-"v": "Doblada"
-}
-],
-"original": "Dune: Part Two",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
-"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
-"notas": {
-"prensa": 3.8,
-"usuarios": 4.3
-}
-},
-{
 "titulo": "El director",
 "generos": [
 "Drama",
@@ -224,6 +191,10 @@
 "sesiones": [
 {
 "h": "13:30",
+"v": "Doblada"
+},
+{
+"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -265,7 +236,7 @@
 ],
 "sesiones": [
 {
-"h": "20:25",
+"h": "21:40",
 "v": "Doblada"
 }
 ],
@@ -300,10 +271,6 @@
 },
 {
 "h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "16:10",
 "v": "Doblada"
 },
 {
@@ -386,10 +353,6 @@
 {
 "h": "20:55",
 "v": "Doblada"
-},
-{
-"h": "21:45",
-"v": "Doblada"
 }
 ],
 "original": "The Hunger Games: Sunrise On The Reaping",
@@ -430,7 +393,7 @@
 ],
 "sesiones": [
 {
-"h": "22:30",
+"h": "21:45",
 "v": "Doblada"
 }
 ],
@@ -444,21 +407,6 @@
 }
 },
 {
-"titulo": "Sansón y Dalila (Ópera en el cine)",
-"generos": [
-"Ópera"
-],
-"sesiones": [
-{
-"h": "16:00",
-"v": "VOSE"
-}
-],
-"original": "The Metropolitan Opera: Samson et Dalila (2026)",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/b0/06/b00691b2e00f6a141a6a601fa4056833.jpg",
-"sinopsis": "Sansón, líder de los hebreos cuya fuerza reside en su cabellera, sucumbe a los encantos de la sacerdotisa Dalila, quien finge amor para descubrir su secreto y entregarlo al Sumo Sacerdote de Dagón. Despojado de su poder y cautivo de sus enemigos, el héroe protagonizará un trágico y apoteósico desenlace para redimir a su pueblo."
-},
-{
 "titulo": "Scrooge y los fantasmas de la Navidad",
 "generos": [
 "Aventura",
@@ -468,10 +416,6 @@
 "sesiones": [
 {
 "h": "15:55",
-"v": "Doblada"
-},
-{
-"h": "16:05",
 "v": "Doblada"
 }
 ],
@@ -499,10 +443,6 @@
 {
 "h": "18:30",
 "v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 12",
@@ -529,10 +469,6 @@
 "Romántico"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -569,10 +505,6 @@
 "v": "Doblada"
 },
 {
-"h": "18:30",
-"v": "Doblada"
-},
-{
 "h": "20:15",
 "v": "Doblada"
 }
@@ -600,6 +532,10 @@
 {
 "h": "18:30",
 "v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
 }
 ],
 "original": "Crawlers",
@@ -618,10 +554,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -667,7 +599,8 @@
 "estreno": true,
 "sinopsis": "En 1949, Thomas Mann regresa a Alemania tras la guerra junto a su hija Erika. Viajan en coche por un país devastado del que huyeron al ascenso nazi. Su recorrido atraviesa una Alemania dividida por la Guerra Fría.",
 "notas": {
-"prensa": 3.8
+"prensa": 3.8,
+"usuarios": 3.3
 }
 },
 {
@@ -715,10 +648,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "16:30",
 "v": "Doblada"
 },
@@ -749,10 +678,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "18:15",
 "v": "Doblada"
 }
@@ -771,10 +696,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -851,10 +772,6 @@
 ],
 "sesiones": [
 {
-"h": "11:15",
-"v": "Doblada"
-},
-{
 "h": "15:45",
 "v": "Doblada"
 },
@@ -880,10 +797,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -930,10 +843,6 @@
 ],
 "sesiones": [
 {
-"h": "10:45",
-"v": "Doblada"
-},
-{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -956,28 +865,6 @@
 }
 },
 {
-"titulo": "Oro sin ley",
-"generos": [
-"Acción",
-"Aventura",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "11:00",
-"v": "Doblada"
-}
-],
-"original": "The Weight",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
-"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
-"notas": {
-"prensa": 2.9,
-"usuarios": 3.1
-}
-},
-{
 "titulo": "Ratones al ataque: Operación Navidad",
 "generos": [
 "Animación",
@@ -985,10 +872,6 @@
 "Familia"
 ],
 "sesiones": [
-{
-"h": "11:15",
-"v": "Doblada"
-},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -1051,10 +934,6 @@
 ],
 "sesiones": [
 {
-"h": "11:15",
-"v": "Doblada"
-},
-{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -1088,10 +967,6 @@
 "Romántico"
 ],
 "sesiones": [
-{
-"h": "15:20",
-"v": "Doblada"
-},
 {
 "h": "17:20",
 "v": "Doblada"
@@ -1194,7 +1069,8 @@
 "estreno": true,
 "sinopsis": "Una joven española llega al Salvaje Oeste y descubre su talento con las armas, enfrentando enemigos y prejuicios. Tras ser acusada injustamente, se convierte en fugitiva y lidera una banda para vengarse y buscar justicia.",
 "notas": {
-"prensa": 2.4
+"prensa": 2.4,
+"usuarios": 2.9
 }
 },
 {
@@ -1230,7 +1106,7 @@
 }
 },
 {
-"titulo": "Dune: Parte dos",
+"titulo": "Dune",
 "generos": [
 "Ciencia ficción",
 "Drama"
@@ -1241,13 +1117,12 @@
 "v": "Doblada"
 }
 ],
-"original": "Dune: Part Two",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
-"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/21/08/25/14/35/3349802.jpg",
+"sinopsis": "Nueva adaptación del clásico de la ciencia-ficción de Frank Herbert que nos sitúa en el árido planeta Arrakis, el único lugar donde se encuentra 'la especia', la sustancia más codiciada y valiosa del universo. Cuando la familia Atreides llegue a este peligroso planeta para administrar la extracción de la especia, estará en el punto de mira ...",
 "notas": {
-"prensa": 3.8,
-"usuarios": 4.3
+"prensa": 4.4,
+"usuarios": 4.1
 }
 },
 {
@@ -1267,7 +1142,7 @@
 "sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
 "notas": {
 "prensa": 3.2,
-"usuarios": 3.1
+"usuarios": 3.3
 }
 },
 {
@@ -1279,7 +1154,11 @@
 ],
 "sesiones": [
 {
-"h": "15:40",
+"h": "15:00",
+"v": "Doblada"
+},
+{
+"h": "16:15",
 "v": "Doblada"
 }
 ],
@@ -1354,7 +1233,7 @@
 ],
 "sesiones": [
 {
-"h": "18:00",
+"h": "19:50",
 "v": "Doblada"
 }
 ],
@@ -1442,26 +1321,6 @@
 }
 },
 {
-"titulo": "Sanguine (Spieces)",
-"generos": [
-"Terror"
-],
-"sesiones": [
-{
-"h": "21:10",
-"v": "Doblada"
-}
-],
-"original": "Sanguine",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
-"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
-"notas": {
-"prensa": 3.1,
-"usuarios": 3.2
-}
-},
-{
 "titulo": "Scrooge y los fantasmas de la Navidad",
 "generos": [
 "Aventura",
@@ -1471,6 +1330,10 @@
 "sesiones": [
 {
 "h": "15:50",
+"v": "Doblada"
+},
+{
+"h": "16:05",
 "v": "Doblada"
 },
 {
@@ -1614,6 +1477,10 @@
 {
 "h": "21:25",
 "v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
 }
 ],
 "original": "Focker In-Law",
@@ -1700,10 +1567,6 @@
 "v": "Doblada"
 },
 {
-"h": "13:35",
-"v": "Doblada"
-},
-{
 "h": "21:20",
 "v": "Doblada"
 }
@@ -1767,6 +1630,10 @@
 "sesiones": [
 {
 "h": "14:40",
+"v": "Doblada"
+},
+{
+"h": "20:50",
 "v": "Doblada"
 }
 ],
