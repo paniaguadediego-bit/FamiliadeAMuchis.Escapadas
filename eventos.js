@@ -307,6 +307,7 @@ function viewEventos() {
     <div class="fila-lista">${favBotonHTML()}${lista.length > 1 ? '<span class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></span>' : ''}</div>
     ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map((sb, i) => `<details class="ev-sem ${sb === sab ? 'sem-hoy' : 'sem-' + i % 5}" data-sem="${sb}" ${semAbierta(sb, sb === sab) ? 'open' : ''}><summary><span><i class="sem-ic">📅</i> ${esc(titulo(sb))}</span><small>${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}</small></summary>${ordenarEventos(semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5)).map(([s]) => fichaHTML(s)).join('')}</details>`).join('')
       : sinFavHTML() || `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca arriba las que quieras ver.'}</div>`}
+    ${sinFechaHTML()}
     ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
     `; // (v94) Sin «Por revisar» ni «Sin fecha»: los avisos con fecha ya son eventos
 }
@@ -316,7 +317,7 @@ function eventosSencillo(sab) {
   const bloques = [[a, isoMas(sab, 1), 'Este finde y estos días'], [isoMas(sab, 2), isoMas(sab, 8), 'El finde que viene']];
   const html = bloques.map(([x, y, t]) => { const l = lista.filter(([, f]) => (f[0] < a ? a : f[0]) >= x && (f[0] < a ? a : f[0]) <= y); if (!l.length) return '';
     return `<section class="ev-sem ${x === a ? 'sem-hoy' : 'sem-1'}"><h2 class="sem-cab"><span><i class="sem-ic">📅</i> ${t}</span><small>${l.length} evento${l.length === 1 ? '' : 's'}</small></h2>${ordenarEventos(l, x).map(([s]) => fichaHTML(s)).join('')}</section>`; }).join('');
-  return html || '<div class="card muted">No hay eventos para estos dos findes.</div>';
+  return (html || '<div class="card muted">No hay eventos para estos dos findes.</div>') + sinFechaHTML();
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
@@ -419,6 +420,30 @@ function aplicarRevision() {
       extracto: a.extracto, foto: a.foto, url: a.url, lat: exacto ? a.lat : c.lat, lon: exacto ? a.lon : c.lon, aprox: !exacto, visto: a.visto || '',
       fuente: 'Web del Ayuntamiento de ' + a.municipio.replace('San Cristóbal de ', ''), verificar: 'Leído de la web del ayuntamiento: confirma fecha y programa' }; }) }, 'ayto');
 }
+// (v138) 📰 Anunciados sin fecha: avisos sin día claro que suenan a plan (no crónicas ni obras), leídos hace ≤ 45 días.
+const SF_SI = /festival|concierto|bel[eé]n|jornadas?|taller|programaci[oó]n|encuentro|exposici[oó]n|muestra|abre sus puertas|feria|mercad|ruta|excursi|visita|teatro|cine/i;
+const SF_NO = /homenaj|alumbrado|parque|envejecimiento|comercio|comercial|ceip|colegio|reivindica|preg[oó]n|balance|asfalt|obras? /i;
+const SF_PASADO = /el pasado|fue (el|la) protagonista|se convirti[oó]|se celebr[oó]|cerr[oó] |clausur/i;
+function sinFechaLista() {
+  if (!REVISION) return [];
+  const lim = isoMas(hoyISO(), -45);
+  return (REVISION.avisos || []).filter(a => !a.desde && revEstado(a.id) !== 'no' && (!a.visto || a.visto >= lim)
+    && SF_SI.test(a.titulo + ' ' + (a.extracto || '')) && !SF_NO.test(a.titulo) && !SF_PASADO.test(a.extracto || ''));
+}
+function sinFechaHTML() {
+  const l = sinFechaLista(); if (!l.length) return '';
+  return `<details class="sinfecha" data-sinfecha ${load('esc.sfabierta', false) ? 'open' : ''}><summary>📰 Anunciados sin fecha <small>${l.length} aviso${l.length === 1 ? '' : 's'} de ayuntamientos</small></summary>
+    <p class="muted">Lo anuncian, pero sin un día claro: mira la fecha en su web. ✖️ lo quita de aquí${typeof enGrupo === 'function' && enGrupo() ? ' para todo el grupo' : ''}.</p>
+    ${l.map(a => `<div class="sf-item"><a href="${esc(a.url)}" target="_blank" rel="noopener"><small>${esc(a.municipio.replace('San Cristóbal de ', ''))}</small><b>${esc(a.titulo)}</b>${a.extracto && !/^Ayuntamiento de/.test(a.extracto) ? `<span>${esc(a.extracto.slice(0, 140))}${a.extracto.length > 140 ? '…' : ''}</span>` : ''}</a><button class="sf-no" data-sfno="${esc(a.id)}" aria-label="Quitar: ${esc(a.titulo)}">✖️</button></div>`).join('')}
+  </details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.dataset && 'sinfecha' in e.target.dataset) save('esc.sfabierta', e.target.open); }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-sfno]'); if (!b) return; const id = b.dataset.sfno;
+  if (typeof enGrupo === 'function' && enGrupo()) {
+    NUBE.revision = { ...(NUBE.revision || {}), [id]: { estado: 'no', uid: NUBE.user.uid, actualizado: Date.now() } };
+    NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('revision').doc(id).set({ estado: 'no', uid: NUBE.user.uid, actualizado: Date.now() }).catch(() => {});
+  } else { const r = load('esc.revision', {}); r[id] = 'no'; save('esc.revision', r); }
+  render(); });
 function seguirRevision(gid) {
   if (NUBE.offRevision) NUBE.offRevision();
   NUBE.offRevision = NUBE.db.collection('grupos').doc(gid).collection('revision').onSnapshot(q => {

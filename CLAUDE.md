@@ -65,7 +65,7 @@ cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea.
 🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos · 🎭 Teatro (y el antiguo ¿Qué hay?) · 🎬 Cine · 👥 Grupo · ☰ Más · 🌤️ tiempo.
 Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
-📰 aviso de ayuntamiento · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 finde de la rueda · 💡 idea ·
+📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 finde de la rueda · 💡 idea ·
 🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾/🍷 modos del mapa ·
 🌿 modo sencillo/completo · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona.
 
@@ -139,7 +139,8 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - Al subir datos: `git pull --rebase -X theirs` con 3 intentos. Fuente nueva → su primera lectura con `visto: ''` (no ¡Nuevo!).
 - En la app: `cargarAgenda(d, fuente)` junta las agendas (`FUENTE_AG`) quitando repetidos: mismo nombre y día; y entre
   agendas distintas, mismas 2 primeras palabras, un nombre dentro del otro o una palabra-código común («K42») el mismo día.
-  Avisos de ayuntamientos con fecha → eventos (`aplicarRevision`, `REV_NO` filtra). Sin coordenadas → centro del
+  Avisos de ayuntamientos con fecha → eventos (`aplicarRevision`, `REV_NO` filtra); sin fecha → caja plegada
+  «📰 Anunciados sin fecha» al final de Eventos (`sinFechaHTML`: `SF_SI`/`SF_NO`/`SF_PASADO`, ≤ 45 días, ✖️ `data-sfno`). Sin coordenadas → centro del
   municipio (`aprox`): fuera de Explorar; en el mapa solo con el tipo Evento.
 - Miniaturas: en listas, SIEMPRE `fotos/ev/<id>.webp` (160 px, `MINIS`, `fotoSrc(id, true)`), nunca la foto original
   (agotaba la memoria del móvil). La grande solo al abrir la ficha.
@@ -153,7 +154,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `novedades`, `revision`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `abrir`,
+  `novedades`, `revision`, `sinfecha`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con

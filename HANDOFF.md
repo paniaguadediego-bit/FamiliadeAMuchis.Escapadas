@@ -1,9 +1,9 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v137**, en `main`
-y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (limpieza de
-código obsoleto y reescritura de CLAUDE.md) está cerrada, probada y subida.
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v138**, en `main`
+y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v138, 📰 Anunciados sin fecha al
+final de Eventos) está cerrada, probada y subida.
 
 ## Hecho en esta sesión (v112 → v137)
 - **Modo sencillo, el de por defecto** (v112-v123, v131): interruptor «Activar modo completo» en el menú ⋮ y en Más
@@ -47,8 +47,9 @@ nada concreto, proponer los pendientes de abajo por orden de impacto.
   o se quedan fuera? El código sigue en `finde.js` y `agenda.js`.
 - **Foto de Candlelight** (`fotos/salas/candlelight.webp`): la dio el usuario y el repo es público. Se le avisó de que,
   si viene de la web de Candlelight o Fever, los derechos son suyos. No ha respondido.
-- **Noticias de ayuntamientos sin fecha**: hoy hay unas 16 que no entran en la app (no se ven). ¿Se quiere algún sitio
-  para ellas?
+- **Anunciados sin fecha** (v138, hecho): caja al final de Eventos. Si se cuela alguna noticia o falta un plan, afinar
+  `SF_SI`/`SF_NO`/`SF_PASADO` en `eventos.js`.
+- **Foto de Candlelight**: el usuario respondió «No lo sé» (6-dic). Sigue pendiente.
 - **Municipios con pocos sitios**: La Guancha y San Miguel siguen con muy pocos (Wikipedia solo tiene barrios). El portal
   de datos del Cabildo devuelve una página de bloqueo y no se ha forzado.
 - **Pendiente de probar en el móvil del usuario**: planes con otra persona del grupo (proponer, apuntarse, votar,
@@ -82,9 +83,9 @@ nada concreto, proponer los pendientes de abajo por orden de impacto.
 cd /home/user/FamiliadeAMuchis.Escapadas
 for f in *.js; do node --check $f; done
 node pruebas/humo.js            # todas las pestañas, con y sin grupo: «Errores de página: ninguno»
-for t in sencillo cultura novedades revision favoritos menu_busca senderos guachinches portada v36 grupos rueda paginas; do node pruebas/$t.js | grep Errores; done
-grep -n "v137" app.js sw.js styles.css    # las 3 versiones iguales
+for t in sencillo cultura novedades revision favoritos menu_busca senderos guachinches portada v36 grupos rueda paginas sinfecha; do node pruebas/$t.js | grep Errores; done
+grep -n "v138" app.js sw.js styles.css    # las 3 versiones iguales
 gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/noticias.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'
 ```
-En el móvil: en ☰ Más debe poner v137. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
+En el móvil: en ☰ Más debe poner v138. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
 aparecen trozos negros.

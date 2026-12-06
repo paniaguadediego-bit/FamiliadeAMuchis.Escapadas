@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v138 · 📰 Anunciados sin fecha (2026-12-06)
+- Al final de Eventos (en los dos modos), una caja plegada con los avisos de ayuntamientos que no traen un día claro
+  (antes no se veían). Cada uno: municipio, titular, entradilla y enlace a la web del ayuntamiento.
+- Solo los que suenan a plan (festival, concierto, belén, taller, jornadas…), sin noticias (alumbrado, homenajes, comercio,
+  colegios, pregones) ni crónicas de lo que ya pasó («el pasado», «se celebró»), y leídos hace 45 días o menos. Hoy: 7 de 16.
+- ✖️ quita uno de la caja (con grupo, para todos: `grupos/{gid}/revision/{id}` con estado «no»). Prueba: `pruebas/sinfecha.js`.
+
 ## v137 · Limpieza de código y CLAUDE.md (2026-12-06)
 - Fuera 21 funciones y 9 manejadores de botones que ya no se usaban (restos de «Por revisar», «Sin fecha», el tiempo
   plegado en Planes, el selector de islas, «Ver más» de la rueda, el antiguo selector de tema…) y unas 100 reglas de CSS
