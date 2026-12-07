@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-06T20:00Z",
+"actualizado": "2026-12-07T17:35Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas"
 ],
@@ -86,22 +86,6 @@
 "visto": "2026-12-05"
 },
 {
-"id": "rv-lagn-la-k42-canarias-anaga-maraton-entra-en-escena-con-",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "La K42 Canarias Anaga Maratón entra en escena con 2.700 participantes y el mejor cartel de élites de su historia",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/La-K42-Canarias-Anaga-Maraton-entra-en-escena-con-2.700-participantes-y-el-mejor-cartel-de-elites-de-su-historia/",
-"desde": "2026-12-04",
-"categoria": "deporte",
-"hasta": "2026-12-06",
-"lugar": "",
-"extracto": "La XVI edición, que se celebra del 4 al 6 de diciembre, congrega a grandes figuras internacionales del trail running en cinco modalidades...",
-"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/_SAN8389.jpg_1055712919.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-05"
-},
-{
 "id": "rv-lagn-la-laguna-abre-las-puertas-de-una-nueva-edicion-de",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "noticia",
@@ -118,86 +102,6 @@
 "visto": "2026-12-05"
 },
 {
-"id": "rv-lagn-la-laguna-reune-a-24-colectivos-en-su-viii-feria-d",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "La Laguna reúne a 24 colectivos en su VIII Feria de la Adopción para fomentar el bienestar animal y la tenencia responsa",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/La-Laguna-reune-a-24-colectivos-en-su-VIII-Feria-de-la-Adopcion-para-fomentar-el-bienestar-animal-y-la-tenencia-responsable/",
-"desde": "2026-12-05",
-"categoria": "feria",
-"hasta": "2026-12-06",
-"lugar": "",
-"extracto": "La plaza de la Concepción acoge este fin de semana una nueva edición de esta cita solidaria, que busca dar visibilidad a los animales que necesitan...",
-"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Feria-Adopcion.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
-"lat": null,
-"lon": null,
-"visto": "2026-12-05"
-},
-{
-"id": "rv-can-48139",
-"municipio": "Candelaria",
-"clase": "agenda",
-"titulo": "Fiestas de la Inmaculada Concepción. Convivencia Vecinal con Actuaciones de Parrandas.",
-"url": "https://www.candelaria.es/event/fiestas-de-la-inmaculada-concepcion-convivencia-vecinal-con-actuaciones-de-parrandas/",
-"desde": "2026-12-06",
-"categoria": "fiestas",
-"hasta": "2026-12-06",
-"lugar": "",
-"extracto": "Domingo 6 de Diciembre. 13:00 horas. Convivencia vecinal con actuaciones de Parrandas.",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": ""
-},
-{
-"id": "rv-can-48141",
-"municipio": "Candelaria",
-"clase": "agenda",
-"titulo": "Fiestas de la Inmaculada Concepción. Liga de Envite.",
-"url": "https://www.candelaria.es/event/fiestas-de-la-inmaculada-concepcion-liga-de-envite/",
-"desde": "2026-12-06",
-"categoria": "fiestas",
-"hasta": "2026-12-06",
-"lugar": "",
-"extracto": "Domingo 6 de Diciembre. 18:00 horas Liga de Envite.",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": ""
-},
-{
-"id": "rv-aro-91937",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "La Orquesta Trikitrá",
-"url": "https://www.arona.org/Agenda?id=91937",
-"desde": "2026-12-07",
-"categoria": "musica",
-"hasta": "2026-12-07",
-"lugar": "Centro Cultural de Cho-Parque de la Reina",
-"extracto": "El Patronato Municipal de Cultura del Ayuntamiento de Arona le invita al concierto de La Orquesta Trikitrá .",
-"foto": "https://www.arona.org/Portals/0/agenda/91937_00000.jpg",
-"lat": 28.049333,
-"lon": -16.662708,
-"visto": "2026-12-03"
-},
-{
-"id": "rv-aro-91944",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "La Ruta de los Deseos en Arona Casco",
-"url": "https://www.arona.org/Agenda?id=91944",
-"desde": "2026-12-07",
-"categoria": "teatro",
-"hasta": "2026-12-07",
-"lugar": "Plaza del Cristo de La Salud",
-"extracto": "La magia de la Navidad recorre los barrios de Arona con «La Ruta de los Deseos», una iniciativa del Ayuntamiento de Arona, a través del Área de Fiestas, que invita a los más pequeños y a sus familias a disfrutar de estas fechas tan…",
-"foto": "https://www.arona.org/Portals/0/agenda/91944_00000.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-03"
-},
-{
 "id": "rv-can-48144",
 "municipio": "Candelaria",
 "clase": "agenda",
@@ -212,22 +116,6 @@
 "lat": null,
 "lon": null,
 "visto": ""
-},
-{
-"id": "rv-oro-xv-edicion-del-festival-de-villancicos-ahoren-al-n",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "XV edición del Festival de Villancicos «Ahorén al Niño Guanche»",
-"url": "https://www.laorotava.es/es/agenda/xv-edicion-del-festival-de-villancicos-ahoren-al-nino-guanche",
-"desde": "2026-12-07",
-"categoria": "musica",
-"hasta": "2026-12-07",
-"lugar": "",
-"extracto": "",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-12-03"
 },
 {
 "id": "rv-aro-91945",
@@ -469,6 +357,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-03"
+},
+{
+"id": "rv-aro-91970",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Presentación del libro: Amor(es): entiende el amor, sin dramas ni cuentos",
+"url": "https://www.arona.org/Agenda?id=91970",
+"desde": "2026-12-09",
+"categoria": "otros",
+"hasta": "2026-12-09",
+"lugar": "Centro Cultural de Los Cristianos",
+"extracto": "El amor también se aprende a entender. Te invitamos a la presentación del libro «Amor(es): entiende el amor, sin dramas ni cuentos», de Isa Duque, un encuentro para reflexionar sobre el amor, las relaciones y cómo construir vínculos más…",
+"foto": "https://www.arona.org/Portals/0/agenda/91970_00000.jpeg",
+"lat": 28.053196,
+"lon": -16.714013,
+"visto": "2026-12-07"
 },
 {
 "id": "rv-can-47898",
@@ -1114,6 +1018,22 @@
 "visto": "2026-12-03"
 },
 {
+"id": "rv-aro-91971",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Presentación del libro: Los Guardianes del Teide 2",
+"url": "https://www.arona.org/Agenda?id=91971",
+"desde": "2026-12-17",
+"categoria": "otros",
+"hasta": "2026-12-17",
+"lugar": "Centro Cultural de Los Cristianos",
+"extracto": "José María Soto Troya nos invita a descubrir una nueva aventura con la presentación de su libro Los Guardianes del Teide 2. Una cita con la literatura, la imaginación y el universo de nuestros paisajes canarios.",
+"foto": "https://www.arona.org/Portals/0/agenda/91971_00000.jpeg",
+"lat": 28.053196,
+"lon": -16.714013,
+"visto": "2026-12-07"
+},
+{
 "id": "rv-can-47954",
 "municipio": "Candelaria",
 "clase": "agenda",
@@ -1288,6 +1208,38 @@
 "lat": null,
 "lon": null,
 "visto": ""
+},
+{
+"id": "rv-oro-la-casa-de-la-navidad-llega-la-casa-de-la-juventud",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "La Casa de la Navidad llega a la Casa de la Juventud",
+"url": "https://www.laorotava.es/es/agenda/la-casa-de-la-navidad-llega-la-casa-de-la-juventud",
+"desde": "2026-12-18",
+"categoria": "feria",
+"hasta": "2026-12-19",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-07"
+},
+{
+"id": "rv-oron-la-orotava-convoca-sus-tradicionales-concursos-nav",
+"municipio": "La Orotava",
+"clase": "noticia",
+"titulo": "La Orotava convoca sus tradicionales concursos navideños de Belenes, Cuentos y Tarjetas",
+"url": "https://www.laorotava.es/es/noticias/la-orotava-convoca-sus-tradicionales-concursos-navidenos-de-belenes-cuentos-y-tarjetas",
+"desde": "2026-12-18",
+"categoria": "feria",
+"hasta": "2026-12-18",
+"lugar": "",
+"extracto": "Los tres certámenes registran cada año una alta participación y destacan por la creatividad, originalidad y calidad de los trabajos presentados El Ayuntamiento de La Orotava, a través de las concejalías de Educación y Cultura que dirige el…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-07"
 },
 {
 "id": "rv-aro-91915",
@@ -1610,6 +1562,22 @@
 "visto": ""
 },
 {
+"id": "rv-sau-41077",
+"municipio": "El Sauzal",
+"clase": "agenda",
+"titulo": "Torneo de Fútbol de Navidad «Antonio González»",
+"url": "https://www.elsauzal.es/actividad/torneo-de-futbol-de-navidad-antonio-gonzalez/",
+"desde": "2026-12-21",
+"categoria": "deporte",
+"hasta": "2026-12-22",
+"lugar": "Campo de Fútbol de Las Breñas, El Sauzal",
+"extracto": "Días: Lunes 21 y martes 22 de diciembre de 2026. Horario: Desde las 17.00 h. Lugar: Campo de fútbol de Las Breñas. Organiza: Club Deportivo Sauzal Colabora: Ayuntamiento de El Sauzal.",
+"foto": "https://www.elsauzal.es/wp-content/uploads/2026/12/torneo-navidad-cd-sauzal-2026-copia-200x300.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-07"
+},
+{
 "id": "rv-aro-91954",
 "municipio": "Arona",
 "clase": "agenda",
@@ -1700,7 +1668,7 @@
 "hasta": "2026-12-25",
 "lugar": "Plaza del Príncipe, El Sauzal",
 "extracto": "Días: Viernes 25 de diciembre de 2026. Hora : 19.30 horas. Lugar: Plaza del Príncipe. En caso de lluvia, se trasladará al Teatro. Entrada : Libre. Aforo limitado. Género : Música (repertorio de canciones de la factoría Disney). Público :…",
-"foto": "https://www.elsauzal.es/wp-content/uploads/2022/06/cantadores.jpg",
+"foto": "https://www.elsauzal.es/wp-content/uploads/2026/12/villanos-cantadores-copia-copia-300x246.jpg",
 "lat": null,
 "lon": null,
 "visto": ""
@@ -2172,6 +2140,22 @@
 "visto": "2026-11-28"
 },
 {
+"id": "rv-ade-26248",
+"municipio": "Adeje",
+"clase": "agenda",
+"titulo": "Ponencia",
+"url": "https://www.adeje.es/evento/26248",
+"desde": "2027-01-12",
+"categoria": "otros",
+"hasta": "2027-01-12",
+"lugar": "",
+"extracto": "",
+"foto": "https://www.adeje.es/website/contenido/default/E26248.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-07"
+},
+{
 "id": "rv-sau-40933",
 "municipio": "El Sauzal",
 "clase": "agenda",
@@ -2493,22 +2477,6 @@
 "visto": "2026-11-28"
 },
 {
-"id": "rv-lagn-chago-melian-reivindica-el-belenismo-como-un-legad",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "Chago Melián reivindica el belenismo como un legado familiar y de unión vecinal durante el pregón de la Navidad lagunera",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/Chago-Melian-reivindica-el-belenismo-como-un-legado-familiar-y-de-union-vecinal-durante-el-pregon-de-la-Navidad-lagunera/",
-"desde": "",
-"categoria": "fiestas",
-"hasta": "",
-"lugar": "",
-"extracto": "El artista puntero fue el protagonista de esta gran velada, que marca el inicio de estos esperados actos festivos en el municipio",
-"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/11/_SAN4783.jpg_1055712919.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-05"
-},
-{
 "id": "rv-lagn-el-festival-vientos-del-atlantico-celebra-su-terce",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "noticia",
@@ -2573,22 +2541,6 @@
 "visto": "2026-12-05"
 },
 {
-"id": "rv-lagn-el-comercio-lagunero-toma-el-protagonismo-desde-pr",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "El comercio lagunero toma el protagonismo desde primera hora en La Noche en Blanco 2026",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/El-comercio-lagunero-toma-el-protagonismo-desde-primera-hora-en-La-Noche-en-Blanco-2026/",
-"desde": "",
-"categoria": "otros",
-"hasta": "",
-"lugar": "",
-"extracto": "El centro histórico se convierte en un gran espacio de encuentro con más de medio centenar de establecimientos que ofrecen actividades propias,...",
-"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/11/_SAN4993.jpg_1055712919.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-05"
-},
-{
 "id": "rv-lagn-la-casa-de-los-capitanes-abre-sus-puertas-a-un-gra",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "noticia",
@@ -2632,6 +2584,22 @@
 "lugar": "",
 "extracto": "La rotulación de este espacio público da cumplimiento a un acuerdo plenario del Ayuntamiento y reconoce la labor del comúnmente conocido como ‘el...",
 "foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/_SAN7609.jpg_1055712919.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-05"
+},
+{
+"id": "rv-lagn-la-laguna-reune-a-24-colectivos-en-su-viii-feria-d",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "noticia",
+"titulo": "La Laguna reúne a 24 colectivos en su VIII Feria de la Adopción para fomentar el bienestar animal y la tenencia responsa",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/La-Laguna-reune-a-24-colectivos-en-su-VIII-Feria-de-la-Adopcion-para-fomentar-el-bienestar-animal-y-la-tenencia-responsable/",
+"desde": "",
+"categoria": "feria",
+"hasta": "",
+"lugar": "",
+"extracto": "La plaza de la Concepción acoge este fin de semana una nueva edición de esta cita solidaria, que busca dar visibilidad a los animales que necesitan...",
+"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Feria-Adopcion.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
 "lat": null,
 "lon": null,
 "visto": "2026-12-05"
