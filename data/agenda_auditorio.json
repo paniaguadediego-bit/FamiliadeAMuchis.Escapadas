@@ -1,39 +1,7 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-06T13:54Z",
+"actualizado": "2026-12-07T16:00Z",
 "eventos": [
-{
-"id": "au-la-verdad-molesta",
-"nombre": "La verdad molesta",
-"desde": "2026-12-04",
-"hasta": "2026-12-06",
-"lugar": "Auditorio de Tenerife (La Salita)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Teatro/La Salita · 04 dic 19:30 h - 06 dic 12:00 h. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/11/AAFF_RRSS-LA-VERDAD-MOLESTA_WEB_2133X933PX_2-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/la-verdad-molesta/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "au-adios-a-la-bohemia",
-"nombre": "Adiós a la bohemia",
-"desde": "2026-12-05",
-"hasta": "2026-12-06",
-"lugar": "Auditorio de Tenerife (Sala Sinfónica)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Ópera/Ópera de Tenerife · 05 dic 19:30 h y 06 dic 19:30 h. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/04/OperaTF2526_AdiosBohemia_WEB1024x448px.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/adios-a-la-bohemia/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "au-tebas-land",
 "nombre": "Tebas Land",

@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-06T13:56Z",
+"actualizado": "2026-12-07T16:02Z",
 "eventos": [
 {
 "id": "tk-21-gospel-canarias-festival-2026-cinque-cullar-the-inter",
@@ -15,38 +15,6 @@
 "url": "https://tickety.es/event/21-gospel-canarias-festival-2026-cinque-cullar-the-international-peace-troupe-bio-teatro-leal",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-el-asesinato-de-andres-gallardo-de-baba-yaga-teatro-en-e",
-"nombre": "XXII Festival de Teatro Amateur El Sauzal - \"El asesinato de Andrés Gallardo\" de Baba Yaga Teatro",
-"desde": "2026-12-06",
-"hasta": "2026-12-06",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "Andrés Gallardo fue asesinado por sus vecinos. El dinero por una antigua ofensa le quitó la vida. Pero ¿todo es tan sencillo como parece? ¿Qué hay detrás de los motivos que a simple vista parecen verdaderos? No, nadie es culpable o…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/Z0KQoTwpcxjX.jpg",
-"url": "https://tickety.es/event/el-asesinato-de-andres-gallardo-de-baba-yaga-teatro-en-el-teatro-el-sauzal",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-en-mi-casa-o-en-la-mia-de-asociacion-cultural-puro-teatr",
-"nombre": "XXII Festival de Teatro Amateur El Sauzal - \"En mi casa o en la mía\" de Asoc. Cultural Puro Teatro",
-"desde": "2026-12-06",
-"hasta": "2026-12-06",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "Lo que prometía ser una romántica velada en el céntrico apartamento de Juan, director de cine a punto de comenzar el rodaje de su nueva película, y Celeste, la hija de don José, productor del film, hombre prepotente y que presume de Don…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/KhN4tyToNBDd.jpg",
-"url": "https://tickety.es/event/en-mi-casa-o-en-la-mia-de-asociacion-cultural-puro-teatro-en-el-teatro-el-sauzal",
-"lat": 28.47917,
-"lon": -16.43694,
 "aprox": true,
 "visto": ""
 },
