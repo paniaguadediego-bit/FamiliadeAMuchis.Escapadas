@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-07T15:50Z",
+"actualizado": "2026-12-08T15:45Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -47,22 +47,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/oleflamenco-show/",
 "lat": 28.16028,
 "lon": -16.76694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-21-gospel-canarias-festival-2026",
-"nombre": "21 Gospel Canarias Festival 2026 - Cinque Cullar & The International Peace Troupe Bio",
-"desde": "2026-12-04",
-"hasta": "2026-12-07",
-"lugar": "C. Obispo Rey Redondo, 50, 38201 La Laguna, Santa Cruz de Tenerife",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "El Teatro Leal recibe el 4 de diciembre a Cinque Cullar & The International Peace Troupe dentro de la 21ª edición del Gospel Canarias Festival. Dirigido por Cinque Cullar, el ensemble",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/21-gospel-canarias_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/21-gospel-canarias-festival-2026/",
-"lat": 28.56861,
-"lon": -16.32528,
 "aprox": true,
 "visto": ""
 },
