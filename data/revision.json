@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-07T17:35Z",
+"actualizado": "2026-12-08T17:12Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas"
 ],
@@ -100,38 +100,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-05"
-},
-{
-"id": "rv-can-48144",
-"municipio": "Candelaria",
-"clase": "agenda",
-"titulo": "Noche de Tapas y Vinos ¨La Arrancadilla¨",
-"url": "https://www.candelaria.es/event/noche-de-tapas-y-vinos-%c2%a8la-arrancadilla%c2%a8/",
-"desde": "2026-12-07",
-"categoria": "fiestas",
-"hasta": "2026-12-07",
-"lugar": "",
-"extracto": "Lunes 7 de Diciembre. Fiesta de la Inmaculada Concepción. Noche de Tapas y Vinos ¨La Arrancadilla¨ con las Orquestas Malibú y Nueva Línea.",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": ""
-},
-{
-"id": "rv-aro-91945",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "La Ruta de los Deseos en El Fraile",
-"url": "https://www.arona.org/Agenda?id=91945",
-"desde": "2026-12-08",
-"categoria": "teatro",
-"hasta": "2026-12-08",
-"lugar": "Plaza del Centro El Fraile",
-"extracto": "La magia de la Navidad recorre los barrios de Arona con «La Ruta de los Deseos», una iniciativa del Ayuntamiento de Arona, a través del Área de Fiestas, que invita a los más pequeños y a sus familias a disfrutar de estas fechas tan…",
-"foto": "https://www.arona.org/Portals/0/agenda/91945_00000.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-03"
 },
 {
 "id": "rv-can-48149",
@@ -244,6 +212,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-pue-31316",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Puerto de la Cruz celebra la festividad de la Inmaculada Concepción con una jornada de fe y tradición",
+"url": "https://www.puertodelacruz.es/noticias/2026/12/08/puerto-de-la-cruz-celebra-la-festividad-de-la-inmaculada-concepcion-con-una-jornada-de-fe-y-tradicion/",
+"desde": "2026-12-08",
+"categoria": "otros",
+"hasta": "2026-12-08",
+"lugar": "",
+"extracto": "El alcalde y miembros de la corporación municipal participan en las celebraciones religiosas del Hospital de la Inmaculada y de la parroquia de Nuestra Señora de la Peña de Francia Puerto de la Cruz, 8 de diciembre de 2026.– Puerto de la…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-08"
 },
 {
 "id": "rv-lag-radar-keroxen-00002",
