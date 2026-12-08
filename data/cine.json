@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-07",
-"actualizado": "2026-12-07T17:36Z",
+"fecha": "2026-12-08",
+"actualizado": "2026-12-08T00:32Z",
 "cines": [
 {
 "id": "E0627",
@@ -54,10 +54,6 @@
 },
 {
 "h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "18:30",
 "v": "Doblada"
 },
 {
@@ -117,15 +113,15 @@
 "v": "Doblada"
 },
 {
-"h": "18:40",
-"v": "Doblada"
-},
-{
 "h": "19:10",
 "v": "VOSE"
 },
 {
 "h": "21:05",
+"v": "Doblada"
+},
+{
+"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -153,19 +149,19 @@
 "v": "VOSE"
 },
 {
-"h": "17:00",
-"v": "Doblada"
-},
-{
 "h": "17:05",
 "v": "Doblada"
 },
 {
-"h": "19:20",
+"h": "19:25",
 "v": "Doblada"
 },
 {
 "h": "21:35",
+"v": "Doblada"
+},
+{
+"h": "21:40",
 "v": "Doblada"
 }
 ],
@@ -199,27 +195,6 @@
 }
 },
 {
-"titulo": "Dune: Parte dos",
-"generos": [
-"Ciencia ficción",
-"Drama"
-],
-"sesiones": [
-{
-"h": "19:15",
-"v": "Doblada"
-}
-],
-"original": "Dune: Part Two",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
-"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
-"notas": {
-"prensa": 3.8,
-"usuarios": 4.3
-}
-},
-{
 "titulo": "El director",
 "generos": [
 "Drama",
@@ -228,10 +203,6 @@
 "sesiones": [
 {
 "h": "13:30",
-"v": "Doblada"
-},
-{
-"h": "16:05",
 "v": "Doblada"
 },
 {
@@ -385,10 +356,6 @@
 },
 {
 "h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "18:30",
 "v": "VOSE"
 },
 {
@@ -454,25 +421,6 @@
 }
 },
 {
-"titulo": "Ruega por nosotras",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "16:00",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/f8/e9/f8e994e056ddbc25020bdabd07f6e69d.jpg",
-"sinopsis": "Dos jóvenes de orígenes distintos se conocen en un internado para “reformar” a mujeres, donde enfrentan juntas la represión y el abuso del sistema. Su vínculo revela la crueldad de estas instituciones y el impacto que dejaron en miles de vidas.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.1
-}
-},
-{
 "titulo": "Sanguine (Spieces)",
 "generos": [
 "Terror"
@@ -502,10 +450,6 @@
 "sesiones": [
 {
 "h": "15:55",
-"v": "Doblada"
-},
-{
-"h": "16:05",
 "v": "Doblada"
 },
 {
@@ -714,6 +658,10 @@
 },
 {
 "h": "18:00",
+"v": "Doblada"
+},
+{
+"h": "20:00",
 "v": "Doblada"
 },
 {
@@ -1289,7 +1237,7 @@
 }
 },
 {
-"titulo": "Dune: Parte dos",
+"titulo": "Dune",
 "generos": [
 "Ciencia ficción",
 "Drama"
@@ -1300,13 +1248,12 @@
 "v": "Doblada"
 }
 ],
-"original": "Dune: Part Two",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
-"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/21/08/25/14/35/3349802.jpg",
+"sinopsis": "Nueva adaptación del clásico de la ciencia-ficción de Frank Herbert que nos sitúa en el árido planeta Arrakis, el único lugar donde se encuentra 'la especia', la sustancia más codiciada y valiosa del universo. Cuando la familia Atreides llegue a este peligroso planeta para administrar la extracción de la especia, estará en el punto de mira ...",
 "notas": {
-"prensa": 3.8,
-"usuarios": 4.3
+"prensa": 4.4,
+"usuarios": 4.1
 }
 },
 {
@@ -1339,10 +1286,6 @@
 "sesiones": [
 {
 "h": "15:40",
-"v": "Doblada"
-},
-{
-"h": "16:15",
 "v": "Doblada"
 }
 ],
@@ -1419,10 +1362,6 @@
 {
 "h": "18:00",
 "v": "Doblada"
-},
-{
-"h": "18:30",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
@@ -1447,10 +1386,6 @@
 },
 {
 "h": "17:40",
-"v": "Doblada"
-},
-{
-"h": "18:20",
 "v": "Doblada"
 },
 {
@@ -1519,7 +1454,7 @@
 ],
 "sesiones": [
 {
-"h": "21:40",
+"h": "21:10",
 "v": "Doblada"
 }
 ],
@@ -1542,10 +1477,6 @@
 "sesiones": [
 {
 "h": "15:50",
-"v": "Doblada"
-},
-{
-"h": "16:05",
 "v": "Doblada"
 },
 {
@@ -1631,11 +1562,23 @@
 "v": "Doblada"
 },
 {
+"h": "17:30",
+"v": "VOSE"
+},
+{
+"h": "17:50",
+"v": "Doblada"
+},
+{
 "h": "19:20",
 "v": "Doblada"
 },
 {
 "h": "21:20",
+"v": "Doblada"
+},
+{
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -1659,6 +1602,14 @@
 "v": "Doblada"
 },
 {
+"h": "18:50",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "VOSE"
+},
+{
 "h": "21:15",
 "v": "Doblada"
 }
@@ -1670,6 +1621,28 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 2.7
+}
+},
+{
+"titulo": "Cómo robar un banco",
+"generos": [
+"Acción",
+"Crimen",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "17:30",
+"v": "Doblada"
+}
+],
+"original": "How To Rob A Bank",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/2c/13/2c132649929b24082edf96619ddfdd66.jpg",
+"sinopsis": "Un grupo de astutos ladrones de bancos transmiten sus atracos en redes sociales, ganando fama mientras evaden a la policía. Su audacia desata una intensa persecución en plena era digital.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.0
 }
 },
 {
@@ -1707,6 +1680,10 @@
 "sesiones": [
 {
 "h": "21:25",
+"v": "Doblada"
+},
+{
+"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -1754,6 +1731,10 @@
 {
 "h": "15:30",
 "v": "Doblada"
+},
+{
+"h": "18:10",
+"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
@@ -1765,11 +1746,36 @@
 }
 },
 {
+"titulo": "La Odisea",
+"generos": [
+"Acción",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "20:50",
+"v": "Doblada"
+}
+],
+"original": "The Odyssey",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
+"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
+"notas": {
+"prensa": 4.1,
+"usuarios": 4.3
+}
+},
+{
 "titulo": "La otra madre",
 "generos": [
 "Terror"
 ],
 "sesiones": [
+{
+"h": "19:45",
+"v": "Doblada"
+},
 {
 "h": "21:40",
 "v": "Doblada"
@@ -1832,6 +1838,10 @@
 {
 "h": "19:10",
 "v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
 }
 ],
 "original": "The Weight",
@@ -1866,6 +1876,27 @@
 }
 },
 {
+"titulo": "Resident Evil",
+"generos": [
+"Ciencia ficción",
+"Suspense",
+"Terror"
+],
+"sesiones": [
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/40/92/4092e505c00d28878024f17b01002c9c.jpg",
+"sinopsis": "Bryan, un mensajero médico, se ve atrapado inesperadamente en una noche de caos en la que la ciudad empieza a colapsar por una amenaza desconocida. Obligado a sobrevivir, deberá enfrentarse a una peligrosa carrera llena de acción mientras intenta escapar del horror que se desata a su alrededor.",
+"notas": {
+"prensa": 4.3,
+"usuarios": 3.6
+}
+},
+{
 "titulo": "Scrooge y los fantasmas de la Navidad",
 "generos": [
 "Aventura",
@@ -1880,6 +1911,14 @@
 {
 "h": "16:40",
 "v": "VOSE"
+},
+{
+"h": "16:45",
+"v": "Doblada"
+},
+{
+"h": "19:20",
+"v": "Doblada"
 },
 {
 "h": "21:10",
