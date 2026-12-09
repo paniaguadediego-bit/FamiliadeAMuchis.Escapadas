@@ -1,39 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-08T15:56Z",
+"actualizado": "2026-12-09T18:17Z",
 "eventos": [
-{
-"id": "tk-el-viento-es-salvaje-de-las-ninas-de-cadiz-en-el-teatro-",
-"nombre": "\"El Viento es salvaje\" de Las Niñas de Cádiz, en el Teatro El Sauzal",
-"desde": "2026-12-08",
-"hasta": "2026-12-08",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "“Mientras que una crecía confiada Mimada por la vida y sonriente La otra se sentía desgraciada...”",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/41TLshCuLuE4.jpg",
-"url": "https://tickety.es/event/el-viento-es-salvaje-de-las-ninas-de-cadiz-en-el-teatro-el-sauzal",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-radar-keroxen-gaf-y-la-estrella-de-la-muerte-y-resonance",
-"nombre": "RADAR KEROXEN: Gaf y la estrella de la muerte y Resonance - Teatro Leal",
-"desde": "2026-12-08",
-"hasta": "2026-12-08",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Radar Keroxen es un ciclo de eventos promovido por Keroxen Label, la plataforma discográfica del festival tinerfeño Keroxen, que sirve de escaparate para las nuevas creaciones de los artistas vinculados al sello y a la escena musical…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/yKiSaj5cKiBz.jpg",
-"url": "https://tickety.es/event/radar-keroxen-gaf-y-la-estrella-de-la-muerte-y-resonance-teatro-leal",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-jeita-mi-navidad-en-ti-teatro-leal-de-la-laguna",
 "nombre": "Jeita - Mi Navidad en ti - Teatro Leal de La Laguna",
@@ -209,6 +177,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-festival-de-baile-orbital-mambo-tropidance-en-el-teatro-",
+"nombre": "Festival de Baile – Orbital Mambo & Tropidance, en el Teatro El Sauzal",
+"desde": "2026-12-19",
+"hasta": "2026-12-19",
+"lugar": "Teatro El Sauzal",
+"municipio": "El Sauzal",
+"categoria": "teatro",
+"extracto": "El Teatro El Sauzal acoge una nueva cita con la danza de la mano de las academias Orbital Mambo y Tropidance, que nos ofrecerán un espectáculo lleno de ritmo, energía, talento y pasión por el baile.",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/AgH0Frk1r2Kv.jpg",
+"url": "https://tickety.es/event/festival-de-baile-orbital-mambo-tropidance-en-el-teatro-el-sauzal",
+"lat": 28.47917,
+"lon": -16.43694,
+"aprox": true,
+"visto": "2026-12-09"
 },
 {
 "id": "tk-festival-flamenco-romi-20-familienqo-teatro-leal-de-la-l",
@@ -401,6 +385,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": "2026-12-05"
+},
+{
+"id": "tk-xxi-concierto-a-beneficio-de-la-aecc-teatro-leal-de-la-l",
+"nombre": "XXI CONCIERTO A BENEFICIO DE LA AECC - Teatro Leal de La Laguna",
+"desde": "2027-01-17",
+"hasta": "2027-01-17",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "ORGANIZADO POR LA JUNTA DE HERMANDADES Y COFRADÍAS DE LA LAGUNA",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/cPFZaHW67kYX.jpg",
+"url": "https://tickety.es/event/xxi-concierto-a-beneficio-de-la-aecc-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-09"
 },
 {
 "id": "tk-acantha-lang-en-concierto-en-el-teatro-el-sauzal",

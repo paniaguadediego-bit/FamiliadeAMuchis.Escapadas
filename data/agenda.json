@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-08T15:45Z",
+"actualizado": "2026-12-09T18:07Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -19,22 +19,6 @@
 "visto": ""
 },
 {
-"id": "ag-surfest-las-americas-pro",
-"nombre": "Surfest Las Americas Pro",
-"desde": "2026-11-25",
-"hasta": "2026-12-08",
-"lugar": "Playa de Las Américas, Arona",
-"municipio": "Arona",
-"categoria": "deporte",
-"extracto": "Playa de Las Américas acoge hasta el 8 de diciembre una nueva edición del Spring Surfest Las Américas Pro, uno de los grandes encuentros de surf del calendario europeo. Durante",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/surfest_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/surfest-las-americas-pro/",
-"lat": 28.0675,
-"lon": -16.7325,
-"aprox": true,
-"visto": ""
-},
-{
 "id": "ag-oleflamenco-show",
 "nombre": "Olé Flamenco Show",
 "desde": "2026-12-03",
@@ -47,38 +31,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/oleflamenco-show/",
 "lat": 28.16028,
 "lon": -16.76694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-festivalamateur",
-"nombre": "XXII Festival de Teatro Amateur de El Sauzal",
-"desde": "2026-12-04",
-"hasta": "2026-12-08",
-"lugar": "Calle Constitución 3, 38360, El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "El Festival de Teatro Amateur de El Sauzal celebra su 22.ª edición del 4 al 8 de diciembre con una selección de propuestas teatrales de compañías regionales. Durante",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/festival-de-teatro_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/festivalamateur/",
-"lat": 28.4597,
-"lon": -16.4214,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-mao-fujita",
-"nombre": "MAO FUJITA",
-"desde": "2026-12-08",
-"hasta": "2026-12-08",
-"lugar": "Auditorio de Tenerife, Avenida de la Constitucion, 1, , 38003 Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "El pianista japonés Mao Fujita ofrecerá el 8 de diciembre un recital en la Sala de Cámara del Auditorio de Tenerife bajo el título De la claridad al fuego. El",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/mao-fujita_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/mao-fujita/",
-"lat": 28.56154,
-"lon": -16.21826,
 "aprox": true,
 "visto": ""
 },

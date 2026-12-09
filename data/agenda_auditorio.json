@@ -1,6 +1,6 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-08T15:54Z",
+"actualizado": "2026-12-09T18:15Z",
 "eventos": [
 {
 "id": "au-carino-malo",
@@ -1059,6 +1059,38 @@
 "visto": ""
 },
 {
+"id": "au-odisea-film-symphony-orchestra",
+"nombre": "ODISEA – FILM SYMPHONY ORCHESTRA",
+"desde": "2027-05-01",
+"hasta": "2027-05-02",
+"lugar": "Auditorio de Tenerife (Sala Sinfónica)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "Música/FSO · 01 may 12:00 h - 02 may 11:30 h. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/12/1024-%C3%97-448-px_1.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/odisea-film-symphony-orchestra/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-09"
+},
+{
+"id": "au-la-musica-de-las-galaxias-film-symphony-orchestra",
+"nombre": "LA MÚSICA DE LAS GALAXIAS – FILM SYMPHONY ORCHESTRA",
+"desde": "2027-05-02",
+"hasta": "2027-05-02",
+"lugar": "Auditorio de Tenerife (Sala Sinfónica)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "Música/FSO · 02 may 18:30. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/12/1024-%C3%97-448-px-_3.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/la-musica-de-las-galaxias-film-symphony-orchestra/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-09"
+},
+{
 "id": "au-la-cancion-del-destino",
 "nombre": "La canción del destino",
 "desde": "2027-05-07",
@@ -1163,7 +1195,7 @@
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
 "extracto": "Familias/Sinfónica de Tenerife · 15 may 12:00. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/07/E3-Fernandez-Caravaca-1200x630.jpg",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/07/Foto-cuentos-de-mama-oca-copia-copia.jpg",
 "url": "https://www.auditoriodetenerife.com/es/evento/cuentos-de-mama-oca/",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -1777,6 +1809,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": "2026-12-01"
+},
+{
+"id": "au-marcio-faraco-laurent-de-oliveira",
+"nombre": "Márcio Faraco",
+"desde": "2027-11-07",
+"hasta": "2027-11-07",
+"lugar": "Auditorio de Tenerife (Sala de Cámara)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "Música/Tensamba · 07 nov 19:30. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/08/RRSS-FESTIVAL-TENSAMBA_WEB-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/marcio-faraco-laurent-de-oliveira/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-09"
 }
 ]
 }
