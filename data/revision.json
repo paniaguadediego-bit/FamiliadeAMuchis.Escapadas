@@ -1,26 +1,10 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-09T19:28Z",
+"actualizado": "2026-12-10T21:23Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas"
 ],
 "avisos": [
-{
-"id": "rv-oro-concurso-de-tarjetas-de-navidad-2026",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Concurso de Tarjetas de Navidad 2026",
-"url": "https://www.laorotava.es/es/agenda/concurso-de-tarjetas-de-navidad-2026",
-"desde": "2026-12-01",
-"categoria": "feria",
-"hasta": "2026-12-22",
-"lugar": "",
-"extracto": "",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-11-28"
-},
 {
 "id": "rv-aron-94770",
 "municipio": "Arona",
@@ -70,38 +54,6 @@
 "visto": "2026-11-29"
 },
 {
-"id": "rv-can-47898",
-"municipio": "Candelaria",
-"clase": "agenda",
-"titulo": "Inicio de la semana de Puertas Abiertas Del XXV Aniversario Del Centro Arcoiris.",
-"url": "https://www.candelaria.es/event/inicio-de-la-semana-de-puertas-abiertas-del-xxv-aniversario-del-centro-arcoiris/",
-"desde": "2026-12-09",
-"categoria": "otros",
-"hasta": "2026-12-09",
-"lugar": "",
-"extracto": "Miércoles 9 de Diciembre. Hora: 10.00 a 12.00 h. Centro Arcoiris. C/ Mencey Adjona. Residencial Naiguatá, C2 bajo. Hasta el 11 de diciembre",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": ""
-},
-{
-"id": "rv-lag-jeita-cristina-ramos-00001",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "agenda",
-"titulo": "Jeita + Cristina Ramos",
-"url": "https://www.aytolalaguna.es/actualidad/eventos/Jeita-Cristina-Ramos-00001/",
-"desde": "2026-12-09",
-"categoria": "otros",
-"hasta": "2026-12-09",
-"lugar": "Teatro Leal",
-"extracto": "",
-"foto": "http://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/11/jeita.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-06"
-},
-{
 "id": "rv-ade-26034",
 "municipio": "Adeje",
 "clase": "agenda",
@@ -132,55 +84,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-05"
-},
-{
-"id": "rv-aro-91852",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Conferencia: Un paraíso herido",
-"url": "https://www.arona.org/Agenda?id=91852",
-"desde": "2026-12-10",
-"categoria": "otros",
-"hasta": "2026-12-10",
-"lugar": "Centro Cultural de Los Cristianos",
-"extracto": "El Patronato Municipal de Cultura del Ayuntamiento de Arona le invita a la Conferencia: Un paraíso herido de Gonzalo M. Pavés, de cómo Hollywood reinventó las Islas Canarias.",
-"foto": "https://www.arona.org/Portals/0/agenda/91852_00000.jpg",
-"lat": 28.053196,
-"lon": -16.714013,
-"visto": "2026-11-28"
-},
-{
-"id": "rv-aro-91698",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Folk Fest Arona - 2026/2027",
-"url": "https://www.arona.org/Agenda?id=91698",
-"desde": "2026-12-10",
-"categoria": "feria",
-"hasta": "2026-12-10",
-"lugar": "Plaza La Pescadora",
-"extracto": "Arona Folk Fest 2026-2027 , tradición, artesanía, gastronomía y folclore canario se unen en este evento único que se celebra en el Paseo Marítimo de Los Cristianos. Cada jueves de 16:00 a 21:30 horas , disfruta de un mercado con artesanía…",
-"foto": "https://www.arona.org/Portals/0/agenda/91689_00000.jpg",
-"lat": 28.050612,
-"lon": -16.71951,
-"visto": "2026-12-03",
-"otras": 16
-},
-{
-"id": "rv-aro-91947",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "La Ruta de los Deseos en Costa del Silencio",
-"url": "https://www.arona.org/Agenda?id=91947",
-"desde": "2026-12-10",
-"categoria": "teatro",
-"hasta": "2026-12-10",
-"lugar": "Parque Garañana",
-"extracto": "La magia de la Navidad recorre los barrios de Arona con «La Ruta de los Deseos», una iniciativa del Ayuntamiento de Arona, a través del Área de Fiestas, que invita a los más pequeños y a sus familias a disfrutar de estas fechas tan…",
-"foto": "https://www.arona.org/Portals/0/agenda/91947_00000.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-03"
 },
 {
 "id": "rv-can-47904",
@@ -537,6 +440,22 @@
 "visto": "2026-11-28"
 },
 {
+"id": "rv-lag-el-puente-de-los-recuerdos",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "agenda",
+"titulo": "El puente de los recuerdos",
+"url": "https://www.aytolalaguna.es/actualidad/eventos/El-puente-de-los-recuerdos/",
+"desde": "2026-12-13",
+"categoria": "otros",
+"hasta": "2026-12-13",
+"lugar": "Teatro Leal",
+"extracto": "",
+"foto": "http://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/WhatsApp-Image-2026-11-09-at-18.31.12.jpeg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-10"
+},
+{
 "id": "rv-aro-91949",
 "municipio": "Arona",
 "clase": "agenda",
@@ -791,6 +710,23 @@
 "lat": 28.052973,
 "lon": -16.713093,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-aro-91699",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Folk Fest Arona - 2026/2027",
+"url": "https://www.arona.org/Agenda?id=91699",
+"desde": "2026-12-17",
+"categoria": "feria",
+"hasta": "2026-12-17",
+"lugar": "Plaza La Pescadora",
+"extracto": "Arona Folk Fest 2026-2027 , tradición, artesanía, gastronomía y folclore canario se unen en este evento único que se celebra en el Paseo Marítimo de Los Cristianos. Cada jueves de 16:00 a 21:30 horas , disfruta de un mercado con artesanía…",
+"foto": "https://www.arona.org/Portals/0/agenda/91689_00000.jpg",
+"lat": 28.050612,
+"lon": -16.71951,
+"visto": "2026-12-10",
+"otras": 15
 },
 {
 "id": "rv-aro-91952",
@@ -1385,22 +1321,6 @@
 "visto": "2026-12-03"
 },
 {
-"id": "rv-oro-9a-edicion-de-naviteca",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "9.ª edición de NAVITECA",
-"url": "https://www.laorotava.es/es/agenda/9a-edicion-de-naviteca",
-"desde": "2026-12-22",
-"categoria": "otros",
-"hasta": "2026-12-22",
-"lugar": "",
-"extracto": "",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-12-09"
-},
-{
 "id": "rv-aro-91838",
 "municipio": "Arona",
 "clase": "agenda",
@@ -1431,6 +1351,22 @@
 "lat": null,
 "lon": null,
 "visto": ""
+},
+{
+"id": "rv-oro-10a-edicion-de-naviteca",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "10.ª edición de NAVITECA",
+"url": "https://www.laorotava.es/es/agenda/10a-edicion-de-naviteca",
+"desde": "2026-12-23",
+"categoria": "otros",
+"hasta": "2026-12-23",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-10"
 },
 {
 "id": "rv-oron-la-orotava-celebra-diez-anos-de-naviteca-con-seis-",
@@ -1592,6 +1528,22 @@
 "lat": null,
 "lon": null,
 "visto": ""
+},
+{
+"id": "rv-oro-fin-de-ano-infantil-1",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "Fin de año infantil",
+"url": "https://www.laorotava.es/es/agenda/fin-de-ano-infantil-1",
+"desde": "2026-12-27",
+"categoria": "ninos",
+"hasta": "2026-12-27",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-10"
 },
 {
 "id": "rv-aro-91955",
