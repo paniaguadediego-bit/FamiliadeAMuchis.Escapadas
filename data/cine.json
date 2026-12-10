@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-09",
-"actualizado": "2026-12-09T19:30Z",
+"fecha": "2026-12-10",
+"actualizado": "2026-12-10T01:31Z",
 "cines": [
 {
 "id": "E0627",
@@ -486,6 +486,10 @@
 {
 "h": "19:30",
 "v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
@@ -533,10 +537,6 @@
 },
 {
 "h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -647,22 +647,6 @@
 "prensa": 2.8,
 "usuarios": 2.7
 }
-},
-{
-"titulo": "Cartas de estado",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-}
-],
-"original": "Sarı Zarflar",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/38/43/3843c67f67794365edb51109ce74810f.jpg",
-"sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer."
 },
 {
 "titulo": "Dune",
@@ -858,10 +842,6 @@
 "sesiones": [
 {
 "h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -1343,11 +1323,7 @@
 "v": "Doblada"
 },
 {
-"h": "17:20",
-"v": "Doblada"
-},
-{
-"h": "20:00",
+"h": "19:40",
 "v": "Doblada"
 }
 ],
@@ -1371,15 +1347,11 @@
 "v": "Doblada"
 },
 {
-"h": "17:15",
+"h": "19:20",
 "v": "Doblada"
 },
 {
-"h": "19:15",
-"v": "Doblada"
-},
-{
-"h": "21:15",
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -1418,24 +1390,25 @@
 }
 },
 {
-"titulo": "Clayface",
+"titulo": "Cómo robar un banco",
 "generos": [
-"Drama",
-"Suspense",
-"Terror"
+"Acción",
+"Crimen",
+"Suspense"
 ],
 "sesiones": [
 {
-"h": "21:35",
+"h": "21:25",
 "v": "Doblada"
 }
 ],
+"original": "How To Rob A Bank",
 "edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d5/9b/d59b14aafe094bf46d7f4b8eef0e62d3.jpg",
-"sinopsis": "El prometedor actor Matt Hagen ve destruida su carrera en Gotham City cuando un gánster le desfigura gravemente el rostro. Al someterse a un tratamiento reconstructivo experimental, su cuerpo sufre una insólita reacción que lo transforma en una sustancia arcillosa y maleable.",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/2c/13/2c132649929b24082edf96619ddfdd66.jpg",
+"sinopsis": "Un grupo de astutos ladrones de bancos transmiten sus atracos en redes sociales, ganando fama mientras evaden a la policía. Su audacia desata una intensa persecución en plena era digital.",
 "notas": {
-"prensa": 3.0,
-"usuarios": 3.6
+"prensa": 2.8,
+"usuarios": 3.0
 }
 },
 {
@@ -1446,10 +1419,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "15:10",
-"v": "Doblada"
-},
 {
 "h": "15:15",
 "v": "Doblada"
@@ -1472,7 +1441,7 @@
 ],
 "sesiones": [
 {
-"h": "21:25",
+"h": "19:10",
 "v": "Doblada"
 }
 ],
@@ -1518,15 +1487,7 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
 "h": "18:15",
-"v": "Doblada"
-},
-{
-"h": "20:40",
 "v": "Doblada"
 }
 ],
@@ -1539,22 +1500,24 @@
 }
 },
 {
-"titulo": "La otra madre",
+"titulo": "La Odisea",
 "generos": [
-"Terror"
+"Acción",
+"Fantasía"
 ],
 "sesiones": [
 {
-"h": "21:45",
+"h": "20:40",
 "v": "Doblada"
 }
 ],
-"original": "Other Mommy",
+"original": "The Odyssey",
 "edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/52/31/5231f1507e0a6fb9b6b2c0e4f49f9c41.jpg",
-"sinopsis": "La pequeña Bela es acechada en su propio hogar por una entidad malévola que se muestra cada vez más impaciente. La única salvación para la pequeña reside en el fuerte lazo de su familia, pero la relación entre sus padres empieza a desmoronarse en una profunda crisis.",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
+"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
 "notas": {
-"usuarios": 2.4
+"prensa": 4.1,
+"usuarios": 4.3
 }
 },
 {
@@ -1576,10 +1539,6 @@
 {
 "h": "18:00",
 "v": "Doblada"
-},
-{
-"h": "18:55",
-"v": "VOSE"
 },
 {
 "h": "20:50",
@@ -1604,15 +1563,15 @@
 ],
 "sesiones": [
 {
-"h": "15:15",
-"v": "Doblada"
-},
-{
 "h": "17:15",
 "v": "Doblada"
 },
 {
-"h": "21:10",
+"h": "19:20",
+"v": "VOSE"
+},
+{
+"h": "21:05",
 "v": "Doblada"
 }
 ],
@@ -1623,28 +1582,6 @@
 "notas": {
 "prensa": 2.9,
 "usuarios": 3.1
-}
-},
-{
-"titulo": "Ramayana: El nacimiento de una leyenda",
-"generos": [
-"Acción",
-"Aventura",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "17:05",
-"v": "Doblada"
-}
-],
-"original": "Ramayana: Rise Of A Legend",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9d/24/9d24a039aaf5c3b642d4a0bb68bcf22a.jpg",
-"sinopsis": "La película explora la figura de Rama, un héroe que vive guiado por el deber, el sacrificio personal y la búsqueda del bien mayor por encima de sus propios deseos. Su inquebrantable legado busca inspirar a la humanidad y demostrar la bondad del espíritu humano para resolver cualquier conflicto y traer la paz al mundo.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.2
 }
 },
 {
@@ -1678,11 +1615,7 @@
 ],
 "sesiones": [
 {
-"h": "15:10",
-"v": "Doblada"
-},
-{
-"h": "19:20",
+"h": "21:15",
 "v": "Doblada"
 }
 ],
@@ -1708,7 +1641,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:20",
+"h": "21:00",
 "v": "Doblada"
 }
 ],
