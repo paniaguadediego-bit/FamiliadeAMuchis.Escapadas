@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-10",
-"actualizado": "2026-12-10T01:31Z",
+"actualizado": "2026-12-10T21:24Z",
 "cines": [
 {
 "id": "E0627",
@@ -39,17 +39,36 @@
 }
 },
 {
+"titulo": "Charlie, el Superperro",
+"generos": [
+"Animación",
+"Comedia",
+"Familia"
+],
+"sesiones": [
+{
+"h": "16:45",
+"v": "Doblada"
+}
+],
+"original": "Charlie the Wonderdog",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
+"estreno": true,
+"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
+},
+{
 "titulo": "Club Kid",
 "generos": [
 "Comedia dramática"
 ],
 "sesiones": [
 {
-"h": "16:00",
+"h": "18:30",
 "v": "Doblada"
 },
 {
-"h": "18:30",
+"h": "18:55",
 "v": "Doblada"
 }
 ],
@@ -69,11 +88,23 @@
 ],
 "sesiones": [
 {
+"h": "16:50",
+"v": "Doblada"
+},
+{
 "h": "17:20",
 "v": "Doblada"
 },
 {
+"h": "18:45",
+"v": "Doblada"
+},
+{
 "h": "19:20",
+"v": "Doblada"
+},
+{
+"h": "20:45",
 "v": "Doblada"
 },
 {
@@ -101,7 +132,15 @@
 "v": "Doblada"
 },
 {
+"h": "19:05",
+"v": "Doblada"
+},
+{
 "h": "21:05",
+"v": "Doblada"
+},
+{
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -122,7 +161,11 @@
 ],
 "sesiones": [
 {
-"h": "17:00",
+"h": "16:55",
+"v": "Doblada"
+},
+{
+"h": "19:15",
 "v": "Doblada"
 },
 {
@@ -172,7 +215,11 @@
 ],
 "sesiones": [
 {
-"h": "16:05",
+"h": "16:00",
+"v": "Doblada"
+},
+{
+"h": "19:10",
 "v": "Doblada"
 },
 {
@@ -222,7 +269,15 @@
 "v": "Doblada"
 },
 {
+"h": "17:15",
+"v": "Doblada"
+},
+{
 "h": "19:35",
+"v": "Doblada"
+},
+{
+"h": "19:40",
 "v": "Doblada"
 }
 ],
@@ -242,7 +297,11 @@
 ],
 "sesiones": [
 {
-"h": "16:00",
+"h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "19:45",
 "v": "Doblada"
 }
 ],
@@ -255,6 +314,27 @@
 }
 },
 {
+"titulo": "La Odisea",
+"generos": [
+"Acción",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "19:50",
+"v": "Doblada"
+}
+],
+"original": "The Odyssey",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
+"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
+"notas": {
+"prensa": 4.1,
+"usuarios": 4.3
+}
+},
+{
 "titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
 "generos": [
 "Acción",
@@ -263,7 +343,7 @@
 ],
 "sesiones": [
 {
-"h": "16:10",
+"h": "16:15",
 "v": "Doblada"
 },
 {
@@ -276,6 +356,10 @@
 },
 {
 "h": "19:25",
+"v": "Doblada"
+},
+{
+"h": "19:30",
 "v": "Doblada"
 },
 {
@@ -299,7 +383,7 @@
 ],
 "sesiones": [
 {
-"h": "16:00",
+"h": "16:15",
 "v": "Doblada"
 }
 ],
@@ -340,7 +424,7 @@
 ],
 "sesiones": [
 {
-"h": "16:05",
+"h": "16:40",
 "v": "Doblada"
 },
 {
@@ -367,6 +451,10 @@
 "sesiones": [
 {
 "h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -395,15 +483,15 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:30",
+"h": "19:15",
 "v": "Doblada"
 },
 {
 "h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "21:15",
 "v": "Doblada"
 },
 {
@@ -420,9 +508,9 @@
 }
 },
 {
-"titulo": "Club Kid",
+"titulo": "Cartas de estado",
 "generos": [
-"Comedia dramática"
+"Drama"
 ],
 "sesiones": [
 {
@@ -430,7 +518,32 @@
 "v": "Doblada"
 },
 {
+"h": "18:15",
+"v": "Doblada"
+}
+],
+"original": "Sarı Zarflar",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/38/43/3843c67f67794365edb51109ce74810f.jpg",
+"estreno": true,
+"sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer."
+},
+{
+"titulo": "Club Kid",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "18:00",
+"v": "Doblada"
+},
+{
 "h": "20:15",
+"v": "Doblada"
+},
+{
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -450,10 +563,6 @@
 "Terror"
 ],
 "sesiones": [
-{
-"h": "16:30",
-"v": "Doblada"
-},
 {
 "h": "18:30",
 "v": "Doblada"
@@ -475,14 +584,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:30",
-"v": "Doblada"
-},
 {
 "h": "19:30",
 "v": "Doblada"
@@ -525,6 +626,32 @@
 }
 },
 {
+"titulo": "Gurú",
+"generos": [
+"Drama",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "15:45",
+"v": "Doblada"
+},
+{
+"h": "18:20",
+"v": "Doblada"
+},
+{
+"h": "21:15",
+"v": "Doblada"
+}
+],
+"original": "Gourou",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/60/62/606252737a893d5651c58b2765b3f4e8.jpg",
+"estreno": true,
+"sinopsis": "En un entorno social que busca propósito y venera el triunfo propio, el guía de superación personal con mayor número de seguidores en Francia cautiva a sus fieles mediante una catarsis que despierta alarma institucional. De este modo, emprende una fuga hacia adelante que lo aproxima a los límites de la demencia y, acaso, de la consagración."
+},
+{
 "titulo": "I Want Your Sex",
 "generos": [
 "Comedia",
@@ -549,23 +676,6 @@
 }
 },
 {
-"titulo": "Momonsters. La película de Navidad",
-"generos": [
-"Animación",
-"Familia"
-],
-"sesiones": [
-{
-"h": "16:30",
-"v": "Doblada"
-}
-],
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/cb/8d/cb8d56c19a1570cb1ea8166b0b359f30.jpg",
-"estreno": true,
-"sinopsis": "Invitados a Laponia para asistir al nacimiento de nuevos integrantes junto a Papá Noel, Haha, Hehe, Hihi, Hoho y Huhu ven cómo la visita se tuerce cuando las recién creadas criaturas se tornan en los peores compañeros para los niños, apresan al anfitrión y buscan terminar con las fiestas navideñas. Tras conseguir huir, los cinco ..."
-},
-{
 "titulo": "Noche de paz 2",
 "generos": [
 "Acción",
@@ -573,7 +683,7 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "17:00",
 "v": "Doblada"
 },
 {
@@ -582,6 +692,10 @@
 },
 {
 "h": "21:20",
+"v": "Doblada"
+},
+{
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -604,7 +718,15 @@
 ],
 "sesiones": [
 {
+"h": "16:30",
+"v": "Doblada"
+},
+{
 "h": "18:15",
+"v": "Doblada"
+},
+{
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -613,8 +735,29 @@
 "estreno": true,
 "sinopsis": "En la Venecia del siglo XVIII, Cecilia, joven violinista, ve su destino limitado al orfanato hasta que llega Vivaldi como su maestro. A través de la música, descubre su fuerza, desafía su destino y transforma su futuro con talento y pasión.",
 "notas": {
-"prensa": 3.1
+"prensa": 3.1,
+"usuarios": 3.1
 }
+},
+{
+"titulo": "We Are Aliens",
+"generos": [
+"Animación"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "18:00",
+"v": "Doblada"
+}
+],
+"original": "Wareware wa Uchuujin",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/07/d6/07d6acb756de4339cae8c16408aee6e0.jpg",
+"estreno": true,
+"sinopsis": "Tras asumir la culpa de un incidente cometido por su amigo Tsubasa, el excéntrico Gyotaro queda marginado por sus compañeros, rompiendo su relación para siempre. Con el paso de los años, Tsubasa intenta rehacer su vida y casarse, pero la figura de su antiguo compañero continúa persiguiéndolo como un fantasma durante su juventud."
 },
 {
 "titulo": "Ahora los suegros son ellos",
@@ -646,26 +789,6 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 2.7
-}
-},
-{
-"titulo": "Dune",
-"generos": [
-"Ciencia ficción",
-"Drama"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/21/08/25/14/35/3349802.jpg",
-"sinopsis": "Nueva adaptación del clásico de la ciencia-ficción de Frank Herbert que nos sitúa en el árido planeta Arrakis, el único lugar donde se encuentra 'la especia', la sustancia más codiciada y valiosa del universo. Cuando la familia Atreides llegue a este peligroso planeta para administrar la extracción de la especia, estará en el punto de mira ...",
-"notas": {
-"prensa": 4.4,
-"usuarios": 4.1
 }
 },
 {
@@ -791,6 +914,28 @@
 }
 },
 {
+"titulo": "Los cazafantasmas",
+"generos": [
+"Acción",
+"Comedia",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "18:00",
+"v": "Doblada"
+}
+],
+"original": "Ghostbusters",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/14/02/12/13/34/578437.jpg",
+"sinopsis": "Los fantasmas existen. Muchas veces los espíritus quedan atrapados en este mundo, convirtiéndose en seres oscuros cuya única meta es hacer la vida imposible a los vivos. Es por eso por lo que Peter Venkman (Bill Murray), Raymond Stantz (Dan Aykroyd) y Ergon Epengler (Harold Ramis), tres doctores expertos en parapsicología, deciden crear una ...",
+"notas": {
+"prensa": 3.5,
+"usuarios": 4.2
+}
+},
+{
 "titulo": "Oro sin ley",
 "generos": [
 "Acción",
@@ -842,6 +987,10 @@
 "sesiones": [
 {
 "h": "18:00",
+"v": "Doblada"
+},
+{
+"h": "18:30",
 "v": "Doblada"
 }
 ],
@@ -898,6 +1047,27 @@
 "prensa": 3.0,
 "usuarios": 3.4
 }
+},
+{
+"titulo": "The Holiday (Vacaciones)",
+"generos": [
+"Comedia",
+"Romántico"
+],
+"sesiones": [
+{
+"h": "18:45",
+"v": "Doblada"
+}
+],
+"original": "The Holiday",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/14/04/29/10/55/352097.jpg",
+"sinopsis": "Amanda e Iris son dos mujeres completamente distintas separadas por un océano. Amanda es dueña de una reconocida agencia que crea tráilers y películas en California, mientras que Iris es una columnista del Daily Telegraph que vive en una encantadora casa de campo en Reino Unido. Lo único que tienen en común es su mala suerte en el amor ya que ...",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.9
+}
 }
 ]
 },
@@ -926,6 +1096,10 @@
 {
 "h": "21:20",
 "v": "Doblada"
+},
+{
+"h": "21:25",
+"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 12",
@@ -935,6 +1109,29 @@
 "notas": {
 "prensa": 2.8
 }
+},
+{
+"titulo": "Charlie, el Superperro",
+"generos": [
+"Animación",
+"Comedia",
+"Familia"
+],
+"sesiones": [
+{
+"h": "17:00",
+"v": "Doblada"
+},
+{
+"h": "19:10",
+"v": "Doblada"
+}
+],
+"original": "Charlie the Wonderdog",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
+"estreno": true,
+"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
 },
 {
 "titulo": "Desposados",
@@ -971,11 +1168,11 @@
 ],
 "sesiones": [
 {
-"h": "16:20",
+"h": "18:40",
 "v": "Doblada"
 },
 {
-"h": "18:40",
+"h": "19:20",
 "v": "Doblada"
 },
 {
@@ -1025,7 +1222,7 @@
 ],
 "sesiones": [
 {
-"h": "17:00",
+"h": "17:15",
 "v": "Doblada"
 },
 {
@@ -1075,7 +1272,11 @@
 ],
 "sesiones": [
 {
-"h": "16:40",
+"h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "19:00",
 "v": "Doblada"
 }
 ],
@@ -1088,34 +1289,16 @@
 }
 },
 {
-"titulo": "El gato con sombrero",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "16:15",
-"v": "Doblada"
-}
-],
-"original": "The Cat In The Hat",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
-"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.3
-}
-},
-{
 "titulo": "En el corazón de la bestia",
 "generos": [
 "Acción",
 "Aventura"
 ],
 "sesiones": [
+{
+"h": "21:10",
+"v": "Doblada"
+},
 {
 "h": "21:30",
 "v": "Doblada"
@@ -1149,6 +1332,10 @@
 {
 "h": "19:35",
 "v": "Doblada"
+},
+{
+"h": "19:40",
+"v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
@@ -1167,7 +1354,15 @@
 ],
 "sesiones": [
 {
+"h": "16:40",
+"v": "Doblada"
+},
+{
 "h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "20:00",
 "v": "Doblada"
 }
 ],
@@ -1177,6 +1372,27 @@
 "notas": {
 "prensa": 3.7,
 "usuarios": 3.9
+}
+},
+{
+"titulo": "La Odisea",
+"generos": [
+"Acción",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "19:50",
+"v": "Doblada"
+}
+],
+"original": "The Odyssey",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
+"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
+"notas": {
+"prensa": 4.1,
+"usuarios": 4.3
 }
 },
 {
@@ -1197,6 +1413,10 @@
 },
 {
 "h": "18:20",
+"v": "Doblada"
+},
+{
+"h": "19:20",
 "v": "Doblada"
 },
 {
@@ -1224,7 +1444,7 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "16:20",
 "v": "Doblada"
 }
 ],
@@ -1313,6 +1533,25 @@
 "url": "https://www.sensacine.com/cines/cine/E0700/",
 "peliculas": [
 {
+"titulo": "Charlie, el Superperro",
+"generos": [
+"Animación",
+"Comedia",
+"Familia"
+],
+"sesiones": [
+{
+"h": "17:00",
+"v": "Doblada"
+}
+],
+"original": "Charlie the Wonderdog",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
+"estreno": true,
+"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
+},
+{
 "titulo": "Desposados",
 "generos": [
 "Comedia"
@@ -1347,7 +1586,15 @@
 "v": "Doblada"
 },
 {
+"h": "17:20",
+"v": "Doblada"
+},
+{
 "h": "19:20",
+"v": "Doblada"
+},
+{
+"h": "21:20",
 "v": "Doblada"
 },
 {
@@ -1378,6 +1625,10 @@
 {
 "h": "18:40",
 "v": "Doblada"
+},
+{
+"h": "19:20",
+"v": "Doblada"
 }
 ],
 "original": "Focker In-Law",
@@ -1387,6 +1638,31 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 2.7
+}
+},
+{
+"titulo": "Crawlers (Arácnidos)",
+"generos": [
+"Suspense",
+"Terror"
+],
+"sesiones": [
+{
+"h": "17:15",
+"v": "Doblada"
+},
+{
+"h": "19:20",
+"v": "Doblada"
+}
+],
+"original": "Crawlers",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/a7/f5/a7f521b02728c30ec36af5d8dbd15122.jpg",
+"sinopsis": "Tras descubrirse una extraña muerte en el complejo Paradiso Palms, la administradora Serena y los residentes quedan atrapados en cuarentena por una infestación de arañas altamente venenosas. Sin posibilidad de escapar, la protagonista deberá valerse de su conocimiento del edificio para liderar la lucha por la supervivencia y encarar sus propios ...",
+"notas": {
+"prensa": 3.1,
+"usuarios": 3.0
 }
 },
 {
@@ -1443,6 +1719,10 @@
 {
 "h": "19:10",
 "v": "Doblada"
+},
+{
+"h": "19:35",
+"v": "Doblada"
 }
 ],
 "original": "Heart Of The Beast",
@@ -1487,7 +1767,15 @@
 ],
 "sesiones": [
 {
+"h": "15:45",
+"v": "Doblada"
+},
+{
 "h": "18:15",
+"v": "Doblada"
+},
+{
+"h": "20:55",
 "v": "Doblada"
 }
 ],
@@ -1521,6 +1809,26 @@
 }
 },
 {
+"titulo": "La invitación",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "17:35",
+"v": "Doblada"
+}
+],
+"original": "The Invite",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/a2/ee/a2eeaab1a8fbd9366a23e93c2b4d74b2.jpg",
+"sinopsis": "Una cena entre vecinos desencadena una noche de revelaciones, donde afloran deseos reprimidos y tensiones emocionales. La historia explora con intensidad las complejidades y fragilidades de las relaciones contemporáneas.",
+"notas": {
+"prensa": 3.2,
+"usuarios": 3.5
+}
+},
+{
 "titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
 "generos": [
 "Acción",
@@ -1539,6 +1847,10 @@
 {
 "h": "18:00",
 "v": "Doblada"
+},
+{
+"h": "18:50",
+"v": "VOSE"
 },
 {
 "h": "20:50",
@@ -1563,7 +1875,15 @@
 ],
 "sesiones": [
 {
+"h": "15:30",
+"v": "Doblada"
+},
+{
 "h": "17:15",
+"v": "Doblada"
+},
+{
+"h": "18:45",
 "v": "Doblada"
 },
 {
@@ -1585,6 +1905,28 @@
 }
 },
 {
+"titulo": "Ramayana: El nacimiento de una leyenda",
+"generos": [
+"Acción",
+"Aventura",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "20:45",
+"v": "Doblada"
+}
+],
+"original": "Ramayana: Rise Of A Legend",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9d/24/9d24a039aaf5c3b642d4a0bb68bcf22a.jpg",
+"sinopsis": "La película explora la figura de Rama, un héroe que vive guiado por el deber, el sacrificio personal y la búsqueda del bien mayor por encima de sus propios deseos. Su inquebrantable legado busca inspirar a la humanidad y demostrar la bondad del espíritu humano para resolver cualquier conflicto y traer la paz al mundo.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.2
+}
+},
+{
 "titulo": "Ratones al ataque: Operación Navidad",
 "generos": [
 "Animación",
@@ -1592,6 +1934,10 @@
 "Familia"
 ],
 "sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
 {
 "h": "17:10",
 "v": "Doblada"
@@ -1614,6 +1960,10 @@
 "Fantasía"
 ],
 "sesiones": [
+{
+"h": "15:15",
+"v": "VOSE"
+},
 {
 "h": "21:15",
 "v": "Doblada"
@@ -1638,6 +1988,10 @@
 "sesiones": [
 {
 "h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "18:30",
 "v": "Doblada"
 },
 {
@@ -1690,7 +2044,15 @@
 ],
 "sesiones": [
 {
+"h": "15:30",
+"v": "Doblada"
+},
+{
 "h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "17:45",
 "v": "Doblada"
 },
 {
@@ -1718,6 +2080,10 @@
 "sesiones": [
 {
 "h": "16:30",
+"v": "Doblada"
+},
+{
+"h": "18:00",
 "v": "Doblada"
 },
 {
@@ -1792,7 +2158,15 @@
 ],
 "sesiones": [
 {
+"h": "15:30",
+"v": "Doblada"
+},
+{
 "h": "16:15",
+"v": "Doblada"
+},
+{
+"h": "19:00",
 "v": "Doblada"
 },
 {
