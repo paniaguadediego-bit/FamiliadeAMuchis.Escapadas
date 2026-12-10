@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-09T18:17Z",
+"actualizado": "2026-12-10T20:10Z",
 "eventos": [
-{
-"id": "tk-jeita-mi-navidad-en-ti-teatro-leal-de-la-laguna",
-"nombre": "Jeita - Mi Navidad en ti - Teatro Leal de La Laguna",
-"desde": "2026-12-09",
-"hasta": "2026-12-09",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/lpS2TlcouQJw.jpg",
-"url": "https://tickety.es/event/jeita-mi-navidad-en-ti-teatro-leal-de-la-laguna",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-primero-muerta-que-banada-en-sangre-de-ac-los-girasoles-",
 "nombre": "\"Primero muerta... que bañada en sangre\" de A.C. Los Girasoles, en el Teatro Príncipe Felipe",
@@ -401,6 +385,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": "2026-12-09"
+},
+{
+"id": "tk-round-midnight-quartet-en-el-cafe-teatro-rayuela",
+"nombre": "Round Midnight Quartet, en el Café Teatro Rayuela",
+"desde": "2027-01-22",
+"hasta": "2027-01-22",
+"lugar": "Café Teatro Rayuela",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "Una noche para disfrutar del jazz, descubrir el talento de grandes músicos y dejarse llevar por la magia de la música en vivo.",
+"foto": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/27c457c74b13eb1b9ee202c0e8c4f393ba459705/228eed0c-1364-4004-bfa2-bbec1b3354f9.jpeg?v=1796900805",
+"url": "https://tickety.es/event/round-midnight-quartet-en-el-cafe-teatro-rayuela",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-10"
 },
 {
 "id": "tk-acantha-lang-en-concierto-en-el-teatro-el-sauzal",
