@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-10T20:10Z",
+"actualizado": "2026-12-11T21:19Z",
 "eventos": [
-{
-"id": "tk-primero-muerta-que-banada-en-sangre-de-ac-los-girasoles-",
-"nombre": "\"Primero muerta... que bañada en sangre\" de A.C. Los Girasoles, en el Teatro Príncipe Felipe",
-"desde": "2026-12-10",
-"hasta": "2026-12-10",
-"lugar": "Teatro Príncipe Felipe",
-"municipio": "Tegueste",
-"categoria": "teatro",
-"extracto": "Primero muerta... que bañada en sangre, es una obra teatral que combina comedia y drama de manera magistral, ofreciendo al público una experiencia enriquecedora y conmovedora. Escrita por Indira Páez, la pieza narra la historia de tres…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/bMAloMsEIyC7.jpg",
-"url": "https://tickety.es/event/primero-muerta-que-banada-en-sangre-de-ac-los-girasoles-en-el-teatro-principe-felipe",
-"lat": 28.51694,
-"lon": -16.3625,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-the-up-club-by-hotel-bitacora",
 "nombre": "THE UP! CLUB by Hotel Bitácora",
@@ -353,6 +337,38 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": "2026-12-01"
+},
+{
+"id": "tk-tres-mundos-una-noche-en-el-cafe-teatro-rayuela",
+"nombre": "TRES MUNDOS, UNA NOCHE, en el Café Teatro Rayuela",
+"desde": "2027-01-15",
+"hasta": "2027-01-15",
+"lugar": "Café Teatro Rayuela",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "Disfruta de una velada en la que el folk, el violín, el jazz, el soul, el piano y las grandes canciones de siempre se unen en una experiencia musical única.",
+"foto": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/596cb050dea8fbbbc340089643c7e09c7ddfc5e7/TRES_MUNDOS__UNA_NOCHE_PROMO_ENTRADAS_RAYUELA.jpg?v=1796986666",
+"url": "https://tickety.es/event/tres-mundos-una-noche-en-el-cafe-teatro-rayuela",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-11"
+},
+{
+"id": "tk-bsn-clavelitos-en-concierto-en-el-cafe-teatro-rayuela",
+"nombre": "BSN & Clavelitos en concierto, en el Café Teatro Rayuela",
+"desde": "2027-01-16",
+"hasta": "2027-01-16",
+"lugar": "Café Teatro Rayuela",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "La banda lanzaroteña Clavelitos estará presentando las canciones de su disco de debut junto a BSN en su regreso al Café Teatro Rayuela.",
+"foto": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/b8a3d2584b6fb2e8aac13bbec04d38673426fd9d/BSN___CLAVELITOS_EN_CONCIERTO_Promo_Entradas_Rayuela.jpg?v=1796985354",
+"url": "https://tickety.es/event/bsn-clavelitos-en-concierto-en-el-cafe-teatro-rayuela",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-11"
 },
 {
 "id": "tk-presentacion-marchilongas-2026",
