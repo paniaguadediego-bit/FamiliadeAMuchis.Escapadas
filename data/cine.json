@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-10",
-"actualizado": "2026-12-10T21:24Z",
+"fecha": "2026-12-11",
+"actualizado": "2026-12-11T04:25Z",
 "cines": [
 {
 "id": "E0627",
@@ -17,10 +17,6 @@
 "Romántico"
 ],
 "sesiones": [
-{
-"h": "17:30",
-"v": "Doblada"
-},
 {
 "h": "19:30",
 "v": "Doblada"
@@ -58,30 +54,6 @@
 "sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
 },
 {
-"titulo": "Club Kid",
-"generos": [
-"Comedia dramática"
-],
-"sesiones": [
-{
-"h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "18:55",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
-"estreno": true,
-"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
-"notas": {
-"prensa": 3.6,
-"usuarios": 3.2
-}
-},
-{
 "titulo": "Desposados",
 "generos": [
 "Comedia"
@@ -89,10 +61,6 @@
 "sesiones": [
 {
 "h": "16:50",
-"v": "Doblada"
-},
-{
-"h": "17:20",
 "v": "Doblada"
 },
 {
@@ -127,10 +95,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "18:40",
-"v": "Doblada"
-},
 {
 "h": "19:05",
 "v": "Doblada"
@@ -184,6 +148,25 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 2.7
+}
+},
+{
+"titulo": "Club Kid",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "18:55",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
+"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
+"notas": {
+"prensa": 3.6,
+"usuarios": 3.2
 }
 },
 {
@@ -264,10 +247,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "17:10",
-"v": "Doblada"
-},
 {
 "h": "17:15",
 "v": "Doblada"
@@ -351,10 +330,6 @@
 "v": "Doblada"
 },
 {
-"h": "18:30",
-"v": "Doblada"
-},
-{
 "h": "19:25",
 "v": "Doblada"
 },
@@ -404,6 +379,10 @@
 {
 "h": "21:45",
 "v": "Doblada"
+},
+{
+"h": "21:55",
+"v": "Doblada"
 }
 ],
 "original": "Sanguine",
@@ -429,6 +408,10 @@
 },
 {
 "h": "21:30",
+"v": "Doblada"
+},
+{
+"h": "21:45",
 "v": "Doblada"
 }
 ],
@@ -476,38 +459,6 @@
 "url": "https://www.sensacine.com/cines/cine/E0284/",
 "peliculas": [
 {
-"titulo": "Burundanga",
-"generos": [
-"Comedia",
-"Romántico"
-],
-"sesiones": [
-{
-"h": "19:15",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "21:15",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
-"estreno": true,
-"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
-"notas": {
-"prensa": 2.8
-}
-},
-{
 "titulo": "Cartas de estado",
 "generos": [
 "Drama"
@@ -527,103 +478,6 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/38/43/3843c67f67794365edb51109ce74810f.jpg",
 "estreno": true,
 "sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer."
-},
-{
-"titulo": "Club Kid",
-"generos": [
-"Comedia dramática"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "20:15",
-"v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
-"estreno": true,
-"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
-"notas": {
-"prensa": 3.6,
-"usuarios": 3.2
-}
-},
-{
-"titulo": "Crawlers (Arácnidos)",
-"generos": [
-"Suspense",
-"Terror"
-],
-"sesiones": [
-{
-"h": "18:30",
-"v": "Doblada"
-}
-],
-"original": "Crawlers",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/a7/f5/a7f521b02728c30ec36af5d8dbd15122.jpg",
-"estreno": true,
-"sinopsis": "Tras descubrirse una extraña muerte en el complejo Paradiso Palms, la administradora Serena y los residentes quedan atrapados en cuarentena por una infestación de arañas altamente venenosas. Sin posibilidad de escapar, la protagonista deberá valerse de su conocimiento del edificio para liderar la lucha por la supervivencia y encarar sus propios ...",
-"notas": {
-"prensa": 3.1,
-"usuarios": 3.0
-}
-},
-{
-"titulo": "Desposados",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"estreno": true,
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
-"notas": {
-"prensa": 2.5
-}
-},
-{
-"titulo": "Fatherland",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/cd/0f/cd0fdd945834176171e7423cb8aa5f02.jpg",
-"estreno": true,
-"sinopsis": "En 1949, Thomas Mann regresa a Alemania tras la guerra junto a su hija Erika. Viajan en coche por un país devastado del que huyeron al ascenso nazi. Su recorrido atraviesa una Alemania dividida por la Guerra Fría.",
-"notas": {
-"prensa": 3.8,
-"usuarios": 3.3
-}
 },
 {
 "titulo": "Gurú",
@@ -652,94 +506,6 @@
 "sinopsis": "En un entorno social que busca propósito y venera el triunfo propio, el guía de superación personal con mayor número de seguidores en Francia cautiva a sus fieles mediante una catarsis que despierta alarma institucional. De este modo, emprende una fuga hacia adelante que lo aproxima a los límites de la demencia y, acaso, de la consagración."
 },
 {
-"titulo": "I Want Your Sex",
-"generos": [
-"Comedia",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/21/03/21030f7a477b72970a6b1dbfaa13e47e.jpg",
-"estreno": true,
-"sinopsis": "Elliot consigue un trabajo con la renombrada artista Erika Tracy. Sus fantasías se hacen realidad cuando ella lo elige como su musa. Sin embargo, pronto se ve sobrepasado cuando Erika lo arrastra a un mundo lleno de sexo, obsesión, poder, traición y asesinato.",
-"notas": {
-"prensa": 3.2
-}
-},
-{
-"titulo": "Noche de paz 2",
-"generos": [
-"Acción",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "19:00",
-"v": "Doblada"
-},
-{
-"h": "21:20",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-}
-],
-"original": "Violent Night 2",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
-"estreno": true,
-"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.0
-}
-},
-{
-"titulo": "Primavera",
-"generos": [
-"Biopic",
-"Histórico",
-"Música"
-],
-"sesiones": [
-{
-"h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "18:15",
-"v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bd/56/bd56e9a2f0a0da9b514f9bb2f68d5621.jpg",
-"estreno": true,
-"sinopsis": "En la Venecia del siglo XVIII, Cecilia, joven violinista, ve su destino limitado al orfanato hasta que llega Vivaldi como su maestro. A través de la música, descubre su fuerza, desafía su destino y transforma su futuro con talento y pasión.",
-"notas": {
-"prensa": 3.1,
-"usuarios": 3.1
-}
-},
-{
 "titulo": "We Are Aliens",
 "generos": [
 "Animación"
@@ -755,6 +521,7 @@
 }
 ],
 "original": "Wareware wa Uchuujin",
+"edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/07/d6/07d6acb756de4339cae8c16408aee6e0.jpg",
 "estreno": true,
 "sinopsis": "Tras asumir la culpa de un incidente cometido por su amigo Tsubasa, el excéntrico Gyotaro queda marginado por sus compañeros, rompiendo su relación para siempre. Con el paso de los años, Tsubasa intenta rehacer su vida y casarse, pero la figura de su antiguo compañero continúa persiguiéndolo como un fantasma durante su juventud."
@@ -792,24 +559,67 @@
 }
 },
 {
-"titulo": "Dune: Parte dos",
+"titulo": "Burundanga",
 "generos": [
-"Ciencia ficción",
-"Drama"
+"Comedia",
+"Romántico"
 ],
 "sesiones": [
 {
-"h": "18:45",
+"h": "19:15",
+"v": "Doblada"
+},
+{
+"h": "21:15",
 "v": "Doblada"
 }
 ],
-"original": "Dune: Part Two",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
-"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
+"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
 "notas": {
-"prensa": 3.8,
-"usuarios": 4.3
+"prensa": 2.8
+}
+},
+{
+"titulo": "Club Kid",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "18:00",
+"v": "Doblada"
+},
+{
+"h": "20:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
+"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
+"notas": {
+"prensa": 3.6,
+"usuarios": 3.2
+}
+},
+{
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
+"notas": {
+"prensa": 2.5
 }
 },
 {
@@ -823,10 +633,6 @@
 {
 "h": "15:45",
 "v": "Doblada"
-},
-{
-"h": "18:00",
-"v": "Doblada"
 }
 ],
 "original": "The Cat In The Hat",
@@ -835,6 +641,29 @@
 "sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
 "notas": {
 "prensa": 3.5,
+"usuarios": 3.3
+}
+},
+{
+"titulo": "Fatherland",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "17:45",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/cd/0f/cd0fdd945834176171e7423cb8aa5f02.jpg",
+"sinopsis": "En 1949, Thomas Mann regresa a Alemania tras la guerra junto a su hija Erika. Viajan en coche por un país devastado del que huyeron al ascenso nazi. Su recorrido atraviesa una Alemania dividida por la Guerra Fría.",
+"notas": {
+"prensa": 3.8,
 "usuarios": 3.3
 }
 },
@@ -862,6 +691,25 @@
 "notas": {
 "prensa": 3.0,
 "usuarios": 2.9
+}
+},
+{
+"titulo": "I Want Your Sex",
+"generos": [
+"Comedia",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/21/03/21030f7a477b72970a6b1dbfaa13e47e.jpg",
+"sinopsis": "Elliot consigue un trabajo con la renombrada artista Erika Tracy. Sus fantasías se hacen realidad cuando ella lo elige como su musa. Sin embargo, pronto se ve sobrepasado cuando Erika lo arrastra a un mundo lleno de sexo, obsesión, poder, traición y asesinato.",
+"notas": {
+"prensa": 3.2
 }
 },
 {
@@ -936,24 +784,52 @@
 }
 },
 {
-"titulo": "Oro sin ley",
+"titulo": "Noche de paz 2",
 "generos": [
 "Acción",
-"Aventura",
-"Suspense"
+"Comedia"
 ],
 "sesiones": [
+{
+"h": "17:00",
+"v": "Doblada"
+},
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"original": "Violent Night 2",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.0
+}
+},
+{
+"titulo": "Primavera",
+"generos": [
+"Biopic",
+"Histórico",
+"Música"
+],
+"sesiones": [
+{
+"h": "16:30",
+"v": "Doblada"
+},
 {
 "h": "20:30",
 "v": "Doblada"
 }
 ],
-"original": "The Weight",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
-"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bd/56/bd56e9a2f0a0da9b514f9bb2f68d5621.jpg",
+"sinopsis": "En la Venecia del siglo XVIII, Cecilia, joven violinista, ve su destino limitado al orfanato hasta que llega Vivaldi como su maestro. A través de la música, descubre su fuerza, desafía su destino y transforma su futuro con talento y pasión.",
 "notas": {
-"prensa": 2.9,
+"prensa": 3.1,
 "usuarios": 3.1
 }
 },
@@ -986,10 +862,6 @@
 ],
 "sesiones": [
 {
-"h": "18:00",
-"v": "Doblada"
-},
-{
 "h": "18:30",
 "v": "Doblada"
 }
@@ -999,26 +871,6 @@
 "sinopsis": "Dos jóvenes de orígenes distintos se conocen en un internado para “reformar” a mujeres, donde enfrentan juntas la represión y el abuso del sistema. Su vínculo revela la crueldad de estas instituciones y el impacto que dejaron en miles de vidas.",
 "notas": {
 "prensa": 3.2,
-"usuarios": 3.2
-}
-},
-{
-"titulo": "Sanguine (Spieces)",
-"generos": [
-"Terror"
-],
-"sesiones": [
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"original": "Sanguine",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
-"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
-"notas": {
-"prensa": 3.1,
 "usuarios": 3.2
 }
 },
@@ -1079,38 +931,6 @@
 "url": "https://www.sensacine.com/cines/cine/E0622/",
 "peliculas": [
 {
-"titulo": "Burundanga",
-"generos": [
-"Comedia",
-"Romántico"
-],
-"sesiones": [
-{
-"h": "17:20",
-"v": "Doblada"
-},
-{
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "21:20",
-"v": "Doblada"
-},
-{
-"h": "21:25",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
-"estreno": true,
-"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
-"notas": {
-"prensa": 2.8
-}
-},
-{
 "titulo": "Charlie, el Superperro",
 "generos": [
 "Animación",
@@ -1132,88 +952,6 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
 "estreno": true,
 "sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
-},
-{
-"titulo": "Desposados",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "16:50",
-"v": "Doblada"
-},
-{
-"h": "18:45",
-"v": "Doblada"
-},
-{
-"h": "20:40",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"estreno": true,
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
-"notas": {
-"prensa": 2.5
-}
-},
-{
-"titulo": "Noche de paz 2",
-"generos": [
-"Acción",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "18:40",
-"v": "Doblada"
-},
-{
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "21:00",
-"v": "Doblada"
-}
-],
-"original": "Violent Night 2",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
-"estreno": true,
-"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.0
-}
-},
-{
-"titulo": "Trinidad",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "19:00",
-"v": "Doblada"
-},
-{
-"h": "21:25",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f7/03/f7037d9284803dac6901237da56da27f.jpg",
-"estreno": true,
-"sinopsis": "Una joven española llega al Salvaje Oeste y descubre su talento con las armas, enfrentando enemigos y prejuicios. Tras ser acusada injustamente, se convierte en fugitiva y lidera una banda para vengarse y buscar justicia.",
-"notas": {
-"prensa": 2.4,
-"usuarios": 2.9
-}
 },
 {
 "titulo": "Ahora los suegros son ellos",
@@ -1244,24 +982,48 @@
 }
 },
 {
-"titulo": "Dune: Parte dos",
+"titulo": "Burundanga",
 "generos": [
-"Ciencia ficción",
-"Drama"
+"Comedia",
+"Romántico"
 ],
 "sesiones": [
 {
-"h": "19:15",
+"h": "21:25",
 "v": "Doblada"
 }
 ],
-"original": "Dune: Part Two",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/24/02/20/17/42/2385575.jpg",
-"sinopsis": "Segunda parte de esta nueva adaptación de la novela de ciencia ficción de Frank Herbert, en la que Paul Atreides (Timothée Chalamet) se unirá a los fremen, e iniciará su entrenamiento para convertirse en su líder bajo el nombre de Muad'Dib. Aunque el fin de la Casa de los Atreides se intuye próximo, Paul estará llamado a iniciar la ...",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
+"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
 "notas": {
-"prensa": 3.8,
-"usuarios": 4.3
+"prensa": 2.8
+}
+},
+{
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "16:50",
+"v": "Doblada"
+},
+{
+"h": "18:45",
+"v": "Doblada"
+},
+{
+"h": "20:40",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
+"notas": {
+"prensa": 2.5
 }
 },
 {
@@ -1298,10 +1060,6 @@
 {
 "h": "21:10",
 "v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
 }
 ],
 "original": "Heart Of The Beast",
@@ -1330,10 +1088,6 @@
 "v": "Doblada"
 },
 {
-"h": "19:35",
-"v": "Doblada"
-},
-{
 "h": "19:40",
 "v": "Doblada"
 }
@@ -1355,10 +1109,6 @@
 "sesiones": [
 {
 "h": "16:40",
-"v": "Doblada"
-},
-{
-"h": "18:30",
 "v": "Doblada"
 },
 {
@@ -1412,15 +1162,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:20",
-"v": "Doblada"
-},
-{
 "h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "19:25",
 "v": "Doblada"
 },
 {
@@ -1435,6 +1177,31 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 3.9
+}
+},
+{
+"titulo": "Noche de paz 2",
+"generos": [
+"Acción",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "19:20",
+"v": "Doblada"
+},
+{
+"h": "21:40",
+"v": "Doblada"
+}
+],
+"original": "Violent Night 2",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.0
 }
 },
 {
@@ -1453,26 +1220,6 @@
 "sinopsis": "Dos jóvenes de orígenes distintos se conocen en un internado para “reformar” a mujeres, donde enfrentan juntas la represión y el abuso del sistema. Su vínculo revela la crueldad de estas instituciones y el impacto que dejaron en miles de vidas.",
 "notas": {
 "prensa": 3.2,
-"usuarios": 3.2
-}
-},
-{
-"titulo": "Sanguine (Spieces)",
-"generos": [
-"Terror"
-],
-"sesiones": [
-{
-"h": "21:40",
-"v": "Doblada"
-}
-],
-"original": "Sanguine",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/54/52/5452fce801459419ccdedae0c934e8b5.jpg",
-"sinopsis": "Durante su residencia en urgencias, Margot atiende a varios jóvenes afectados por extraños síntomas que nadie logra explicar. Cuando empieza a sufrir en su propio cuerpo señales similares, la médica se verá atrapada en una inquietante espiral entre la ciencia y lo desconocido.",
-"notas": {
-"prensa": 3.1,
 "usuarios": 3.2
 }
 },
@@ -1522,6 +1269,26 @@
 "prensa": 3.5,
 "usuarios": 4.1
 }
+},
+{
+"titulo": "Trinidad",
+"generos": [
+"Acción",
+"Aventura"
+],
+"sesiones": [
+{
+"h": "21:30",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f7/03/f7037d9284803dac6901237da56da27f.jpg",
+"sinopsis": "Una joven española llega al Salvaje Oeste y descubre su talento con las armas, enfrentando enemigos y prejuicios. Tras ser acusada injustamente, se convierte en fugitiva y lidera una banda para vengarse y buscar justicia.",
+"notas": {
+"prensa": 2.4,
+"usuarios": 2.9
+}
 }
 ]
 },
@@ -1552,67 +1319,6 @@
 "sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
 },
 {
-"titulo": "Desposados",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:15",
-"v": "Doblada"
-},
-{
-"h": "19:40",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"estreno": true,
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
-"notas": {
-"prensa": 2.5
-}
-},
-{
-"titulo": "Noche de paz 2",
-"generos": [
-"Acción",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:15",
-"v": "Doblada"
-},
-{
-"h": "17:20",
-"v": "Doblada"
-},
-{
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "21:20",
-"v": "Doblada"
-},
-{
-"h": "21:25",
-"v": "Doblada"
-}
-],
-"original": "Violent Night 2",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
-"estreno": true,
-"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.0
-}
-},
-{
 "titulo": "Ahora los suegros son ellos",
 "generos": [
 "Comedia"
@@ -1620,10 +1326,6 @@
 "sesiones": [
 {
 "h": "15:15",
-"v": "Doblada"
-},
-{
-"h": "18:40",
 "v": "Doblada"
 },
 {
@@ -1654,6 +1356,10 @@
 {
 "h": "19:20",
 "v": "Doblada"
+},
+{
+"h": "21:40",
+"v": "Doblada"
 }
 ],
 "original": "Crawlers",
@@ -1666,47 +1372,21 @@
 }
 },
 {
-"titulo": "Cómo robar un banco",
+"titulo": "Desposados",
 "generos": [
-"Acción",
-"Crimen",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "21:25",
-"v": "Doblada"
-}
-],
-"original": "How To Rob A Bank",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/2c/13/2c132649929b24082edf96619ddfdd66.jpg",
-"sinopsis": "Un grupo de astutos ladrones de bancos transmiten sus atracos en redes sociales, ganando fama mientras evaden a la policía. Su audacia desata una intensa persecución en plena era digital.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.0
-}
-},
-{
-"titulo": "El gato con sombrero",
-"generos": [
-"Animación",
-"Aventura",
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "15:15",
+"h": "21:30",
 "v": "Doblada"
 }
 ],
-"original": "The Cat In The Hat",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
-"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
 "notas": {
-"prensa": 3.5,
-"usuarios": 3.3
+"prensa": 2.5
 }
 },
 {
@@ -1716,10 +1396,6 @@
 "Aventura"
 ],
 "sesiones": [
-{
-"h": "19:10",
-"v": "Doblada"
-},
 {
 "h": "19:35",
 "v": "Doblada"
@@ -1771,10 +1447,6 @@
 "v": "Doblada"
 },
 {
-"h": "18:15",
-"v": "Doblada"
-},
-{
 "h": "20:55",
 "v": "Doblada"
 }
@@ -1785,27 +1457,6 @@
 "notas": {
 "prensa": 3.7,
 "usuarios": 3.9
-}
-},
-{
-"titulo": "La Odisea",
-"generos": [
-"Acción",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "20:40",
-"v": "Doblada"
-}
-],
-"original": "The Odyssey",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
-"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
-"notas": {
-"prensa": 4.1,
-"usuarios": 4.3
 }
 },
 {
@@ -1841,10 +1492,6 @@
 "v": "Doblada"
 },
 {
-"h": "16:50",
-"v": "VOSE"
-},
-{
 "h": "18:00",
 "v": "Doblada"
 },
@@ -1867,6 +1514,31 @@
 }
 },
 {
+"titulo": "Noche de paz 2",
+"generos": [
+"Acción",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "17:20",
+"v": "Doblada"
+},
+{
+"h": "21:20",
+"v": "Doblada"
+}
+],
+"original": "Violent Night 2",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
+"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.0
+}
+},
+{
 "titulo": "Oro sin ley",
 "generos": [
 "Acción",
@@ -1879,19 +1551,7 @@
 "v": "Doblada"
 },
 {
-"h": "17:15",
-"v": "Doblada"
-},
-{
 "h": "18:45",
-"v": "Doblada"
-},
-{
-"h": "19:20",
-"v": "VOSE"
-},
-{
-"h": "21:05",
 "v": "Doblada"
 }
 ],
@@ -1936,10 +1596,6 @@
 "sesiones": [
 {
 "h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:10",
 "v": "Doblada"
 }
 ],
@@ -1987,15 +1643,7 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
 "h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "21:00",
 "v": "Doblada"
 }
 ],
@@ -2005,26 +1653,6 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 4.1
-}
-},
-{
-"titulo": "Whalefall",
-"generos": [
-"Drama",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "17:10",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/51/9d51169e1a0c9827cb7ec014efc9357b.jpg",
-"sinopsis": "Un submarinista queda atrapado dentro de un enorme cachalote y debe luchar contra el tiempo y el oxígeno para sobrevivir. En esta lucha desesperada, encuentra una inesperada razón para seguir viviendo.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.2
 }
 }
 ]
@@ -2048,25 +1676,16 @@
 "v": "Doblada"
 },
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
 "h": "17:45",
 "v": "Doblada"
 },
 {
-"h": "18:45",
-"v": "Doblada"
-},
-{
-"h": "20:45",
+"h": "20:15",
 "v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
-"estreno": true,
 "sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
 "notas": {
 "prensa": 2.8
@@ -2079,48 +1698,19 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
 "h": "18:00",
 "v": "Doblada"
 },
 {
-"h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "20:30",
+"h": "20:00",
 "v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"estreno": true,
 "sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
 "notas": {
 "prensa": 2.5
-}
-},
-{
-"titulo": "Ahora los suegros son ellos",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"original": "Focker In-Law",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 2.7
 }
 },
 {
@@ -2133,10 +1723,6 @@
 "sesiones": [
 {
 "h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "18:00",
 "v": "Doblada"
 }
 ],
@@ -2162,15 +1748,7 @@
 "v": "Doblada"
 },
 {
-"h": "16:15",
-"v": "Doblada"
-},
-{
 "h": "19:00",
-"v": "Doblada"
-},
-{
-"h": "19:30",
 "v": "Doblada"
 }
 ],
