@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-11",
-"actualizado": "2026-12-11T22:36Z",
+"fecha": "2026-12-12",
+"actualizado": "2026-12-12T04:13Z",
 "cines": [
 {
 "id": "E0627",
@@ -18,6 +18,10 @@
 "Familia"
 ],
 "sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+},
 {
 "h": "16:45",
 "v": "Doblada"
@@ -36,7 +40,11 @@
 ],
 "sesiones": [
 {
-"h": "16:55",
+"h": "14:50",
+"v": "Doblada"
+},
+{
+"h": "16:50",
 "v": "Doblada"
 },
 {
@@ -46,6 +54,10 @@
 {
 "h": "21:35",
 "v": "Doblada"
+},
+{
+"h": "21:40",
+"v": "Doblada"
 }
 ],
 "original": "Focker In-Law",
@@ -54,7 +66,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.7
+"usuarios": 2.8
 }
 },
 {
@@ -103,15 +115,19 @@
 ],
 "sesiones": [
 {
-"h": "16:50",
+"h": "14:45",
 "v": "Doblada"
 },
 {
-"h": "18:45",
+"h": "19:20",
 "v": "Doblada"
 },
 {
 "h": "20:45",
+"v": "Doblada"
+},
+{
+"h": "21:20",
 "v": "Doblada"
 }
 ],
@@ -123,30 +139,6 @@
 }
 },
 {
-"titulo": "El director",
-"generos": [
-"Drama",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "19:10",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/ef/c2/efc27aaefa171eb6e27ffd7968d598dd.jpg",
-"sinopsis": "Tras dos décadas como corresponsal de guerra, David Jiménez asume la dirección de un gran periódico, donde deberá luchar a contracorriente frente a los intereses ocultos de su editor. Un 'thriller' político que narra una batalla al límite por preservar la integridad y la verdad en el periodismo.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.3
-}
-},
-{
 "titulo": "Hechizo: Bienvenidos a Hexe",
 "generos": [
 "Animación",
@@ -155,7 +147,19 @@
 ],
 "sesiones": [
 {
-"h": "17:15",
+"h": "14:45",
+"v": "Doblada"
+},
+{
+"h": "16:00",
+"v": "Doblada"
+},
+{
+"h": "17:05",
+"v": "Doblada"
+},
+{
+"h": "19:30",
 "v": "Doblada"
 },
 {
@@ -185,6 +189,10 @@
 {
 "h": "19:45",
 "v": "Doblada"
+},
+{
+"h": "19:50",
+"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
@@ -204,6 +212,10 @@
 "sesiones": [
 {
 "h": "19:50",
+"v": "Doblada"
+},
+{
+"h": "20:00",
 "v": "Doblada"
 }
 ],
@@ -225,7 +237,7 @@
 ],
 "sesiones": [
 {
-"h": "16:15",
+"h": "16:20",
 "v": "Doblada"
 },
 {
@@ -234,6 +246,10 @@
 },
 {
 "h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "19:40",
 "v": "Doblada"
 },
 {
@@ -258,7 +274,11 @@
 ],
 "sesiones": [
 {
-"h": "19:05",
+"h": "19:00",
+"v": "Doblada"
+},
+{
+"h": "21:25",
 "v": "Doblada"
 },
 {
@@ -276,13 +296,31 @@
 }
 },
 {
+"titulo": "Puella Magi Madoka Magica la película. La noche de Walpurgis: El ascenso",
+"generos": [
+"Animación",
+"Drama",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "15:05",
+"v": "VOSE"
+}
+],
+"original": "Gekijoban Maho Shojo Madoka Magica: Walpurgis no Kaiten",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/d1/3b/d13b70507649d3064d6f8d13f8ca5be1.jpg",
+"sinopsis": "Esta película es la secuela directa de Rebellion y explora el nuevo mundo creado por Homura tras su impactante final. Con un tono oscuro y psicológico, marca un nuevo comienzo para la saga centrado en el enigmático fenómeno de Walpurgisnacht."
+},
+{
 "titulo": "Ruega por nosotras",
 "generos": [
 "Drama"
 ],
 "sesiones": [
 {
-"h": "16:15",
+"h": "16:10",
 "v": "Doblada"
 }
 ],
@@ -300,6 +338,10 @@
 "Terror"
 ],
 "sesiones": [
+{
+"h": "21:50",
+"v": "Doblada"
+},
 {
 "h": "21:55",
 "v": "Doblada"
@@ -323,7 +365,7 @@
 ],
 "sesiones": [
 {
-"h": "16:40",
+"h": "16:45",
 "v": "Doblada"
 },
 {
@@ -381,6 +423,10 @@
 ],
 "sesiones": [
 {
+"h": "11:00",
+"v": "Doblada"
+},
+{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -393,7 +439,10 @@
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/38/43/3843c67f67794365edb51109ce74810f.jpg",
 "estreno": true,
-"sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer."
+"sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer.",
+"notas": {
+"prensa": 3.5
+}
 },
 {
 "titulo": "Gurú",
@@ -402,6 +451,10 @@
 "Suspense"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "15:45",
 "v": "Doblada"
@@ -419,7 +472,10 @@
 "edad": "Película no recomendada a menores de 16",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/60/62/606252737a893d5651c58b2765b3f4e8.jpg",
 "estreno": true,
-"sinopsis": "En un entorno social que busca propósito y venera el triunfo propio, el guía de superación personal con mayor número de seguidores en Francia cautiva a sus fieles mediante una catarsis que despierta alarma institucional. De este modo, emprende una fuga hacia adelante que lo aproxima a los límites de la demencia y, acaso, de la consagración."
+"sinopsis": "En un entorno social que busca propósito y venera el triunfo propio, el guía de superación personal con mayor número de seguidores en Francia cautiva a sus fieles mediante una catarsis que despierta alarma institucional. De este modo, emprende una fuga hacia adelante que lo aproxima a los límites de la demencia y, acaso, de la consagración.",
+"notas": {
+"prensa": 2.7
+}
 },
 {
 "titulo": "We Are Aliens",
@@ -427,6 +483,10 @@
 "Animación"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -440,7 +500,10 @@
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/07/d6/07d6acb756de4339cae8c16408aee6e0.jpg",
 "estreno": true,
-"sinopsis": "Tras asumir la culpa de un incidente cometido por su amigo Tsubasa, el excéntrico Gyotaro queda marginado por sus compañeros, rompiendo su relación para siempre. Con el paso de los años, Tsubasa intenta rehacer su vida y casarse, pero la figura de su antiguo compañero continúa persiguiéndolo como un fantasma durante su juventud."
+"sinopsis": "Tras asumir la culpa de un incidente cometido por su amigo Tsubasa, el excéntrico Gyotaro queda marginado por sus compañeros, rompiendo su relación para siempre. Con el paso de los años, Tsubasa intenta rehacer su vida y casarse, pero la figura de su antiguo compañero continúa persiguiéndolo como un fantasma durante su juventud.",
+"notas": {
+"prensa": 3.8
+}
 },
 {
 "titulo": "Ahora los suegros son ellos",
@@ -448,6 +511,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -471,7 +538,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.7
+"usuarios": 2.8
 }
 },
 {
@@ -494,7 +561,8 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
 "sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
 "notas": {
-"prensa": 2.8
+"prensa": 2.8,
+"usuarios": 3.0
 }
 },
 {
@@ -517,7 +585,7 @@
 "sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
 "notas": {
 "prensa": 3.6,
-"usuarios": 3.2
+"usuarios": 3.4
 }
 },
 {
@@ -526,6 +594,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "19:30",
+"v": "Doblada"
+},
 {
 "h": "21:30",
 "v": "Doblada"
@@ -546,6 +618,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "15:45",
 "v": "Doblada"
@@ -580,7 +656,7 @@
 "sinopsis": "En 1949, Thomas Mann regresa a Alemania tras la guerra junto a su hija Erika. Viajan en coche por un país devastado del que huyeron al ascenso nazi. Su recorrido atraviesa una Alemania dividida por la Guerra Fría.",
 "notas": {
 "prensa": 3.8,
-"usuarios": 3.3
+"usuarios": 3.2
 }
 },
 {
@@ -591,6 +667,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -617,7 +697,15 @@
 ],
 "sesiones": [
 {
+"h": "11:00",
+"v": "Doblada"
+},
+{
 "h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "17:30",
 "v": "Doblada"
 }
 ],
@@ -644,7 +732,7 @@
 "sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
 "notas": {
 "prensa": 3.7,
-"usuarios": 3.9
+"usuarios": 4.0
 }
 },
 {
@@ -655,6 +743,10 @@
 "Ciencia ficción"
 ],
 "sesiones": [
+{
+"h": "10:45",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -678,34 +770,16 @@
 }
 },
 {
-"titulo": "Los cazafantasmas",
-"generos": [
-"Acción",
-"Comedia",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-}
-],
-"original": "Ghostbusters",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/pictures/14/02/12/13/34/578437.jpg",
-"sinopsis": "Los fantasmas existen. Muchas veces los espíritus quedan atrapados en este mundo, convirtiéndose en seres oscuros cuya única meta es hacer la vida imposible a los vivos. Es por eso por lo que Peter Venkman (Bill Murray), Raymond Stantz (Dan Aykroyd) y Ergon Epengler (Harold Ramis), tres doctores expertos en parapsicología, deciden crear una ...",
-"notas": {
-"prensa": 3.5,
-"usuarios": 4.2
-}
-},
-{
 "titulo": "Noche de paz 2",
 "generos": [
 "Acción",
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "17:00",
 "v": "Doblada"
@@ -733,6 +807,10 @@
 ],
 "sesiones": [
 {
+"h": "11:00",
+"v": "Doblada"
+},
+{
 "h": "16:30",
 "v": "Doblada"
 },
@@ -757,6 +835,10 @@
 "Familia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -798,6 +880,10 @@
 "Fantasía"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -855,6 +941,10 @@
 ],
 "sesiones": [
 {
+"h": "14:50",
+"v": "Doblada"
+},
+{
 "h": "17:00",
 "v": "Doblada"
 },
@@ -876,6 +966,10 @@
 ],
 "sesiones": [
 {
+"h": "15:00",
+"v": "Doblada"
+},
+{
 "h": "17:15",
 "v": "Doblada"
 },
@@ -894,7 +988,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.7
+"usuarios": 2.8
 }
 },
 {
@@ -905,6 +999,10 @@
 ],
 "sesiones": [
 {
+"h": "15:05",
+"v": "Doblada"
+},
+{
 "h": "21:25",
 "v": "Doblada"
 }
@@ -913,7 +1011,8 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
 "sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
 "notas": {
-"prensa": 2.8
+"prensa": 2.8,
+"usuarios": 3.0
 }
 },
 {
@@ -922,6 +1021,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "14:55",
+"v": "Doblada"
+},
 {
 "h": "16:50",
 "v": "Doblada"
@@ -967,6 +1070,32 @@
 }
 },
 {
+"titulo": "El gato con sombrero",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:20",
+"v": "Doblada"
+},
+{
+"h": "17:05",
+"v": "Doblada"
+}
+],
+"original": "The Cat In The Hat",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
+"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.3
+}
+},
+{
 "titulo": "En el corazón de la bestia",
 "generos": [
 "Acción",
@@ -995,6 +1124,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -1037,7 +1170,7 @@
 "sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
 "notas": {
 "prensa": 3.7,
-"usuarios": 3.9
+"usuarios": 4.0
 }
 },
 {
@@ -1148,7 +1281,7 @@
 ],
 "sesiones": [
 {
-"h": "16:05",
+"h": "15:50",
 "v": "Doblada"
 },
 {
@@ -1228,7 +1361,11 @@
 "v": "Doblada"
 },
 {
-"h": "17:00",
+"h": "13:35",
+"v": "Doblada"
+},
+{
+"h": "17:20",
 "v": "Doblada"
 }
 ],
@@ -1249,11 +1386,15 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
+"h": "14:15",
+"v": "VOSE"
+},
+{
+"h": "17:30",
 "v": "Doblada"
 },
 {
-"h": "19:20",
+"h": "21:10",
 "v": "Doblada"
 }
 ],
@@ -1263,7 +1404,7 @@
 "sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 2.7
+"usuarios": 2.8
 }
 },
 {
@@ -1274,11 +1415,11 @@
 ],
 "sesiones": [
 {
-"h": "17:15",
+"h": "17:10",
 "v": "Doblada"
 },
 {
-"h": "19:20",
+"h": "19:30",
 "v": "Doblada"
 },
 {
@@ -1296,21 +1437,46 @@
 }
 },
 {
-"titulo": "Desposados",
+"titulo": "Cómo robar un banco",
 "generos": [
+"Acción",
+"Crimen",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "21:05",
+"v": "Doblada"
+}
+],
+"original": "How To Rob A Bank",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/2c/13/2c132649929b24082edf96619ddfdd66.jpg",
+"sinopsis": "Un grupo de astutos ladrones de bancos transmiten sus atracos en redes sociales, ganando fama mientras evaden a la policía. Su audacia desata una intensa persecución en plena era digital.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.0
+}
+},
+{
+"titulo": "Doraemon: Aventuras en el mundo del arte",
+"generos": [
+"Animación",
+"Aventura",
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "21:30",
+"h": "12:25",
 "v": "Doblada"
 }
 ],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
+"original": "Eiga Doraemon: Nobita no Esekai Monogatari",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/cf/4d/cf4d74d18085dabd90dfcb404792982d.jpg",
+"sinopsis": "Doraemon, Nobita y sus amigos se adentran en una pintura que los traslada a Artelia, un mundo ilustrado de ambientación medieval. Allí unen fuerzas con Claire, Milo y Chai para embarcarse en una gran aventura con el fin de recuperar una misteriosa piedra azul",
 "notas": {
-"prensa": 2.5
+"usuarios": 3.2
 }
 },
 {
@@ -1324,6 +1490,10 @@
 {
 "h": "12:15",
 "v": "VOSE"
+},
+{
+"h": "14:40",
+"v": "Doblada"
 }
 ],
 "original": "The Cat In The Hat",
@@ -1343,7 +1513,11 @@
 ],
 "sesiones": [
 {
-"h": "19:35",
+"h": "13:20",
+"v": "Doblada"
+},
+{
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -1369,11 +1543,11 @@
 "v": "Doblada"
 },
 {
-"h": "15:20",
+"h": "14:10",
 "v": "Doblada"
 },
 {
-"h": "17:20",
+"h": "17:40",
 "v": "Doblada"
 }
 ],
@@ -1393,11 +1567,11 @@
 ],
 "sesiones": [
 {
-"h": "15:45",
+"h": "14:30",
 "v": "Doblada"
 },
 {
-"h": "20:55",
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1410,13 +1584,34 @@
 }
 },
 {
+"titulo": "La Odisea",
+"generos": [
+"Acción",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "14:20",
+"v": "Doblada"
+}
+],
+"original": "The Odyssey",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
+"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
+"notas": {
+"prensa": 4.1,
+"usuarios": 4.3
+}
+},
+{
 "titulo": "La invitación",
 "generos": [
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "17:35",
+"h": "19:05",
 "v": "Doblada"
 }
 ],
@@ -1454,7 +1649,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:50",
+"h": "18:30",
 "v": "VOSE"
 },
 {
@@ -1472,6 +1667,27 @@
 }
 },
 {
+"titulo": "Minions & Monsters",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "12:50",
+"v": "Doblada"
+}
+],
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/70/1c/701c8be06bb096a2110e506f5bbb0581.jpg",
+"sinopsis": "Los Minions llegan a Hollywood, alcanzan la fama y provocan un desastre de proporciones monstruosas. Ahora deberán unirse para reparar el caos que ellos mismos desataron.",
+"notas": {
+"prensa": 3.6,
+"usuarios": 3.1
+}
+},
+{
 "titulo": "Noche de paz 2",
 "generos": [
 "Acción",
@@ -1479,11 +1695,11 @@
 ],
 "sesiones": [
 {
-"h": "17:20",
+"h": "16:40",
 "v": "Doblada"
 },
 {
-"h": "21:20",
+"h": "19:40",
 "v": "Doblada"
 }
 ],
@@ -1505,7 +1721,7 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
+"h": "15:20",
 "v": "Doblada"
 },
 {
@@ -1523,28 +1739,6 @@
 }
 },
 {
-"titulo": "Ramayana: El nacimiento de una leyenda",
-"generos": [
-"Acción",
-"Aventura",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "20:45",
-"v": "Doblada"
-}
-],
-"original": "Ramayana: Rise Of A Legend",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9d/24/9d24a039aaf5c3b642d4a0bb68bcf22a.jpg",
-"sinopsis": "La película explora la figura de Rama, un héroe que vive guiado por el deber, el sacrificio personal y la búsqueda del bien mayor por encima de sus propios deseos. Su inquebrantable legado busca inspirar a la humanidad y demostrar la bondad del espíritu humano para resolver cualquier conflicto y traer la paz al mundo.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.2
-}
-},
-{
 "titulo": "Ratones al ataque: Operación Navidad",
 "generos": [
 "Animación",
@@ -1557,7 +1751,7 @@
 "v": "Doblada"
 },
 {
-"h": "15:30",
+"h": "16:10",
 "v": "Doblada"
 }
 ],
@@ -1583,11 +1777,11 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
-"v": "VOSE"
+"h": "16:20",
+"v": "Doblada"
 },
 {
-"h": "21:15",
+"h": "21:20",
 "v": "Doblada"
 }
 ],
@@ -1609,7 +1803,7 @@
 ],
 "sesiones": [
 {
-"h": "18:30",
+"h": "18:40",
 "v": "Doblada"
 }
 ],
@@ -1619,6 +1813,47 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 4.1
+}
+},
+{
+"titulo": "Tadeo Jones y la lámpara maravillosa",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "12:30",
+"v": "Doblada"
+}
+],
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fc/10/fc10c8292f7da73bf3b3b234d7a50539.jpg",
+"sinopsis": "Tadeo y Sara deben impedir que Momia, celoso de haber perdido protagonismo, altere la historia tras viajar al pasado. Su aventura los lleva desde Londres hasta Paititi, Grecia y la cueva de Alí Babá, para devolver al grupo a su época.",
+"notas": {
+"prensa": 3.1,
+"usuarios": 3.5
+}
+},
+{
+"titulo": "Whalefall",
+"generos": [
+"Drama",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "12:45",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/51/9d51169e1a0c9827cb7ec014efc9357b.jpg",
+"sinopsis": "Un submarinista queda atrapado dentro de un enorme cachalote y debe luchar contra el tiempo y el oxígeno para sobrevivir. En esta lucha desesperada, encuentra una inesperada razón para seguir viviendo.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.2
 }
 }
 ]
@@ -1654,7 +1889,8 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
 "sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
 "notas": {
-"prensa": 2.8
+"prensa": 2.8,
+"usuarios": 3.0
 }
 },
 {
