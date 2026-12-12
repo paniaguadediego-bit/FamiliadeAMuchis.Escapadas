@@ -1,23 +1,7 @@
 {
 "fuente": "Fever · feverup.com",
-"actualizado": "2026-12-11T21:20Z",
+"actualizado": "2026-12-12T20:06Z",
 "eventos": [
-{
-"id": "fv-642444",
-"nombre": "The Jury Experience – Muerte por IA",
-"desde": "2026-12-12",
-"hasta": "2026-12-12",
-"lugar": "Centro Internacional de Ferias y Congresos de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Hay más fechas en Fever. Sumérgete en un juicio inmersivo. Como miembro del jurado, el poder para hacer justicia está en tus manos. Debate el caso, averigua los motivos y emite tu voto a lo largo del show. Decide quién sale libre y quién paga…",
-"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/8d859624-90e0-11f1-a9d4-a233f6906938.jpg",
-"url": "https://feverup.com/m/642444",
-"lat": 28.45469,
-"lon": -16.25792,
-"aprox": false,
-"visto": ""
-},
 {
 "id": "fv-271178",
 "nombre": "Candlelight: Queen vs. ABBA",
@@ -195,22 +179,6 @@
 "visto": ""
 },
 {
-"id": "fv-296695",
-"nombre": "Candlelight: Lo Mejor de Ennio Morricone",
-"desde": "2027-01-22",
-"hasta": "2027-01-22",
-"lugar": "Espacio Mutua Tinerfeña",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Hay más fechas en Fever. Disfruta de lo mejor de Ennio Morricone en un concierto Candlelight en el Espacio Mutua Tinerfeña, en La Laguna. Un cuarteto de cuerda interpreta en directo su música para el cine en una sala iluminada por velas. Esta…",
-"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/22120b26-84a2-11ef-b034-32224a8a6812.jpg",
-"url": "https://feverup.com/m/296695",
-"lat": 28.48824,
-"lon": -16.31353,
-"aprox": false,
-"visto": ""
-},
-{
 "id": "fv-271131",
 "nombre": "Candlelight: Tributo a Hans Zimmer",
 "desde": "2027-01-23",
@@ -307,6 +275,22 @@
 "visto": ""
 },
 {
+"id": "fv-642444",
+"nombre": "The Jury Experience – Muerte por IA",
+"desde": "2027-03-07",
+"hasta": "2027-03-07",
+"lugar": "Centro Internacional de Ferias y Congresos de Tenerife",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "teatro",
+"extracto": "Sumérgete en un juicio inmersivo. Como miembro del jurado, el poder para hacer justicia está en tus manos. Debate el caso, averigua los motivos y emite tu voto a lo largo del show. Decide quién sale libre y quién paga…",
+"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/8d859624-90e0-11f1-a9d4-a233f6906938.jpg",
+"url": "https://feverup.com/m/642444",
+"lat": 28.45469,
+"lon": -16.25792,
+"aprox": false,
+"visto": ""
+},
+{
 "id": "fv-818968",
 "nombre": "Candlelight: Tributo a Queen y The Beatles",
 "desde": "2027-03-19",
@@ -317,6 +301,22 @@
 "extracto": "Vive los grandes éxitos de Queen y The Beatles como nunca antes los habías escuchado: interpretados en directo por un cuarteto de cuerda en Espacio Mutua Tinerfeña, en La Laguna, rodeado del brillo de cientos de velas.…",
 "foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/bddda248-1a9f-11f0-9a59-a666f29e90ee.jpg",
 "url": "https://feverup.com/m/818968",
+"lat": 28.48824,
+"lon": -16.31353,
+"aprox": false,
+"visto": ""
+},
+{
+"id": "fv-296695",
+"nombre": "Candlelight: Lo Mejor de Ennio Morricone",
+"desde": "2027-03-20",
+"hasta": "2027-03-20",
+"lugar": "Espacio Mutua Tinerfeña",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Disfruta de lo mejor de Ennio Morricone en un concierto Candlelight en el Espacio Mutua Tinerfeña, en La Laguna. Un cuarteto de cuerda interpreta en directo su música para el cine en una sala iluminada por velas. Esta…",
+"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/22120b26-84a2-11ef-b034-32224a8a6812.jpg",
+"url": "https://feverup.com/m/296695",
 "lat": 28.48824,
 "lon": -16.31353,
 "aprox": false,

@@ -1,23 +1,7 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-11T21:17Z",
+"actualizado": "2026-12-12T20:03Z",
 "eventos": [
-{
-"id": "au-sinfonia-con-organo",
-"nombre": "Sinfonía con órgano",
-"desde": "2026-12-11",
-"hasta": "2026-12-11",
-"lugar": "Auditorio de Tenerife (Sala Sinfónica)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Música/Sinfónica de Tenerife · 11 dic 19:30. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/05/A7_Karl-Heinz_Steffens_Credit-Bournemouth-Symphony-Orchestra-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/sinfonia-con-organo/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "au-sueno",
 "nombre": "Sueño",
