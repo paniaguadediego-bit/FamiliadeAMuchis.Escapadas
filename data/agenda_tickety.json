@@ -1,39 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-12T20:05Z",
+"actualizado": "2026-12-13T19:30Z",
 "eventos": [
-{
-"id": "tk-the-fabric-of-reality-de-en-verde-producciones-en-el-tea",
-"nombre": "\"The Fabric Of Reality\" de En Verde Producciones, en el Teatro El Sauzal",
-"desde": "2026-12-12",
-"hasta": "2026-12-12",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "Consiste en una experiencia inmersiva que combina arte, ciencia y tecnología para sumergir al visitante en una travesía emocional e intelectual por los misterios que oculta la realidad. Esta experiencia no es un recorrido por respuestas…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/Qu5u7jsRPZ6R.jpg",
-"url": "https://tickety.es/event/the-fabric-of-reality-de-en-verde-producciones-en-el-teatro-el-sauzal",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-kike-perez-humor-2027-teatro-leal-de-la-laguna",
-"nombre": "Kike Pérez - HUMOr 20.27 - Teatro Leal de La Laguna",
-"desde": "2026-12-12",
-"hasta": "2026-12-12",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "teatro",
-"extracto": "El hilo conductor del show intenta explicar a grandes rasgos, mediante un contenedor de anécdotas y reflexiones, estos tiempos que vivimos de redes sociales, inmediatez y mediocridad, manifestados en la ganancia de los pícaros y lo irreal.",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/3R5v0fQqAr55.jpg",
-"url": "https://tickety.es/event/kike-perez-humor-2027-teatro-leal-de-la-laguna",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-petite-lorena-especial-teatro-leal-de-la-laguna",
 "nombre": "Petite Lorena - Especial - Teatro Leal de La Laguna",
