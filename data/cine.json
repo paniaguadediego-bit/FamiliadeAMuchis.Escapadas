@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-12",
-"actualizado": "2026-12-12T21:06Z",
+"fecha": "2026-12-13",
+"actualizado": "2026-12-13T02:56Z",
 "cines": [
 {
 "id": "E0627",
@@ -435,10 +435,6 @@
 {
 "h": "21:45",
 "v": "Doblada"
-},
-{
-"h": "21:50",
-"v": "Doblada"
 }
 ],
 "original": "Sanguine",
@@ -473,10 +469,6 @@
 {
 "h": "21:35",
 "v": "Doblada"
-},
-{
-"h": "21:45",
-"v": "Doblada"
 }
 ],
 "original": "Ebenezer",
@@ -502,10 +494,6 @@
 },
 {
 "h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -717,7 +705,8 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
 "sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
 "notas": {
-"prensa": 2.5
+"prensa": 2.5,
+"usuarios": 2.9
 }
 },
 {
@@ -1152,7 +1141,8 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
 "sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
 "notas": {
-"prensa": 2.5
+"prensa": 2.5,
+"usuarios": 2.9
 }
 },
 {
@@ -1471,10 +1461,6 @@
 "v": "Doblada"
 },
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "12:30",
 "v": "VOSE"
 },
@@ -1502,10 +1488,6 @@
 {
 "h": "10:30",
 "v": "Doblada"
-},
-{
-"h": "14:15",
-"v": "VOSE"
 },
 {
 "h": "17:30",
@@ -1565,10 +1547,6 @@
 {
 "h": "12:30",
 "v": "Doblada"
-},
-{
-"h": "21:05",
-"v": "Doblada"
 }
 ],
 "original": "How To Rob A Bank",
@@ -1581,6 +1559,25 @@
 }
 },
 {
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "19:05",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
+"notas": {
+"prensa": 2.5,
+"usuarios": 2.9
+}
+},
+{
 "titulo": "Doraemon: Aventuras en el mundo del arte",
 "generos": [
 "Animación",
@@ -1588,10 +1585,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "12:25",
-"v": "Doblada"
-},
 {
 "h": "12:30",
 "v": "Doblada"
@@ -1613,10 +1606,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "12:15",
-"v": "VOSE"
-},
 {
 "h": "14:40",
 "v": "Doblada"
@@ -1711,47 +1700,6 @@
 "notas": {
 "prensa": 3.7,
 "usuarios": 4.0
-}
-},
-{
-"titulo": "La Odisea",
-"generos": [
-"Acción",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "14:20",
-"v": "Doblada"
-}
-],
-"original": "The Odyssey",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/1a/23/1a238e79ea26da69c2ff751c232c60e3.png",
-"sinopsis": "Tras la guerra de Troya, Odiseo se enfrenta un peligroso viaje de 10 años para regresar a Ítaca, superando dioses, monstruos y desafíos épicos. Mientras tanto, su esposa Penélope resiste a los pretendientes que amenazan su reino.",
-"notas": {
-"prensa": 4.1,
-"usuarios": 4.3
-}
-},
-{
-"titulo": "La invitación",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "19:05",
-"v": "Doblada"
-}
-],
-"original": "The Invite",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/a2/ee/a2eeaab1a8fbd9366a23e93c2b4d74b2.jpg",
-"sinopsis": "Una cena entre vecinos desencadena una noche de revelaciones, donde afloran deseos reprimidos y tensiones emocionales. La historia explora con intensidad las complejidades y fragilidades de las relaciones contemporáneas.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.5
 }
 },
 {
@@ -1899,10 +1847,6 @@
 ],
 "sesiones": [
 {
-"h": "10:45",
-"v": "Doblada"
-},
-{
 "h": "11:00",
 "v": "Doblada"
 },
@@ -2000,7 +1944,7 @@
 ],
 "sesiones": [
 {
-"h": "12:45",
+"h": "20:40",
 "v": "Doblada"
 }
 ],
@@ -2072,7 +2016,8 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
 "sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
 "notas": {
-"prensa": 2.5
+"prensa": 2.5,
+"usuarios": 2.9
 }
 },
 {
