@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-13T19:30Z",
+"actualizado": "2026-12-14T21:27Z",
 "eventos": [
 {
 "id": "tk-petite-lorena-especial-teatro-leal-de-la-laguna",
@@ -275,6 +275,22 @@
 "visto": "2026-12-05"
 },
 {
+"id": "tk-festival-en-paralelo-2027-julia-fischer-quartet-teatro-l",
+"nombre": "Festival #En Paralelo 2027 - Julia Fischer Quartet - Teatro Leal de La Laguna",
+"desde": "2027-01-11",
+"hasta": "2027-01-11",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "F. J. HAYDN: Cuarteto de Cuerdas op. 20, nº 5 en Fa menor, Hob.III: 35",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/vDGlzvIocc7F.jpg",
+"url": "https://tickety.es/event/festival-en-paralelo-2027-julia-fischer-quartet-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-14"
+},
+{
 "id": "tk-rocio-durcal-es-inolvidable-teatro-leal-de-la-laguna",
 "nombre": "Rocío Dúrcal es inolvidable - Teatro Leal de La Laguna",
 "desde": "2027-01-14",
@@ -355,6 +371,38 @@
 "visto": "2026-12-09"
 },
 {
+"id": "tk-festival-en-paralelo-2027-mariposas-negras-en-concierto-",
+"nombre": "Festival #En Paralelo 2027 - Mariposas negras en concierto - Teatro Leal de La Laguna",
+"desde": "2027-01-19",
+"hasta": "2027-01-19",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Mariposas Negras en concierto, una idea original de Diego Navarro, tendrá su estreno absoluto en el marco de la 43.ª edición del FIMC (Festival Internacional de Música de Canarias). Es la primera ocasión en la que el Festival programa una…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/jnSopYQh7Lvl.jpg",
+"url": "https://tickety.es/event/festival-en-paralelo-2027-mariposas-negras-en-concierto-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-14"
+},
+{
+"id": "tk-festival-en-paralelo-2027-on-air-teatro-leal-de-la-lagun",
+"nombre": "Festival #En Paralelo 2027 - On Air - Teatro Leal de La Laguna",
+"desde": "2027-01-21",
+"hasta": "2027-01-21",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Homenaje a la stravaganza musical que Orson Welles y Cole Porter escribieron sobre La vuelta al mundo en 80 días de Julio Verne. Un magnífico elenco musical y narrativo, con la gran soprano Laia Falcón, el pianista Alberto Rosado, el…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/mP9SAKt2s3KM.jpg",
+"url": "https://tickety.es/event/festival-en-paralelo-2027-on-air-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-14"
+},
+{
 "id": "tk-round-midnight-quartet-en-el-cafe-teatro-rayuela",
 "nombre": "Round Midnight Quartet, en el Café Teatro Rayuela",
 "desde": "2027-01-22",
@@ -417,6 +465,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-42-fimc-amsterdam-baroque-orchestra-choir-teatro-leal-de",
+"nombre": "43 FIMC - Amsterdam Baroque Orchestra & Choir - Teatro Leal de La Laguna",
+"desde": "2027-01-29",
+"hasta": "2027-01-29",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "43 FIMC - Amsterdam Baroque Orchestra & Choir - Teatro Leal de La Laguna",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/8MXk3oxUkTQi.jpg",
+"url": "https://tickety.es/event/42-fimc-amsterdam-baroque-orchestra-choir-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-14"
 },
 {
 "id": "tk-song-jam-by-yexza-lara-pablo-selnik-en-el-cafe-teatro-ra",
@@ -673,6 +737,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-phe-festival-2027",
+"nombre": "PHE FESTIVAL 2027",
+"desde": "2027-09-03",
+"hasta": "2027-09-04",
+"lugar": "EXPLANADA DEL MUELLE DE PUERTO DE LA CRUZ",
+"municipio": "Puerto de la Cruz",
+"categoria": "musica",
+"extracto": "",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/MdgkNh36PUBS.jpg",
+"url": "https://tickety.es/event/phe-festival-2027",
+"lat": null,
+"lon": null,
+"aprox": false,
+"visto": "2026-12-14"
 },
 {
 "id": "tk-pantomima-full-traje-a-medida-teatro-leal-de-la-laguna",

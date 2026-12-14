@@ -1,39 +1,7 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-13T19:28Z",
+"actualizado": "2026-12-14T21:25Z",
 "eventos": [
-{
-"id": "au-sueno",
-"nombre": "Sueño",
-"desde": "2026-12-11",
-"hasta": "2026-12-14",
-"lugar": "Auditorio de Tenerife (La Salita)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Teatro/La Salita · 11 dic 19:30 h - 14 dic 10:30 h. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/10/RRSS-SUENO_WEB-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/sueno/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "au-romeo-y-julieta-de-bolsillo",
-"nombre": "Romeo y Julieta de bolsillo",
-"desde": "2026-12-12",
-"hasta": "2026-12-14",
-"lugar": "Auditorio de Tenerife (La Salita)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Teatro/La Salita · 12 dic 19:30 h y 14 dic 12:00 h. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/10/RRSS-ROMEO-Y-JULIETA_WEB-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/romeo-y-julieta-de-bolsillo/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "au-pablo-sainz-villegas",
 "nombre": "Pablo Sainz-Villegas",
@@ -1761,6 +1729,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": "2026-12-09"
+},
+{
+"id": "au-wigmore-soloists",
+"nombre": "Wigmore Soloists",
+"desde": "2027-11-12",
+"hasta": "2027-11-12",
+"lugar": "Auditorio de Tenerife (Sala de Cámara)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "Música/Ciclo de Cámara · 12 nov 19:30. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/07/RRSS-Wigmore-Soloists_web-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/wigmore-soloists/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-14"
 }
 ]
 }
