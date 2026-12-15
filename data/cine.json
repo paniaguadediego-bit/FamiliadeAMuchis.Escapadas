@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-15",
-"actualizado": "2026-12-14T23:26Z",
+"actualizado": "2026-12-15T08:40Z",
 "cines": [
 {
 "id": "E0627",
@@ -41,7 +41,7 @@
 },
 {
 "h": "19:20",
-"v": "VOSE"
+"v": "Doblada"
 },
 {
 "h": "21:40",
@@ -85,7 +85,7 @@
 "sesiones": [
 {
 "h": "18:55",
-"v": "VOSE"
+"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
@@ -121,31 +121,6 @@
 "notas": {
 "prensa": 2.5,
 "usuarios": 2.7
-}
-},
-{
-"titulo": "Dune: Parte tres",
-"generos": [
-"Acción",
-"Aventura",
-"Ciencia ficción"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "VOSE"
-}
-],
-"original": "Dune: Part Three",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
-"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
-"notas": {
-"usuarios": 3.3
 }
 },
 {
@@ -204,6 +179,10 @@
 {
 "h": "16:50",
 "v": "Doblada"
+},
+{
+"h": "19:15",
+"v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
@@ -247,7 +226,7 @@
 "sesiones": [
 {
 "h": "19:50",
-"v": "VOSE"
+"v": "Doblada"
 }
 ],
 "original": "The Odyssey",
@@ -272,8 +251,12 @@
 "v": "Doblada"
 },
 {
+"h": "17:40",
+"v": "Doblada"
+},
+{
 "h": "19:30",
-"v": "VOSE"
+"v": "Doblada"
 },
 {
 "h": "20:55",
@@ -298,7 +281,7 @@
 "sesiones": [
 {
 "h": "19:00",
-"v": "VOSE"
+"v": "Doblada"
 },
 {
 "h": "21:25",
@@ -339,10 +322,6 @@
 "Terror"
 ],
 "sesiones": [
-{
-"h": "21:15",
-"v": "Doblada"
-},
 {
 "h": "21:30",
 "v": "Doblada"
@@ -402,27 +381,6 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 4.1
-}
-},
-{
-"titulo": "The Holiday (Vacaciones)",
-"generos": [
-"Comedia",
-"Romántico"
-],
-"sesiones": [
-{
-"h": "17:00",
-"v": "VOSE"
-}
-],
-"original": "The Holiday",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/14/04/29/10/55/352097.jpg",
-"sinopsis": "Amanda e Iris son dos mujeres completamente distintas separadas por un océano. Amanda es dueña de una reconocida agencia que crea tráilers y películas en California, mientras que Iris es una columnista del Daily Telegraph que vive en una encantadora casa de campo en Reino Unido. Lo único que tienen en común es su mala suerte en el amor ya que ...",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.9
 }
 }
 ]
@@ -525,14 +483,6 @@
 {
 "h": "17:45",
 "v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
 }
 ],
 "original": "Focker In-Law",
@@ -597,10 +547,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "19:30",
-"v": "Doblada"
-},
 {
 "h": "21:30",
 "v": "Doblada"
@@ -960,7 +906,7 @@
 },
 {
 "h": "19:30",
-"v": "VOSE"
+"v": "Doblada"
 },
 {
 "h": "21:45",
@@ -1024,31 +970,6 @@
 }
 },
 {
-"titulo": "Dune: Parte tres",
-"generos": [
-"Acción",
-"Aventura",
-"Ciencia ficción"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "VOSE"
-}
-],
-"original": "Dune: Part Three",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
-"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
-"notas": {
-"usuarios": 3.3
-}
-},
-{
 "titulo": "El director",
 "generos": [
 "Drama",
@@ -1104,6 +1025,14 @@
 {
 "h": "16:00",
 "v": "Doblada"
+},
+{
+"h": "17:10",
+"v": "Doblada"
+},
+{
+"h": "19:40",
+"v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
@@ -1147,7 +1076,7 @@
 "sesiones": [
 {
 "h": "19:50",
-"v": "VOSE"
+"v": "Doblada"
 }
 ],
 "original": "The Odyssey",
@@ -1168,12 +1097,16 @@
 ],
 "sesiones": [
 {
-"h": "16:15",
+"h": "16:10",
 "v": "Doblada"
 },
 {
 "h": "17:40",
-"v": "VOSE"
+"v": "Doblada"
+},
+{
+"h": "19:20",
+"v": "Doblada"
 },
 {
 "h": "20:50",
@@ -1278,27 +1211,6 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 4.1
-}
-},
-{
-"titulo": "The Holiday (Vacaciones)",
-"generos": [
-"Comedia",
-"Romántico"
-],
-"sesiones": [
-{
-"h": "18:20",
-"v": "VOSE"
-}
-],
-"original": "The Holiday",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/14/04/29/10/55/352097.jpg",
-"sinopsis": "Amanda e Iris son dos mujeres completamente distintas separadas por un océano. Amanda es dueña de una reconocida agencia que crea tráilers y películas en California, mientras que Iris es una columnista del Daily Telegraph que vive en una encantadora casa de campo en Reino Unido. Lo único que tienen en común es su mala suerte en el amor ya que ...",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.9
 }
 },
 {
@@ -1739,11 +1651,11 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
+"h": "15:15",
 "v": "Doblada"
 },
 {
-"h": "17:45",
+"h": "17:15",
 "v": "Doblada"
 },
 {
@@ -1768,10 +1680,6 @@
 {
 "h": "18:00",
 "v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
@@ -1780,6 +1688,27 @@
 "notas": {
 "prensa": 2.5,
 "usuarios": 2.7
+}
+},
+{
+"titulo": "Dune: Parte tres",
+"generos": [
+"Acción",
+"Aventura",
+"Ciencia ficción"
+],
+"sesiones": [
+{
+"h": "19:15",
+"v": "Doblada"
+}
+],
+"original": "Dune: Part Three",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
+"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
+"notas": {
+"usuarios": 3.3
 }
 },
 {
