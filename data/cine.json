@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-16",
-"actualizado": "2026-12-16T16:23Z",
+"actualizado": "2026-12-16T20:17Z",
 "cines": [
 {
 "id": "E0627",
@@ -20,10 +20,6 @@
 "sesiones": [
 {
 "h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "16:40",
 "v": "Doblada"
 }
 ],
@@ -81,6 +77,78 @@
 {
 "h": "15:45",
 "v": "VOSE"
+},
+{
+"h": "16:00",
+"v": "VOSE"
+},
+{
+"h": "16:10",
+"v": "Doblada"
+},
+{
+"h": "17:00",
+"v": "Doblada"
+},
+{
+"h": "17:15",
+"v": "Doblada"
+},
+{
+"h": "17:30",
+"v": "Doblada"
+},
+{
+"h": "17:50",
+"v": "Doblada"
+},
+{
+"h": "18:00",
+"v": "VOSE"
+},
+{
+"h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "18:50",
+"v": "Doblada"
+},
+{
+"h": "19:00",
+"v": "VOSE"
+},
+{
+"h": "19:15",
+"v": "VOSE"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "20:00",
+"v": "Doblada"
+},
+{
+"h": "20:15",
+"v": "Doblada"
+},
+{
+"h": "20:50",
+"v": "Doblada"
+},
+{
+"h": "21:00",
+"v": "VOSE"
+},
+{
+"h": "21:15",
+"v": "Doblada"
+},
+{
+"h": "21:50",
+"v": "Doblada"
 }
 ],
 "original": "Avengers: Doomsday",
@@ -108,6 +176,10 @@
 },
 {
 "h": "19:20",
+"v": "Doblada"
+},
+{
+"h": "20:30",
 "v": "Doblada"
 },
 {
@@ -141,7 +213,7 @@
 "sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.0
+"usuarios": 2.6
 }
 },
 {
@@ -182,10 +254,6 @@
 "Suspense"
 ],
 "sesiones": [
-{
-"h": "16:00",
-"v": "Doblada"
-},
 {
 "h": "18:50",
 "v": "Doblada"
@@ -257,10 +325,6 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
 "h": "19:45",
 "v": "Doblada"
 }
@@ -303,7 +367,7 @@
 ],
 "sesiones": [
 {
-"h": "16:15",
+"h": "16:50",
 "v": "Doblada"
 },
 {
@@ -377,10 +441,6 @@
 "Fantasía"
 ],
 "sesiones": [
-{
-"h": "16:20",
-"v": "Doblada"
-},
 {
 "h": "21:20",
 "v": "Doblada"
@@ -1298,10 +1358,6 @@
 ],
 "sesiones": [
 {
-"h": "15:10",
-"v": "Doblada"
-},
-{
 "h": "17:00",
 "v": "Doblada"
 }
@@ -1311,35 +1367,6 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
 "estreno": true,
 "sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
-},
-{
-"titulo": "Vengadores: Doomsday",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "15:15",
-"v": "Doblada"
-},
-{
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "16:25",
-"v": "VOSE"
-}
-],
-"original": "Avengers: Doomsday",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
-"estreno": true,
-"sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
-"notas": {
-"usuarios": 3.8
-}
 },
 {
 "titulo": "Ahora los suegros son ellos",
@@ -1447,10 +1474,6 @@
 "v": "Doblada"
 },
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
 "h": "17:20",
 "v": "Doblada"
 }
@@ -1555,10 +1578,6 @@
 ],
 "sesiones": [
 {
-"h": "15:20",
-"v": "Doblada"
-},
-{
 "h": "19:35",
 "v": "Doblada"
 }
@@ -1607,10 +1626,6 @@
 "v": "Doblada"
 },
 {
-"h": "15:45",
-"v": "Doblada"
-},
-{
 "h": "21:05",
 "v": "Doblada"
 }
@@ -1655,31 +1670,6 @@
 "url": "https://www.sensacine.com/cines/cine/E0541/",
 "peliculas": [
 {
-"titulo": "Vengadores: Doomsday",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:15",
-"v": "Doblada"
-}
-],
-"original": "Avengers: Doomsday",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
-"estreno": true,
-"sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
-"notas": {
-"usuarios": 3.8
-}
-},
-{
 "titulo": "Burundanga",
 "generos": [
 "Comedia",
@@ -1714,10 +1704,6 @@
 ],
 "sesiones": [
 {
-"h": "15:10",
-"v": "Doblada"
-},
-{
 "h": "18:00",
 "v": "Doblada"
 },
@@ -1743,15 +1729,7 @@
 ],
 "sesiones": [
 {
-"h": "15:15",
-"v": "Doblada"
-},
-{
 "h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:45",
 "v": "Doblada"
 }
 ],
