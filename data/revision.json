@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-16T01:33Z",
+"actualizado": "2026-12-16T16:20Z",
 "notas": [],
 "avisos": [
 {
@@ -114,22 +114,6 @@
 "lat": null,
 "lon": null,
 "visto": ""
-},
-{
-"id": "rv-oro-concierto-de-navidad-navidad-aqui-y-alla",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Concierto de Navidad «Navidad aquí y allá»",
-"url": "https://www.laorotava.es/es/agenda/concierto-de-navidad-navidad-aqui-y-alla",
-"desde": "2026-12-16",
-"categoria": "musica",
-"hasta": "2026-12-16",
-"lugar": "",
-"extracto": "",
-"foto": "",
-"lat": null,
-"lon": null,
-"visto": "2026-12-14"
 },
 {
 "id": "rv-lagn-la-laguna-rinde-homenaje-a-adolfo-cabrera-pinto-y-",
@@ -340,6 +324,22 @@
 "lat": 28.073638,
 "lon": -16.670617,
 "visto": "2026-12-03"
+},
+{
+"id": "rv-aron-94781",
+"municipio": "Arona",
+"clase": "noticia",
+"titulo": "Los Sabandeños ponen música a la Navidad de Valle San Lorenzo en dos días de mercado y tradición",
+"url": "https://www.arona.org/Tu-Ayuntamiento/Prensa/Noticias?id=94781",
+"desde": "2026-12-18",
+"categoria": "musica",
+"hasta": "2026-12-19",
+"lugar": "",
+"extracto": "La plaza acogerá el 18 y 19 de diciembre «Sabor y Comercio por Navidad», con gastronomía local, compras navideñas, talleres infantiles y actuaciones para toda la familia.",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-16"
 },
 {
 "id": "rv-aro-91941",
@@ -680,6 +680,22 @@
 "visto": "2026-12-03"
 },
 {
+"id": "rv-oro-tren-de-la-navidad",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "Tren de la Navidad",
+"url": "https://www.laorotava.es/es/agenda/tren-de-la-navidad",
+"desde": "2026-12-19",
+"categoria": "feria",
+"hasta": "2026-12-20",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-16"
+},
+{
 "id": "rv-oro-xliii-muestra-coral-de-navidad",
 "municipio": "La Orotava",
 "clase": "agenda",
@@ -787,6 +803,22 @@
 "lugar": "",
 "extracto": "Tacoronte volverá a convertirse en punto de encuentro de los deportes de contacto en Canarias con la celebración de la cuarta edición de , que bajo el lema «La Última Misión» llegará el próximo domingo 20 de diciembre, a partir de las…",
 "foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-16"
+},
+{
+"id": "rv-aro-92002",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Cabalgata de Papá Noel",
+"url": "https://www.arona.org/Agenda?id=92002",
+"desde": "2026-12-21",
+"categoria": "fiestas",
+"hasta": "2026-12-21",
+"lugar": "Milla de Oro Playa de Las Américas",
+"extracto": "El próximo lunes 21 de diciembre , Papá Noel llegará por 1ª vez al sur de la isla con una espectacular cabalgata navideña cargada de magia, ilusión, color y fantasía. La emblemática Milla de Oro, en Playa de las Américas, ha sido el lugar…",
+"foto": "https://www.arona.org/Portals/0/agenda/92002_00000.jpg",
 "lat": null,
 "lon": null,
 "visto": "2026-12-16"
@@ -918,6 +950,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-03"
+},
+{
+"id": "rv-aro-92001",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Sabor y Comercio por Navidad en Los Cristianos",
+"url": "https://www.arona.org/Agenda?id=92001",
+"desde": "2026-12-22",
+"categoria": "feria",
+"hasta": "2026-12-22",
+"lugar": "Zona Comercial Abierta",
+"extracto": "El área de Promoción Económica y Empleo del Ayuntamiento de Arona le invita a Sabor y Comercio por Navidad en Los Cristianos. Comercio y restauración, talleres, personajes navideños, actuaciones musicales. Avda. Los Playeros. De 17:00 a…",
+"foto": "https://www.arona.org/Portals/0/agenda/92001_00000.png",
+"lat": null,
+"lon": null,
+"visto": "2026-12-16"
 },
 {
 "id": "rv-aro-91838",
@@ -1688,6 +1736,22 @@
 "lat": null,
 "lon": null,
 "visto": ""
+},
+{
+"id": "rv-aro-91902",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Shado el Cleptómago",
+"url": "https://www.arona.org/Agenda?id=91902",
+"desde": "2027-01-15",
+"categoria": "musica",
+"hasta": "2027-01-15",
+"lugar": "Auditorio Infanta Leonor",
+"extracto": "Después de un 2026 apoteósico, colgando el cartel de SOLD OUT en todas las ciudades de su gira, ¡Shado llega a Tenerife! Regresa con «Cleptómago», un espectáculo sorprendente que desafía tus sentidos, juega con tu mente y te dejará…",
+"foto": "https://www.arona.org/Portals/0/agenda/91902_00000.jpg",
+"lat": 28.052973,
+"lon": -16.713093,
+"visto": "2026-12-16"
 },
 {
 "id": "rv-sau-40865",
