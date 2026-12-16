@@ -1,7 +1,23 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-14T21:25Z",
+"actualizado": "2026-12-16T00:47Z",
 "eventos": [
+{
+"id": "au-selfi",
+"nombre": "Selfi",
+"desde": "2026-11-15",
+"hasta": "2027-11-14",
+"lugar": "Auditorio de Tenerife (La Salita)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "teatro",
+"extracto": "Teatro/La Salita · 14 nov 19:30 h y 15 nov 12:00 h. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/10/RRSS-EA29_WEB_2133X933PX-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/selfi/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-16"
+},
 {
 "id": "au-pablo-sainz-villegas",
 "nombre": "Pablo Sainz-Villegas",
@@ -138,7 +154,7 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Ópera/Ópera de Tenerife · 21 ene 19:00 h y 23 ene 19:00 h. ",
+"extracto": "Ópera/Ópera de Tenerife · 21 ene 19:00 h y 23 ene 19:00 h. Ópera de Tenerife presenta Orlando , de George Frideric Handel , una ópera en tres actos que cuenta la travesía emocional de un soldado. En esta producción firmada por el director de escena Rafael R. Villalobos se homenajea el universo…",
 "foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/05/OperaTF2627_Orlando_WEB2133x933px-1200x630.jpg",
 "url": "https://www.auditoriodetenerife.com/es/evento/orlando/",
 "lat": 28.5685,

@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-14T21:17Z",
+"actualizado": "2026-12-16T00:37Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -31,22 +31,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/oleflamenco-show/",
 "lat": 28.16028,
 "lon": -16.76694,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-alex-ubago",
-"nombre": "Alex Ubago",
-"desde": "2026-12-15",
-"hasta": "2026-12-15",
-"lugar": "Auditorio de Tenerife, Avenida de la Constitucion, 1, , 38003 Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Alex Ubago llega a Tenerife el 15 de diciembre con la gira conmemorativa del 25º aniversario de ¿Qué pides tú?, su álbum debut y uno de los trabajos más",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/alex-ubago_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/alex-ubago/",
-"lat": 28.56154,
-"lon": -16.21826,
 "aprox": true,
 "visto": ""
 },
