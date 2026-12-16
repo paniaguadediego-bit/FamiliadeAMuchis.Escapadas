@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-14T21:27Z",
+"actualizado": "2026-12-16T15:44Z",
 "eventos": [
 {
 "id": "tk-petite-lorena-especial-teatro-leal-de-la-laguna",
@@ -47,22 +47,6 @@
 "url": "https://tickety.es/event/alma-de-bolero-teatro-leal-de-la-laguna",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-sunset-sessions-vol-i",
-"nombre": "SUNSET SESSIONS VOL. I",
-"desde": "2026-12-18",
-"hasta": "2026-12-18",
-"lugar": "Parking Palmetum",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/sNE0EXot6NXD.jpg",
-"url": "https://tickety.es/event/sunset-sessions-vol-i",
-"lat": 28.5685,
-"lon": -16.15798,
 "aprox": true,
 "visto": ""
 },
@@ -257,6 +241,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-carlos-varela-teatro-leal-de-la-laguna",
+"nombre": "Carlos Varela - Teatro Leal de La Laguna",
+"desde": "2027-01-07",
+"hasta": "2027-01-07",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Carlos Varela (La Habana, 1963) es uno de los cantautores más influyentes de la música cubana contemporánea y figura central de la Novísima Trova. Conocido como El Gnomo, destacó desde finales de los años ochenta por fusionar el rock con…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/3ABViOEldYbs.jpg",
+"url": "https://tickety.es/event/carlos-varela-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-16"
 },
 {
 "id": "tk-festival-internacional-flamenco-romi-ciudad-de-la-laguna",
@@ -515,6 +515,38 @@
 "visto": ""
 },
 {
+"id": "tk-secrets-de-anna-confetti-en-el-teatro-el-sauzal",
+"nombre": "\"Secrets\" de Anna Confetti, en el Teatro El Sauzal",
+"desde": "2027-02-12",
+"hasta": "2027-02-12",
+"lugar": "Teatro El Sauzal",
+"municipio": "El Sauzal",
+"categoria": "teatro",
+"extracto": "¿Dónde guardamos los secretos?, ¿Qué pesa un secreto?,¿Cuánto vale un secreto?,¿Son necesarios los secretos?, ...La mayoría de secretos giran en torno a...shhh...es un secreto...pero sin decir nada te lo contamos todo. Stefi conduce al…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/nodT3wF5cxyV.jpg",
+"url": "https://tickety.es/event/secrets-de-anna-confetti-en-el-teatro-el-sauzal",
+"lat": 28.47917,
+"lon": -16.43694,
+"aprox": true,
+"visto": "2026-12-16"
+},
+{
+"id": "tk-dario-lopez-simple-mente-teatro-leal-de-la-laguna",
+"nombre": "Darío López - Simple Mente - Teatro Leal de La Laguna",
+"desde": "2027-02-13",
+"hasta": "2027-02-13",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "teatro",
+"extracto": "",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/18aYZmn2TqMc.jpg",
+"url": "https://tickety.es/event/dario-lopez-simple-mente-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-16"
+},
+{
 "id": "tk-besay-perez-historia-de-un-amor-teatro-leal-de-la-laguna",
 "nombre": "Besay Pérez - Historia de un amor - Teatro Leal de La Laguna",
 "desde": "2027-02-14",
@@ -730,7 +762,7 @@
 "lugar": "Puerto de Santa Cruz de Tenerife",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "El Tenerife Cook Music Fest se ha consolidado como uno de los grandes festivales de música latina y urbana de Canarias, convirtiendo Santa Cruz de Tenerife en un punto de encuentro para miles de asistentes y artistas nacionales e…",
+"extracto": "",
 "foto": "/storage/images/c67903e894e47732cb7609d9407b905b.jpg",
 "url": "https://tickety.es/event/tenerife-cook-music-fest-2027",
 "lat": 28.5685,
@@ -753,6 +785,22 @@
 "lon": null,
 "aprox": false,
 "visto": "2026-12-14"
+},
+{
+"id": "tk-festival-boreal-2027-los-silos-tenerife",
+"nombre": "Festival Boreal 2027 - Los Silos - Tenerife",
+"desde": "2027-09-17",
+"hasta": "2027-09-18",
+"lugar": "Explanada del Parking del centro histórico de Los Silos",
+"municipio": "Los Silos",
+"categoria": "musica",
+"extracto": "",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/QRS9cPigjGLy.jpg",
+"url": "https://tickety.es/event/festival-boreal-2027-los-silos-tenerife",
+"lat": 28.36582,
+"lon": -16.81671,
+"aprox": true,
+"visto": "2026-12-16"
 },
 {
 "id": "tk-pantomima-full-traje-a-medida-teatro-leal-de-la-laguna",
