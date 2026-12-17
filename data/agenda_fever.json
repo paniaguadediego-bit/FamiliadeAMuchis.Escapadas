@@ -1,6 +1,6 @@
 {
 "fuente": "Fever · feverup.com",
-"actualizado": "2026-12-16T15:45Z",
+"actualizado": "2026-12-17T11:18Z",
 "eventos": [
 {
 "id": "fv-271178",
@@ -161,6 +161,22 @@
 "lon": -16.31353,
 "aprox": false,
 "visto": ""
+},
+{
+"id": "fv-658910",
+"nombre": "Candlelight: Disney Canciones de Amor",
+"desde": "2027-01-22",
+"hasta": "2027-01-24",
+"lugar": "Espacio Mutua Tinerfeña",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Candlelight: Disney Canciones de Amor es la experiencia de concierto definitiva para los fans de Disney: versiones en directo de tus canciones de amor favoritas, a la luz de miles de velas en el Espacio Mutua Tinerfeña…",
+"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/7b4eb7c2-6013-11f1-9148-9279ee5ec203.jpg",
+"url": "https://feverup.com/m/658910",
+"lat": 28.48824,
+"lon": -16.31353,
+"aprox": false,
+"visto": "2026-12-17"
 },
 {
 "id": "fv-271173",

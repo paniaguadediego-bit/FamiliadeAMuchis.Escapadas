@@ -1,22 +1,22 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-16T15:42Z",
+"actualizado": "2026-12-17T11:17Z",
 "eventos": [
 {
-"id": "au-selfi",
-"nombre": "Selfi",
-"desde": "2026-11-15",
-"hasta": "2027-11-14",
-"lugar": "Auditorio de Tenerife (La Salita)",
+"id": "au-lohengrin",
+"nombre": "Lohengrin",
+"desde": "2026-11-21",
+"hasta": "2027-11-15",
+"lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Teatro/La Salita · 14 nov 19:30 h y 15 nov 12:00 h. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/10/RRSS-EA29_WEB_2133X933PX-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/selfi/",
+"categoria": "musica",
+"extracto": "Ópera/Ópera de Tenerife · 15 nov 18:00 h - 21 nov 19:00 h. Ópera de Tenerife presenta Lohengrin , de Richard Wagner, una ópera romántica en tres actos protagonizada por el caballero del cisne .",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/05/OperaTF2627_Lohengrin_WEB2133x933px-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/lohengrin/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
-"visto": "2026-12-16"
+"visto": "2026-12-17"
 },
 {
 "id": "au-pablo-sainz-villegas",
@@ -1761,6 +1761,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": "2026-12-14"
+},
+{
+"id": "au-selfi",
+"nombre": "Selfi",
+"desde": "2027-11-14",
+"hasta": "2027-11-15",
+"lugar": "Auditorio de Tenerife (La Salita)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "teatro",
+"extracto": "Teatro/La Salita · 14 nov 19:30 h y 15 nov 12:00 h. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/10/RRSS-EA29_WEB_2133X933PX-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/selfi/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-16"
 }
 ]
 }
