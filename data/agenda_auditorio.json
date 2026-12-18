@@ -1,6 +1,6 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-17T11:17Z",
+"actualizado": "2026-12-18T10:51Z",
 "eventos": [
 {
 "id": "au-lohengrin",
@@ -17,22 +17,6 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": "2026-12-17"
-},
-{
-"id": "au-pablo-sainz-villegas",
-"nombre": "Pablo Sainz-Villegas",
-"desde": "2026-12-17",
-"hasta": "2026-12-17",
-"lugar": "Auditorio de Tenerife (Sala de Cámara)",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Música/Ciclo de Cámara · 17 dic 19:30. ",
-"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/07/RRSS-Pablo-Sainz-Villegas_web-1200x630.jpg",
-"url": "https://www.auditoriodetenerife.com/es/evento/pablo-sainz-villegas/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
 },
 {
 "id": "au-diablas-y-dominadoras",

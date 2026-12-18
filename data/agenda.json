@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-17T11:08Z",
+"actualizado": "2026-12-18T10:43Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -49,22 +49,6 @@
 "lon": -16.21826,
 "aprox": true,
 "visto": "2026-11-28"
-},
-{
-"id": "ag-pablo-sainz-villegas",
-"nombre": "Pablo Sainz-Villegas",
-"desde": "2026-12-17",
-"hasta": "2026-12-17",
-"lugar": "Auditorio de Tenerife, Avenida de la Constitucion, 1, , 38003 Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "El guitarrista Pablo Sainz-Villegas actuará el 17 de diciembre dentro del Ciclo de Cámara del Auditorio de Tenerife. Considerado uno de los grandes referentes internacionales de la",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/pablo-sainz_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/pablo-sainz-villegas/",
-"lat": 28.56154,
-"lon": -16.21826,
-"aprox": true,
-"visto": ""
 },
 {
 "id": "ag-xxxv-pit-2026",

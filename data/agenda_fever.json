@@ -1,6 +1,6 @@
 {
 "fuente": "Fever · feverup.com",
-"actualizado": "2026-12-17T11:18Z",
+"actualizado": "2026-12-18T10:57Z",
 "eventos": [
 {
 "id": "fv-271178",
@@ -31,22 +31,6 @@
 "url": "https://feverup.com/m/744790",
 "lat": 28.48824,
 "lon": -16.31353,
-"aprox": false,
-"visto": ""
-},
-{
-"id": "fv-670189",
-"nombre": "The Jazz Room: Un Viaje al Corazón de Nueva Orleans",
-"desde": "2026-12-18",
-"hasta": "2026-12-18",
-"lugar": "Hotel Vincci Selección La Plantación del Sur- Jazz Club",
-"municipio": "Adeje",
-"categoria": "musica",
-"extracto": "Hay más fechas en Fever. Ven a The Jazz Room y vive una noche que trae de vuelta el jazz de las calles de Nueva Orleans de los años 20: cálida, vibrante e imposible de resistir.",
-"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/bef7eaf6-4b10-11f1-9b40-92ff59a3bd30.jpg",
-"url": "https://feverup.com/m/670189",
-"lat": 28.09441,
-"lon": -16.74266,
 "aprox": false,
 "visto": ""
 },
@@ -150,7 +134,7 @@
 "id": "fv-643414",
 "nombre": "Candlelight: Tributo a Phil Collins",
 "desde": "2027-01-16",
-"hasta": "2027-01-16",
+"hasta": "2027-02-14",
 "lugar": "Espacio Mutua Tinerfeña",
 "municipio": "San Cristóbal de La Laguna",
 "categoria": "musica",
@@ -207,22 +191,6 @@
 "url": "https://feverup.com/m/271131",
 "lat": 28.48824,
 "lon": -16.31353,
-"aprox": false,
-"visto": ""
-},
-{
-"id": "fv-659308",
-"nombre": "Adulto en Prácticas en Tenerife",
-"desde": "2027-01-30",
-"hasta": "2027-01-30",
-"lugar": "Sala Timanfaya",
-"municipio": "Puerto de la Cruz",
-"categoria": "teatro",
-"extracto": "Qué vas a disfrutar 🎤 Un monólogo repleto de humor y anécdotas sobre la vida cotidiana 💭 Reflexiones sobre relaciones, tecnología y situaciones absurdas del día a día 👀 Observaciones agudas con un toque de crítica…",
-"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/a91f4612-6a4a-11f1-adc4-82888cf41fd2.png",
-"url": "https://feverup.com/m/659308",
-"lat": 28.41524,
-"lon": -16.54922,
 "aprox": false,
 "visto": ""
 },
@@ -287,22 +255,6 @@
 "url": "https://feverup.com/m/271162",
 "lat": 28.48824,
 "lon": -16.31353,
-"aprox": false,
-"visto": ""
-},
-{
-"id": "fv-642444",
-"nombre": "The Jury Experience – Muerte por IA",
-"desde": "2027-03-07",
-"hasta": "2027-03-07",
-"lugar": "Centro Internacional de Ferias y Congresos de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Sumérgete en un juicio inmersivo. Como miembro del jurado, el poder para hacer justicia está en tus manos. Debate el caso, averigua los motivos y emite tu voto a lo largo del show. Decide quién sale libre y quién paga…",
-"foto": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/8d859624-90e0-11f1-a9d4-a233f6906938.jpg",
-"url": "https://feverup.com/m/642444",
-"lat": 28.45469,
-"lon": -16.25792,
 "aprox": false,
 "visto": ""
 },
