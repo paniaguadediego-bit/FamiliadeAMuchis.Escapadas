@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-17",
-"actualizado": "2026-12-17T17:13Z",
+"fecha": "2026-12-18",
+"actualizado": "2026-12-18T11:41Z",
 "cines": [
 {
 "id": "E0627",
@@ -10,25 +10,6 @@
 "zona": "este",
 "url": "https://www.sensacine.com/cines/cine/E0627/",
 "peliculas": [
-{
-"titulo": "Charlie, el Superperro",
-"generos": [
-"Animación",
-"Comedia",
-"Familia"
-],
-"sesiones": [
-{
-"h": "14:45",
-"v": "Doblada"
-}
-],
-"original": "Charlie the Wonderdog",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
-"estreno": true,
-"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
-},
 {
 "titulo": "Dune: Parte tres",
 "generos": [
@@ -51,6 +32,26 @@
 },
 {
 "h": "18:00",
+"v": "Doblada"
+},
+{
+"h": "19:00",
+"v": "Doblada"
+},
+{
+"h": "20:15",
+"v": "VOSE"
+},
+{
+"h": "20:30",
+"v": "Doblada"
+},
+{
+"h": "21:15",
+"v": "Doblada"
+},
+{
+"h": "22:05",
 "v": "Doblada"
 }
 ],
@@ -75,27 +76,11 @@
 "v": "Doblada"
 },
 {
-"h": "14:50",
-"v": "Doblada"
-},
-{
 "h": "15:10",
 "v": "Doblada"
 },
 {
-"h": "15:40",
-"v": "VOSE"
-},
-{
-"h": "15:45",
-"v": "VOSE"
-},
-{
 "h": "15:50",
-"v": "VOSE"
-},
-{
-"h": "16:00",
 "v": "VOSE"
 },
 {
@@ -104,10 +89,6 @@
 },
 {
 "h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "17:15",
 "v": "Doblada"
 },
 {
@@ -123,23 +104,11 @@
 "v": "Doblada"
 },
 {
-"h": "18:00",
-"v": "VOSE"
-},
-{
 "h": "18:30",
 "v": "Doblada"
 },
 {
-"h": "18:50",
-"v": "Doblada"
-},
-{
 "h": "19:00",
-"v": "VOSE"
-},
-{
-"h": "19:15",
 "v": "VOSE"
 },
 {
@@ -151,24 +120,20 @@
 "v": "Doblada"
 },
 {
-"h": "20:15",
-"v": "Doblada"
-},
-{
 "h": "20:50",
 "v": "Doblada"
 },
 {
 "h": "21:00",
-"v": "VOSE"
-},
-{
-"h": "21:15",
 "v": "Doblada"
 },
 {
 "h": "21:50",
 "v": "Doblada"
+},
+{
+"h": "22:05",
+"v": "VOSE"
 }
 ],
 "original": "Avengers: Doomsday",
@@ -177,7 +142,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -188,10 +153,6 @@
 "sesiones": [
 {
 "h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -205,23 +166,22 @@
 }
 },
 {
-"titulo": "Desposados",
+"titulo": "Charlie, el Superperro",
 "generos": [
-"Comedia"
+"Animación",
+"Comedia",
+"Familia"
 ],
 "sesiones": [
 {
-"h": "15:20",
+"h": "14:45",
 "v": "Doblada"
 }
 ],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 2.7
-}
+"original": "Charlie the Wonderdog",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
+"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
 },
 {
 "titulo": "Hechizo: Bienvenidos a Hexe",
@@ -231,10 +191,6 @@
 "Comedia"
 ],
 "sesiones": [
-{
-"h": "15:00",
-"v": "Doblada"
-},
 {
 "h": "15:05",
 "v": "Doblada"
@@ -258,7 +214,7 @@
 ],
 "sesiones": [
 {
-"h": "16:50",
+"h": "21:45",
 "v": "Doblada"
 }
 ],
@@ -268,7 +224,7 @@
 "sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -303,9 +259,11 @@
 "url": "https://www.sensacine.com/cines/cine/E0284/",
 "peliculas": [
 {
-"titulo": "Cartas de estado",
+"titulo": "Desmadre en la granja",
 "generos": [
-"Drama"
+"Animación",
+"Aventura",
+"Comedia"
 ],
 "sesiones": [
 {
@@ -313,33 +271,49 @@
 "v": "Doblada"
 },
 {
-"h": "18:15",
+"h": "17:25",
 "v": "Doblada"
 }
 ],
-"original": "Sarı Zarflar",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/38/43/3843c67f67794365edb51109ce74810f.jpg",
+"original": "Animal Farm",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/b7/3d/b73d3a2f79447e3ce4eb8d4b92507dc3.jpg",
 "estreno": true,
-"sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer.",
+"sinopsis": "Cuando los animales de una granja deciden rebelarse contra las normas y empezar a hacer lo que les venga en gana, la tranquilidad del lugar desaparece por completo. Lo que comienza como una divertida revolución se convierte rápidamente en una aventura llena de planes disparatados, situaciones inesperadas y nuevas amistades.",
 "notas": {
-"prensa": 3.5,
-"usuarios": 3.1
+"usuarios": 3.0
 }
 },
 {
-"titulo": "Gurú",
+"titulo": "Dune: Parte tres",
 "generos": [
-"Drama",
-"Suspense"
+"Acción",
+"Aventura",
+"Ciencia ficción"
 ],
 "sesiones": [
 {
-"h": "15:45",
+"h": "16:00",
 "v": "Doblada"
 },
 {
-"h": "18:20",
+"h": "17:30",
+"v": "Doblada"
+},
+{
+"h": "18:15",
+"v": "Doblada"
+},
+{
+"h": "19:00",
+"v": "Doblada"
+},
+{
+"h": "20:00",
+"v": "Doblada"
+},
+{
+"h": "20:30",
 "v": "Doblada"
 },
 {
@@ -347,36 +321,36 @@
 "v": "Doblada"
 }
 ],
-"original": "Gourou",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/60/62/606252737a893d5651c58b2765b3f4e8.jpg",
+"original": "Dune: Part Three",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
 "estreno": true,
-"sinopsis": "En un entorno social que busca propósito y venera el triunfo propio, el guía de superación personal con mayor número de seguidores en Francia cautiva a sus fieles mediante una catarsis que despierta alarma institucional. De este modo, emprende una fuga hacia adelante que lo aproxima a los límites de la demencia y, acaso, de la consagración.",
+"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"prensa": 2.7
+"usuarios": 3.2
 }
 },
 {
-"titulo": "The Holiday (Vacaciones)",
+"titulo": "Talento para matar",
 "generos": [
-"Comedia",
-"Romántico"
+"Crimen",
+"Drama"
 ],
 "sesiones": [
 {
-"h": "18:45",
+"h": "17:45",
+"v": "Doblada"
+},
+{
+"h": "20:00",
 "v": "Doblada"
 }
 ],
-"original": "The Holiday",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/14/04/29/10/55/352097.jpg",
+"original": "A Talent For Murder",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/97/ac/97acd25335ec804afda2750dcdd8a0c8.jpg",
 "estreno": true,
-"sinopsis": "Amanda e Iris son dos mujeres completamente distintas separadas por un océano. Amanda es dueña de una reconocida agencia que crea tráilers y películas en California, mientras que Iris es una columnista del Daily Telegraph que vive en una encantadora casa de campo en Reino Unido. Lo único que tienen en común es su mala suerte en el amor ya que ...",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.9
-}
+"sinopsis": "Retirada en los Alpes suizos, la escritora Patricia Highsmith acepta idear una nueva historia sobre Ripley junto a un joven agente literario bajo la condición de que él la ayude a diseñar el asesinato perfecto. Sin embargo, a medida que colaboran, la oscura personalidad del visitante sale a la luz y las fronteras entre la realidad y la ficción ..."
 },
 {
 "titulo": "Vengadores: Doomsday",
@@ -391,6 +365,10 @@
 },
 {
 "h": "16:15",
+"v": "Doblada"
+},
+{
+"h": "16:30",
 "v": "Doblada"
 },
 {
@@ -410,7 +388,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:30",
+"h": "21:00",
 "v": "Doblada"
 }
 ],
@@ -420,31 +398,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
-}
-},
-{
-"titulo": "We Are Aliens",
-"generos": [
-"Animación"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "18:00",
-"v": "Doblada"
-}
-],
-"original": "Wareware wa Uchuujin",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/07/d6/07d6acb756de4339cae8c16408aee6e0.jpg",
-"estreno": true,
-"sinopsis": "Tras asumir la culpa de un incidente cometido por su amigo Tsubasa, el excéntrico Gyotaro queda marginado por sus compañeros, rompiendo su relación para siempre. Con el paso de los años, Tsubasa intenta rehacer su vida y casarse, pero la figura de su antiguo compañero continúa persiguiéndolo como un fantasma durante su juventud.",
-"notas": {
-"prensa": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -454,23 +408,11 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
+"h": "19:20",
 "v": "Doblada"
 },
 {
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "21:30",
+"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -484,27 +426,23 @@
 }
 },
 {
-"titulo": "Burundanga",
+"titulo": "Cartas de estado",
 "generos": [
-"Comedia",
-"Romántico"
+"Drama"
 ],
 "sesiones": [
 {
-"h": "19:15",
-"v": "Doblada"
-},
-{
-"h": "21:15",
+"h": "18:30",
 "v": "Doblada"
 }
 ],
+"original": "Sarı Zarflar",
 "edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
-"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/38/43/3843c67f67794365edb51109ce74810f.jpg",
+"sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer.",
 "notas": {
-"prensa": 2.8,
-"usuarios": 2.6
+"prensa": 3.5,
+"usuarios": 3.1
 }
 },
 {
@@ -514,11 +452,7 @@
 ],
 "sesiones": [
 {
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "20:30",
+"h": "19:45",
 "v": "Doblada"
 }
 ],
@@ -527,34 +461,7 @@
 "sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
 "notas": {
 "prensa": 3.6,
-"usuarios": 3.4
-}
-},
-{
-"titulo": "Desposados",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 2.7
+"usuarios": 3.5
 }
 },
 {
@@ -586,11 +493,7 @@
 ],
 "sesiones": [
 {
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "19:30",
+"h": "18:00",
 "v": "Doblada"
 }
 ],
@@ -629,48 +532,6 @@
 }
 },
 {
-"titulo": "I Want Your Sex",
-"generos": [
-"Comedia",
-"Suspense"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "17:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/21/03/21030f7a477b72970a6b1dbfaa13e47e.jpg",
-"sinopsis": "Elliot consigue un trabajo con la renombrada artista Erika Tracy. Sus fantasías se hacen realidad cuando ella lo elige como su musa. Sin embargo, pronto se ve sobrepasado cuando Erika lo arrastra a un mundo lleno de sexo, obsesión, poder, traición y asesinato.",
-"notas": {
-"prensa": 3.2
-}
-},
-{
-"titulo": "La Bola Negra",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
-"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
-"notas": {
-"prensa": 3.7,
-"usuarios": 4.0
-}
-},
-{
 "titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
 "generos": [
 "Acción",
@@ -679,15 +540,11 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
+"h": "17:45",
 "v": "Doblada"
 },
 {
-"h": "18:45",
-"v": "Doblada"
-},
-{
-"h": "20:15",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -698,56 +555,6 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 3.9
-}
-},
-{
-"titulo": "Noche de paz 2",
-"generos": [
-"Acción",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-}
-],
-"original": "Violent Night 2",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
-"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.0
-}
-},
-{
-"titulo": "Primavera",
-"generos": [
-"Biopic",
-"Histórico",
-"Música"
-],
-"sesiones": [
-{
-"h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/bd/56/bd56e9a2f0a0da9b514f9bb2f68d5621.jpg",
-"sinopsis": "En la Venecia del siglo XVIII, Cecilia, joven violinista, ve su destino limitado al orfanato hasta que llega Vivaldi como su maestro. A través de la música, descubre su fuerza, desafía su destino y transforma su futuro con talento y pasión.",
-"notas": {
-"prensa": 3.1,
-"usuarios": 3.1
 }
 },
 {
@@ -771,51 +578,6 @@
 "prensa": 3.5,
 "usuarios": 3.0
 }
-},
-{
-"titulo": "Ruega por nosotras",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "18:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/f8/e9/f8e994e056ddbc25020bdabd07f6e69d.jpg",
-"sinopsis": "Dos jóvenes de orígenes distintos se conocen en un internado para “reformar” a mujeres, donde enfrentan juntas la represión y el abuso del sistema. Su vínculo revela la crueldad de estas instituciones y el impacto que dejaron en miles de vidas.",
-"notas": {
-"prensa": 3.2,
-"usuarios": 3.2
-}
-},
-{
-"titulo": "Scrooge y los fantasmas de la Navidad",
-"generos": [
-"Aventura",
-"Drama",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "18:00",
-"v": "Doblada"
-}
-],
-"original": "Ebenezer",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
-"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.4
-}
 }
 ]
 },
@@ -826,25 +588,6 @@
 "zona": "norte",
 "url": "https://www.sensacine.com/cines/cine/E0622/",
 "peliculas": [
-{
-"titulo": "Charlie, el Superperro",
-"generos": [
-"Animación",
-"Comedia",
-"Familia"
-],
-"sesiones": [
-{
-"h": "14:45",
-"v": "Doblada"
-}
-],
-"original": "Charlie the Wonderdog",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
-"estreno": true,
-"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
-},
 {
 "titulo": "Dune: Parte tres",
 "generos": [
@@ -864,6 +607,34 @@
 {
 "h": "16:45",
 "v": "VOSE"
+},
+{
+"h": "18:00",
+"v": "Doblada"
+},
+{
+"h": "18:50",
+"v": "Doblada"
+},
+{
+"h": "19:45",
+"v": "Doblada"
+},
+{
+"h": "20:15",
+"v": "VOSE"
+},
+{
+"h": "20:30",
+"v": "Doblada"
+},
+{
+"h": "21:15",
+"v": "Doblada"
+},
+{
+"h": "21:55",
+"v": "Doblada"
 }
 ],
 "original": "Dune: Part Three",
@@ -887,20 +658,8 @@
 "v": "Doblada"
 },
 {
-"h": "15:00",
-"v": "Doblada"
-},
-{
 "h": "15:15",
 "v": "Doblada"
-},
-{
-"h": "15:30",
-"v": "VOSE"
-},
-{
-"h": "15:45",
-"v": "VOSE"
 },
 {
 "h": "16:00",
@@ -916,10 +675,6 @@
 },
 {
 "h": "17:15",
-"v": "Doblada"
-},
-{
-"h": "17:15",
 "v": "VOSE"
 },
 {
@@ -931,28 +686,12 @@
 "v": "Doblada"
 },
 {
-"h": "17:55",
-"v": "Doblada"
-},
-{
-"h": "18:00",
-"v": "VOSE"
-},
-{
 "h": "18:30",
 "v": "Doblada"
 },
 {
-"h": "18:45",
-"v": "VOSE"
-},
-{
 "h": "19:00",
 "v": "VOSE"
-},
-{
-"h": "19:15",
-"v": "Doblada"
 },
 {
 "h": "19:30",
@@ -960,10 +699,6 @@
 },
 {
 "h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "20:15",
 "v": "Doblada"
 },
 {
@@ -975,19 +710,7 @@
 "v": "VOSE"
 },
 {
-"h": "21:15",
-"v": "Doblada"
-},
-{
-"h": "21:30",
-"v": "Doblada"
-},
-{
 "h": "21:45",
-"v": "Doblada"
-},
-{
-"h": "22:00",
 "v": "Doblada"
 }
 ],
@@ -997,7 +720,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -1008,10 +731,6 @@
 "sesiones": [
 {
 "h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -1025,6 +744,24 @@
 }
 },
 {
+"titulo": "Charlie, el Superperro",
+"generos": [
+"Animación",
+"Comedia",
+"Familia"
+],
+"sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+}
+],
+"original": "Charlie the Wonderdog",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
+"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
+},
+{
 "titulo": "Desposados",
 "generos": [
 "Comedia"
@@ -1032,10 +769,6 @@
 "sesiones": [
 {
 "h": "15:00",
-"v": "Doblada"
-},
-{
-"h": "15:15",
 "v": "Doblada"
 }
 ],
@@ -1060,10 +793,6 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
-"v": "Doblada"
-},
-{
 "h": "16:55",
 "v": "Doblada"
 }
@@ -1078,6 +807,25 @@
 }
 },
 {
+"titulo": "La Bola Negra",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "19:20",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
+"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
+"notas": {
+"prensa": 3.7,
+"usuarios": 3.9
+}
+},
+{
 "titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
 "generos": [
 "Acción",
@@ -1088,10 +836,6 @@
 {
 "h": "16:30",
 "v": "Doblada"
-},
-{
-"h": "16:45",
-"v": "Doblada"
 }
 ],
 "original": "The Hunger Games: Sunrise On The Reaping",
@@ -1100,7 +844,7 @@
 "sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
 "notas": {
 "prensa": 2.8,
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -1116,7 +860,7 @@
 "v": "Doblada"
 },
 {
-"h": "22:20",
+"h": "22:05",
 "v": "Doblada"
 }
 ],
@@ -1139,29 +883,6 @@
 "url": "https://www.sensacine.com/cines/cine/E0700/",
 "peliculas": [
 {
-"titulo": "Charlie, el Superperro",
-"generos": [
-"Animación",
-"Comedia",
-"Familia"
-],
-"sesiones": [
-{
-"h": "15:10",
-"v": "Doblada"
-},
-{
-"h": "17:15",
-"v": "Doblada"
-}
-],
-"original": "Charlie the Wonderdog",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
-"estreno": true,
-"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
-},
-{
 "titulo": "Dune: Parte tres",
 "generos": [
 "Acción",
@@ -1170,12 +891,24 @@
 ],
 "sesiones": [
 {
+"h": "10:30",
+"v": "Doblada"
+},
+{
 "h": "15:15",
 "v": "Doblada"
 },
 {
 "h": "18:00",
 "v": "VOSE"
+},
+{
+"h": "18:50",
+"v": "Doblada"
+},
+{
+"h": "20:40",
+"v": "Doblada"
 }
 ],
 "original": "Dune: Part Three",
@@ -1195,8 +928,8 @@
 ],
 "sesiones": [
 {
-"h": "15:10",
-"v": "VOSE"
+"h": "10:30",
+"v": "Doblada"
 },
 {
 "h": "15:15",
@@ -1207,60 +940,32 @@
 "v": "VOSE"
 },
 {
-"h": "16:00",
-"v": "Doblada"
-},
-{
 "h": "16:05",
 "v": "Doblada"
-},
-{
-"h": "16:25",
-"v": "VOSE"
 },
 {
 "h": "16:35",
 "v": "VOSE"
 },
 {
-"h": "16:50",
-"v": "Doblada"
-},
-{
 "h": "17:20",
 "v": "Doblada"
-},
-{
-"h": "17:30",
-"v": "Doblada"
-},
-{
-"h": "17:50",
-"v": "VOSE"
 },
 {
 "h": "18:10",
 "v": "Doblada"
 },
 {
-"h": "18:50",
+"h": "19:20",
 "v": "Doblada"
 },
 {
-"h": "19:15",
+"h": "19:45",
 "v": "VOSE"
 },
 {
-"h": "19:40",
+"h": "20:10",
 "v": "Doblada"
-},
-{
-"h": "20:20",
-"v": "Doblada"
-},
-{
-"h": "20:40",
-"v": "VOSE"
 },
 {
 "h": "21:00",
@@ -1273,7 +978,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -1283,7 +988,7 @@
 ],
 "sesiones": [
 {
-"h": "17:00",
+"h": "18:55",
 "v": "Doblada"
 }
 ],
@@ -1297,6 +1002,28 @@
 }
 },
 {
+"titulo": "Charlie, el Superperro",
+"generos": [
+"Animación",
+"Comedia",
+"Familia"
+],
+"sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
+{
+"h": "17:15",
+"v": "Doblada"
+}
+],
+"original": "Charlie the Wonderdog",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
+"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
+},
+{
 "titulo": "Crawlers (Arácnidos)",
 "generos": [
 "Suspense",
@@ -1305,10 +1032,6 @@
 "sesiones": [
 {
 "h": "18:15",
-"v": "Doblada"
-},
-{
-"h": "19:00",
 "v": "Doblada"
 },
 {
@@ -1334,11 +1057,11 @@
 ],
 "sesiones": [
 {
-"h": "15:15",
+"h": "10:30",
 "v": "Doblada"
 },
 {
-"h": "15:30",
+"h": "15:15",
 "v": "Doblada"
 }
 ],
@@ -1352,25 +1075,26 @@
 }
 },
 {
-"titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
+"titulo": "La Bola Negra",
 "generos": [
-"Acción",
-"Aventura",
-"Ciencia ficción"
+"Drama"
 ],
 "sesiones": [
 {
-"h": "20:30",
+"h": "10:20",
+"v": "Doblada"
+},
+{
+"h": "20:50",
 "v": "Doblada"
 }
 ],
-"original": "The Hunger Games: Sunrise On The Reaping",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/52/3f/523f751fb2907e78a48b2c0c02a04938.jpg",
-"sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
+"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
 "notas": {
-"prensa": 2.8,
-"usuarios": 3.8
+"prensa": 3.7,
+"usuarios": 3.9
 }
 },
 {
@@ -1425,6 +1149,10 @@
 ],
 "sesiones": [
 {
+"h": "10:30",
+"v": "Doblada"
+},
+{
 "h": "15:10",
 "v": "Doblada"
 }
@@ -1448,6 +1176,58 @@
 "url": "https://www.sensacine.com/cines/cine/E0541/",
 "peliculas": [
 {
+"titulo": "Desmadre en la granja",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "18:10",
+"v": "Doblada"
+}
+],
+"original": "Animal Farm",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/b7/3d/b73d3a2f79447e3ce4eb8d4b92507dc3.jpg",
+"estreno": true,
+"sinopsis": "Cuando los animales de una granja deciden rebelarse contra las normas y empezar a hacer lo que les venga en gana, la tranquilidad del lugar desaparece por completo. Lo que comienza como una divertida revolución se convierte rápidamente en una aventura llena de planes disparatados, situaciones inesperadas y nuevas amistades.",
+"notas": {
+"usuarios": 3.0
+}
+},
+{
+"titulo": "Dune: Parte tres",
+"generos": [
+"Acción",
+"Aventura",
+"Ciencia ficción"
+],
+"sesiones": [
+{
+"h": "16:15",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "20:30",
+"v": "Doblada"
+}
+],
+"original": "Dune: Part Three",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
+"estreno": true,
+"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
+"notas": {
+"usuarios": 3.3
+}
+},
+{
 "titulo": "Vengadores: Doomsday",
 "generos": [
 "Acción",
@@ -1465,6 +1245,10 @@
 {
 "h": "19:00",
 "v": "Doblada"
+},
+{
+"h": "20:15",
+"v": "Doblada"
 }
 ],
 "original": "Avengers: Doomsday",
@@ -1473,50 +1257,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
-}
-},
-{
-"titulo": "Burundanga",
-"generos": [
-"Comedia",
-"Romántico"
-],
-"sesiones": [
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/dd/ba/ddba0b30b2c0225697b811167939fa2f.jpg",
-"sinopsis": "Berta, embarazada y con dudas sobre los sentimientos de Manel, le administra burundanga para descubrir la verdad. Él confirma su amor pero también revela un impactante secreto: pertenece a un comando etarra, obligando a Berta a enfrentar las graves consecuencias.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 2.6
-}
-},
-{
-"titulo": "Desposados",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:10",
-"v": "Doblada"
-},
-{
-"h": "20:15",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 2.7
+"usuarios": 3.9
 }
 },
 {
@@ -1528,11 +1269,7 @@
 ],
 "sesiones": [
 {
-"h": "15:15",
-"v": "Doblada"
-},
-{
-"h": "17:45",
+"h": "15:45",
 "v": "Doblada"
 }
 ],
@@ -1543,28 +1280,6 @@
 "notas": {
 "prensa": 3.0,
 "usuarios": 2.8
-}
-},
-{
-"titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
-"generos": [
-"Acción",
-"Aventura",
-"Ciencia ficción"
-],
-"sesiones": [
-{
-"h": "19:30",
-"v": "Doblada"
-}
-],
-"original": "The Hunger Games: Sunrise On The Reaping",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/52/3f/523f751fb2907e78a48b2c0c02a04938.jpg",
-"sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.8
 }
 }
 ]
