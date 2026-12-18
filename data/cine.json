@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-18",
-"actualizado": "2026-12-18T11:41Z",
+"actualizado": "2026-12-18T16:47Z",
 "cines": [
 {
 "id": "E0627",
@@ -398,7 +398,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.9
+"usuarios": 3.8
 }
 },
 {
@@ -895,6 +895,10 @@
 "v": "Doblada"
 },
 {
+"h": "13:20",
+"v": "VOSE"
+},
+{
 "h": "15:15",
 "v": "Doblada"
 },
@@ -929,6 +933,22 @@
 "sesiones": [
 {
 "h": "10:30",
+"v": "Doblada"
+},
+{
+"h": "11:30",
+"v": "VOSE"
+},
+{
+"h": "12:30",
+"v": "Doblada"
+},
+{
+"h": "13:05",
+"v": "VOSE"
+},
+{
+"h": "14:20",
 "v": "Doblada"
 },
 {
@@ -1049,6 +1069,49 @@
 }
 },
 {
+"titulo": "El gato con sombrero",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "12:35",
+"v": "Doblada"
+}
+],
+"original": "The Cat In The Hat",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
+"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.3
+}
+},
+{
+"titulo": "En el corazón de la bestia",
+"generos": [
+"Acción",
+"Aventura"
+],
+"sesiones": [
+{
+"h": "12:50",
+"v": "Doblada"
+}
+],
+"original": "Heart Of The Beast",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/06/8b/068b23e941178cfd676278b44064f0e9.jpg",
+"sinopsis": "Un ex soldado herido y su perro militar luchan por sobrevivir en la naturaleza salvaje de Alaska. Enfrentando frío, soledad y peligros constantes, su vínculo será clave para regresar a casa.",
+"notas": {
+"prensa": 2.9,
+"usuarios": 3.5
+}
+},
+{
 "titulo": "Hechizo: Bienvenidos a Hexe",
 "generos": [
 "Animación",
@@ -1127,6 +1190,10 @@
 ],
 "sesiones": [
 {
+"h": "13:20",
+"v": "Doblada"
+},
+{
 "h": "15:10",
 "v": "Doblada"
 }
@@ -1185,6 +1252,10 @@
 "sesiones": [
 {
 "h": "18:10",
+"v": "Doblada"
+},
+{
+"h": "18:15",
 "v": "Doblada"
 }
 ],
@@ -1257,7 +1328,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.9
+"usuarios": 3.8
 }
 },
 {
