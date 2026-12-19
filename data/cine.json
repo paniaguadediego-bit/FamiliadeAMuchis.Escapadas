@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-18",
-"actualizado": "2026-12-18T16:47Z",
+"fecha": "2026-12-19",
+"actualizado": "2026-12-19T11:05Z",
 "cines": [
 {
 "id": "E0627",
@@ -39,6 +39,10 @@
 "v": "Doblada"
 },
 {
+"h": "19:45",
+"v": "Doblada"
+},
+{
 "h": "20:15",
 "v": "VOSE"
 },
@@ -61,7 +65,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -142,7 +146,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.9
+"usuarios": 3.8
 }
 },
 {
@@ -214,6 +218,10 @@
 ],
 "sesiones": [
 {
+"h": "16:30",
+"v": "Doblada"
+},
+{
 "h": "21:45",
 "v": "Doblada"
 }
@@ -267,6 +275,10 @@
 ],
 "sesiones": [
 {
+"h": "11:15",
+"v": "Doblada"
+},
+{
 "h": "15:30",
 "v": "Doblada"
 },
@@ -292,6 +304,10 @@
 "Ciencia ficción"
 ],
 "sesiones": [
+{
+"h": "10:45",
+"v": "Doblada"
+},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -327,7 +343,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.2
+"usuarios": 3.4
 }
 },
 {
@@ -337,6 +353,10 @@
 "Drama"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "17:45",
 "v": "Doblada"
@@ -359,6 +379,10 @@
 "Aventura"
 ],
 "sesiones": [
+{
+"h": "10:45",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -426,6 +450,23 @@
 }
 },
 {
+"titulo": "Año cero: El nacimiento de Cristo",
+"generos": [
+"Drama",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "18:00",
+"v": "Doblada"
+}
+],
+"original": "ZERO A.D.: The Birth Of Christ",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/47/3e/473e97108e2506c582e409c28ae9b63b.jpg",
+"sinopsis": "Tras el alzamiento de una estrella sobre Belén, el rey Herodes el Grande desata una violenta persecución para eliminar al recién nacido que amenaza su trono. En medio de la mortal amenaza, María y José deberán luchar y arriesgarlo todo para proteger a su hijo y salvaguardar la esperanza."
+},
+{
 "titulo": "Cartas de estado",
 "generos": [
 "Drama"
@@ -446,25 +487,6 @@
 }
 },
 {
-"titulo": "Club Kid",
-"generos": [
-"Comedia dramática"
-],
-"sesiones": [
-{
-"h": "19:45",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
-"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
-"notas": {
-"prensa": 3.6,
-"usuarios": 3.5
-}
-},
-{
 "titulo": "El gato con sombrero",
 "generos": [
 "Animación",
@@ -472,6 +494,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "15:45",
 "v": "Doblada"
@@ -493,7 +519,7 @@
 ],
 "sesiones": [
 {
-"h": "18:00",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -513,6 +539,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -540,6 +570,10 @@
 ],
 "sesiones": [
 {
+"h": "10:45",
+"v": "Doblada"
+},
+{
 "h": "17:45",
 "v": "Doblada"
 },
@@ -566,6 +600,10 @@
 ],
 "sesiones": [
 {
+"h": "11:15",
+"v": "Doblada"
+},
+{
 "h": "16:00",
 "v": "Doblada"
 }
@@ -577,6 +615,32 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 3.0
+}
+},
+{
+"titulo": "Scrooge y los fantasmas de la Navidad",
+"generos": [
+"Aventura",
+"Drama",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
+{
+"h": "15:45",
+"v": "Doblada"
+}
+],
+"original": "Ebenezer",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
+"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.4
 }
 }
 ]
@@ -643,7 +707,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -720,7 +784,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.9
+"usuarios": 3.8
 }
 },
 {
@@ -899,19 +963,19 @@
 "v": "VOSE"
 },
 {
-"h": "15:15",
+"h": "14:50",
 "v": "Doblada"
 },
 {
-"h": "18:00",
+"h": "17:40",
 "v": "VOSE"
 },
 {
-"h": "18:50",
+"h": "18:35",
 "v": "Doblada"
 },
 {
-"h": "20:40",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -921,7 +985,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -933,6 +997,10 @@
 "sesiones": [
 {
 "h": "10:30",
+"v": "Doblada"
+},
+{
+"h": "11:15",
 "v": "Doblada"
 },
 {
@@ -952,23 +1020,23 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
+"h": "15:20",
 "v": "Doblada"
 },
 {
-"h": "15:30",
+"h": "15:45",
 "v": "VOSE"
 },
 {
-"h": "16:05",
+"h": "16:10",
 "v": "Doblada"
 },
 {
-"h": "16:35",
+"h": "16:30",
 "v": "VOSE"
 },
 {
-"h": "17:20",
+"h": "17:10",
 "v": "Doblada"
 },
 {
@@ -976,19 +1044,23 @@
 "v": "Doblada"
 },
 {
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "19:45",
+"h": "19:00",
 "v": "VOSE"
 },
 {
-"h": "20:10",
+"h": "19:15",
+"v": "Doblada"
+},
+{
+"h": "20:00",
 "v": "Doblada"
 },
 {
 "h": "21:00",
+"v": "Doblada"
+},
+{
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -998,27 +1070,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.9
-}
-},
-{
-"titulo": "Ahora los suegros son ellos",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "18:55",
-"v": "Doblada"
-}
-],
-"original": "Focker In-Law",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 2.8
+"usuarios": 3.8
 }
 },
 {
@@ -1034,7 +1086,7 @@
 "v": "Doblada"
 },
 {
-"h": "17:15",
+"h": "14:50",
 "v": "Doblada"
 }
 ],
@@ -1051,11 +1103,11 @@
 ],
 "sesiones": [
 {
-"h": "18:15",
+"h": "18:40",
 "v": "Doblada"
 },
 {
-"h": "22:05",
+"h": "21:50",
 "v": "Doblada"
 }
 ],
@@ -1069,25 +1121,22 @@
 }
 },
 {
-"titulo": "El gato con sombrero",
+"titulo": "Desposados",
 "generos": [
-"Animación",
-"Aventura",
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "12:35",
+"h": "22:05",
 "v": "Doblada"
 }
 ],
-"original": "The Cat In The Hat",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
-"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
 "notas": {
-"prensa": 3.5,
-"usuarios": 3.3
+"prensa": 2.5,
+"usuarios": 2.7
 }
 },
 {
@@ -1124,7 +1173,11 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
+"h": "14:30",
+"v": "Doblada"
+},
+{
+"h": "16:40",
 "v": "Doblada"
 }
 ],
@@ -1146,10 +1199,6 @@
 {
 "h": "10:20",
 "v": "Doblada"
-},
-{
-"h": "20:50",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 16",
@@ -1161,24 +1210,25 @@
 }
 },
 {
-"titulo": "Noche de paz 2",
+"titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
 "generos": [
 "Acción",
-"Comedia"
+"Aventura",
+"Ciencia ficción"
 ],
 "sesiones": [
 {
-"h": "21:40",
+"h": "20:15",
 "v": "Doblada"
 }
 ],
-"original": "Violent Night 2",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
-"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
+"original": "The Hunger Games: Sunrise On The Reaping",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/52/3f/523f751fb2907e78a48b2c0c02a04938.jpg",
+"sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
 "notas": {
-"prensa": 3.0,
-"usuarios": 3.0
+"prensa": 2.8,
+"usuarios": 3.9
 }
 },
 {
@@ -1192,10 +1242,6 @@
 {
 "h": "13:20",
 "v": "Doblada"
-},
-{
-"h": "15:10",
-"v": "Doblada"
 }
 ],
 "original": "Hvis Ingen Går I Fella",
@@ -1205,32 +1251,6 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 3.0
-}
-},
-{
-"titulo": "Scrooge y los fantasmas de la Navidad",
-"generos": [
-"Aventura",
-"Drama",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "10:30",
-"v": "Doblada"
-},
-{
-"h": "15:10",
-"v": "Doblada"
-}
-],
-"original": "Ebenezer",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
-"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.4
 }
 }
 ]
@@ -1251,7 +1271,7 @@
 ],
 "sesiones": [
 {
-"h": "18:10",
+"h": "11:00",
 "v": "Doblada"
 },
 {
@@ -1277,6 +1297,10 @@
 ],
 "sesiones": [
 {
+"h": "11:00",
+"v": "Doblada"
+},
+{
 "h": "16:15",
 "v": "Doblada"
 },
@@ -1295,7 +1319,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -1305,6 +1329,10 @@
 "Aventura"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "15:30",
 "v": "Doblada"
@@ -1339,6 +1367,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "15:45",
 "v": "Doblada"
