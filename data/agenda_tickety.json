@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-18T10:53Z",
+"actualizado": "2026-12-19T10:24Z",
 "eventos": [
-{
-"id": "tk-alma-de-bolero-teatro-leal-de-la-laguna",
-"nombre": "Alma de Bolero - Teatro Leal de La Laguna",
-"desde": "2026-12-18",
-"hasta": "2026-12-18",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Hay tradiciones que forman parte de la Navidad, y la música de",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/n6DvTR9VPUsy.jpg",
-"url": "https://tickety.es/event/alma-de-bolero-teatro-leal-de-la-laguna",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-after-cosmico-19-de-diciembre",
 "nombre": "AFTER CÓSMICO - 19 de diciembre",
@@ -241,6 +225,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": "2026-12-05"
+},
+{
+"id": "tk-discovering-the-impossible-alessandro-lanzoni-ferenc-nem",
+"nombre": "Discovering the impossible, Alessandro Lanzoni & Ferenc Nemeth",
+"desde": "2027-01-09",
+"hasta": "2027-01-09",
+"lugar": "Café Teatro Rayuela",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "¿Qué se hace posible cuando dejamos atrás las expectativas, eliminamos las fronteras y nos abrimos a lo desconocido?",
+"foto": "https://d2il8hfach02z9.cloudfront.net/uploads/event/poster/3410795293ee54fe26929b9bf7c08c683008ee59/ALESSANDRO_LANZONI___FERENC_NEMETH_Promo_Entradas_Rayuela.jpg?v=1797630437",
+"url": "https://tickety.es/event/discovering-the-impossible-alessandro-lanzoni-ferenc-nemeth",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-19"
 },
 {
 "id": "tk-festival-en-paralelo-2027-julia-fischer-quartet-teatro-l",
@@ -577,6 +577,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-premios-cadena-dial-tenerife-2027",
+"nombre": "Premios Cadena Dial Tenerife 2027",
+"desde": "2027-03-11",
+"hasta": "2027-03-11",
+"lugar": "Recinto Ferial de Tenerife",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "La música en español vuelve a tener una de sus grandes citas en Tenerife. Cadena Dial regresa a la isla el próximo 11 de marzo de 2027 para celebrar la 31.ª edición de los Premios Dial Tenerife, una gala que reconoce el talento, la…",
+"foto": "/storage/images/6fae9d6e9bec46e98f80dff506a5c47a.webp",
+"url": "https://tickety.es/event/premios-cadena-dial-tenerife-2027",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-19"
 },
 {
 "id": "tk-catherine-russell-teatro-leal-de-la-laguna",

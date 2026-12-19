@@ -1,6 +1,6 @@
 {
 "fuente": "Auditorio de Tenerife · auditoriodetenerife.com",
-"actualizado": "2026-12-18T10:51Z",
+"actualizado": "2026-12-19T10:22Z",
 "eventos": [
 {
 "id": "au-lohengrin",
@@ -33,6 +33,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "au-varietti-kinewa-y-ferrer",
+"nombre": "Noelia Varietti / Kinewa y Javier Ferrer",
+"desde": "2027-01-04",
+"hasta": "2027-01-04",
+"lugar": "Auditorio de Tenerife (La Salita)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "teatro",
+"extracto": "Artes Escénicas/Residencias · 04 ene 18:00. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/12/RRSS-NOELIA-KINEWA-JAVIER_WEB_2133X933PX-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/varietti-kinewa-y-ferrer/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-19"
 },
 {
 "id": "au-42o-fimc-orquesta-sinfonica-y-coro-rtve",
@@ -170,7 +186,7 @@
 "lugar": "Auditorio de Tenerife (La Salita)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "teatro",
-"extracto": "Familias/La Salita · 23 ene 18:00 h y 24 ene 12:00 h. ",
+"extracto": "Familias/La Salita · 23 ene 12:00 h - 24 ene 12:00 h. ",
 "foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2025/12/RRSS-ORFEO-Y-EURIDICE-CIA-GAVIERA_WEB-1-1200x630.jpg",
 "url": "https://www.auditoriodetenerife.com/es/evento/orfeo-y-euridice26/",
 "lat": 28.5685,
@@ -257,6 +273,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": "2026-11-26"
+},
+{
+"id": "au-luis-omalley",
+"nombre": "Luis O'Malley",
+"desde": "2027-01-27",
+"hasta": "2027-01-27",
+"lugar": "Auditorio de Tenerife (La Salita)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "teatro",
+"extracto": "Artes Escénicas/Residencias · 27 ene 19:30. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/12/RRSS_LUIS-OMALLEY_WEB_NL_RRSS-LUIS-OMALLEY_WEB_2133X933PX-1200x630.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/luis-omalley/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-19"
 },
 {
 "id": "au-42o-fimc-orquesta-sinfonica-de-bamberg",
@@ -401,6 +433,22 @@
 "lon": -16.15798,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "au-compana",
+"nombre": "Compaña",
+"desde": "2027-02-05",
+"hasta": "2027-02-07",
+"lugar": "Auditorio de Tenerife (La Salita)",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "teatro",
+"extracto": "Artes Escénicas/La Salita · 05 feb 19:30 h - 07 feb 19:30 h. ",
+"foto": "https://www.auditoriodetenerife.com/wp-content/uploads/2026/12/COMPANA5-6-7-feb_WEB.jpg",
+"url": "https://www.auditoriodetenerife.com/es/evento/compana/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"visto": "2026-12-19"
 },
 {
 "id": "au-el-arte-de-escribir-cartas",
