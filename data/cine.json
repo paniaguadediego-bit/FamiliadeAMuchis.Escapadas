@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-20",
-"actualizado": "2026-12-20T11:11Z",
+"fecha": "2026-12-19",
+"actualizado": "2026-12-20T16:10Z",
 "cines": [
 {
 "id": "E0627",
@@ -63,7 +63,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:10",
+"h": "21:15",
 "v": "Doblada"
 },
 {
@@ -77,7 +77,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.6
+"usuarios": 3.5
 }
 },
 {
@@ -160,7 +160,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:45",
+"h": "21:50",
 "v": "Doblada"
 },
 {
@@ -398,7 +398,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.6
+"usuarios": 3.5
 }
 },
 {
@@ -455,10 +455,6 @@
 "v": "Doblada"
 },
 {
-"h": "17:45",
-"v": "Doblada"
-},
-{
 "h": "18:45",
 "v": "Doblada"
 },
@@ -509,6 +505,23 @@
 }
 },
 {
+"titulo": "Año cero: El nacimiento de Cristo",
+"generos": [
+"Drama",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "18:00",
+"v": "Doblada"
+}
+],
+"original": "ZERO A.D.: The Birth Of Christ",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/47/3e/473e97108e2506c582e409c28ae9b63b.jpg",
+"sinopsis": "Tras el alzamiento de una estrella sobre Belén, el rey Herodes el Grande desata una violenta persecución para eliminar al recién nacido que amenaza su trono. En medio de la mortal amenaza, María y José deberán luchar y arriesgarlo todo para proteger a su hijo y salvaguardar la esperanza."
+},
+{
 "titulo": "Cartas de estado",
 "generos": [
 "Drama"
@@ -526,25 +539,6 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 3.1
-}
-},
-{
-"titulo": "Club Kid",
-"generos": [
-"Comedia dramática"
-],
-"sesiones": [
-{
-"h": "19:45",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
-"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
-"notas": {
-"prensa": 3.6,
-"usuarios": 3.5
 }
 },
 {
@@ -580,7 +574,7 @@
 ],
 "sesiones": [
 {
-"h": "18:00",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -635,7 +629,11 @@
 "v": "Doblada"
 },
 {
-"h": "20:10",
+"h": "17:45",
+"v": "Doblada"
+},
+{
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -697,7 +695,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.5
+"usuarios": 3.4
 }
 }
 ]
@@ -764,7 +762,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.6
+"usuarios": 3.5
 }
 },
 {
@@ -991,7 +989,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.5
+"usuarios": 3.4
 }
 }
 ]
@@ -1042,7 +1040,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.6
+"usuarios": 3.5
 }
 },
 {
@@ -1061,16 +1059,8 @@
 "v": "Doblada"
 },
 {
-"h": "11:15",
-"v": "VOSE"
-},
-{
 "h": "11:30",
 "v": "VOSE"
-},
-{
-"h": "11:40",
-"v": "Doblada"
 },
 {
 "h": "12:30",
@@ -1123,6 +1113,10 @@
 {
 "h": "21:00",
 "v": "Doblada"
+},
+{
+"h": "21:25",
+"v": "Doblada"
 }
 ],
 "original": "Avengers: Doomsday",
@@ -1131,7 +1125,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -1165,6 +1159,10 @@
 {
 "h": "11:00",
 "v": "Doblada"
+},
+{
+"h": "14:50",
+"v": "Doblada"
 }
 ],
 "original": "Charlie the Wonderdog",
@@ -1184,7 +1182,7 @@
 "v": "Doblada"
 },
 {
-"h": "22:05",
+"h": "21:50",
 "v": "Doblada"
 }
 ],
@@ -1195,6 +1193,25 @@
 "notas": {
 "prensa": 3.1,
 "usuarios": 3.0
+}
+},
+{
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "22:05",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
+"notas": {
+"prensa": 2.5,
+"usuarios": 2.7
 }
 },
 {
@@ -1253,6 +1270,10 @@
 "v": "Doblada"
 },
 {
+"h": "14:30",
+"v": "Doblada"
+},
+{
 "h": "16:40",
 "v": "Doblada"
 }
@@ -1274,10 +1295,6 @@
 "sesiones": [
 {
 "h": "10:20",
-"v": "Doblada"
-},
-{
-"h": "10:30",
 "v": "Doblada"
 }
 ],
@@ -1312,27 +1329,6 @@
 }
 },
 {
-"titulo": "Noche de paz 2",
-"generos": [
-"Acción",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "21:50",
-"v": "Doblada"
-}
-],
-"original": "Violent Night 2",
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/9d/ab/9dab307f7ab1d6eb08e7ca251c9de5ae.jpg",
-"sinopsis": "Tras perder sus mágicos poderes, Papá Noel se enfrenta a una situación límite que pone a prueba su fuerza y resiliencia en un viaje de crecimiento personal. Su camino lo lleva hasta un enorme centro comercial que ha sido tomado por un despiadado y peligroso sindicato del crimen.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.0
-}
-},
-{
 "titulo": "Ratones al ataque: Operación Navidad",
 "generos": [
 "Animación",
@@ -1352,28 +1348,6 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 3.0
-}
-},
-{
-"titulo": "Scrooge y los fantasmas de la Navidad",
-"generos": [
-"Aventura",
-"Drama",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "21:25",
-"v": "Doblada"
-}
-],
-"original": "Ebenezer",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
-"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.5
 }
 }
 ]
@@ -1398,7 +1372,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:00",
+"h": "18:15",
 "v": "Doblada"
 }
 ],
@@ -1442,7 +1416,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.6
+"usuarios": 3.5
 }
 },
 {
@@ -1479,7 +1453,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
