@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-19",
-"actualizado": "2026-12-19T15:55Z",
+"fecha": "2026-12-20",
+"actualizado": "2026-12-20T11:11Z",
 "cines": [
 {
 "id": "E0627",
@@ -63,7 +63,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:15",
+"h": "21:10",
 "v": "Doblada"
 },
 {
@@ -77,7 +77,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.5
+"usuarios": 3.6
 }
 },
 {
@@ -160,7 +160,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:50",
+"h": "21:45",
 "v": "Doblada"
 },
 {
@@ -174,7 +174,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -185,10 +185,6 @@
 "sesiones": [
 {
 "h": "14:35",
-"v": "Doblada"
-},
-{
-"h": "14:45",
 "v": "Doblada"
 }
 ],
@@ -211,10 +207,6 @@
 "sesiones": [
 {
 "h": "14:40",
-"v": "Doblada"
-},
-{
-"h": "14:45",
 "v": "Doblada"
 }
 ],
@@ -317,7 +309,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -406,7 +398,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.6
 }
 },
 {
@@ -460,6 +452,10 @@
 },
 {
 "h": "17:00",
+"v": "Doblada"
+},
+{
+"h": "17:45",
 "v": "Doblada"
 },
 {
@@ -586,10 +582,6 @@
 {
 "h": "18:00",
 "v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 12",
@@ -643,11 +635,7 @@
 "v": "Doblada"
 },
 {
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "20:30",
+"h": "20:10",
 "v": "Doblada"
 }
 ],
@@ -709,7 +697,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -776,7 +764,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.6
 }
 },
 {
@@ -853,7 +841,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.9
+"usuarios": 3.8
 }
 },
 {
@@ -1003,7 +991,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -1036,15 +1024,7 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
-"v": "Doblada"
-},
-{
 "h": "17:40",
-"v": "VOSE"
-},
-{
-"h": "18:00",
 "v": "VOSE"
 },
 {
@@ -1052,11 +1032,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:50",
-"v": "Doblada"
-},
-{
-"h": "20:40",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -1066,7 +1042,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.6
 }
 },
 {
@@ -1081,8 +1057,20 @@
 "v": "Doblada"
 },
 {
+"h": "11:15",
+"v": "Doblada"
+},
+{
+"h": "11:15",
+"v": "VOSE"
+},
+{
 "h": "11:30",
 "v": "VOSE"
+},
+{
+"h": "11:40",
+"v": "Doblada"
 },
 {
 "h": "12:30",
@@ -1097,24 +1085,12 @@
 "v": "Doblada"
 },
 {
-"h": "15:15",
-"v": "Doblada"
-},
-{
 "h": "15:20",
 "v": "Doblada"
 },
 {
-"h": "15:30",
-"v": "VOSE"
-},
-{
 "h": "15:45",
 "v": "VOSE"
-},
-{
-"h": "16:05",
-"v": "Doblada"
 },
 {
 "h": "16:10",
@@ -1125,15 +1101,7 @@
 "v": "VOSE"
 },
 {
-"h": "16:35",
-"v": "VOSE"
-},
-{
 "h": "17:10",
-"v": "Doblada"
-},
-{
-"h": "17:20",
 "v": "Doblada"
 },
 {
@@ -1149,15 +1117,7 @@
 "v": "Doblada"
 },
 {
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "19:45",
-"v": "VOSE"
-},
-{
-"h": "20:10",
+"h": "20:00",
 "v": "Doblada"
 },
 {
@@ -1181,7 +1141,7 @@
 ],
 "sesiones": [
 {
-"h": "18:55",
+"h": "14:40",
 "v": "Doblada"
 }
 ],
@@ -1205,14 +1165,6 @@
 {
 "h": "11:00",
 "v": "Doblada"
-},
-{
-"h": "14:50",
-"v": "Doblada"
-},
-{
-"h": "17:15",
-"v": "Doblada"
 }
 ],
 "original": "Charlie the Wonderdog",
@@ -1227,10 +1179,6 @@
 "Terror"
 ],
 "sesiones": [
-{
-"h": "18:15",
-"v": "Doblada"
-},
 {
 "h": "18:40",
 "v": "Doblada"
@@ -1258,7 +1206,7 @@
 ],
 "sesiones": [
 {
-"h": "12:35",
+"h": "14:30",
 "v": "Doblada"
 }
 ],
@@ -1305,14 +1253,6 @@
 "v": "Doblada"
 },
 {
-"h": "14:30",
-"v": "Doblada"
-},
-{
-"h": "15:15",
-"v": "Doblada"
-},
-{
 "h": "16:40",
 "v": "Doblada"
 }
@@ -1337,7 +1277,7 @@
 "v": "Doblada"
 },
 {
-"h": "20:50",
+"h": "10:30",
 "v": "Doblada"
 }
 ],
@@ -1350,6 +1290,28 @@
 }
 },
 {
+"titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
+"generos": [
+"Acción",
+"Aventura",
+"Ciencia ficción"
+],
+"sesiones": [
+{
+"h": "20:15",
+"v": "Doblada"
+}
+],
+"original": "The Hunger Games: Sunrise On The Reaping",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/52/3f/523f751fb2907e78a48b2c0c02a04938.jpg",
+"sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.9
+}
+},
+{
 "titulo": "Noche de paz 2",
 "generos": [
 "Acción",
@@ -1357,7 +1319,7 @@
 ],
 "sesiones": [
 {
-"h": "21:40",
+"h": "21:50",
 "v": "Doblada"
 }
 ],
@@ -1381,10 +1343,6 @@
 {
 "h": "13:20",
 "v": "Doblada"
-},
-{
-"h": "15:10",
-"v": "Doblada"
 }
 ],
 "original": "Hvis Ingen Går I Fella",
@@ -1405,11 +1363,7 @@
 ],
 "sesiones": [
 {
-"h": "10:30",
-"v": "Doblada"
-},
-{
-"h": "15:10",
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -1419,7 +1373,7 @@
 "sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
 "notas": {
 "prensa": 3.0,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -1444,7 +1398,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:15",
+"h": "18:00",
 "v": "Doblada"
 }
 ],
@@ -1488,7 +1442,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.5
+"usuarios": 3.6
 }
 },
 {
@@ -1525,7 +1479,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
-"usuarios": 3.9
+"usuarios": 3.8
 }
 },
 {
