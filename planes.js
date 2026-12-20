@@ -88,7 +88,7 @@ function planBHTML(p) {
       ${b ? '' : (() => { const ideas = ideasB(p); return ideas.length ? `<div class="ideas-b">Ideas de plan B para ese día:${ideas.map(x => `<div class="idea-b"><button class="plan-b-s" data-irficha="${esc(x.id)}">${tipoIc(x.tipo)} ${esc(x.nombre)}</button><small class="muted"> ${esc(x.municipio)}</small><button class="sec mini" data-plan="b-usar" data-id="${esc(p.id)}" data-sitio="${esc(x.id)}">🅱️ Usar</button></div>`).join('')}</div>` : ''; })()}</div>`;
   }
   if (planBForm === p.id) {
-    h += `<div class="plan-b-form"><input id="pb-${esc(p.id)}" list="pl-sitios-b" maxlength="80" placeholder="🅱️ Plan B: un sitio de la app o lo que queráis" value="${esc(bs ? bs.nombre : b ? b.destino : '')}">
+    h += `<div class="plan-b-form"><input id="pb-${esc(p.id)}" list="pl-sitios-b" maxlength="80" aria-label="Plan B: un sitio de la app o lo que queráis" placeholder="🅱️ Plan B: un sitio de la app o lo que queráis" value="${esc(bs ? bs.nombre : b ? b.destino : '')}">
       <datalist id="pl-sitios-b">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>
       <div class="row"><button class="mini" data-plan="b-guardar" data-id="${esc(p.id)}">Guardar</button>${b ? `<button class="sec mini" data-plan="b-quitar" data-id="${esc(p.id)}">Quitar plan B</button>` : ''}<button class="sec mini" data-plan="b-cerrar">Cancelar</button></div></div>`;
   } else if (b) h += `<div class="plan-b">🅱️ <span>Plan B:</span> ${nombreB} <button class="sec mini" data-plan="b-abrir" data-id="${esc(p.id)}" aria-label="Cambiar plan B">✏️</button></div>`;
@@ -140,7 +140,7 @@ function comentariosHTML(p) {
   const hora = t => t ? new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : '';
   return `<div class="coment"><button class="enlace" data-plan="coment-ver" data-id="${esc(p.id)}">💬 ${l.length ? `${l.length} comentario${l.length > 1 ? 's' : ''}` : 'Comentar'}${l.length && !abierto ? ` · <span class="muted">${esc(perfilDe(l[l.length - 1].uid).emoji)} «${esc(l[l.length - 1].texto.slice(0, 40))}${l[l.length - 1].texto.length > 40 ? '…' : ''}»</span>` : ''}</button>
     ${abierto ? `<div class="coment-l">${l.map(c => `<div class="coment-m ${c.uid === yo ? 'mio' : ''}">${carita(perfilDe(c.uid))}<div><b>${esc(c.uid === yo ? 'Tú' : perfilDe(c.uid).nombre)}</b> <small class="muted">${esc(hora(c.creado))}</small>${c.uid === yo ? ` <button class="enlace borrar" data-plan="coment-borrar" data-id="${esc(c.id)}" aria-label="Borrar comentario">✕</button>` : ''}<div>${esc(c.texto)}</div></div></div>`).join('')}
-      <div class="coment-n"><input id="cm-${esc(p.id)}" maxlength="300" placeholder="Escribe al grupo…" autocomplete="off"><button class="mini" data-plan="comentar" data-id="${esc(p.id)}">Enviar</button></div></div>` : ''}</div>`;
+      <div class="coment-n"><input id="cm-${esc(p.id)}" maxlength="300" aria-label="Escribe al grupo…" placeholder="Escribe al grupo…" autocomplete="off"><button class="mini" data-plan="comentar" data-id="${esc(p.id)}">Enviar</button></div></div>` : ''}</div>`;
 }
 function comentar(planId) {
   const i = document.getElementById('cm-' + planId), t = (i && i.value || '').trim().slice(0, 300); if (!t) return;
@@ -178,15 +178,15 @@ function formPlanHTML(f) {
     ${s ? `<b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b>` : `${Object.values(ISLAS).filter(i => i.activa).length > 1 ? `<label class="muted" for="pl-isla">Isla</label>
       <select id="pl-isla">${Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => `<option value="${k}">${i.ic} ${esc(i.nombre)}</option>`).join('')}</select>` : ''}
       <label class="muted" for="pl-destino">¿A dónde?</label>
-      <input id="pl-destino" list="pl-sitios" maxlength="80" placeholder="Un sitio de la app o lo que queráis («Finde en La Palma»)">
+      <input id="pl-destino" list="pl-sitios" maxlength="80" aria-label="Un sitio de la app o lo que queráis («Finde en La Palma»)" placeholder="Un sitio de la app o lo que queráis («Finde en La Palma»)">
       <datalist id="pl-sitios">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>`}
     <div class="row"><div style="flex:1"><label class="muted" for="pl-fecha">Día</label><input type="date" id="pl-fecha" value="${sab}" min="${hoyISO()}"></div>
       <div style="flex:1"><label class="muted" for="pl-hasta">Hasta (opcional)</label><input type="date" id="pl-hasta" min="${hoyISO()}"></div></div>
     <details class="pl-votar"><summary>🗳️ ¿No sabéis qué día? Añade otras fechas y que el grupo vote</summary>
       <div class="row"><div style="flex:1"><label class="muted" for="pl-op2">Otra fecha</label><input type="date" id="pl-op2" min="${hoyISO()}"></div>
         <div style="flex:1"><label class="muted" for="pl-op3">Y otra</label><input type="date" id="pl-op3" min="${hoyISO()}"></div></div></details>
-    <input id="pl-nota" maxlength="300" placeholder="Hora, punto de encuentro, barco… (opcional)">
-    <input id="pl-b" list="pl-sitios-b" maxlength="80" placeholder="🅱️ Plan B por si acaso (opcional)">
+    <input id="pl-nota" maxlength="300" aria-label="Hora, punto de encuentro, barco… (opcional)" placeholder="Hora, punto de encuentro, barco… (opcional)">
+    <input id="pl-b" list="pl-sitios-b" maxlength="80" aria-label="Plan B por si acaso (opcional)" placeholder="🅱️ Plan B por si acaso (opcional)">
     <datalist id="pl-sitios-b">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>
     <div class="row"><button data-plan="crear">📅 Proponer al grupo</button><button class="sec" data-plan="cerrar">Cancelar</button></div></div>`;
 }
@@ -327,7 +327,7 @@ function carruselFindeHTML(i) {
   const tarjetas = [...ps.map(p => [p.fecha, '', tPlan(p), 9]), ...evs.map(e => [e[1][0], e[1][1], tEv(e), fv(e[0])])]
     .sort((a, b) => a[0].localeCompare(b[0]) || b[3] - a[3] || a[1].localeCompare(b[1])).map(x => x[2]);
   const fests = b.dias.map(k => festivo(k)).filter(Boolean);
-  const rango = `${nomDia(d0)} – ${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
+  const rango = `${d0 === dN ? '' : nomDia(d0) + ' – '}${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
   const form = g && planForm && planForm.carrusel === String(i) ? formPlanHTML(planForm) : '';
   return `<div class="car-cab"><h2>${['🎠 Este finde', '🎠 El que viene', '🎠 En 2 semanas'][i] || '🎠'} <small class="muted">${esc(rango)}${fests.length ? ' · 🎉 puente' : ''}</small></h2></div>
     ${tarjetas.length ? '' : '<div class="ev-pista">Sin eventos en la agenda</div>'}

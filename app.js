@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v141';
+const VERSION = 'v142';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -251,7 +251,7 @@ function fichaHTML(s) {
       ${!sen && (e || m.estrellas || m.ninos || m.nota) ? `${e === 'fuimos' || m.estrellas ? `<div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>` : ''}
       <div class="ficha-extra">${s.tipo !== 'evento' ? `<button class="sec mini ${m.ninos ? 'on' : ''}" data-ninos="${esc(s.id)}" aria-pressed="${!!m.ninos}">🧸 ${m.ninos ? 'Bien con niños ✓' : 'Bien con niños'}</button>` : ''}${m.nota || notasAbiertas.has(s.id) ? '' : `<button class="sec mini" data-notaabrir="${esc(s.id)}">📝 Añadir nota</button>`}</div>
       ${s.tipo !== 'evento' && enGrupo() && quienNinos(s.id).length ? `<div class="muted mini-nota">🧸 También: ${quienNinos(s.id).map(u => esc(perfilDe(u).emoji + ' ' + perfilDe(u).nombre)).join(', ')}</div>` : ''}
-      ${m.nota || notasAbiertas.has(s.id) ? `<textarea class="nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>` : ''}` : ''}
+      ${m.nota || notasAbiertas.has(s.id) ? `<textarea class="nota" aria-label="Nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>` : ''}` : ''}
       ${sen ? '' : e === 'fuimos' ? fechaFuimosHTML(s) : m.fecha ? `<div class="muted">Marcado el ${esc(new Date(m.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }))}</div>` : ''}
       ${planesEnFicha(s.id)}
       ${sen ? `<div class="ficha-pie"><span></span><span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a></span></div>` : `<div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
@@ -419,7 +419,7 @@ function filtrosHTML(lista) {
   // Siempre a la vista y en pequeño: una fila de botoncitos por grupo (tocar otra vez quita el filtro).
   // (v58) Cada fila con su título y botones más grandes; sin la fila de zonas (ya se filtra por municipios).
   const pills = (clave, actual, ops, tit) => `<div class="fm-ops">${tit ? `<span class="fm-tit">${tit}</span>` : ''}${ops.map(([k, ic, n]) => `<button class="fm ${actual === k ? 'on' : ''}" data-filtro="${clave}" data-v="${esc(k)}" aria-pressed="${actual === k}">${ic} ${esc(n)}</button>`).join('')}</div>`;
-  return `<div class="buscador"><input id="q" type="search" placeholder="🔍 Buscar sitio, pueblo o tipo" value="${esc(q)}" autocomplete="off"></div>
+  return `<div class="buscador"><input id="q" type="search" aria-label="Buscar sitio, pueblo o tipo" placeholder="🔍 Buscar sitio, pueblo o tipo" value="${esc(q)}" autocomplete="off"></div>
     <div class="filtros-mini">
       <div class="fm-tipos">${pills('fTipo', fTipo, tiposHay.map(t => [t, tipoIc(t), tipoNom(t).split(' ')[0]]))}</div>
       <details class="fm-mas" data-fmmas ${masAbiertos || fEst || fGrupo || fNinos || fCol ? 'open' : ''}><summary>⚙️ Más filtros${[fEst, fGrupo, fNinos, fCol].filter(Boolean).length ? ` (${[fEst, fGrupo, fNinos, fCol].filter(Boolean).length})` : ''}</summary>
@@ -818,7 +818,7 @@ let buscaQ = '';
 function abrirBusca() {
   cerrarMenu(); if (document.querySelector('.busca-capa')) return;
   document.body.insertAdjacentHTML('beforeend', `<div class="busca-capa" role="dialog" aria-label="Buscar"><div class="busca-cab">
-    <input id="busca-q" type="search" placeholder="🔍 Busca sitios, eventos, películas, planes, festivos…" autocomplete="off" value="${esc(buscaQ)}">
+    <input id="busca-q" type="search" aria-label="Busca sitios, eventos, películas, planes, festivos…" placeholder="🔍 Busca sitios, eventos, películas, planes, festivos…" autocomplete="off" value="${esc(buscaQ)}">
     <button class="sec" data-buscacierra aria-label="Cerrar">✕</button></div><div class="busca-res">${buscaResHTML(buscaQ)}</div></div>`);
   document.body.classList.add('con-capa'); const i = $('#busca-q'); i.focus(); i.select();
 }

@@ -157,6 +157,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - NADA de `content-visibility` (dejaba trozos negros al desplazar en el móvil del usuario).
 - Animaciones solo con transform/opacity y dentro de `prefers-reduced-motion: no-preference`.
 - `overflow-anchor: none` en las listas de eventos (con franjas pegadas, el navegador desplazaba la ficha abierta).
+- Foco visible (`:focus-visible` verde), botones táctiles ≥ 40 px y `aria-label` en todo campo con placeholder (v142).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo).
 

@@ -1,7 +1,7 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v141**, en `main`
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v142**, en `main`
 y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v140, app más rápida, barra fija, filtros arriba y lagenda.org) está cerrada, probada y subida.
 
 ## Hecho en esta sesión (v112 → v137)
@@ -97,8 +97,8 @@ cd /home/user/FamiliadeAMuchis.Escapadas
 for f in *.js; do node --check $f; done
 node pruebas/humo.js            # todas las pestañas, con y sin grupo: «Errores de página: ninguno»
 for t in sencillo cultura novedades revision favoritos menu_busca senderos guachinches portada v36 grupos rueda paginas sinfecha agendas_otras filtros_arriba; do node pruebas/$t.js | grep Errores; done
-grep -n "v141" app.js sw.js styles.css    # las 3 versiones iguales
+grep -n "v142" app.js sw.js styles.css    # las 3 versiones iguales
 gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/noticias.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'
 ```
-En el móvil: en ☰ Más debe poner v141. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
+En el móvil: en ☰ Más debe poner v142. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
 aparecen trozos negros.

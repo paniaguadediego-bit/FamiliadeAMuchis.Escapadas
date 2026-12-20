@@ -318,7 +318,7 @@ body.con-resumen { overflow: hidden; }
 .plan-form label { display: block; margin-top: 4px; }
 
 /* 🎟️ Eventos */
-.cuando { background: hsl(330 70% 50% / .1); border-left: 4px solid hsl(330 65% 50%); border-radius: 8px; padding: 6px 10px; margin: 2px 0 8px; font-size: .92em; }
+.cuando { background: hsl(330 70% 50% / .1); border: 1px solid hsl(330 65% 50% / .35); border-radius: 8px; padding: 6px 10px; margin: 2px 0 8px; font-size: .92em; }
 
 .chip.ev { background: hsl(330 70% 50% / .12); border-color: hsl(330 65% 50% / .5); font-size: .85rem; }
 
@@ -425,7 +425,7 @@ h2 { color: #8a7a5e; }
 /* Pestaña activa: pastilla de color detrás del icono y el nombre */
 nav#tabs { background: var(--nav); box-shadow: 0 -2px 10px rgba(70,50,20,.08); }
 nav#tabs button.on { box-shadow: none; color: var(--pri); }
-nav#tabs button.on span { background: var(--pri); padding: 3px 16px; border-radius: 999px; filter: saturate(1.1); box-shadow: 0 2px 6px rgba(11,110,79,.35); }
+nav#tabs button.on span { background: var(--pri); padding: 3px 16px; border-radius: 999px; }
 /* Buscador en píldora */
 .buscador input[type="search"], input[type="search"] { border-radius: 999px; background: var(--card); box-shadow: var(--sombra); border: 1px solid var(--line); padding-left: 14px; }
 /* Barra de filtros: botón desplegable + orden */
@@ -445,7 +445,7 @@ nav#tabs button.on span { background: var(--pri); padding: 3px 16px; border-radi
 .celda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0; min-height: 3.6rem; padding: 5px 3px;
   background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; font-size: .72rem; line-height: 1.15; text-align: center; }
 .celda span { font-size: 1.35rem; line-height: 1; }
-.celda.on { background: linear-gradient(135deg, var(--pri), color-mix(in srgb, var(--pri) 70%, #1f5fbf)); color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(11,110,79,.35); font-weight: 600; }
+.celda.on { background: linear-gradient(135deg, var(--pri), color-mix(in srgb, var(--pri) 70%, #1f5fbf)); color: #fff; border-color: transparent; font-weight: 600; }
 .celda.off { opacity: .45; border-style: dashed; }
 .activos { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 4px; }
 .activos .chip { font-size: .76rem; min-height: 1.8rem; }
@@ -453,7 +453,7 @@ nav#tabs button.on span { background: var(--pri); padding: 3px 16px; border-radi
 .lista-plana .ficha { margin: 5px 0; }
 
 /* 🅱️ Plan B y aviso del tiempo (v13) */
-.aviso-tiempo { background: hsl(210 80% 50% / .1); border-left: 4px solid hsl(210 70% 50%); border-radius: 8px; padding: 6px 9px; margin: 6px 0; font-size: .86rem; }
+.aviso-tiempo { background: hsl(210 80% 50% / .1); border: 1px solid hsl(210 70% 50% / .35); border-radius: 8px; padding: 6px 9px; margin: 6px 0; font-size: .86rem; }
 .ideas-b { margin-top: 5px; font-size: .84rem; }
 .idea-b { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px dashed var(--line); }
 .idea-b small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -523,7 +523,7 @@ button.ev-ban:first-child { min-height: 9.5rem; }
 nav#tabs button { font-size: .56rem; letter-spacing: -.02em; }
 nav#tabs button span { font-size: 1.05rem; }
 nav#tabs button.on span { padding: 3px 11px; }
-button.t-lluvia { display: block; width: 100%; text-align: left; background: hsl(210 80% 50% / .1); color: var(--fg); border: 0; border-left: 3px solid hsl(210 70% 50%);
+button.t-lluvia { display: block; width: 100%; text-align: left; background: hsl(210 80% 50% / .1); color: var(--fg); border: 1px solid hsl(210 70% 50% / .35);
   border-radius: 6px; min-height: 0; padding: 3px 8px; margin: 0 0 4px; font-size: .76rem; }
 button.t-lluvia small { color: var(--muted); }
 
@@ -865,7 +865,7 @@ details[open] .peli-pista i { transform: rotate(180deg); }
 .filtros-mini { padding: 8px 8px 6px; }
 .filtros-mini .fm-ops { gap: 6px; margin-bottom: 6px; justify-content: flex-start; }
 .filtros-mini .fm-ops + .fm-ops { padding-top: 6px; }
-.fm-tit { flex: 0 0 100%; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #777); margin: 0 2px; }
+.fm-tit { flex: 0 0 100%; font-size: .78rem; font-weight: 700; color: var(--muted, #777); margin: 0 2px; }
 .filtros-mini button.fm { font-size: .84rem; padding: 6px 11px; border-width: 1.5px; }
 .filtros-mini button.fm.on { box-shadow: 0 1px 4px color-mix(in srgb, var(--pri) 45%, transparent); }
 /* v59: filtros de Explorar centrados; categorías de Eventos como el selector de Cultura, algo más pequeñas */
@@ -889,7 +889,7 @@ button.pantalla { flex: 0 0 9.5rem; scroll-snap-align: center; margin: 0; min-he
   background: radial-gradient(ellipse at 50% 0%, #4b5563 0%, #111827 75%); color: #e5e7eb; display: flex; flex-direction: column; align-items: center; justify-content: center;
   box-shadow: 0 6px 10px -6px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(255,255,255,.08); transform-origin: center; will-change: transform, opacity; }
 button.pantalla b { font-size: .86rem; line-height: 1.1; } button.pantalla small { font-size: .66rem; opacity: .75; margin-top: 2px; }
-button.pantalla.on { background: radial-gradient(ellipse at 50% 0%, #fff7d6 0%, #fde68a 35%, #b45309 120%); color: #1f1300; box-shadow: 0 0 18px rgba(253,230,138,.55), 0 6px 10px -6px rgba(0,0,0,.6); }
+button.pantalla.on { background: radial-gradient(ellipse at 50% 0%, #fff7d6 0%, #fde68a 35%, #b45309 120%); color: #1f1300; box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); }
 .cine-lista { position: relative; isolation: isolate; border-radius: 16px; padding: 2px 0; }
 .cine-lista::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background-image: var(--fondo, none); background-size: cover; background-position: center;
   opacity: .16; filter: saturate(.7) blur(1px); }
@@ -904,7 +904,7 @@ button.pantalla { transition: background .15s, color .15s, box-shadow .15s; }
 .pl-sec > h2:first-child, .pl-sec .car-cab h2 { margin-top: 2px; }
 .pl-findes { --franja: linear-gradient(90deg, #f59e0b, #ef4444); }
 .pl-cal { --franja: linear-gradient(90deg, #0768A9, #38bdf8); }
-.pl-ganas { --franja: linear-gradient(90deg, #db2777, #f472b6); }
+.pl-ganas { --franja: linear-gradient(90deg, #8c2a3a, #d9776b); }
 .pl-mas { --franja: linear-gradient(90deg, #16a34a, #84cc16); }
 .pl-sec .findes-pager { margin: 0 -10px; } .pl-sec .finde-pag { padding: 0 10px; }
 .planes > .tiempo-caja { margin-top: 16px; border-top: 5px solid #0ea5e9; }
@@ -970,7 +970,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v141"; }
+:root { --css-ver: "v142"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1038,7 +1038,7 @@ nav#tabs button.on span { color: #fff; }
 .menu-fila small { display: block; font-size: .72rem; color: var(--muted, #777); }
 .menu-fila i { font-style: normal; color: var(--pri); font-weight: 700; }
 .menu-ic { width: 1.7rem; text-align: center; font-size: 1.1rem; }
-.menu-tit { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #777); margin: 8px 10px 2px; }
+.menu-tit { font-size: .76rem; font-weight: 700; color: var(--muted, #777); margin: 8px 10px 2px; }
 .menu-temas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 2px 6px 6px; }
 .menu-temas button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; min-height: 0; border-radius: 12px; font-size: 1.1rem; }
 .menu-temas button small { font-size: .68rem; }
@@ -1050,7 +1050,7 @@ body.con-capa { overflow: hidden; }
 .busca-cab input { flex: 1; border-radius: 999px; padding: 10px 14px; font-size: 1rem; }
 .busca-cab button { width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; flex: none; }
 .busca-res { flex: 1; overflow-y: auto; padding: 4px 12px calc(16px + env(safe-area-inset-bottom)); }
-.busca-res h3 { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #777); margin: 14px 2px 4px; }
+.busca-res h3 { font-size: .84rem; font-weight: 700; color: var(--muted, #777); margin: 14px 2px 4px; }
 .busca-fila { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; margin: 0 0 4px; min-height: 0; border-radius: 12px; background: var(--card, #fff); color: inherit; }
 .busca-fila small { display: block; font-size: .74rem; color: var(--muted, #777); margin-top: 1px; }
 .busca-ic { font-size: 1.2rem; width: 1.8rem; text-align: center; flex: none; }
@@ -1089,7 +1089,7 @@ header #yo .yo-u { font-size: .95rem; width: 1.55rem; height: 1.55rem; display: 
 .hoja-tx b { font-size: .88rem; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hoja-tx small { font-size: .72rem; color: var(--muted, #777); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.hoja-grupo { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #777); margin: 10px 0 2px; }
+.hoja-grupo { font-size: .76rem; font-weight: 800; color: var(--muted, #777); margin: 10px 0 2px; }
 .nov.sin-ver .hoja-tx b::before { content: ''; display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: #dc2626; margin-right: 5px; vertical-align: middle; }
 
 /* v90 · Animaciones ligeras (solo transform y opacity; nada si el móvil pide «reducir movimiento») */
@@ -1338,7 +1338,7 @@ details.ficha > summary:has(.cat-esquina), .hoja-fila:has(.cat-esquina) { paddin
 .ev-sem.sem-0 { --sem: #0284c7; --sem-bg: linear-gradient(115deg, #075985, #0284c7 55%, #22d3ee); }
 .ev-sem.sem-1 { --sem: #15803d; --sem-bg: linear-gradient(115deg, #14532d, #15803d 50%, #65a30d 90%); }
 .ev-sem.sem-2 { --sem: #92400e; --sem-bg: linear-gradient(115deg, #292524, #78350f 50%, #d97706); }
-.ev-sem.sem-3 { --sem: #7c3aed; --sem-bg: linear-gradient(115deg, #4c1d95, #7c3aed 55%, #c026d3); }
+.ev-sem.sem-3 { --sem: #8c2a3a; --sem-bg: linear-gradient(115deg, #4a1420, #8c2a3a 55%, #c2584a); }
 .ev-sem.sem-4 { --sem: #1d4ed8; --sem-bg: linear-gradient(115deg, #1e3a8a, #2563eb 55%, #60a5fa); }
 details.ev-sem > summary, .ev-sem > .sem-cab {
   background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0 / 22px 20px,
@@ -1359,7 +1359,7 @@ details.novedades > summary.nuevo-ban { position: sticky; top: var(--cab-h, 56px
   border: 2px dashed rgba(124,45,18,.35); box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 0 0 3px #fde047; }
 .pegatina em { font-style: normal; font-size: 1.25rem; letter-spacing: 0; margin-bottom: 1px; }
 details.novedades { overflow: visible; border-radius: 16px; }
-details.novedades[open] { border: 2px solid #ef4444; background: color-mix(in srgb, #ef4444 7%, var(--card)); padding-bottom: 6px; box-shadow: 0 4px 14px -4px rgba(239,68,68,.45); }
+details.novedades[open] { border: 2px solid #ef4444; background: color-mix(in srgb, #ef4444 7%, var(--card)); padding-bottom: 6px; }
 details.novedades[open] > summary.nuevo-ban { border-radius: 14px 14px 0 0; }
 details.novedades[open] .hoja-grupo { color: #dc2626; font-weight: 800; }
 /* v133 · En Teatro las semanas están dentro de .cine-lista, que les ponía un color liso: también el degradado con textura */
@@ -1402,3 +1402,13 @@ header::before { content: ""; position: absolute; left: 0; right: 0; bottom: -8p
 .filtros-top { margin: 8px 0 6px; }
 /* (v140) Dibujos de categoría más pequeños en pantallas anchas */
 @media (min-width: 700px) { .ev-cats.ev-cats-g { grid-template-columns: repeat(6, minmax(0, 88px)); justify-content: center; } }
+
+/* v142 · revisión de interfaz: foco visible, zonas táctiles, barra inferior en PC */
+:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; border-radius: 8px; }
+nav#tabs button:focus-visible { outline-offset: -3px; }
+button.sec, button.mini, .btn.mini { min-height: 44px; min-width: 44px; }
+.rueda-btn { min-height: 40px; padding: 8px 16px; }
+button.punto { position: relative; overflow: visible; }
+button.punto::after { content: ""; position: absolute; inset: -14px; }
+nav#tabs { padding-inline: max(0px, calc((100% - 720px) / 2)); }
+.plan-b button.mini { min-height: 44px; }

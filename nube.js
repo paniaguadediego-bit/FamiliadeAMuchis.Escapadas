@@ -346,7 +346,7 @@ function viewNube() {
     <h2>👥 Grupo</h2>
     <div class="card"><b>Qué ganas en un grupo</b>${VENTAJAS_GRUPO}</div>
     <div class="card"><p>¿Alguien te ha pasado un código? Escríbelo aquí:</p>
-      <input id="codigo" placeholder="ABCD-2345" autocapitalize="characters" autocomplete="off" maxlength="12">
+      <input id="codigo" aria-label="Código del grupo" placeholder="ABCD-2345" autocapitalize="characters" autocomplete="off" maxlength="12">
       <button data-nube="unirse" ${NUBE.ocupado ? 'disabled' : ''}>Unirme con código</button></div>
     <div class="card"><p>¿Eres el primero? Crea el grupo y pasa el código a los demás.</p>
       <input id="nombre-grupo" value="Familia de A Muchis" maxlength="60">
@@ -355,9 +355,9 @@ function viewNube() {
   const mis = NUBE.misGrupos || [];
   const otros = `<details class="card otro-grupo" ${NUBE.abrirOtro ? 'open' : ''}><summary>➕ Unirme a otro grupo o crear uno</summary>
       <p class="muted">Puedes estar en varios (la familia, los hermanos…) y cambiar cuando quieras: cada grupo guarda sus planes.</p>
-      <input id="codigo" placeholder="ABCD-2345" autocapitalize="characters" autocomplete="off" maxlength="12">
+      <input id="codigo" aria-label="Código del grupo" placeholder="ABCD-2345" autocapitalize="characters" autocomplete="off" maxlength="12">
       <button data-nube="unirse" ${NUBE.ocupado ? 'disabled' : ''}>Unirme con código</button>
-      <input id="nombre-grupo" placeholder="Nombre del grupo nuevo (p. ej. Hermanos)" maxlength="60">
+      <input id="nombre-grupo" aria-label="Nombre del grupo nuevo (p. ej. Hermanos)" placeholder="Nombre del grupo nuevo (p. ej. Hermanos)" maxlength="60">
       <button class="sec" data-nube="crear" ${NUBE.ocupado ? 'disabled' : ''}>Crear grupo</button></details>`;
   return `${yo}${aviso}
     ${mis.length > 1 ? `<h2>👥 Tus grupos</h2>${selectorGruposHTML('en-grupo')}<p class="muted grupos-ayuda">Toca uno para cambiar: Planes, calendario y marcas del grupo pasan a ser los de ese.</p>` : ''}

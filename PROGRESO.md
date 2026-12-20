@@ -1,5 +1,16 @@
 # PROGRESO
 
+## v142 · Revisión de interfaz con unslop-anything (2026-12-20)
+Revisión manual de la skill (sin instalarla): detector + capturas a 375 y 1280 px, claro y oscuro. Cambios:
+- Foco de teclado visible con el verde de la app (`:focus-visible`); botones de cabecera, `.mini` y «Expandir» a ≥ 40-44 px;
+  puntos del paginador con zona táctil de 37 px; barra inferior limitada a 720 px en PC.
+- 14 campos de texto con `aria-label` (antes solo placeholder).
+- Rango del finde: el domingo sale «Dom 20 dic», no «Dom 20 – Dom 20 dic».
+- Estética: fuera la franja lateral de `.cuando`, `.aviso-tiempo` y `t-lluvia` (borde fino); morado/rosa (semana 3, «con ganas»)
+  → granate del pasaporte; etiquetas pequeñas sin mayúsculas ni tracking; sin brillos en pestaña activa, `.celda.on`, pantalla y ¡Nuevo! abierto.
+- Se mantienen a propósito: emojis como iconos, ✨ de «Curioso», pasaporte en mayúsculas, franjas de ¡Nuevo! y «sin fecha».
+- Detector: 160 → 132 avisos (los que quedan son los emoji-icono y los puntos con función).
+
 ## v141 · Iconos de categoría justo bajo los filtros (2026-12-20)
 - Eventos: orden = fechas y zonas → iconos de categoría (Música, Fiestas, Deporte…) → ¡Nuevo! → lista. Las categorías marcadas
   también filtran ¡Nuevo! (`novedadesHTML`), además de las semanas. Prueba: `pruebas/filtros_arriba.js`.
