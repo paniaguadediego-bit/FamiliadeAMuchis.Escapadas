@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-19T10:24Z",
+"actualizado": "2026-12-20T11:40Z",
 "eventos": [
 {
 "id": "tk-after-cosmico-19-de-diciembre",
@@ -33,22 +33,6 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
-},
-{
-"id": "tk-festival-de-baile-orbital-mambo-tropidance-en-el-teatro-",
-"nombre": "Festival de Baile – Orbital Mambo & Tropidance, en el Teatro El Sauzal",
-"desde": "2026-12-19",
-"hasta": "2026-12-19",
-"lugar": "Teatro El Sauzal",
-"municipio": "El Sauzal",
-"categoria": "teatro",
-"extracto": "El Teatro El Sauzal acoge una nueva cita con la danza de la mano de las academias Orbital Mambo y Tropidance, que nos ofrecerán un espectáculo lleno de ritmo, energía, talento y pasión por el baile.",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/AgH0Frk1r2Kv.jpg",
-"url": "https://tickety.es/event/festival-de-baile-orbital-mambo-tropidance-en-el-teatro-el-sauzal",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true,
-"visto": "2026-12-09"
 },
 {
 "id": "tk-festival-flamenco-romi-20-familienqo-teatro-leal-de-la-l",
