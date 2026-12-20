@@ -58,7 +58,7 @@ fetch('data/senderos.json').then(r => r.json()).then(d => { TRAZOS = d || {}; if
 fetch('data/cine.json').then(r => r.json()).then(d => { CINE = d; if (tab === 'eventos' || tab === 'finde') renderPronto(); }).catch(() => {});
 fetch('data/festivos.json').then(r => r.json()).then(d => { FESTIVOS = d; renderPronto(); }).catch(() => {});
 const AG_ARCHIVOS = [['tenerife', 'agenda'], ['auditorio', 'agenda_auditorio'], ['fever', 'agenda_fever'], ['tmusic', 'agenda_tenerifemusic'], ['htenerife', 'agenda_hoytenerife'],
-  ['cevents', 'agenda_canariasevents'], ['tickety', 'agenda_tickety']];
+  ['cevents', 'agenda_canariasevents'], ['lagenda', 'agenda_lagenda'], ['tickety', 'agenda_tickety']];
 Promise.all([...AG_ARCHIVOS.map(([, f]) => fetch(`data/${f}.json`).then(r => r.json()).catch(() => null)), fetch('data/revision.json').then(r => r.json()).catch(() => null)]).then(res => pSitios.then(() => {
   const rev = res.pop(); res.forEach((d, i) => { if (d) AGENDAS[AG_ARCHIVOS[i][0]] = d; });
   const t = AGENDAS.tenerife; AGENDA_INFO = t && { fuente: t.fuente, actualizado: t.actualizado };

@@ -103,7 +103,8 @@ const catIc = s => (CAT_EV[catDe(s)] || CAT_EV.otros)[0];
 let AGENDAS_LISTAS = false; // (v140) hasta que llegan las agendas, Eventos y Teatro muestran «Cargando…» en vez de una lista a medias
 const AGENDAS = {}, FUENTE_AG = { tenerife: ['Agenda de Turismo de Tenerife', 'Turismo de Tenerife'], auditorio: ['Auditorio de Tenerife', 'Auditorio de Tenerife'],
   ayto: ['Web del ayuntamiento', 'Ayuntamiento'], tickety: ['Tickety (venta de entradas)', 'Tickety'], fever: ['Fever (venta de entradas)', 'Fever'],
-  tmusic: ['tenerife.music (agenda de música)', 'tenerife.music'], htenerife: ['Hoy Tenerife (hoytenerife.app)', 'Hoy Tenerife'], cevents: ['Canarias Events (canarias.events)', 'Canarias Events'] }; // (v139) las 3 últimas, al final: ante un repetido gana la fuente más fiable
+  tmusic: ['tenerife.music (agenda de música)', 'tenerife.music'], htenerife: ['Hoy Tenerife (hoytenerife.app)', 'Hoy Tenerife'], cevents: ['Canarias Events (canarias.events)', 'Canarias Events'],
+  lagenda: ['lagenda.org (agenda cultural)', 'lagenda.org'] }; // (v139) las 3 últimas, al final: ante un repetido gana la fuente más fiable
 const VACIAS = new Set('de la el en y los las del al con por para un una teatro leal laguna tenerife santa cruz auditorio sala 2025 2026 2027 2028'.split(' '));
 function cargarAgenda(d, clave = 'tenerife') {
   AGENDAS[clave] = d;

@@ -6,7 +6,7 @@ Uso: python3 herramientas/miniaturas_eventos.py (lo ejecutan eventos.yml y notic
 import io, json, os, re, time, urllib.request
 from PIL import Image, ImageOps
 UA = 'EscapadasEventos/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)'
-DATOS = ['data/agenda.json', 'data/agenda_auditorio.json', 'data/agenda_tickety.json', 'data/agenda_fever.json', 'data/agenda_tenerifemusic.json', 'data/agenda_hoytenerife.json', 'data/agenda_canariasevents.json', 'data/revision.json']
+DATOS = ['data/agenda.json', 'data/agenda_auditorio.json', 'data/agenda_tickety.json', 'data/agenda_fever.json', 'data/agenda_tenerifemusic.json', 'data/agenda_hoytenerife.json', 'data/agenda_canariasevents.json', 'data/agenda_lagenda.json', 'data/revision.json']
 DIR, LADO = 'fotos/ev', 160
 nombre = lambda i: re.sub(r'[^a-z0-9-]', '-', i.lower())[:90]
 

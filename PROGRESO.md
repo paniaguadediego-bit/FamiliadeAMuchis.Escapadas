@@ -1,5 +1,21 @@
 # PROGRESO
 
+## v140 · Más rápida, barra fija, filtros arriba y lagenda.org (2026-12-20)
+- **Arranque sin parpadeos** (`app.js`): las 8 agendas y los avisos se cargan a la vez, se juntan una sola vez y se pintan una
+  sola vez (antes ~13 pintadas completas seguidas, una por archivo); el resto de archivos usa `renderPronto` (junta pintadas
+  en 60 ms). Eventos y Teatro muestran «Cargando…» hasta que llegan las agendas (`AGENDAS_LISTAS`), no una lista a medias.
+- **Semanas perezosas** (`eventos.js`: `semHTML`, `llenarSem`, `abrirSemanaDe`): las semanas plegadas no crean sus fichas hasta
+  abrirse. Eventos: de 13.255 a 2.963 elementos y de 121 a 37 ms por pintada; enlaces `#f=` y ¡Nuevo! abren su semana.
+- **Barra de arriba fija a todo el ancho**: en PC el contenido pasaba por los lados de una barra de 720 px. Causa: la regla
+  `main, .card { max-width: 100% }` anulaba los 720 px de `main` (en PC todo se estiraba, también los dibujos de categoría).
+  Ahora `main` vuelve a 720 px centrado, la barra cubre todo el ancho y los dibujos de categoría miden ≤ 88 px en pantallas anchas.
+- **Filtros arriba del todo** en Eventos y Teatro (`filtrosArribaHTML`): fechas (`RANGOS`; Teatro con su rango propio
+  `esc.culrango`, por defecto un año) y zonas, antes de ¡Nuevo!, que ahora también los respeta (con 2 meses no salen los
+  anunciados para dentro de 8; se cambia el rango). Pruebas: `pruebas/filtros_arriba.js`.
+- **lagenda.org** (`herramientas/agenda_lagenda.py` + `.github/workflows/lagenda.yml`, cada madrugada a las 2:17 UTC): 10 s entre
+  peticiones (su Crawl-delay), como mucho 150 fichas nuevas o 40 minutos por noche, caché en `data/agenda_lagenda.json`
+  (`ignorar`, `completo`). Lee título, lugar, fechas (una, lista o «De… hasta…») y la línea de precio y hora; todo con VERIFICAR.
+
 ## v139 · Tres agendas de eventos más (2026-12-20)
 - Motivo: «Harry Sinfónico» (19 dic., Santa Cruz) se vendía por Tomaticket (que bloquea a los programas, no se lee) y no salía en
   ninguna de las 4 agendas. El usuario pidió otras webs de eventos de Tenerife, de todo tipo, donde aparezcan estos y otros.
