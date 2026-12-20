@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v139';
+const VERSION = 'v140';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -40,31 +40,36 @@ const quienNinos = id => Object.entries((typeof NUBE !== 'undefined' && NUBE.mar
 const conNinos = id => { const s = sitio(id); return !!((s && s.ninos) || marca(id).ninos || (enGrupo() && quienNinos(id).length)); };
 const sitio = id => SITIOS.find(s => s.id === id);
 // SITIOS = catálogo (BASE) + los que añade el grupo (propios.js).
-fetch('data/sitios.json').then(r => r.json()).then(d => { BASE = Array.isArray(d) ? d : []; mezclarSitios(); render(); abrirEnlace(); })
+// (v140) Arranque más rápido y sin parpadeos: las pintadas de los archivos que llegan se juntan (renderPronto) y las agendas se
+// cargan todas a la vez, se juntan una sola vez y se pintan una sola vez (antes eran ~13 pintadas completas seguidas).
+let renderT = 0;
+const renderPronto = () => { clearTimeout(renderT); renderT = setTimeout(render, 60); };
+const pSitios = fetch('data/sitios.json').then(r => r.json()).then(d => { BASE = Array.isArray(d) ? d : []; mezclarSitios(); render(); abrirEnlace(); })
   .catch(() => { BASE = []; mezclarSitios(); render(); });
 
 // ---------- fotos (Wikimedia Commons, del artículo de Wikipedia de cada sitio) ----------
 // data/fotos.json = { sitioId: { src (960 px), archivo } }. El service worker guarda cada foto vista (sin conexión).
 let FOTOS = {};
-fetch('data/fotos.json').then(r => r.json()).then(d => { FOTOS = d || {}; render(); }).catch(() => {});
+fetch('data/fotos.json').then(r => r.json()).then(d => { FOTOS = d || {}; renderPronto(); }).catch(() => {});
 // Agenda de Turismo de Tenerife (eventos.js): eventos con fecha y su foto.
 // Trazados de los senderos oficiales (data/senderos.json: {id: [[lat, lon], …]}), para dibujarlos en el mapa.
 let TRAZOS = {};
 fetch('data/senderos.json').then(r => r.json()).then(d => { TRAZOS = d || {}; if (tab === 'mapa') pintarMapa(); }).catch(() => {});
-fetch('data/cine.json').then(r => r.json()).then(d => { CINE = d; if (tab === 'eventos' || tab === 'finde') render(); }).catch(() => {});
-fetch('data/festivos.json').then(r => r.json()).then(d => { FESTIVOS = d; render(); }).catch(() => {});
-fetch('data/agenda.json').then(r => r.json()).then(d => { cargarAgenda(d); mezclarSitios(); render(); }).catch(() => {});
-fetch('data/agenda_auditorio.json').then(r => r.json()).then(d => { cargarAgenda(d, 'auditorio'); mezclarSitios(); render(); }).catch(() => {});
-fetch('data/agenda_fever.json').then(r => r.json()).then(d => { cargarAgenda(d, 'fever'); mezclarSitios(); render(); }).catch(() => {});
-for (const [k, f] of [['tmusic', 'tenerifemusic'], ['htenerife', 'hoytenerife'], ['cevents', 'canariasevents']]) // (v139)
-  fetch(`data/agenda_${f}.json`).then(r => r.json()).then(d => { cargarAgenda(d, k); mezclarSitios(); render(); }).catch(() => {});
-fetch('data/agenda_tickety.json').then(r => r.json()).then(d => { cargarAgenda(d, 'tickety'); mezclarSitios(); render(); }).catch(() => {});
-fetch('data/revision.json').then(r => r.json()).then(d => { cargarRevision(d); mezclarSitios(); render(); }).catch(() => {});
+fetch('data/cine.json').then(r => r.json()).then(d => { CINE = d; if (tab === 'eventos' || tab === 'finde') renderPronto(); }).catch(() => {});
+fetch('data/festivos.json').then(r => r.json()).then(d => { FESTIVOS = d; renderPronto(); }).catch(() => {});
+const AG_ARCHIVOS = [['tenerife', 'agenda'], ['auditorio', 'agenda_auditorio'], ['fever', 'agenda_fever'], ['tmusic', 'agenda_tenerifemusic'], ['htenerife', 'agenda_hoytenerife'],
+  ['cevents', 'agenda_canariasevents'], ['tickety', 'agenda_tickety']];
+Promise.all([...AG_ARCHIVOS.map(([, f]) => fetch(`data/${f}.json`).then(r => r.json()).catch(() => null)), fetch('data/revision.json').then(r => r.json()).catch(() => null)]).then(res => pSitios.then(() => {
+  const rev = res.pop(); res.forEach((d, i) => { if (d) AGENDAS[AG_ARCHIVOS[i][0]] = d; });
+  const t = AGENDAS.tenerife; AGENDA_INFO = t && { fuente: t.fuente, actualizado: t.actualizado };
+  if (rev) cargarRevision(rev); else cargarAgenda(t, 'tenerife'); // las dos juntan todas las agendas una vez
+  AGENDAS_LISTAS = true; mezclarSitios(); render();
+}));
 // (v118) Eventos: en las listas, su miniatura propia de 160 px (fotos/ev, herramientas/miniaturas_eventos.py); las originales
 // (1200 px o más) agotaban la memoria del móvil y Eventos se pintaba a trozos al desplazar. La grande, solo al abrir la ficha.
 let MINIS = new Set();
 const miniNombre = id => id.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 90);
-fetch('data/miniaturas.json').then(r => r.json()).then(d => { MINIS = new Set(d || []); render(); }).catch(() => {});
+fetch('data/miniaturas.json').then(r => r.json()).then(d => { MINIS = new Set(d || []); renderPronto(); }).catch(() => {});
 const fotoSrc = (id, mini) => { const f = FOTOS[id] || FOTOS_AG[id]; if (!f) return '';
   if (mini && !FOTOS[id]) return MINIS.has(id) ? `fotos/ev/${miniNombre(id)}.webp` : ''; // sin miniatura, mejor sin foto que la enorme
   return mini ? f.src.replace('/960px-', '/330px-') : f.src; };
@@ -173,7 +178,8 @@ function render() {
   if ((tab === 'sitios' || tab === 'eventos' || tab === 'cultura') && irFicha) {
     // Directo a la ficha (también si las fotos de encima tardan en cargar y la empujan).
     const id = irFicha; irFicha = null; let y = null;
-    const ver = () => { const el = document.getElementById('f-' + id); if (!el || (y !== null && Math.abs(scrollY - y) > 4)) return;
+    const ver = () => { if (!document.getElementById('f-' + id) && typeof abrirSemanaDe === 'function') abrirSemanaDe(id); // (v140) semanas plegadas: sus fichas se crean al abrirlas
+      const el = document.getElementById('f-' + id); if (!el || (y !== null && Math.abs(scrollY - y) > 4)) return;
       const sem = el.closest('details.ev-sem'); if (sem && !sem.open) { sem.open = true; if (typeof evAbiertas !== 'undefined') evAbiertas.add(sem.dataset.sem); } // (v108) su semana, abierta
       el.scrollIntoView({ block: 'start' }); y = scrollY; };
     requestAnimationFrame(ver); setTimeout(ver, 350); setTimeout(ver, 900);
@@ -300,7 +306,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-irficha]'); if (!b) return;
   const id = b.dataset.irficha, s = sitio(id); if (!s) return;
   // Los eventos tienen su pestaña.
-  if (s.tipo === 'evento' && typeof CULTURA !== 'undefined' && CULTURA.includes(catDe(s))) { abiertas.add(id); irFicha = id; culSec = catDe(s); evZonas().clear(); evCerradas.clear(); ir('cultura'); return; }
+  if (s.tipo === 'evento' && typeof CULTURA !== 'undefined' && CULTURA.includes(catDe(s))) { abiertas.add(id); irFicha = id; culSec = catDe(s); culRango = 'anio'; evZonas().clear(); evCerradas.clear(); ir('cultura'); return; }
   if (s.tipo === 'evento') { abiertas.add(id); irFicha = id; ponerCats(catsEventos()); evRango = 'anio'; evZonas().clear(); evCerradas.clear(); ir('eventos'); return; }
   abiertas.add(id); muniAbiertos.add(s.municipio); irFicha = id; fTipo = fEst = fGrupo = fZona = fNinos = fCol = ''; q = ''; if (orden !== 'municipio') { orden = 'municipio'; save('esc.orden', orden); } ir('sitios');
 });

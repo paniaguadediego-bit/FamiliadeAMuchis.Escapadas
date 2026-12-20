@@ -15,6 +15,7 @@ const P = require('./comun');
     ev('ag-pronto', 'Concierto pasado mañana', d(2), d(2), h);
     ev('ag-viejo', 'Anunciado hace 10 días', d(90), d(90), d(-10));
     mezclarSitios(); render(); });
+  await p.evaluate(() => { evRango = 'anio'; }); // (v140) ¡Nuevo! respeta el rango de fechas de arriba: aquí, el próximo año
   console.log('Punto en Eventos (la música está ahí):', await p.locator('#tabs [data-tab="eventos"] i.badge').count());
   await P.tab(p, 'eventos'); if (!(await p.locator('[data-novcaja][open]').count())) await p.click('[data-novcaja] > summary'); await p.waitForTimeout(200);
   console.log('Resumen:', (await p.textContent('details.novedades summary')).replace(/\s+/g, ' ').trim());

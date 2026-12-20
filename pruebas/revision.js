@@ -12,6 +12,7 @@ const P = require('./comun');
   console.log('Con fecha, ya son eventos:', await p.evaluate(() => ['rv-aro-1', 'rv-pue-9'].every(id => SITIOS.some(s => s.id === id && s.verificar))), '| sin fecha, fuera:', await p.evaluate(() => !SITIOS.some(s => s.id === 'rv-lagn-x')));
   await P.tab(p, 'eventos'); await p.waitForTimeout(300);
   console.log('Sin bandeja «Por revisar»:', await p.locator('[data-revcaja]').count() === 0, '| la fiesta en la lista:', await p.locator('#f-rv-pue-9').count());
+  await p.evaluate(() => abrirSemanaDe('rv-pue-9')); // (v140) las semanas plegadas crean sus fichas al abrirse
   await p.evaluate(() => { setMarca('rv-pue-9', { estado: 'no' }); render(); }); await p.waitForTimeout(200);
   console.log('✖️ No: apagada y con etiqueta:', await p.$eval('#f-rv-pue-9', d => [d.classList.contains('e-no'), getComputedStyle(d).opacity, d.querySelector('.est-pill').textContent.trim()].join(' | ')));
   await p.$eval('#f-rv-pue-9', d => d.scrollIntoView({ block: 'center' })); console.log('Captura:', await P.captura(p, 'revision'));
