@@ -306,7 +306,7 @@ function carruselFindeHTML(i) {
   const sab = masDias(proximoSabado(), 7 * i), b = bloqueDe(sab), g = typeof enGrupo === 'function' && enGrupo();
   const d0 = b.dias[0] ? b.dias[0].slice(0, 10) : sab, dN = b.dias.length ? b.dias[b.dias.length - 1].slice(0, 10) : masDias(sab, 1);
   const ps = g ? proximosPlanes().filter(p => p.fecha <= dN && finPlan(p) >= d0) : [];
-  const evs = ordenarEventos(eventosEntre(masDias(sab, -1), dN), masDias(sab, -1));
+  const evs = ordenarEventos(eventosEntre(masDias(sab, -1), dN), masDias(sab, -1)).filter(e => typeof evSoloFav !== 'function' || !evSoloFav() || esFav(e[0])); // (v143) 💛 de la cabecera
   const hoy = hoyISO();
   const caras = us => us.slice(0, 5).map(u => carita(perfilDe(u))).join('') + (us.length > 5 ? `<small>+${us.length - 5}</small>` : '');
   const tPlan = p => {
@@ -330,7 +330,7 @@ function carruselFindeHTML(i) {
   const rango = `${d0 === dN ? '' : nomDia(d0) + ' – '}${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
   const form = g && planForm && planForm.carrusel === String(i) ? formPlanHTML(planForm) : '';
   return `<div class="car-cab"><h2>${['🎠 Este finde', '🎠 El que viene', '🎠 En 2 semanas'][i] || '🎠'} <small class="muted">${esc(rango)}${fests.length ? ' · 🎉 puente' : ''}</small></h2></div>
-    ${tarjetas.length ? '' : '<div class="ev-pista">Sin eventos en la agenda</div>'}
+    ${tarjetas.length ? '' : `<div class="ev-pista">${typeof evSoloFav === 'function' && evSoloFav() ? 'Nada de tus favoritos este finde (🤍 arriba para ver todo)' : 'Sin eventos en la agenda'}</div>`}
     ${tarjetas.length > 1 ? (load('esc.ruedaexp', false)
       ? `<div class="rueda-marco exp"><button class="rueda-btn" data-ruedaexp="0" aria-label="Volver a la rueda">⤡ Contraer</button><div class="ev-lista">${tarjetas.join('')}</div></div>`
       : `<div class="rueda-marco"><button class="rueda-btn" data-ruedaexp="1" aria-label="Expandir: ver todos en cascada">⤢ Expandir</button><div class="rueda" data-rueda="${i}" aria-label="Desliza para girar">${tarjetas.join('')}</div>${verPistas() ? '<span class="rueda-asa" aria-hidden="true">↕ gira aquí</span>' : ''}</div>`)

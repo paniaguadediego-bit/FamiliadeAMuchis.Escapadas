@@ -81,7 +81,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
   No añadir más entradas de historial. Enlaces `#f=<id>` (ficha) y `#d=AAAA-MM-DD` (día del calendario): `abrirEnlace()`.
 - Arranque (`app.js`): agendas y avisos se cargan a la vez y se pintan una vez (`AGENDAS_LISTAS`); lo demás con `renderPronto`.
   `main` mide 720 px centrado (NO `main, .card {max-width:100%}`); la barra de arriba cubre todo el ancho.
-- Cabecera: `#yo` (icono del grupo + tu emoji, abre el menú) · 🔍 buscador de todo (`abrirBusca`) · ⋮ menú (`menuHTML`:
+- Cabecera: `#yo` (icono del grupo + tu emoji, abre el menú) · 🔍 buscador de todo (`abrirBusca`) · 💛/🤍 filtro de favoritos (solo Planes/Eventos/Teatro) · ⋮ menú (`menuHTML`:
   perfil, grupos, modo, tema 🌓☀️🌙, letra). El menú y los desplegables se cierran al tocar fuera o al desplazar.
 - Letra (`esc.letra`: compacta 14,5 px por defecto, normal, grande; `data-letra`): todo en `rem`.
 - `confirmar({…})` en vez de `confirm()`.
@@ -102,7 +102,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
   (`MP_MODOS`, `mpModo`): con modo solo ese tipo (pateo con trazados); sin modo, el resto. Panel «📍 Municipios».
 - **Eventos / Teatro / Cine**: arriba del todo, fechas (`RANGOS`; Teatro `esc.culrango`) y zonas (`filtrosArribaHTML`) y, solo en Eventos, justo debajo los iconos de
   categoría; todos filtran también ¡Nuevo!; semanas plegadas perezosas (`semHTML`/`llenarSem`: las fichas se crean al abrir); categorías con dibujos (`CAT_EV`, `CAT_IMG`; cine y teatro van aparte, `CULTURA`), rango
-  (`RANGOS`, por defecto 2 meses), zonas con casillas (varias, `evZonas`), «💛 Solo mis favoritos», plegar/desplegar.
+  (`RANGOS`, por defecto 2 meses), zonas con casillas (varias, `evZonas`), plegar/desplegar. «Solo mis favoritos» ya no está en la lista: es el botón 💛/🤍 de la cabecera (`#favbtn`, `pintarFavBtn`, solo en Planes, Eventos y Teatro) y filtra también la rueda y ¡Nuevo!.
   Semanas en franjas de color con degradado (`.sem-hoy`, `.sem-0`…`.sem-4`) pegadas arriba al desplazar (`--cab-h`); se
   abre por defecto la de este finde. «¡Nuevo!» (`novedadesHTML`, Eventos y Teatro, nunca Cine): anunciado en los últimos 7
   días y que empieza dentro de ≥ 3 días, con pegatina del número; abierto, enmarcado y con el banner pegado.

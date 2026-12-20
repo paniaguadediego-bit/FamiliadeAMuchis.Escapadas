@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v142';
+const VERSION = 'v143';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -164,7 +164,7 @@ $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en 
 const altoCab = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--cab-h', (h.offsetHeight + 14) + 'px'); };
 addEventListener('resize', altoCab);
 function render() {
-  pintarTabs(); altoCab();
+  pintarTabs(); altoCab(); if (typeof pintarFavBtn === 'function') pintarFavBtn();
   $('#title').textContent = (tab === 'cultura' ? VISTAS[culSec || load('esc.cultura', 'cine')] : VISTAS[tab]) || 'Escapadas';
   const v = $('#view');
   // (v90) Al cambiar de pestaña (no al repintar dentro de ella), la vista entra con un fundido corto y las tarjetas en cascada.

@@ -970,7 +970,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v142"; }
+:root { --css-ver: "v143"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1412,3 +1412,10 @@ button.punto { position: relative; overflow: visible; }
 button.punto::after { content: ""; position: absolute; inset: -14px; }
 nav#tabs { padding-inline: max(0px, calc((100% - 720px) / 2)); }
 .plan-b button.mini { min-height: 44px; }
+
+/* v143 · 💛 filtro de favoritos en la cabecera (Planes, Eventos, Teatro) */
+#favbtn { position: relative; font-size: 1.2rem; line-height: 1; }
+#favbtn.on { background: color-mix(in srgb, #f5b301 28%, var(--card)); border-color: #d99a00; }
+#favbtn::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); right: 0; width: max-content; max-width: min(240px, 70vw); padding: 6px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font: 600 .78rem/1.25 inherit; text-align: left; white-space: normal; opacity: 0; pointer-events: none; z-index: 60; }
+#favbtn:hover::after, #favbtn:focus-visible::after, #favbtn:active::after, #favbtn.tip::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { #favbtn::after { transition: opacity .15s; } }
