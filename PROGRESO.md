@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v143 · 💛 Favoritos en la barra de arriba (2026-12-20)
+- Fuera «Solo mis favoritos» de las listas de Eventos y Teatro. Ahora hay un botón 💛/🤍 (`#favbtn`) en la cabecera, antes de 🔍,
+  visible solo en Planes, Eventos y Teatro. Activa/desactiva `esc.evsolofav`.
+- Filtra la rueda de Planes (las 3 páginas), Eventos, ¡Nuevo! y Teatro. Si no hay nada: «Nada de tus favoritos este finde».
+- Se explica con `title`/`aria-label` y una burbuja (`data-tip`) al pasar el ratón, enfocar, mantener pulsado, y 2 s tras tocar.
+- Prueba nueva: `pruebas/favbtn.js`.
+
 ## v142 · Revisión de interfaz con unslop-anything (2026-12-20)
 Revisión manual de la skill (sin instalarla): detector + capturas a 375 y 1280 px, claro y oscuro. Cambios:
 - Foco de teclado visible con el verde de la app (`:focus-visible`); botones de cabecera, `.mini` y «Expandir» a ≥ 40-44 px;

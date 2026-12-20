@@ -248,7 +248,16 @@ document.addEventListener('click', e => {
 // ---------- 🎟️ pestaña Eventos ----------
 const evSoloFav = () => load('esc.evsolofav', false); // (v109) «💛 Solo mis favoritos» en Eventos y Teatro
 const esFav = s => typeof favIc === 'function' && favIc(s) !== '';
-const favBotonHTML = () => `<button class="fm fav-filtro ${evSoloFav() ? 'on' : ''}" data-evsolofav aria-pressed="${evSoloFav()}">${evSoloFav() ? '💛' : '🤍'} Solo mis favoritos</button>`;
+const favBotonHTML = () => ''; // (v143) el filtro vive en la barra de arriba (#favbtn)
+// (v143) 💛/🤍 en la cabecera: filtra Planes (rueda), Eventos y Teatro por tus favoritos. Se ve solo en esas vistas.
+function pintarFavBtn() {
+  const b = document.getElementById('favbtn'); if (!b) return;
+  const aqui = tab === 'finde' || tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro'), on = evSoloFav();
+  b.hidden = !aqui; b.textContent = on ? '💛' : '🤍'; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on);
+  const t = on ? 'Solo tus favoritos: activado. Toca para ver todo' : 'Filtrar por mis favoritos';
+  b.dataset.tip = t; b.setAttribute('aria-label', t); b.title = t;
+}
+
 const sinFavHTML = () => evSoloFav() ? `<div class="card muted">${load('esc.favmunis', []).length || load('esc.favareas', []).length || load('esc.favteatros', []).length ? 'Nada de tus favoritos en estas fechas.' : 'Aún no tienes favoritos: márcalos en ☰ Más → 💛 Favoritos.'} <button class="enlace" data-evsolofav>Ver todo</button></div>` : '';
 // (v136) Zonas: varias a la vez (desplegable con casillas); vacío = toda la isla. Se recuerdan en esc.evzonas.
 let evZona = '', evRango = null, zonasAbierto = false;
@@ -338,7 +347,8 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
   const t = e.target.closest('[data-evcats]'); if (t) { const v = t.dataset.evcats; ponerCats(v === 'todas' ? catsEventos() : []); render(); }
 });
-document.addEventListener('click', e => { if (e.target.closest('[data-evsolofav]')) { save('esc.evsolofav', !evSoloFav()); render(); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-evsolofav], #favbtn'); if (!b) return; save('esc.evsolofav', !evSoloFav()); render();
+  if (b.id === 'favbtn') { const f = document.getElementById('favbtn'); f.classList.add('tip'); clearTimeout(f._tip); f._tip = setTimeout(() => f.classList.remove('tip'), 2200); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-plegar]'); if (!b) return; const cerrar = b.dataset.plegar === '1';
   document.querySelectorAll('#view details.ev-sem').forEach(d => { const k = d.dataset.sem; d.open = !cerrar; llenarSem(d); if (cerrar) { evCerradas.add(k); evAbiertas.delete(k); } else { evCerradas.delete(k); evAbiertas.add(k); } }); });
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sem) { const k = d.dataset.sem; if (d.open) { evCerradas.delete(k); evAbiertas.add(k); llenarSem(d); } else { evCerradas.add(k); evAbiertas.delete(k); } } }, true);
@@ -397,7 +407,7 @@ function novedades(area) {
 const novNuevas = area => { const v = novVisto()[area] || ''; return novedades(area).filter(x => x.visto > v).length; };
 function novedadesHTML(area) {
   const [fa, fb] = fechasDeRango(area); // (v140) ¡Nuevo! también respeta la zona y las fechas elegidas arriba
-  const l = novedades(area).filter(x => x.f[0] <= fb && x.f[1] >= fa && enZonas(x.s || { municipio: x.municipio }) && (area !== 'eventos' || leerCats().has(catDe(x.s || x.a)))); if (!l.length) return '';
+  const l = novedades(area).filter(x => x.f[0] <= fb && x.f[1] >= fa && enZonas(x.s || { municipio: x.municipio }) && (area !== 'eventos' || leerCats().has(catDe(x.s || x.a))) && (!evSoloFav() || esFav(x.s || x.a || { municipio: x.municipio }))); if (!l.length) return '';
   if (!(area in novPrev)) novPrev[area] = novVisto()[area] || '';
   const nuevas = l.filter(x => x.visto > novPrev[area]).length, hoy = hoyISO();
   const dias = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);

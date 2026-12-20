@@ -1,8 +1,8 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v142**, en `main`
-y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v142, revisión de interfaz) está cerrada, probada y subida.
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v143**, en `main`
+y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v143, 💛 en la cabecera) está cerrada, probada y subida.
 
 ## Hecho en esta sesión (v112 → v137)
 - **Modo sencillo, el de por defecto** (v112-v123, v131): interruptor «Activar modo completo» en el menú ⋮ y en Más
@@ -41,8 +41,8 @@ y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en c
 Leer `IDEAS.md` y `PROGRESO.md` (cabecera) y preguntar al usuario qué quiere hacer. No queda nada a medias. Si no dice
 nada concreto, proponer los pendientes de abajo por orden de impacto.
 
-## Revisión unslop-anything (20-dic): HECHA en v142
-Pasos 1-7 cumplidos sin instalar la skill (ver PROGRESO.md v142). Quedan sin ver: ficha abierta en capturas, 768 px y zoom 200 %.
+## Revisión unslop-anything (20-dic): HECHA en v143
+Pasos 1-7 cumplidos sin instalar la skill (ver PROGRESO.md v143). Quedan sin ver: ficha abierta en capturas, 768 px y zoom 200 %.
 
 ## Pendiente de la v139-v140
 - **lagenda.org** (hecho en v140): comprobar que `lagenda.yml` acaba en verde la primera madrugada y que `completo` pasa a true (~1-2 noches).
@@ -90,8 +90,8 @@ cd /home/user/FamiliadeAMuchis.Escapadas
 for f in *.js; do node --check $f; done
 node pruebas/humo.js            # todas las pestañas, con y sin grupo: «Errores de página: ninguno»
 for t in sencillo cultura novedades revision favoritos menu_busca senderos guachinches portada v36 grupos rueda paginas sinfecha agendas_otras filtros_arriba; do node pruebas/$t.js | grep Errores; done
-grep -n "v142" app.js sw.js styles.css    # las 3 versiones iguales
+grep -n "v143" app.js sw.js styles.css    # las 3 versiones iguales
 gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/noticias.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'
 ```
-En el móvil: en ☰ Más debe poner v142. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
+En el móvil: en ☰ Más debe poner v143. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
 aparecen trozos negros.
