@@ -100,8 +100,8 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - **Mapa** (propio, sin librerías; calles de OSM con conexión): zoom 9-16 (`MPZ`), puntitos y desde el zoom 11 iconos (12 en
   los modos, `mpzIconos`). Filtros de tipo centrados arriba; debajo del mapa «🥾 Modo pateo» y «🍷 Modo guachincheo»
   (`MP_MODOS`, `mpModo`): con modo solo ese tipo (pateo con trazados); sin modo, el resto. Panel «📍 Municipios».
-- **Eventos / Teatro / Cine**: arriba del todo, fechas (`RANGOS`; Teatro `esc.culrango`) y zonas (`filtrosArribaHTML`), que también filtran
-  ¡Nuevo!; semanas plegadas perezosas (`semHTML`/`llenarSem`: las fichas se crean al abrir); categorías con dibujos (`CAT_EV`, `CAT_IMG`; cine y teatro van aparte, `CULTURA`), rango
+- **Eventos / Teatro / Cine**: arriba del todo, fechas (`RANGOS`; Teatro `esc.culrango`) y zonas (`filtrosArribaHTML`) y, solo en Eventos, justo debajo los iconos de
+  categoría; todos filtran también ¡Nuevo!; semanas plegadas perezosas (`semHTML`/`llenarSem`: las fichas se crean al abrir); categorías con dibujos (`CAT_EV`, `CAT_IMG`; cine y teatro van aparte, `CULTURA`), rango
   (`RANGOS`, por defecto 2 meses), zonas con casillas (varias, `evZonas`), «💛 Solo mis favoritos», plegar/desplegar.
   Semanas en franjas de color con degradado (`.sem-hoy`, `.sem-0`…`.sem-4`) pegadas arriba al desplazar (`--cab-h`); se
   abre por defecto la de este finde. «¡Nuevo!» (`novedadesHTML`, Eventos y Teatro, nunca Cine): anunciado en los últimos 7

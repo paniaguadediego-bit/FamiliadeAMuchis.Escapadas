@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v141 · Iconos de categoría justo bajo los filtros (2026-12-20)
+- Eventos: orden = fechas y zonas → iconos de categoría (Música, Fiestas, Deporte…) → ¡Nuevo! → lista. Las categorías marcadas
+  también filtran ¡Nuevo! (`novedadesHTML`), además de las semanas. Prueba: `pruebas/filtros_arriba.js`.
+
 ## v140 · Más rápida, barra fija, filtros arriba y lagenda.org (2026-12-20)
 - **Arranque sin parpadeos** (`app.js`): las 8 agendas y los avisos se cargan a la vez, se juntan una sola vez y se pintan una
   sola vez (antes ~13 pintadas completas seguidas, una por archivo); el resto de archivos usa `renderPronto` (junta pintadas
