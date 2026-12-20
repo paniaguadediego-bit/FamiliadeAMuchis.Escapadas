@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v138';
+const VERSION = 'v139';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -56,6 +56,8 @@ fetch('data/festivos.json').then(r => r.json()).then(d => { FESTIVOS = d; render
 fetch('data/agenda.json').then(r => r.json()).then(d => { cargarAgenda(d); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/agenda_auditorio.json').then(r => r.json()).then(d => { cargarAgenda(d, 'auditorio'); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/agenda_fever.json').then(r => r.json()).then(d => { cargarAgenda(d, 'fever'); mezclarSitios(); render(); }).catch(() => {});
+for (const [k, f] of [['tmusic', 'tenerifemusic'], ['htenerife', 'hoytenerife'], ['cevents', 'canariasevents']]) // (v139)
+  fetch(`data/agenda_${f}.json`).then(r => r.json()).then(d => { cargarAgenda(d, k); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/agenda_tickety.json').then(r => r.json()).then(d => { cargarAgenda(d, 'tickety'); mezclarSitios(); render(); }).catch(() => {});
 fetch('data/revision.json').then(r => r.json()).then(d => { cargarRevision(d); mezclarSitios(); render(); }).catch(() => {});
 // (v118) Eventos: en las listas, su miniatura propia de 160 px (fotos/ev, herramientas/miniaturas_eventos.py); las originales
