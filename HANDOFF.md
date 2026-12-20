@@ -2,7 +2,7 @@
 
 ## Estado
 PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v142**, en `main`
-y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v140, app más rápida, barra fija, filtros arriba y lagenda.org) está cerrada, probada y subida.
+y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v142, revisión de interfaz) está cerrada, probada y subida.
 
 ## Hecho en esta sesión (v112 → v137)
 - **Modo sencillo, el de por defecto** (v112-v123, v131): interruptor «Activar modo completo» en el menú ⋮ y en Más
@@ -41,15 +41,8 @@ y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en c
 Leer `IDEAS.md` y `PROGRESO.md` (cabecera) y preguntar al usuario qué quiere hacer. No queda nada a medias. Si no dice
 nada concreto, proponer los pendientes de abajo por orden de impacto.
 
-## Pendiente pedido por el usuario (20-dic): revisar la interfaz con «unslop-anything» (SIN instalarla)
-Pasos que pidió, en este orden y sin tocar código hasta que apruebe: (1) `npm pack unslop-anything` en el scratchpad, extraer y leer su
-instalador y scripts (qué hacen, si escriben archivos o usan red) antes de ejecutar nada; (2) no instalarla ni crear `.unslop-anything/`;
-(3) leer su SKILL.md y seguir a mano «review»: stack, `scripts/detect.js … --json --platform web`, comprobar cada aviso en el código;
-(4) arrancar la app y capturas a 375 y 1280 px (y modo oscuro), diciendo qué pantallas no se vieron y por qué; (5) informe: primero lo que
-estorba al usar (accesibilidad, botones que parecen desactivados, textos cortados), luego lo estético, separando avisos reales de falsos
-positivos; (6) maquetas antes/después inyectando CSS solo en el navegador de prueba y preguntar cuáles aplicar; (7) solo entonces cambiar
-código y probar. Particularidades del repo: las de CLAUDE.md (arranque con el servidor de `pruebas/comun.js`, no tocar `vendor/`, se publica
-fusionando a `main`).
+## Revisión unslop-anything (20-dic): HECHA en v142
+Pasos 1-7 cumplidos sin instalar la skill (ver PROGRESO.md v142). Quedan sin ver: ficha abierta en capturas, 768 px y zoom 200 %.
 
 ## Pendiente de la v139-v140
 - **lagenda.org** (hecho en v140): comprobar que `lagenda.yml` acaba en verde la primera madrugada y que `completo` pasa a true (~1-2 noches).
