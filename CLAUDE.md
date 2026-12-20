@@ -134,6 +134,9 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
   NO se leen: Santa Cruz (no responde a programas), Santa Úrsula (robots.txt lo prohíbe), Los Realejos (certificado no
   válido), Granadilla (corta), Icod (noticias de 2025). Las noticias entran si suenan a evento (`EVENTO`/`NO_EVENTO`, sin
   empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
+- `agenda_otras.py` (también en `eventos.yml`, v139): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
+  del sitemap, schema.org «Event») → `data/agenda_tenerifemusic|hoytenerife|canariasevents.json`; caché `ignorar` por lastmod y
+  `completo`; todo con VERIFICAR. lagenda.org pendiente (Crawl-delay 10 s, sin datos estándar). Tomaticket NO se lee.
 - `cine.yml` (5:41 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).
 - Bloquean y NO se leen: FilmAffinity, Tomaticket, El Corte Inglés (solo enlaces de búsqueda que abre la persona).
 - Al subir datos: `git pull --rebase -X theirs` con 3 intentos. Fuente nueva → su primera lectura con `visto: ''` (no ¡Nuevo!).
@@ -154,7 +157,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `novedades`, `revision`, `sinfecha`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `abrir`,
+  `novedades`, `revision`, `sinfecha`, `agendas_otras`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con

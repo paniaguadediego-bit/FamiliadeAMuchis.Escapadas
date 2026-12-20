@@ -1,9 +1,8 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v138**, en `main`
-y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v138, 📰 Anunciados sin fecha al
-final de Eventos) está cerrada, probada y subida.
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión actual **v139**, en `main`
+y en la rama de trabajo `claude/claude-md-s1-1yc1xi` (sincronizadas). Tarea en curso: **ninguna**. La última (v139, tres agendas de eventos más) está cerrada, probada y subida.
 
 ## Hecho en esta sesión (v112 → v137)
 - **Modo sencillo, el de por defecto** (v112-v123, v131): interruptor «Activar modo completo» en el menú ⋮ y en Más
@@ -41,6 +40,11 @@ final de Eventos) está cerrada, probada y subida.
 ## Siguiente paso exacto
 Leer `IDEAS.md` y `PROGRESO.md` (cabecera) y preguntar al usuario qué quiere hacer. No queda nada a medias. Si no dice
 nada concreto, proponer los pendientes de abajo por orden de impacto.
+
+## Pendiente de la v139
+- **lagenda.org** (la agenda que tenía Harry Sinfónico): leerla en una segunda fase, solo fichas nuevas cada día, 10 s entre
+  peticiones (su Crawl-delay), datos en el HTML (microdatos), no JSON-LD. El usuario dijo «déjala para después».
+- Comprobar en el primer día de Actions que `eventos.yml` acaba en verde con el paso nuevo y que `completo` pasa a true.
 
 ## Decisiones abiertas (esperan al usuario)
 - **Sorpréndeme y ¿Qué hay?**: ocultos desde v127 y sin acceso desde ningún sitio. ¿Se recuperan, por ejemplo en ☰ Más,
@@ -83,9 +87,9 @@ nada concreto, proponer los pendientes de abajo por orden de impacto.
 cd /home/user/FamiliadeAMuchis.Escapadas
 for f in *.js; do node --check $f; done
 node pruebas/humo.js            # todas las pestañas, con y sin grupo: «Errores de página: ninguno»
-for t in sencillo cultura novedades revision favoritos menu_busca senderos guachinches portada v36 grupos rueda paginas sinfecha; do node pruebas/$t.js | grep Errores; done
-grep -n "v138" app.js sw.js styles.css    # las 3 versiones iguales
+for t in sencillo cultura novedades revision favoritos menu_busca senderos guachinches portada v36 grupos rueda paginas sinfecha agendas_otras; do node pruebas/$t.js | grep Errores; done
+grep -n "v139" app.js sw.js styles.css    # las 3 versiones iguales
 gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/noticias.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'
 ```
-En el móvil: en ☰ Más debe poner v138. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
+En el móvil: en ☰ Más debe poner v139. En modo avión, recorrer las pestañas y abrir eventos: no salta la ficha y no
 aparecen trozos negros.

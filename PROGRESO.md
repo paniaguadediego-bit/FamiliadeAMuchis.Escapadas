@@ -1,5 +1,20 @@
 # PROGRESO
 
+## v139 · Tres agendas de eventos más (2026-12-20)
+- Motivo: «Harry Sinfónico» (19 dic., Santa Cruz) se vendía por Tomaticket (que bloquea a los programas, no se lee) y no salía en
+  ninguna de las 4 agendas. El usuario pidió otras webs de eventos de Tenerife, de todo tipo, donde aparezcan estos y otros.
+- `herramientas/agenda_otras.py` (en `eventos.yml`, cada mañana) lee: **tenerife.music** (solo música; páginas de mes; las
+  sesiones fijas de club que se repiten entran solo con la próxima), **hoytenerife.app** y **canarias.events** (fichas desde
+  su sitemap, con datos schema.org «Event»; en español). Cada una con su archivo `data/agenda_<web>.json`, caché por
+  `lastmod` (`ignorar`) y tope de fichas por ejecución (`MAX_NUEVAS`, 250); la primera vez se completa en 2-3 días y sus
+  eventos entran con `visto: ''` (sin ¡Nuevo!) hasta que `completo` es true.
+- Robots comprobados: tenerife.music (cierra /admin y /api), hoytenerife.app (cuenta, buscador, URLs con «?»), canarias.events
+  (todo). Hosts autorizados en el entorno de la sesión. Todo lleva ⚠️ VERIFICAR y su enlace; sin municipio de Tenerife, fuera;
+  se descartan actividades turísticas (buceo, excursiones, entradas a parques) y lo que dura más de 62 días.
+- En la app: `FUENTE_AG` (`tmusic`, `htenerife`, `cevents`, al final: ante un repetido gana la fuente más fiable), `app.js`,
+  `sw.js` y `miniaturas_eventos.py`. Prueba: `pruebas/agendas_otras.js`.
+- Pendiente: **lagenda.org** (la que tenía Harry Sinfónico): pide 10 s entre peticiones y no usa datos estándar.
+
 ## v138 · 📰 Anunciados sin fecha (2026-12-06)
 - Al final de Eventos (en los dos modos), una caja plegada con los avisos de ayuntamientos que no traen un día claro
   (antes no se veían). Cada uno: municipio, titular, entradilla y enlace a la web del ayuntamiento.
