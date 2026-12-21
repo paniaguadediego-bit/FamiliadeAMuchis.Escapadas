@@ -26,7 +26,7 @@ isla y planes de fin de semana. Este archivo describe **cómo es la app ahora**;
 
 ## Archivos
 - `index.html` · `styles.css` · `sw.js` · `manifest.json` · `icons/` (archipiélago; `icons/cat/*.webp` = dibujos del usuario).
-- Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, finde, agenda, diario, app.
+- Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, finde, agenda, diario, favoritos, app.
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
 - `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, Más, menú ⋮, buscador, modo sencillo).
 - `nube.js`: Firebase (Google, perfil, grupos, marcas compartidas, pestaña Grupo). `firebase-config.js`: `window.FIREBASE_CONFIG`.
@@ -35,6 +35,8 @@ isla y planes de fin de semana. Este archivo describe **cómo es la app ahora**;
 - `propios.js`: sitios del grupo (`mezclarSitios()` → `SITIOS`). `diario.js`: diario, Resumen del año (PDF por Imprimir), pasaporte.
 - `festivos.js` + `data/festivos.json`: festivos (BOE) y locales (BOC). `islas.js`: islas (solo Tenerife activa) y `MUNI`.
 - `agenda.js`: 🎭 ¿Qué hay? y `rapidosHTML` (➕ Plan, 🎲, 🎭): **ocultos por decisión del usuario (v127)**, el código queda.
+- `favoritos.js`: 💛 menú de favoritos con fotos y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
+  detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `palabras.js`: 📖 palabra canaria de la semana (generado). `firebase/firestore.rules` (+ `firebase.json`).
 - `data/`: `sitios.json` (catálogo), `fotos.json`, `senderos.json`, `agenda*.json`, `revision.json`, `cine.json`, `miniaturas.json`.
 - `fotos/`: `ev/` miniaturas de eventos (automáticas), `cines/` (ilustraciones del usuario), `salas/candlelight.webp` (del usuario).
@@ -166,7 +168,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `auditoria`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
+  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con

@@ -3,6 +3,7 @@ const P = require('./comun');
 (async () => {
   const { p, errores, cerrar } = await P.abrir();
   await P.tab(p, 'mas'); await p.waitForTimeout(200); await p.click('[data-massec="favoritos"]'); await p.waitForTimeout(150);
+  await p.click('[data-favzona="norte"]'); await p.waitForTimeout(150); // (v146) los municipios, dentro de su zona
   await p.click('[data-fav="esc.favmunis"][data-v="Garachico"]'); await p.waitForTimeout(150);
   await p.click('[data-fav="esc.favcines"][data-v="E0622"]'); await p.waitForTimeout(150);
   console.log('Guardado:', await p.evaluate(() => JSON.stringify([load('esc.favmunis', []), load('esc.favcines', [])])));

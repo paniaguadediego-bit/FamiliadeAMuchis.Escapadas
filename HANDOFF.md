@@ -1,8 +1,8 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v145**, en `main` y en la rama
-`claude/claude-md-s1-1yc1xi`. Tarea en curso: **corregir todo lo encontrado en la auditoría** («Corrige todo lo que has encontrado»). Hecha la v145; falta la v146.
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v146**, en `main` y en la rama
+`claude/claude-md-s1-1yc1xi`. Tarea en curso: **corregir todo lo encontrado en la auditoría** («Corrige todo lo que has encontrado»). Hecha la v145; falta la 2.ª parte (v147).
 
 ## Hecho en esta sesión (v138 → v144; detalle en `PROGRESO.md`)
 - **v138** caja «📰 Anunciados sin fecha» al final de Eventos (`eventos.js`, `pruebas/sinfecha.js`).
@@ -16,9 +16,10 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v144** arreglo: el 💛 no filtraba Eventos en modo sencillo; pantallas de ~188 px sin nada cortado (`pruebas/estrecho.js`).
 
 - **v145** 1.ª parte de la auditoría (detalle en `PROGRESO.md`).
+- **v146** ventana de bienvenida y menú de favoritos con fotos (`favoritos.js`), pedido por el usuario.
 
 ## Siguiente paso exacto
-Hacer la **v146** (ya aprobada por el usuario):
+Hacer la **v147** (ya aprobada por el usuario):
 - `agenda_auditorio.py`: el año se decide fecha a fecha y «Lohengrin» sale 21 nov 2026 → 15 nov 2027 (real: 15-21 nov 2026); corregir también el JSON.
 - Webtenerife, auditorio, SensaCine y `noticias_aytos.py`: si la web falla, conservar lo anterior (hoy lo vacían y reaparece como ¡Nuevo!).
 - `noticias_aytos.py`: el texto de «N fechas más» se añade después de guardar: moverlo antes.

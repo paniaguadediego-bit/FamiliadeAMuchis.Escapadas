@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v145';
+const VERSION = 'v146';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -15,6 +15,8 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const sinTildes = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+// (v146) Móvil nuevo = aún no hay nada guardado de la app: le tocará la ventana de favoritos (favoritos.js).
+try { if (!Object.keys(localStorage).some(k => k.startsWith('esc.'))) save('esc.bienvenida', 'pendiente'); } catch {}
 const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 
 const K_MARCAS = 'esc.marcas', K_THEME = 'esc.theme';
@@ -44,13 +46,13 @@ const sitio = id => SITIOS.find(s => s.id === id);
 // cargan todas a la vez, se juntan una sola vez y se pintan una sola vez (antes eran ~13 pintadas completas seguidas).
 let renderT = 0;
 const renderPronto = () => { clearTimeout(renderT); renderT = setTimeout(render, 60); };
-const pSitios = fetch('data/sitios.json').then(r => r.json()).then(d => { BASE = Array.isArray(d) ? d : []; mezclarSitios(); render(); abrirEnlace(); })
+const pSitios = fetch('data/sitios.json').then(r => r.json()).then(d => { BASE = Array.isArray(d) ? d : []; mezclarSitios(); render(); abrirEnlace(); quizaBienvenida(); })
   .catch(() => { BASE = []; mezclarSitios(); render(); });
 
 // ---------- fotos (Wikimedia Commons, del artículo de Wikipedia de cada sitio) ----------
 // data/fotos.json = { sitioId: { src (960 px), archivo } }. El service worker guarda cada foto vista (sin conexión).
 let FOTOS = {};
-fetch('data/fotos.json').then(r => r.json()).then(d => { FOTOS = d || {}; renderPronto(); }).catch(() => {});
+fetch('data/fotos.json').then(r => r.json()).then(d => { FOTOS = d || {}; renderPronto(); if (bvCapa()) pintarBienvenida(); }).catch(() => {});
 // Agenda de Turismo de Tenerife (eventos.js): eventos con fecha y su foto.
 // Trazados de los senderos oficiales (data/senderos.json: {id: [[lat, lon], …]}), para dibujarlos en el mapa.
 let TRAZOS = {};
@@ -370,20 +372,11 @@ const favSitio = s => !!s && (favMuni(s.municipio) || favTeatro(s) ? 2 : favs().
 const favIc = s => s && (favMuni(s.municipio) || favTeatro(s)) ? '<span class="fav-ic" title="En tus favoritos">💛</span>' : '';
 function alternarFav(clave, v) {
   const l = load(clave, []), i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v);
-  save(clave, l); FAV = null; render();
+  save(clave, l); FAV = null;
+  if (typeof bvCapa === 'function' && bvCapa()) pintarBienvenida(); else render(); // (v146) con la ventana abierta, solo ella
 }
 const zonasOrden = () => Object.entries(ZONAS).sort(([a], [b]) => favs().zonas.has(b) - favs().zonas.has(a));
-function favoritosHTML() {
-  const zonasM = Object.entries(ZONAS).map(([z, Z]) => [Z, MUNICIPIOS.filter(m => zonaMuni(m) === z)]);
-  const cines = [['E0627', 'Yelmo Meridiano'], ['E0284', 'Multicines La Laguna'], ['E0622', 'Yelmo La Villa'], ['E0700', 'X-Sur'], ['E0541', 'Zentral Center']];
-  const ar = k => favs().areas.has(k), bArea = (k, ic, n) => `<button class="chip ${ar(k) ? 'on' : ''}" data-fav="esc.favareas" data-v="${k}">${ar(k) ? '💛' : '🤍'} ${ic} ${esc(n)}</button>`;
-  return `<div class="card fav"><p class="muted">Lo que está en tus 💛 lleva el corazón en Eventos y Teatro (sin cambiar el orden); en Explorar tus municipios salen primero, el tiempo de su zona va arriba y Sorpréndeme lo elige más. Con borde de puntos: ya entra por un área marcada. Solo en este móvil.</p>
-    <div class="fav-zona"><small>🗺️ Áreas</small><div class="chips">${Object.entries(AREAS_EXTRA).map(([k, [ic, n]]) => bArea(k, ic, n)).join('')}${Object.entries(ZONAS).map(([k, Z]) => bArea(k, Z.ic, Z.nom)).join('')}</div></div>
-    ${zonasM.map(([Z, ms]) => ms.length ? `<div class="fav-zona"><small>${Z.ic} ${esc(Z.nom)}</small><div class="chips">${ms.map(m => { const mio = favs().munis.has(m), area = !mio && favs().enArea.has(m); // (v107) el corazón, solo si lo marcaste tú; por un área, borde de puntos
-      return `<button class="chip ${mio ? 'on' : ''}${area ? ' por-area' : ''}" data-fav="esc.favmunis" data-v="${esc(m)}"${area ? ' title="Ya entra por un área que tienes marcada"' : ''}>${mio ? '💛' : '🤍'} ${esc(m.replace('San Cristóbal de ', ''))}</button>`; }).join('')}</div></div>` : '').join('')}
-    <div class="fav-zona"><small>🎭 Teatros y salas</small><div class="chips">${TEATROS.map(([id, n]) => { const on = load('esc.favteatros', []).includes(id); return `<button class="chip ${on ? 'on' : ''}" data-fav="esc.favteatros" data-v="${id}">${on ? '💛' : '🤍'} ${esc(n)}</button>`; }).join('')}</div></div>
-    <div class="fav-zona"><small>🎬 Cines</small><div class="chips">${cines.map(([id, n]) => `<button class="chip ${favs().cines.includes(id) ? 'on' : ''}" data-fav="esc.favcines" data-v="${id}">${favs().cines.includes(id) ? '💛' : '🤍'} ${n}</button>`).join('')}</div></div></div>`;
-}
+// favoritosHTML() y la ventana de bienvenida: favoritos.js
 document.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (b) { e.preventDefault(); e.stopPropagation(); alternarFav(b.dataset.fav, b.dataset.v); } }, true);
 // ⭐ media de tus estrellas y las del grupo; 🔖 cuántos quieren ir (tú incluido).
 function notaMedia(id) {

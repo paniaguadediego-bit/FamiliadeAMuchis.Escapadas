@@ -11,7 +11,9 @@ const P = require('./comun');
   console.log('Tras girar una:', await est());
   console.log('Captura girada:', await P.captura(p, 'rueda2'));
   const antes = await p.evaluate(() => tab);
-  await p.click('[data-rueda="0"] .ev-tarjeta:not(.en-centro) .ev-ban >> nth=0'); await p.waitForTimeout(700);
+  // (v146) la vecina de arriba, con el ratón: p.click giraba la rueda él solo y a veces ya estaba centrada
+  const c = await p.evaluate(() => { const b = document.querySelector('[data-rueda="0"] .en-centro').previousElementSibling.getBoundingClientRect(); return [b.left + b.width / 3, b.top + b.height / 2]; });
+  await p.mouse.click(...c); await p.waitForTimeout(700);
   console.log('Tocar una de fuera la centra (no abre):', await p.evaluate(() => tab) === antes, '|', await est());
   console.log('Errores de página:', errores.length ? errores.join(' | ') : 'ninguno'); await cerrar(); process.exit(errores.length ? 1 : 0);
 })();

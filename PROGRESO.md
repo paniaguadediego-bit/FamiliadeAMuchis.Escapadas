@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v146 · 💛 Ventana de bienvenida y menú de favoritos con fotos (2026-12-21)
+- Primera vez en un móvil (nada guardado con `esc.`): ventana en 3 pasos (zonas y municipios → teatros y cines → dónde cambiarlos).
+  Se puede saltar; si se cierra a medias vuelve a salir; si se entra por un enlace compartido, sale la vez siguiente.
+- ☰ Más → Favoritos: lo elegido arriba en pastillas (se quitan tocándolas), zonas en tarjetas con foto y 💛 grande que despliegan
+  sus municipios, teatros y cines en filas de tarjetas, y «🪄 Elegir paso a paso» para abrir la ventana cuando se quiera.
+- Archivo nuevo `favoritos.js`. Prueba nueva `pruebas/bienvenida.js` (`abrir({ nuevo: true })`); `rueda.js` ya no falla a ratos.
+
 ## v145 · Arreglos de la auditoría, 1.ª parte (2026-12-21)
 - Enlaces `#f=` a eventos de las agendas y a sitios del grupo: ahora abren (se reintentan al cargar); si ya no existe, avisa.
 - Modo sencillo: «📅 Próximos planes» bajo la rueda con los planes que no caen en sus 3 findes (`proximosPlanesHTML`).
