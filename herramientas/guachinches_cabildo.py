@@ -35,7 +35,7 @@ def leer(ruta):
         return open(ruta, encoding='utf-8-sig').read()
     for i in range(5):
         try:
-            with urllib.request.urlopen(urllib.request.Request(URL_CSV, headers={'User-Agent': 'EscapadasCatalogo/1.0'}), timeout=180) as r:
+            with urllib.request.urlopen(urllib.request.Request(URL_CSV, headers={'User-Agent': 'EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)'}), timeout=180) as r:
                 t = r.read().decode('utf-8-sig')
                 if t.startswith('actividad_tipo'):
                     return t

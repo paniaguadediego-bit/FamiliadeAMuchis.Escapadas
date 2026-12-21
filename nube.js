@@ -1,6 +1,6 @@
 'use strict';
 // ☁️ Firebase: entrada con Google, perfil (nombre, emoji y color) y grupo con código de invitación.
-// Solo se carga si firebase-config.js trae la configuración. Las marcas compartidas llegan en S4.
+// Solo se carga si firebase-config.js trae la configuración. También las marcas compartidas.
 
 const FB_DIR = 'vendor/firebase-10.14.1/';
 const K_GRUPO = 'esc.grupo';
@@ -202,7 +202,7 @@ async function compartirCodigo() {
   try { await navigator.clipboard.writeText(txt); alert('Copiado. Pégalo en WhatsApp.'); } catch { prompt('Copia este mensaje:', txt); }
 }
 
-// ---------- marcas compartidas (S4) ----------
+// ---------- marcas compartidas ----------
 // Cada marca es grupos/{gid}/marcas/{uid}_{sitioId}. Las tuyas viven primero en el móvil (marcas, en app.js) y se
 // suben al grupo; sin red, Firestore las guarda y las envía al volver. Las de todos llegan al momento (onSnapshot).
 // Al quitar una marca se sube vacía (no se borra el documento) para que otro móvil tuyo sin red no la «resucite».

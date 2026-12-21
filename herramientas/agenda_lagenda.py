@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from noticias_aytos import categoria
 from agenda_tickety import MUNIS, OTROS
 
-UA = 'EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)'
+UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://lagenda.org'
 LISTAS = ['/programacion', '/programacion/norte', '/programacion/sur', '/programacion/metropolitano']
@@ -128,22 +128,24 @@ def main():
     cache = {e['url']: e for e in (p or {}).get('eventos', [])}
     ignorar = set((p or {}).get('ignorar', []))
     inicial = not p or not p.get('completo', False)
-    urls = []
+    urls, faltan = [], 0
     for l in LISTAS:
-        pag = get(BASE + l); time.sleep(PAUSA)
+        pag = get(BASE + l); time.sleep(PAUSA); faltan += not pag
         urls += [BASE + u for u in re.findall(r'href="(/programacion/[a-z0-9-]+-\d{4,6})"', pag)]
     urls = list(dict.fromkeys(urls))
     if not urls:
         print('lagenda.org: sin listas, se deja el archivo como estaba'); return
-    eventos = [e for u, e in cache.items() if u in urls and e['hasta'] >= hoy]
-    nuevas = pend = 0
+    eventos = [e for u, e in cache.items() if (u in urls or faltan) and e['hasta'] >= hoy]  # (v147) si falla una lista, lo suyo se queda
+    nuevas = pend = fallidas = 0
     for u in urls:
         if u in cache or u in ignorar:
             continue
         if nuevas >= MAX_FICHAS or (time.time() - T0) / 60 > MINUTOS:
             pend += 1; continue
         pag = get(u); time.sleep(PAUSA); nuevas += 1
-        e = ficha(u, pag, hoy) if pag else None
+        if not pag:
+            fallidas += 1; continue  # (v147) no respondió: se reintenta otra noche, no se descarta para siempre
+        e = ficha(u, pag, hoy)
         if not e:
             ignorar.add(u); continue
         e['visto'] = '' if inicial else hoy
@@ -158,10 +160,10 @@ def main():
     eventos.sort(key=lambda e: (e['desde'], e['nombre']))
     # Lo ya descartado se olvida cuando la ficha deja de salir en las listas (el archivo no crece sin fin).
     doc = {'fuente': 'lagenda.org', 'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'completo': pend == 0,
-           'ignorar': sorted(u for u in ignorar if u in urls), 'eventos': eventos}
+           'ignorar': sorted(u for u in ignorar if u in urls or faltan), 'eventos': eventos}
     with open(ruta, 'w') as f:
         json.dump(doc, f, ensure_ascii=False, indent=0)
-    print(f'lagenda.org: {len(urls)} fichas en las listas; {nuevas} leídas ahora, {pend} pendientes; {len(eventos)} eventos en Tenerife')
+    print(f'lagenda.org: {len(urls)} fichas en las listas; {nuevas} leídas ahora, {pend} pendientes, {fallidas} sin respuesta; {len(eventos)} eventos en Tenerife')
 
 
 if __name__ == '__main__':

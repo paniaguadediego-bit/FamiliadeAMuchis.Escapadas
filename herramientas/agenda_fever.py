@@ -10,11 +10,15 @@ el mismo formato que data/agenda.json (la app junta todas las agendas y quita lo
 Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/eventos.yml).
 """
 import datetime, html, json, math, os, re, time, urllib.request
+from conservar import leer, rescatar, sospechoso
 
-UA = "Mozilla/5.0 (compatible; EscapadasCatalogo/1.0; +https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
+UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATS = {'candlelight': 'musica', 'conciertos-festivales': 'musica', 'eventos-musicales': 'musica', 'teatro-comedia-espectaculos': 'teatro',
         'monologos': 'teatro', 'espectaculos-danza': 'teatro', 'ballet': 'teatro', 'cine': 'cine'}
+
+
+FALLIDAS = set()  # páginas que hoy no han respondido
 
 
 def get(url):
@@ -24,7 +28,10 @@ def get(url):
                 return r.read().decode('utf-8', 'replace')
         except Exception as e:
             print('  ! ', url[-60:], '→', getattr(e, 'code', '') or type(e).__name__, flush=True)
+            if getattr(e, 'code', 0) in (404, 410):  # ya no existe
+                return ''
             time.sleep(6 * (i + 1))
+    FALLIDAS.add(url)
     return ''
 
 
@@ -83,6 +90,12 @@ def main():
              'lat': round(la, 5), 'lon': round(lo, 5), 'aprox': False}
         e['visto'] = previos.get(e['id'], hoy.isoformat()) if previos is not None else ''
         salida.append(e)
+    antes = leer(ruta)
+    if any('/event/' not in u and '/m/' not in u for u in FALLIDAS):  # falló alguna lista: sus eventos no se dan por retirados
+        FALLIDAS.update(e['url'] for e in antes)
+    print(rescatar(salida, antes, FALLIDAS, hoy.isoformat()), 'conservados de páginas que no respondieron')
+    if sospechoso(salida, antes, hoy.isoformat()):
+        return
     salida.sort(key=lambda e: (e['desde'], e['nombre']))
     with open(ruta, 'w') as f:
         json.dump({'fuente': 'Fever · feverup.com', 'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),

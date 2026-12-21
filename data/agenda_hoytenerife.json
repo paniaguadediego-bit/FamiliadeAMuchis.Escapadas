@@ -1,6 +1,6 @@
 {
 "fuente": "Hoy Tenerife · hoytenerife.app",
-"actualizado": "2026-12-21T12:18Z",
+"actualizado": "2026-12-21T22:25Z",
 "eventos": [
 {
 "id": "ht-materialidad-y-demora-centro-de-arte-l-recova-santa-cruz",
@@ -576,42 +576,6 @@
 "aprox": false,
 "verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
 "lm": "2026-12-04",
-"visto": ""
-},
-{
-"id": "ht-piramides-de-guimar-entrada-basica-piramides-de-guimar-s",
-"nombre": "Pirámides de Güímar - Entrada básica",
-"desde": "2026-12-21",
-"hasta": "2027-02-16",
-"lugar": "Pirámides de Güímar S.A.U",
-"municipio": "Güímar",
-"categoria": "otros",
-"extracto": "Esta visita al Parque Etnográfico de las Pirámides de Güímar, en Tenerife, permite recorrer sus estructuras escalonadas y jardines. Aunque antes se atribuía su construcción a los guanches, investigaciones recientes sitúan su origen en el…",
-"foto": "https://www.hoytenerife.app/images/planes/5b5d0ab544275631016ed807f908504c26659d50379a9d98f62ae5fa77797f44/24e3ba9e567c37631d928fb57c9757953f0dbab877155c7f472715c8879ced23/768x432/jpg/",
-"url": "https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-basica-piramides-de-guimar-s-a-u-guimar/",
-"lat": 28.31948,
-"lon": -16.41302,
-"aprox": false,
-"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "",
-"visto": ""
-},
-{
-"id": "ht-piramides-de-guimar-entrada-completa-con-audioguia-piram",
-"nombre": "Pirámides de Güímar - Entrada completa con audioguía",
-"desde": "2026-12-21",
-"hasta": "2027-02-16",
-"lugar": "Pirámides de Güímar S.A.U",
-"municipio": "Güímar",
-"categoria": "otros",
-"extracto": "Esta entrada permite recorrer las Pirámides de Güímar con audioguía en español, inglés, alemán, francés, italiano, ruso o noruego. Da acceso a las pirámides, el Museo, el Auditorio, las rutas al aire libre, el Jardín Sostenible, Un Océano……",
-"foto": "https://www.hoytenerife.app/images/planes/67085d39ab9a8776a1b6664835b1566c439fec7a6c1dad4550e2cf1d5bf867cf/671a9de1cc7e1b9a967aeea414ae17344400c3542fe1e0e15fab081f85e8989a/768x432/jpg/",
-"url": "https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/",
-"lat": 28.31948,
-"lon": -16.41302,
-"aprox": false,
-"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "",
 "visto": ""
 },
 {
@@ -6143,6 +6107,8 @@
 "https://www.hoytenerife.app/planes/senderismo-por-el-roque-de-los-muchachos-la-palma-santa-cruz-de-la-palma/": "",
 "https://www.hoytenerife.app/planes/history-la-evolucion-de-la-musica-arona/": "",
 "https://www.hoytenerife.app/planes/senderismo-por-el-interior-del-parque-rural-de-teno-santiago-del-teide/": "",
-"https://www.hoytenerife.app/planes/excursion-a-siam-park-con-entradas-desde-el-sur-de-tenerife-los-gigantes/": ""
+"https://www.hoytenerife.app/planes/excursion-a-siam-park-con-entradas-desde-el-sur-de-tenerife-los-gigantes/": "",
+"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-basica-piramides-de-guimar-s-a-u-guimar/": "",
+"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/": ""
 }
 }

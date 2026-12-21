@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v146';
+const VERSION = 'v147';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -40,7 +40,10 @@ let SITIOS = [];
 // 🧸 Con niños: del catálogo (s.ninos = qué dice la fuente) o porque alguien (tú o el grupo) lo marcó en su ficha.
 const quienNinos = id => Object.entries((typeof NUBE !== 'undefined' && NUBE.marcasGrupo && NUBE.marcasGrupo[id]) || {}).filter(([u, m]) => m.ninos && u !== (NUBE.user && NUBE.user.uid)).map(([u]) => u);
 const conNinos = id => { const s = sitio(id); return !!((s && s.ninos) || marca(id).ninos || (enGrupo() && quienNinos(id).length)); };
-const sitio = id => SITIOS.find(s => s.id === id);
+// (v147) Enlaces de fuera (los escribe el grupo o llegan de una agenda): solo http/https; «www.sitio.es» se completa. Si no, ''.
+const webDe = u => { u = String(u || '').trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(u)) u = 'https://' + u;
+  try { return /^https?:$/.test(new URL(u).protocol) ? u : ''; } catch { return ''; } };
+const sitio = id => SITIOS.find(s => s.id === id) || (AGENDA_ALIAS[id] ? SITIOS.find(s => s.id === AGENDA_ALIAS[id]) : undefined); // (v147) repetido de otra agenda → el que se enseña
 // SITIOS = catálogo (BASE) + los que añade el grupo (propios.js).
 // (v140) Arranque más rápido y sin parpadeos: las pintadas de los archivos que llegan se juntan (renderPronto) y las agendas se
 // cargan todas a la vez, se juntan una sola vez y se pintan una sola vez (antes eran ~13 pintadas completas seguidas).
@@ -90,7 +93,7 @@ const portadaDe = m => { const t = muniTema(m); return (t.portada && FOTOS[t.por
 let islaSel = load('esc.isla', 'tenerife'); if (!ISLAS[islaSel] || !ISLAS[islaSel].activa) islaSel = 'tenerife';
 const enIsla = s => islaDe(s) === islaSel;
 
-// ---------- marcas (solo en este móvil hasta S4) ----------
+// ---------- marcas (se guardan en el móvil y, con grupo, nube.js las sube) ----------
 // { [sitioId]: { estado: 'quiero'|'fuimos'|'no', estrellas: 0-5, nota, fecha, actualizado } }
 let marcas = load(K_MARCAS, {});
 const marca = id => marcas[id] || {};
@@ -263,8 +266,8 @@ function fichaHTML(s) {
       ${m.nota || notasAbiertas.has(s.id) ? `<textarea class="nota" aria-label="Nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>` : ''}` : ''}
       ${sen ? '' : e === 'fuimos' ? fechaFuimosHTML(s) : m.fecha ? `<div class="muted">Marcado el ${esc(new Date(m.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }))}</div>` : ''}
       ${planesEnFicha(s.id)}
-      ${sen ? `<div class="ficha-pie"><span></span><span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a></span></div>` : `<div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
-        : `<span class="fuente">📚 ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</span>`}
+      ${sen ? `<div class="ficha-pie"><span></span><span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a></span></div>` : `<div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${webDe(s.url) ? ` · <a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
+        : `<span class="fuente">📚 ${webDe(s.url) ? `<a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</span>`}
         <span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a><button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>`}
       ${accionesPropio(s) ? `<div class="acciones">${accionesPropio(s)}</div>` : ''}
     </div></details>`;
@@ -452,7 +455,7 @@ function sinResultadosHTML() {
 }
 function viewSitios() {
   if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando sitios…</div>';
-  const lista = ordenar(filtrados()), filtro = !!(q || fTipo || fEst || fGrupo || fZona);
+  const lista = ordenar(filtrados()), filtro = !!(q || fTipo || fEst || fGrupo || fZona || fNinos || fCol);
   const cab = propioBotonHTML() + filtrosHTML(lista) + `<p class="muted cuenta-lista">${lista.length} de ${SITIOS.filter(enIsla).length} sitios${orden === 'cerca' && !casa() ? ' · 📍 buscando dónde estás para ordenar por distancia…' : ''}</p>`;
   if (!lista.length) return cab + sinResultadosHTML();
   // Agrupado: por municipio (banners) o por zona; si no, lista seguida en el orden elegido.

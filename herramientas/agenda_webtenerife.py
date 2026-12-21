@@ -12,8 +12,9 @@ Lo ejecuta GitHub Actions cada semana (.github/workflows/eventos.yml). Va despac
 1,5 s) para no molestar a la web.
 """
 import json, re, os, sys, time, html, datetime, urllib.request, urllib.error
+from conservar import leer, rescatar, sospechoso
 
-UA = "Mozilla/5.0 (compatible; EscapadasCatalogo/1.0; +https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
+UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 BASE = "https://www.webtenerife.com"
 AQUI = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(AQUI)
 MESES_ADELANTE = 12   # (v42) un año: los conciertos se anuncian con muchos meses de antelación
@@ -51,6 +52,9 @@ CATS = [  # categoría del evento a partir del texto (para filtrar en la app)
 ]
 
 
+FALLIDAS = set()  # páginas que hoy no han respondido (no cuentan las que ya no existen)
+
+
 def get(url):
     for i in range(4):
         try:
@@ -62,6 +66,7 @@ def get(url):
             time.sleep(10 * (i + 1))
         except Exception:
             time.sleep(10 * (i + 1))
+    FALLIDAS.add(url)
     return ''
 
 
@@ -127,8 +132,12 @@ def main():
         viejos = json.load(open(ruta)).get('eventos', [])
         con_campo = any('visto' in e for e in viejos)
         previos = {e['id']: (e.get('visto', '') if con_campo else '') for e in viejos}
-    salida = []
-    for u in urls_eventos(hoy):
+    salida, antes, urls = [], leer(ruta), urls_eventos(hoy)
+    if not urls:
+        print('::warning::webtenerife: sin sitemap ni portada, se deja el archivo como estaba'); return
+    if FALLIDAS:  # falló el sitemap o la portada: también se conservan los que no hayan salido en la otra lista
+        FALLIDAS.update(e['url'] for e in antes if e['url'] not in urls)
+    for u in urls:
         pag = get(u); time.sleep(1.5)
         e = evento(u, pag) if pag else None
         if not e or e['hasta'] < hoy.isoformat() or e['desde'] > limite:
@@ -139,6 +148,9 @@ def main():
         e['lat'], e['lon'], e['aprox'] = (c[0], c[1], True) if c else (None, None, False)
         e['visto'] = previos.get(e['id'], hoy.isoformat())
         salida.append(e)
+    print(rescatar(salida, antes, FALLIDAS, hoy.isoformat()), 'conservados de páginas que no respondieron')
+    if sospechoso(salida, antes, hoy.isoformat()):
+        return
     salida.sort(key=lambda e: (e['desde'], e['nombre']))
     with open(os.path.join(REPO, 'data', 'agenda.json'), 'w') as f:
         json.dump({"fuente": "Turismo de Tenerife · webtenerife.com/agenda", "actualizado": datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),

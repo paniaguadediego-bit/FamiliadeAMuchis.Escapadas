@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from noticias_aytos import categoria  # mismas categorías que los avisos de ayuntamientos
 from agenda_tickety import municipio  # los 31 municipios (y La Laguna, Los Cristianos, Costa Adeje…)
 
-UA = 'EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)'
+UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_NUEVAS = int(os.environ.get('MAX_NUEVAS', 250))
 PAUSA = 1.5
@@ -31,7 +31,8 @@ MAX_DIAS = 62
 # Actividades turísticas o entradas permanentes: no son eventos de agenda.
 NO_EVENTO = re.compile(r'bautismo|buceo|snorkel|kayak|catamar[aá]n|avistamiento|delfines|ballenas|parapente|\bquad\b|buggy|'
                        r'alquiler|excursi[oó]n|\btour\b|paseo en (barco|camello|helic)|safari|entrada(s)? (a|al|para) (loro|siam|aqualand|'
-                       r'teide|pueblo chico|jungle|palmetum|oasis)|loro parque|siam park|teleferico|tel[eé]ferico|ruta en barco', re.I)
+                       r'teide|pueblo chico|jungle|palmetum|oasis)|loro parque|siam park|teleferico|tel[eé]ferico|ruta en barco|'
+                       r'entrada (b[aá]sica|completa)', re.I)
 MESES_EN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
 T0 = time.time()
 CENTROS = {}
@@ -143,10 +144,12 @@ def tenerife_music(hoy):
     antes = {e['id']: e.get('visto', '') for e in (p or {}).get('eventos', [])}
     d = datetime.date.fromisoformat(hoy)
     meses = [(d.year + (d.month - 1 + k) // 12, (d.month - 1 + k) % 12) for k in range(4)]
-    leidos = 0
+    leidos, sin_leer = 0, []
     for a, m in meses:
         pag = get(f'https://tenerife.music/events/month/{MESES_EN[m]}-{a}'); time.sleep(PAUSA * 2)
-        if not pag:
+        if not pag:  # (v147) ese mes no respondió: se queda lo que había
+            pref = f'{a}-{m + 1:02d}'
+            sin_leer += [e for e in (p or {}).get('eventos', []) if e['desde'].startswith(pref) and e['hasta'] >= hoy]
             continue
         leidos += 1
         for b in bloques(pag):
@@ -170,6 +173,7 @@ def tenerife_music(hoy):
             salida.append(e)
         else:
             salida += g
+    salida += [e for e in sin_leer if e['id'] not in vistos]
     guardar(nombre, 'tenerife.music', salida)
     print('tenerife.music:', leidos, 'meses;', len(eventos), 'sesiones;', len(salida), 'eventos en Tenerife (series de club contadas una vez)')
 
@@ -189,9 +193,11 @@ def por_fichas(nombre, fuente, prefijo, web, urls, hoy):
     ignorar = dict((p or {}).get('ignorar', {}))
     inicial = not p or not p.get('completo', False)
     vigentes = {u for u, _ in urls}
-    eventos, nuevas, pendientes = [], 0, 0
+    eventos, nuevas, pendientes, fallidas = [], 0, 0, 0
     for u, lm in urls:
         c = cache.get(u)
+        if c and NO_EVENTO.search(c['nombre']):  # (v147) entró antes de afinar NO_EVENTO
+            cache.pop(u); ignorar[u] = lm; continue
         if c and c.get('lm') == lm and c['hasta'] >= hoy:
             eventos.append(c); continue
         if ignorar.get(u) == lm and u not in cache:
@@ -202,7 +208,12 @@ def por_fichas(nombre, fuente, prefijo, web, urls, hoy):
                 eventos.append(c)  # se queda lo leído hasta poder revisarlo
             continue
         pag = get(u); time.sleep(PAUSA); nuevas += 1
-        ev = next((b for b in bloques(pag) if str(b.get('@type', '')).endswith('Event')), None) if pag else None
+        if not pag:  # (v147) no respondió: se queda lo que había y se reintenta mañana, no se descarta para siempre
+            fallidas += 1
+            if c and c['hasta'] >= hoy:
+                eventos.append(c)
+            continue
+        ev = next((b for b in bloques(pag) if str(b.get('@type', '')).endswith('Event')), None)
         e = a_evento(ev, prefijo, u, web) if ev else None
         if not e or e['hasta'] < hoy:
             ignorar[u] = lm
@@ -216,7 +227,7 @@ def por_fichas(nombre, fuente, prefijo, web, urls, hoy):
         if e['id'] not in vistos:
             vistos.add(e['id']); unicos.append(e)
     guardar(nombre, fuente, unicos, {'completo': pendientes == 0, 'ignorar': ignorar})
-    print(f'{web}: {len(urls)} fichas en el sitemap; {nuevas} leídas ahora, {pendientes} pendientes; {len(unicos)} eventos en Tenerife')
+    print(f'{web}: {len(urls)} fichas en el sitemap; {nuevas} leídas ahora, {pendientes} pendientes, {fallidas} sin respuesta; {len(unicos)} eventos en Tenerife')
 
 
 def main():

@@ -81,8 +81,10 @@ async function guardarPropio() {
   if (!nombre) return alert('Ponle un nombre.');
   if (!isFinite(f.lat) || f.lat === null) return alert('Falta la ubicación: «Estoy aquí», tocar en el mapa o pegar un enlace de Google Maps.');
   if (f.tipo === 'evento' && !/^\d{4}-\d\d-\d\d$/.test(f.desde || '')) return alert('¿Cuándo es? Pon la fecha del evento.');
+  const web = webDe(f.url);
+  if (String(f.url || '').trim() && !web) return alert('El enlace no parece una web: tiene que empezar por https://');
   const d = { nombre: nombre.slice(0, 80), tipo: TIPOS[f.tipo] ? f.tipo : 'curioso', municipio: MUNICIPIOS.includes(f.municipio) ? f.municipio : muniCercano(f.lat, f.lon),
-    lat: f.lat, lon: f.lon, desc: String(f.desc || '').trim().slice(0, 600), url: String(f.url || '').trim().slice(0, 300), autor: NUBE.user.uid,
+    lat: f.lat, lon: f.lon, desc: String(f.desc || '').trim().slice(0, 600), url: web.length <= 300 ? web : '', autor: NUBE.user.uid,
     ...(f.tipo === 'evento' ? { desde: f.desde, hasta: f.hasta && f.hasta >= f.desde ? f.hasta : f.desde } : {}),
     actualizado: firebase.firestore.FieldValue.serverTimestamp() };
   const id = f._id; propioForm = null;

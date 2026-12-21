@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""📰 Eventos de las webs de 9 ayuntamientos → data/revision.json, para la bandeja «📰 Por revisar» de la app
-(el grupo los añade a Eventos o los descarta; nada entra solo).
+"""📰 Eventos de las webs de 8 ayuntamientos → data/revision.json. Con fecha, salen en Eventos; sin ella, en la caja
+«📰 Anunciados sin fecha».
 
 Qué lee (todas permiten el acceso en su robots.txt):
 - Arona: agenda (RSS con fecha, hora, lugar y coordenadas) y titulares de noticias (RSS).
@@ -13,15 +13,17 @@ Qué lee (todas permiten el acceso en su robots.txt):
   no se actualizan desde 2025 y las fechas sin año acababan en el año siguiente: no se lee.
 - NO se leen: Santa Úrsula (su robots.txt prohíbe todo acceso de programas), Los Realejos (certificado de la web no
   válido) y Granadilla de Abona (corta la conexión). No se evaden esos bloqueos.
-- Santa Cruz de Tenerife: su web corta las conexiones de programas; se intenta y, si no responde, se apunta el aviso.
+- Santa Cruz de Tenerife tampoco: su web corta las conexiones de programas. (v147) Ya no se intenta.
+Si una web no responde un día, se conservan sus avisos anteriores (v147).
 Las noticias solo entran si el titular suena a evento (concierto, festival, feria…). La fecha se toma del texto
 («12 y 13 de diciembre de 2026», «del 25 de septiembre al 30 de noviembre», «Fecha: viernes, 4 de diciembre…»);
 si no hay una clara, el aviso entra «sin fecha». Nunca se inventa: cada aviso lleva su enlace.
 Lo ejecuta GitHub Actions cada mañana (.github/workflows/noticias.yml).
 """
 import datetime, html, json, os, re, time, unicodedata, urllib.request
+from conservar import leer
 
-UA = "Mozilla/5.0 (compatible; EscapadasCatalogo/1.0; +https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
+UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOY = datetime.date.today()
 MESES = {m: i + 1 for i, m in enumerate(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
@@ -60,6 +62,9 @@ class _Https(urllib.request.HTTPRedirectHandler):
 ABRIR = urllib.request.build_opener(_Https)
 
 
+FALLOS = []  # páginas que hoy no han respondido (se vacía con cada ayuntamiento)
+
+
 def get(url):
     if os.environ.get('NOTICIAS_TRAZA'):
         print('  ·', url[:100], flush=True)
@@ -67,8 +72,11 @@ def get(url):
         try:
             with ABRIR.open(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=25) as r:
                 return r.read().decode('utf-8', 'replace')
-        except Exception:
+        except Exception as e:
+            if getattr(e, 'code', 0) in (404, 410):  # ya no existe
+                return ''
             time.sleep(6 * (i + 1))
+    FALLOS.append(url)
     return ''
 
 
@@ -353,25 +361,28 @@ def laguna():
     return out
 
 
-def santacruz():
-    return [], ('' if get('https://www.santacruzdetenerife.es/') else 'Santa Cruz de Tenerife: su web no responde a programas')
-
-
 def main():
     ruta = os.path.join(REPO, 'data', 'revision.json')
-    previos = {a['id']: a.get('visto', '') for a in json.load(open(ruta)).get('avisos', [])} if os.path.exists(ruta) else {}
-    avisos, notas = [], []
+    antes = leer(ruta, 'avisos'); previos = {a['id']: a.get('visto', '') for a in antes}
+    avisos, notas = [], ['Santa Cruz de Tenerife: su web no responde a programas']
+    limite = (HOY - datetime.timedelta(days=45)).isoformat()
     for nombre, f in [('Arona', arona), ('Adeje', adeje), ('La Orotava', orotava), ('Puerto de la Cruz', puerto), ('La Laguna', laguna),
                     ('Candelaria', lambda: tribe('Candelaria', 'can', 'https://www.candelaria.es')),
                     ('El Sauzal', lambda: tribe('El Sauzal', 'sau', 'https://www.elsauzal.es')),
                     ('Tacoronte', lambda: wp_noticias('Tacoronte', 'tac', 'https://www.tacoronte.es'))]:
+        FALLOS.clear(); r, mal = [], ''
         try:
-            r = f(); avisos += r; print(nombre, len(r))
+            r = f()
         except Exception as e:  # una web caída no para a las demás
-            notas.append(f'{nombre}: no se pudo leer ({type(e).__name__})'); print(nombre, 'ERROR', e)
-    _, nota = santacruz()
-    if nota:
-        notas.append(nota)
+            mal = type(e).__name__
+        viejos = [a for a in antes if nombre in a['municipio']]
+        if not mal and (FALLOS or (not r and len(viejos) >= 3)):
+            mal = f'{len(FALLOS)} páginas sin respuesta' if FALLOS else 'no ha dado nada'
+        ids = {a['id'] for a in r}
+        guardados = [{**a, 'viejo': True} for a in viejos if a['id'] not in ids and (a['hasta'] or a.get('visto') or '') >= (HOY.isoformat() if a['hasta'] else limite)] if mal else []
+        avisos += r + guardados; print(nombre, len(r), f'({mal}: se conservan {len(guardados)})' if mal else '')
+        if mal:
+            notas.append(f'{nombre}: no se pudo leer entero ({mal})')
     hoy, vistos, salida, por_titulo = HOY.isoformat(), set(), [], {}
     for a in sorted(avisos, key=lambda a: a['desde'] or '9999'):
         if not a['titulo'] or a['id'] in vistos or (a['hasta'] and a['hasta'] < hoy):
@@ -384,15 +395,16 @@ def main():
             continue  # partidos de liga local
         clave = (a['municipio'], slug(re.sub(r'^entradas agotadas\s*-\s*', '', a['titulo'], flags=re.I)))
         if clave in por_titulo:  # el mismo evento en varias fechas (p. ej. un ciclo semanal): un solo aviso
-            o = por_titulo[clave]; o['otras'] = o.get('otras', 0) + (1 if a['desde'] != o['desde'] else 0); continue
+            o = por_titulo[clave]; o['otras'] = o.get('otras', 0) + (1 if a['desde'] != o['desde'] and not a.get('viejo') and not o.get('viejo') else 0); continue
         vistos.add(a['id']); a['visto'] = previos.get(a['id'], hoy); salida.append(a); por_titulo[clave] = a
     salida.sort(key=lambda a: (a['desde'] or '9999', a['municipio'], a['titulo']))
+    for a in salida:  # (v147) antes de guardar: se hacía después y este texto nunca llegaba a la app
+        if a.get('otras') and not a.pop('viejo', False):
+            a['extracto'] = (f"Y {a['otras']} fecha{'s' if a['otras'] > 1 else ''} más en la agenda. " + a['extracto'])[:300]
+        a.pop('viejo', None)
     with open(ruta, 'w') as fh:
         json.dump({'fuente': 'Webs de los ayuntamientos (agendas y noticias)', 'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                    'notas': notas, 'avisos': salida}, fh, ensure_ascii=False, indent=0)
-    for a in salida:
-        if a.get('otras'):
-            a['extracto'] = (f"Y {a['otras']} fecha{'s' if a['otras'] > 1 else ''} más en la agenda. " + a['extracto'])[:300]
     print(len(salida), 'avisos;', sum(1 for a in salida if not a['desde']), 'sin fecha;', notas)
 
 

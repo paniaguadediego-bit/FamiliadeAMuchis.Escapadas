@@ -7,11 +7,12 @@
 - Qué guarda por película: título, título original, géneros, edad recomendada, si es estreno, cartel, sinopsis, notas
   medias de SensaCine (prensa y usuarios, sobre 5) y las sesiones
   (hora y versión: doblada, VOSE o VO; 3D si lo indica). Enlace a la página del cine en SensaCine (la fuente).
-- No inventa nada: si una página no se puede leer, ese cine queda vacío con su aviso.
+- No inventa nada: si una página no se puede leer, ese cine queda vacío con su aviso (o con lo ya leído ese mismo día, v147).
+  Si no responde ninguna, no se toca el archivo.
 """
 import json, re, os, time, html, datetime, urllib.request
 
-UA = "Mozilla/5.0 (compatible; EscapadasCatalogo/1.0; +https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
+UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CINES = [  # id de SensaCine, nombre, municipio (uno de los 31), zona del tiempo
     ('E0627', 'Yelmo Cines Meridiano', 'Santa Cruz de Tenerife', 'este'),
@@ -97,10 +98,15 @@ def pelicula(card):
 
 
 def main():
-    salida, fechas = [], set()
+    ruta = os.path.join(REPO, 'data', 'cine.json')
+    try:
+        antes = json.load(open(ruta))
+    except (OSError, ValueError):
+        antes = {}
+    salida, fechas, leidos = [], set(), 0
     for cid, nombre, muni, zona in CINES:
         url = f'https://www.sensacine.com/cines/cine/{cid}/'
-        pag = get(url); time.sleep(2)
+        pag = get(url); time.sleep(2); leidos += bool(pag)
         pelis = []
         for card in re.split(r'<div class="card entity-card entity-card-list movie-card-theater', pag)[1:]:
             p, f = pelicula(card)
@@ -112,9 +118,14 @@ def main():
         salida.append({'id': cid, 'nombre': nombre, 'municipio': muni, 'zona': zona, 'url': url, 'peliculas': pelis,
                        **({} if pag else {'aviso': 'No se pudo leer la cartelera'})})
     hoy = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if not leidos:
+        print('::warning::SensaCine no responde: se deja la cartelera como estaba'); return
+    if antes.get('fecha') == (max(fechas) if fechas else hoy):  # segunda lectura del día: un cine que ahora falla conserva lo de antes
+        viejos = {c['id']: c for c in antes.get('cines', [])}
+        salida = [viejos[c['id']] if not c['peliculas'] and viejos.get(c['id'], {}).get('peliculas') else c for c in salida]
     datos = {'fuente': 'SensaCine · sensacine.com', 'fecha': max(fechas) if fechas else hoy,
              'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'cines': salida}
-    with open(os.path.join(REPO, 'data', 'cine.json'), 'w') as f:
+    with open(ruta, 'w') as f:
         json.dump(datos, f, ensure_ascii=False, indent=0)
     print(datos['fecha'], '·', ' · '.join(f"{c['nombre']}: {len(c['peliculas'])} películas, "
                                          f"{sum(1 for p in c['peliculas'] for s in p['sesiones'] if s['v'] != 'Doblada')} sesiones VO/VOSE"

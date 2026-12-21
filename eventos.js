@@ -88,7 +88,7 @@ const pesoEvento = (s, f, desde) => (s.destacado ? 0 : 2) + (FOTOS[s.id] || (typ
 // (v109) Orden cronológico (por el día en que empieza); a igual día, primero lo destacado, con foto y corto.
 const ordenarEventos = (l, desde) => l.slice().sort((a, b) => a[1][0].localeCompare(b[1][0]) || pesoEvento(a[0], a[1], desde) - pesoEvento(b[0], b[1], desde));
 
-// ---------- 📰 agenda automática (data/agenda.json, la actualiza GitHub Actions dos veces por semana) ----------
+// ---------- 📰 agenda automática (data/agenda.json, la actualiza GitHub Actions cada mañana) ----------
 let AGENDA_SITIOS = [], FOTOS_AG = {}, AGENDA_INFO = null;
 // (v93) Música va primero y en Eventos (sale de Cultura). «Con niños» deja de ser categoría: cada uno decide si es para niños;
 // los eventos que la traían de las agendas pasan a «Otros» (ver catDe).
@@ -105,30 +105,64 @@ const AGENDAS = {}, FUENTE_AG = { tenerife: ['Agenda de Turismo de Tenerife', 'T
   ayto: ['Web del ayuntamiento', 'Ayuntamiento'], tickety: ['Tickety (venta de entradas)', 'Tickety'], fever: ['Fever (venta de entradas)', 'Fever'],
   tmusic: ['tenerife.music (agenda de música)', 'tenerife.music'], htenerife: ['Hoy Tenerife (hoytenerife.app)', 'Hoy Tenerife'], cevents: ['Canarias Events (canarias.events)', 'Canarias Events'],
   lagenda: ['lagenda.org (agenda cultural)', 'lagenda.org'] }; // (v139) las 3 últimas, al final: ante un repetido gana la fuente más fiable
-const VACIAS = new Set('de la el en y los las del al con por para un una teatro leal laguna tenerife santa cruz auditorio sala 2025 2026 2027 2028'.split(' '));
+const VACIAS = new Set('de la el en y los las del al con por para un una su sus the of and in at to teatro leal laguna tenerife santa santo san cruz auditorio sala canarias 2025 2026 2027 2028'.split(' '));
+// (v147) ¿Es el mismo evento contado por dos agendas? Se comparan las palabras con peso del nombre, pasando a español las del
+// inglés de canarias.events, quitando ordinales («XLII», «42.ª») y el «en Los Cristianos - Tenerife» del final. Solo entre
+// agendas distintas, el mismo día y en el mismo municipio (antes la cabalgata de un pueblo tapaba la de otro).
+const EN_ES = { phantom: 'fantasma', tribute: 'tributo', classics: 'clasicos', black: 'negras', butterflies: 'mariposas', concert: 'concierto', chamber: 'camara',
+  orchestra: 'orquesta', europe: 'europa', saint: 'san', sylvester: 'silvestre', run: 'carrera', race: 'carrera', christmas: 'navidad', parade: 'cabalgata', kings: 'reyes',
+  exhibition: 'exposicion', workshop: 'taller', market: 'mercado', vienna: 'viena', symphony: 'sinfonica', tejinera: 'tejina', lagunera: 'laguna', agrupaciones: 'grupos', agrupacion: 'grupo' };
+// Palabras que dicen de qué clase es, no cuál es: solas no bastan, y si las dos dicen clases distintas (taller y cabalgata), no es el mismo.
+const CLASE_EV = { taller: 1, talleres: 1, concierto: 2, conciertos: 2, tributo: 2, recital: 2, musica: 2, cabalgata: 3, procesion: 3, llegada: 3, romeria: 3, carrera: 4, trail: 4,
+  cuentacuentos: 5, exposicion: 6, espectaculo: 7, teatro: 7, feria: 8, mercado: 8 };
+const GENERICAS = new Set('navidad navideno festival fiesta fiestas presentacion entradas agotadas popular infantil familiar gira tour majestades mm ss programa actividades carnaval'.split(' '));
+const LUGAR_VACIO = new Set('calle avda avenida plaza sala salon centro cultural municipal casa cultura biblioteca publica espacio parque recinto club cine edificio ayuntamiento zona varios varias municipio auditorium sinfonica camara'.split(' '));
+const ROMANO = /^(?=[ivxl]{2,}$)x{0,3}(xl|l?x{0,3})(ix|iv|v?i{0,3})$/;
+const palabrasEv = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(w => EN_ES[w] || w);
+function firmaEv(e) {
+  const muni = new Set(palabrasEv(e.municipio || '')), nom = String(e.nombre).replace(/\s+en\s+[^–—:-]{3,30}\s-\s*Tenerife\s*$/i, '');
+  const todas = palabrasEv(nom).filter(w => w.length > 2 && !VACIAS.has(w) && !ROMANO.test(w) && !/^\d+$/.test(w));
+  const lug = palabrasEv((e.lugar || '').replace(/obispo rey redondo/i, 'Leal'));
+  return { todas, clases: new Set(todas.map(w => CLASE_EV[w]).filter(Boolean)), propias: todas.filter(w => !CLASE_EV[w] && !GENERICAS.has(w) && !muni.has(w)),
+    lugar: lug.filter(w => w.length > 3 && (w === 'leal' || !VACIAS.has(w)) && !LUGAR_VACIO.has(w) && !muni.has(w)), muni: e.municipio || '', cat: e.categoria, hasta: e.hasta,
+    navidad: (new Date(e.hasta) - new Date(e.desde)) > 6 * 864e5 && todas.every(w => ['navidad', 'programa', 'feria'].includes(w) || muni.has(w)) && todas.includes('navidad') };
+}
+// Igual, una empieza por la otra («elabora»/«elaborar») o una letra distinta en palabras largas («Familienqo»/«Familiengo»).
+const casiIgual = (a, b) => a === b || (Math.min(a.length, b.length) >= 6 && (a.startsWith(b) || b.startsWith(a)))
+  || (a.length >= 8 && a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1);
+const contenida = (c, l) => c.length > 0 && c.every(w => l.some(x => casiIgual(w, x)));
+function mismoEvento(a, b) {
+  // En otro municipio, solo si el nombre es el mismo artista u obra (a veces una agenda se equivoca de municipio).
+  if (a.muni && b.muni && a.muni !== b.muni) return a.propias.length === b.propias.length && a.propias.every(w => b.propias.includes(w))
+    && (a.propias.length >= 4 || (a.propias.length >= 2 && ['musica', 'teatro'].includes(a.cat) && ['musica', 'teatro'].includes(b.cat)));
+  if (a.navidad && b.navidad) return true; // «Navidad en Adeje» y «Navidad en Adeje 2026 - 2027»: el programa del municipio
+  if (a.clases.size && b.clases.size && ![...a.clases].some(c => b.clases.has(c))) return false;
+  // Una palabra-código en común (letras y números: «K42») = el mismo («K42 Anaga Marathon» y «La K42 Canarias Anaga Maratón…») (v136).
+  if (a.todas.some(w => w.length >= 3 && /\d/.test(w) && /[a-z]/.test(w) && !/^\d+(o|a|er|ro|th|st|nd|rd|h)$/.test(w) && b.todas.includes(w))) return true;
+  const [c, l] = a.propias.length <= b.propias.length ? [a, b] : [b, a];
+  if (c.propias.length >= 2 && (contenida(c.propias, l.propias) || (casiIgual(a.propias[0], b.propias[0]) && casiIgual(a.propias[1], b.propias[1])))) return true;
+  // Con una sola palabra propia («Grito», «Arco») o ninguna («Espectáculo»), además tienen que acabar a la vez y no ser en sitios distintos.
+  if (Math.abs(new Date(a.hasta) - new Date(b.hasta)) > 864e5) return false;
+  const juntos = a.lugar.some(w => b.lugar.includes(w)), sinSaber = !a.lugar.length || !b.lugar.length;
+  if (c.propias.length === 1) return c.propias[0].length >= 3 && contenida(c.propias, l.propias) && (juntos || sinSaber);
+  const [m, n] = a.todas.length <= b.todas.length ? [a, b] : [b, a];
+  return contenida(m.todas, n.todas) && (juntos || (sinSaber && m.lugar.concat(n.lugar).some(w => a.todas.concat(b.todas).includes(w))));
+}
+let AGENDA_ALIAS = {}; // id del repetido que no se enseña → id del que sí (enlaces y planes hechos con él siguen funcionando)
 function cargarAgenda(d, clave = 'tenerife') {
   AGENDAS[clave] = d;
   if (clave === 'tenerife') AGENDA_INFO = d && { fuente: d.fuente, actualizado: d.actualizado };
-  FOTOS_AG = {}; const vistos = new Map(), porDia = {}, norm = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim();
-  AGENDA_SITIOS = [];
+  FOTOS_AG = {}; AGENDA_ALIAS = {}; AGENDA_SITIOS = [];
+  const vistos = new Map(), porDia = {}, norm = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim();
   for (const k of Object.keys(FUENTE_AG)) {
     const doc = AGENDAS[k]; if (!doc) continue;
     for (const e of (doc.eventos || []).filter(e => e.hasta >= hoyISO())) {
-      // (v72) Repetidos aunque el nombre cambie un poco entre agendas: mismo día y mismas 2 primeras palabras con peso.
-      const clv = norm(e.nombre) + '|' + e.desde, pal = norm(e.nombre).split(' ').filter(w => w.length > 1 && !VACIAS.has(w)).slice(0, 2).join(' ');
-      const clv2 = pal.includes(' ') ? pal + '|' + e.desde : '';
-      // (v94) Las reglas «parecidas» (2 palabras, o una dentro de otra) solo entre agendas distintas: dentro de una misma agenda,
-      // dos nombres distintos el mismo día son dos eventos (las obras de un mismo festival).
-      if (vistos.has(clv) || (clv2 && vistos.has(clv2) && vistos.get(clv2) !== k)) continue;
-      // (v94) También si el mismo día TODAS las palabras con peso del nombre más corto están en el otro
-      // («Cinque Cullar & The International Peace Troupe Bio» dentro de «21 Gospel Canarias Festival 2026 - Cinque Cullar…»).
-      const sig = norm(e.nombre).split(' ').filter(w => w.length > 2 && !VACIAS.has(w)), dia = porDia[e.desde] || (porDia[e.desde] = []);
-      const dentro = (corto, largo) => corto.length >= 2 && corto.every(w => largo.includes(w));
-      // (v136) Mismo día, otra agenda y una palabra-código en común (letras y números: «K42», «4x4») = el mismo evento
-      // («K42 Anaga Marathon» de Turismo y «La K42 Canarias Anaga Maratón entra en escena…» del ayuntamiento).
-      const cod = sig.filter(w => /\d/.test(w) && /[a-z]/.test(w) && w.length >= 3);
-      if (dia.some(o => o.k !== k && (dentro(sig, o.ws) || dentro(o.ws, sig) || cod.some(w => o.ws.includes(w))))) continue;
-      dia.push({ ws: sig, k }); vistos.set(clv, k); if (clv2 && !vistos.has(clv2)) vistos.set(clv2, k);
+      // Repetido: mismo nombre, día y municipio en cualquier agenda; o «el mismo evento» (mismoEvento) en otra agenda. Dentro de una
+      // misma agenda, dos nombres distintos el mismo día son dos eventos (las obras de un mismo festival) (v94).
+      const clv = norm(e.nombre) + '|' + e.desde + '|' + (e.municipio || ''), f = firmaEv(e), dia = porDia[e.desde] || (porDia[e.desde] = []);
+      const ya = vistos.get(clv) || (dia.find(o => o.k !== k && mismoEvento(f, o.f)) || {}).id;
+      if (ya) { AGENDA_ALIAS[e.id] = ya; continue; }
+      dia.push({ id: e.id, f, k }); vistos.set(clv, e.id);
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
       AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: e.lat, lon: e.lon, aprox: !!e.aprox, agenda: true,
         categoria: e.categoria, lugar: e.lugar, desc: e.extracto || '', fuente: e.fuente || FUENTE_AG[k][0], url: e.url, ...(e.verificar ? { verificar: e.verificar } : {}),
@@ -177,8 +211,10 @@ function girarCines() {
   r.addEventListener('scroll', () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; pinta(); });
     clearTimeout(fin); fin = setTimeout(elegir, 140); }, { passive: true });
   r.addEventListener('scrollend', () => { clearTimeout(fin); elegir(); });
-  addEventListener('resize', () => { medir(); pinta(); });
+  girarCines.medir = () => { medir(); pinta(); };
 }
+// (v147) Un solo aviso de giro del móvil (antes se añadía otro cada vez que se pintaba la cartelera).
+addEventListener('resize', () => { if (girarCines.medir && document.querySelector('[data-cinerueda]')) girarCines.medir(); });
 // (v70) Fotos de los cines hechas por el grupo (no hay fotos libres en ningún sitio): fotos/cines/<id>.jpg, sin datos EXIF.
 // Mientras un cine no tenga la suya, sus películas llevan el telón dibujado.
 const FOTOS_CINE = { // id de SensaCine → { src, autor }. (v74) Ilustraciones aportadas por el usuario (una lámina, recortada en 5).
@@ -260,7 +296,7 @@ function pintarFavBtn() {
 
 const sinFavHTML = () => evSoloFav() ? `<div class="card muted">${load('esc.favmunis', []).length || load('esc.favareas', []).length || load('esc.favteatros', []).length ? 'Nada de tus favoritos en estas fechas.' : 'Aún no tienes favoritos: márcalos en ☰ Más → 💛 Favoritos.'} <button class="enlace" data-evsolofav>Ver todo</button></div>` : '';
 // (v136) Zonas: varias a la vez (desplegable con casillas); vacío = toda la isla. Se recuerdan en esc.evzonas.
-let evZona = '', evRango = null, zonasAbierto = false;
+let evRango = null, zonasAbierto = false;
 const evZonas = () => { if (!evZonas.s) evZonas.s = new Set(load('esc.evzonas', []).filter(z => ZONAS[z])); return evZonas.s; };
 const enZonas = s => !evZonas().size || (typeof zonaDe === 'function' && evZonas().has(zonaDe(s)));
 function zonasSelHTML(cls = '') {
@@ -337,7 +373,7 @@ function viewEventos() {
     ${evSoloCine() && !lista.length ? '' : lista.length ? Object.keys(semanas).sort().map((sb, i) => semHTML(sb, sb === sab ? 'sem-hoy' : 'sem-' + i % 5, titulo(sb), `${semanas[sb].length} evento${semanas[sb].length === 1 ? '' : 's'}`, semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5), semAbierta(sb, sb === sab))).join('')
       : sinFavHTML() || `<div class="card muted">${evCats.size ? 'Nada con esos filtros. Prueba con «Próximos 4 meses» o toda la isla.' : 'No hay ninguna categoría marcada: toca arriba las que quieras ver.'}</div>`}
     ${sinFechaHTML()}
-    ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola dos veces por semana), del Auditorio, de Tickety y Fever, de lo que el grupo acepta de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
+    ${fuentesHTML('Los eventos salen de la agenda pública de Turismo de Tenerife (se actualiza sola cada mañana), del Auditorio, de Tickety y Fever, de tenerife.music, Hoy Tenerife, Canarias Events y lagenda.org, de las webs de los ayuntamientos, de las fiestas de la app y de los que añade el grupo. Confirma horarios y entradas en la web de cada uno.', tomaticketHTML(''))}
     `; // (v94) Sin «Por revisar» ni «Sin fecha»: los avisos con fecha ya son eventos
 }
 // (v112) Modo sencillo: sin ¡Nuevo!, sin dibujos de categorías ni filtros; este finde y el siguiente, todo (menos cine y teatro).
@@ -385,7 +421,7 @@ function viewCultura() {
     <div class="cine-lista cul-fondo">
     <div class="fila-lista">${favBotonHTML()}${lista.length > 1 ? '<span class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></span>' : ''}</div>
     ${lista.length ? Object.keys(semanas).sort().map((sb, i) => { const k = culSec + ':' + sb; return semHTML(k, sb === sab ? 'sem-hoy' : 'sem-' + i % 5, titulo(sb), String(semanas[sb].length), semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5), semAbierta(k, sb === sab)); }).join('')
-      : sinFavHTML() || `<div class="card muted">No hay ${que[2]} en la agenda para esa zona. La agenda de Turismo de Tenerife se actualiza dos veces por semana.</div>`}</div>
+      : sinFavHTML() || `<div class="card muted">No hay ${que[2]} en la agenda para esa zona. La agenda de Turismo de Tenerife se actualiza cada mañana.</div>`}</div>
     ${fuentesHTML('De las agendas de Turismo de Tenerife, el Auditorio, Tickety y Fever, y de los eventos del grupo. Confirma horarios y entradas en la web de cada uno. Fondos: fotos de cada sala (Wikimedia Commons).', tomaticketHTML(culSec === 'teatro' ? 'teatro' : 'concierto'))}`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cul]'); if (b) { culSec = b.dataset.cul; save('esc.cultura', culSec); render(); } });

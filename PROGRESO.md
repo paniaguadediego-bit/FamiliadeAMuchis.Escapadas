@@ -1,5 +1,19 @@
 # PROGRESO
 
+## v147 · Arreglos de la auditoría, 2.ª parte (2026-12-21)
+- **Auditorio**: el año sale de la cabecera de cada página (antes se suponía). Lohengrin ya no dura un año y desaparecen decenas de
+  funciones ya pasadas de 2026 que salían como de 2027.
+- **Si una web falla** (`herramientas/conservar.py`): se conserva lo ya leído (la web entera, una página o un ayuntamiento) y no vuelve
+  como ¡Nuevo!; si desaparece más de la mitad de golpe, no se guarda (`FORZAR=1` para saltarlo tras comprobarlo). SensaCine igual.
+- **Repetidos** entre agendas (`mismoEvento` en `eventos.js`): español/inglés, «XLII»/«42.ª», nombre dentro de otro en el mismo sitio…
+  Ya no se funden actos de municipios distintos. `AGENDA_ALIAS`: los enlaces y planes a un repetido abren el que se enseña.
+- «Y N fechas más en la agenda» ya llega a la app. Fuera las entradas a Pirámides de Güímar.
+- **Seguridad**: enlaces solo http/https (`webDe`, al guardar y al pintar) y reglas de Firestore (no se listan perfiles; marcas, icono
+  y web validados; 15 comprobaciones en el emulador).
+- **Robots**: horas adelantadas (GitHub llega 5-8 h tarde), cine y lagenda con cola propia, lista de miniaturas rehecha tras juntar.
+- User-Agent del proyecto en todos los lectores. Textos de fuentes al día. Con 🧸 o colecciones, Explorar abre los municipios.
+- Pruebas nuevas: `pruebas/repetidos.js` y `python3 pruebas/lectores.py` (lectores con páginas simuladas).
+
 ## v146 · 💛 Ventana de bienvenida y menú de favoritos con fotos (2026-12-21)
 - Primera vez en un móvil (nada guardado con `esc.`): ventana en 3 pasos (zonas y municipios → teatros y cines → dónde cambiarlos).
   Se puede saltar; si se cierra a medias vuelve a salir; si se entra por un enlace compartido, sale la vez siguiente.

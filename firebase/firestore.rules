@@ -2,7 +2,7 @@ rules_version = '2';
 // Reglas de Firestore de Escapadas. Se copian enteras en la consola de Firebase:
 // Firestore Database → Reglas → pegar → Publicar.
 //
-// - Perfiles: cualquiera con sesión los lee (para ver nombres y caritas); cada uno escribe solo el suyo.
+// - Perfiles: con sesión se lee uno sabiendo su id (nombres y caritas del grupo), nunca la lista entera (v147); cada uno escribe solo el suyo.
 // - Grupos: el id del grupo ES su código de invitación (8 letras/números al azar, no se puede listar ni adivinar).
 //   Solo los miembros lo leen. Con el código, uno se puede añadir a sí mismo; cada miembro puede salirse
 //   y cambiar el nombre del grupo. Nadie puede añadir ni quitar a otros.
@@ -23,7 +23,7 @@ service cloud.firestore {
     function nombreValido(n, max) { return n is string && n.size() > 0 && n.size() <= max; }
 
     match /perfiles/{uid} {
-      allow read: if dentro();
+      allow get: if dentro();
       allow create, update: if dentro() && yo() == uid
         && request.resource.data.keys().hasOnly(['nombre', 'emoji', 'color', 'actualizado'])
         && nombreValido(request.resource.data.nombre, 40)
@@ -39,7 +39,8 @@ service cloud.firestore {
         && request.resource.data.codigoInvitacion == gid
         && request.resource.data.miembros == [yo()]
         && request.resource.data.creadoPor == yo()
-        && nombreValido(request.resource.data.nombre, 60);
+        && nombreValido(request.resource.data.nombre, 60)
+        && (!('icono' in request.resource.data) || (request.resource.data.icono is string && request.resource.data.icono.size() <= 16));
       allow update: if dentro() && (
         // Entrar con el código: añadirse uno mismo y nada más.
         (soloCambia(['miembros']) && !(yo() in resource.data.miembros)
@@ -58,6 +59,7 @@ service cloud.firestore {
       match /marcas/{marcaId} {
         allow read: if esMiembro(gid);
         allow create, update: if esMiembro(gid)
+          && request.resource.data.keys().hasOnly(['uid', 'sitioId', 'estado', 'estrellas', 'nota', 'ninos', 'fecha', 'actualizado'])
           && request.resource.data.uid == yo()
           && marcaId == yo() + '_' + request.resource.data.sitioId
           && request.resource.data.estado in ['quiero', 'fuimos', 'no', '']
@@ -80,6 +82,7 @@ service cloud.firestore {
             && d.municipio is string && d.municipio.size() <= 40
             && d.lat is number && d.lat > 27 && d.lat < 30 && d.lon is number && d.lon > -19 && d.lon < -13
             && d.desc is string && d.desc.size() <= 600 && d.url is string && d.url.size() <= 300
+            && (d.url == '' || d.url.matches('https?://.+'))
             && d.autor == yo();
         }
         allow read: if esMiembro(gid);

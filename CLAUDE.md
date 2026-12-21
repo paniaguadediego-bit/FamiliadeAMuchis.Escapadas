@@ -142,13 +142,17 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - `agenda_otras.py` (también en `eventos.yml`, v139): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
   del sitemap, schema.org «Event») → `data/agenda_tenerifemusic|hoytenerife|canariasevents.json`; caché `ignorar` por lastmod y
   `completo`; todo con VERIFICAR. Tomaticket NO se lee.
-- `lagenda.yml` (2:17 UTC, de madrugada, v140): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
+- `lagenda.yml` (0:17 UTC, de madrugada, v140): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
   nuevas o 40 min por noche, caché `ignorar`/`completo`; ficha leída por su texto (no hay datos estándar).
-- `cine.yml` (5:41 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).
+- `cine.yml` (0:11, 6:17 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).
 - Bloquean y NO se leen: FilmAffinity, Tomaticket, El Corte Inglés (solo enlaces de búsqueda que abre la persona).
-- Al subir datos: `git pull --rebase -X theirs` con 3 intentos. Fuente nueva → su primera lectura con `visto: ''` (no ¡Nuevo!).
-- En la app: `cargarAgenda(d, fuente)` junta las agendas (`FUENTE_AG`) quitando repetidos: mismo nombre y día; y entre
-  agendas distintas, mismas 2 primeras palabras, un nombre dentro del otro o una palabra-código común («K42») el mismo día.
+- GitHub lanza lo programado con 5-8 h de retraso: horas de madrugada (v147). En una misma cola (`concurrency`) solo espera uno: cine y
+  lagenda tienen la suya. Si una web falla se conserva lo anterior (`conservar.py`: `leer`, `rescatar`, `sospechoso`; `FORZAR=1`).
+- Auditorio: el año, de la cabecera de la página («15 | nov 26»); nunca suponerlo.
+- Al subir datos: `git pull --rebase -X theirs` con 3 intentos y se rehace `miniaturas.json`. Fuente nueva → su primera lectura con `visto: ''` (no ¡Nuevo!).
+- En la app: `cargarAgenda(d, fuente)` junta las agendas (`FUENTE_AG`) quitando repetidos: mismo nombre, día y municipio; y entre
+  agendas distintas, `mismoEvento` (firma sin genéricas ni ordinales, inglés → español, mismo municipio y día, sitio compatible).
+  Probar cambios con `pruebas/repetidos.js`. `AGENDA_ALIAS`: id del repetido → el que se enseña (`sitio()` lo resuelve).
   Avisos de ayuntamientos con fecha → eventos (`aplicarRevision`, `REV_NO` filtra); sin fecha → caja plegada
   «📰 Anunciados sin fecha» al final de Eventos (`sinFechaHTML`: `SF_SI`/`SF_NO`/`SF_PASADO`, ≤ 45 días, ✖️ `data-sfno`). Sin coordenadas → centro del
   municipio (`aprox`): fuera de Explorar; en el mapa solo con el tipo Evento.
@@ -160,6 +164,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - Animaciones solo con transform/opacity y dentro de `prefers-reduced-motion: no-preference`.
 - `overflow-anchor: none` en las listas de eventos (con franjas pegadas, el navegador desplazaba la ficha abierta).
 - Foco visible (`:focus-visible` verde), botones táctiles ≥ 40 px y `aria-label` en todo campo con placeholder (v142).
+- Enlaces que escribe el grupo o llegan de fuera: siempre por `webDe` (solo http/https) (v147).
 - Probar lo nuevo TAMBIÉN en modo sencillo (`eventosSencillo` va aparte): el 💛 salió sin filtrar ahí en la v143.
 - Las vistas se repintan solas (llega algo del grupo): todo campo nuevo debe conservar lo escrito (`BORRADOR` en `planes.js`) (v145).
 - Lo que se abre por enlace o buscador puede estar filtrado: `evFoco` lo enseña aparte; los enlaces se reintentan al cargar las agendas (v145).
@@ -168,7 +173,8 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
+  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `v36`…) y
+  `python3 pruebas/lectores.py` (lectores, sin internet). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con

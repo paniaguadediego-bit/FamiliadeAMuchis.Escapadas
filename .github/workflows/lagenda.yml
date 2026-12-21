@@ -1,10 +1,10 @@
 # Lee despacio la agenda de lagenda.org (su robots.txt pide 10 s entre peticiones) y la sube a main (v140).
-# De madrugada (≈ 2:17 hora de Canarias en invierno): cada noche lee como mucho 150 fichas nuevas (o 40 minutos); lo ya leído no se vuelve a pedir.
+# De madrugada (≈ 0:17 hora de Canarias en invierno): cada noche lee como mucho 150 fichas nuevas (o 40 minutos); lo ya leído no se vuelve a pedir.
 name: Actualizar lagenda.org (de madrugada)
 
 on:
   schedule:
-    - cron: '17 2 * * *'
+    - cron: '17 0 * * *'  # (v147) GitHub las lanza con 5-8 h de retraso: así llegan a primera hora
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: datos-main
+  group: datos-lagenda  # (v147) cola propia: con tres esperando en la misma, GitHub cancela una
   cancel-in-progress: false
 
 jobs:
@@ -46,7 +46,10 @@ jobs:
           git add data/agenda_lagenda.json data/miniaturas.json fotos/ev
           git commit -m "Agenda: eventos actualizados desde lagenda.org"
           for i in 1 2 3; do
-            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            # (v147) Tras juntar lo de otro robot, se rehace la lista de miniaturas: si no, se perderían las suyas.
+            git pull --rebase -X theirs origin main && python3 herramientas/miniaturas_eventos.py \
+              && git add data/miniaturas.json fotos/ev && { git diff --cached --quiet || git commit -q --amend --no-edit; } \
+              && git push origin HEAD:main && exit 0
             git rebase --abort 2>/dev/null || true
             sleep $((i * 10))
           done

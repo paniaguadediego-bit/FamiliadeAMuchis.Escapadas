@@ -10,11 +10,12 @@ formato que data/agenda.json (la app junta todas las agendas y quita los repetid
 Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/eventos.yml).
 """
 import datetime, html, json, os, re, sys, time, unicodedata, urllib.request
+from conservar import leer, rescatar, sospechoso
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from noticias_aytos import fechas, categoria  # mismas reglas de fechas y categorías
 
-UA = "Mozilla/5.0 (compatible; EscapadasCatalogo/1.0; +https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
+UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://tickety.es'
 LISTAS = ['/pages/conciertos', '/pages/teatro%20tickety', '/pages/festivales%20tickety']  # (v90) «fiestas y clubes» ya no existe (404)
@@ -31,6 +32,9 @@ T0 = time.time()
 llano = lambda t: unicodedata.normalize('NFD', t.lower()).encode('ascii', 'ignore').decode()
 
 
+FALLIDAS = set()  # páginas que hoy no han respondido
+
+
 def get(url):
     if os.environ.get('TRAZA'):
         print('  ·', round(time.time() - T0), url[-70:], flush=True)
@@ -40,7 +44,10 @@ def get(url):
                 return r.read().decode('utf-8', 'replace')
         except Exception as e:  # (v85) que quede en el registro por qué no responde (sin saltarse nada)
             print('  ! ', url[-60:], '→', getattr(e, 'code', '') or type(e).__name__, flush=True)
+            if getattr(e, 'code', 0) in (404, 410):  # ya no existe
+                return ''
             time.sleep(6 * (i + 1))
+    FALLIDAS.add(url)
     return ''
 
 
@@ -125,6 +132,12 @@ def main():
         e['lat'], e['lon'], e['aprox'] = (c[0], c[1], True) if c else (None, None, False)
         e['visto'] = previos.get(e['id'], hoy) if previos is not None else ''
         salida.append(e)
+    antes = leer(ruta)
+    if any('/event/' not in u and '/m/' not in u for u in FALLIDAS):  # falló alguna lista: sus eventos no se dan por retirados
+        FALLIDAS.update(e['url'] for e in antes)
+    print(rescatar(salida, antes, FALLIDAS, hoy), 'conservados de páginas que no respondieron')
+    if sospechoso(salida, antes, hoy):
+        return
     salida.sort(key=lambda e: (e['desde'], e['nombre']))
     with open(ruta, 'w') as f:
         json.dump({'fuente': 'Tickety · tickety.es', 'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),

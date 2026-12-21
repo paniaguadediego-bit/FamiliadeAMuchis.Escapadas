@@ -1,8 +1,8 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v146**, en `main` y en la rama
-`claude/claude-md-s1-1yc1xi`. Tarea en curso: **corregir todo lo encontrado en la auditoría** («Corrige todo lo que has encontrado»). Hecha la v145; falta la 2.ª parte (v147).
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v147**, en `main` y en la rama
+`claude/claude-md-s1-1yc1xi`. Auditoría completa y corregida.
 
 ## Hecho en esta sesión (v138 → v144; detalle en `PROGRESO.md`)
 - **v138** caja «📰 Anunciados sin fecha» al final de Eventos (`eventos.js`, `pruebas/sinfecha.js`).
@@ -17,17 +17,10 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 
 - **v145** 1.ª parte de la auditoría (detalle en `PROGRESO.md`).
 - **v146** ventana de bienvenida y menú de favoritos con fotos (`favoritos.js`), pedido por el usuario.
+- **v147** 2.ª parte de la auditoría: lectores, repetidos, reglas de Firestore, horas de los robots.
 
 ## Siguiente paso exacto
-Hacer la **v147** (ya aprobada por el usuario):
-- `agenda_auditorio.py`: el año se decide fecha a fecha y «Lohengrin» sale 21 nov 2026 → 15 nov 2027 (real: 15-21 nov 2026); corregir también el JSON.
-- Webtenerife, auditorio, SensaCine y `noticias_aytos.py`: si la web falla, conservar lo anterior (hoy lo vacían y reaparece como ¡Nuevo!).
-- `noticias_aytos.py`: el texto de «N fechas más» se añade después de guardar: moverlo antes.
-- Repetidos entre agendas (~38 estimados, `cargarAgenda`), sin fundir eventos distintos; quitar las entradas de Pirámides de Güímar (`NO_EVENTO` y JSON).
-- Horas de `cine.yml`, `eventos.yml` y `lagenda.yml`: GitHub las retrasa varias horas; adelantarlas.
-- `firestore.rules`: `perfiles` solo `get`; validar `url` de `sitios`, `icono` y campos de `marcas`. Enlaces de sitios solo http/https (`fichaHTML`, `guardarPropio`).
-- User-Agent exacto de la regla 7 en los lectores que llevan «Mozilla/5.0 (compatible…)» (después de las protecciones).
-- Textos: «dos veces por semana», fuentes que faltan, cabecera de `noticias.yml`. Menores: `girarCines` acumula `resize`; `viewSitios` no despliega con 🧸/colecciones; `evZona` sin uso.
+La auditoría está corregida entera (v145 y v147). No hay tarea en curso: mirar `IDEAS.md` y las decisiones abiertas, y preguntar al usuario.
 
 ## Decisiones abiertas (esperan al usuario)
 - **Sorpréndeme y ¿Qué hay?**: ocultos desde v127 (código en `finde.js` y `agenda.js`). ¿Se recuperan en ☰ Más o se quedan fuera?
@@ -51,7 +44,7 @@ Hacer la **v147** (ya aprobada por el usuario):
 ```bash
 for f in *.js; do node --check $f; done
 ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'echo "{} $(timeout 110 node {} 2>&1 | grep "Errores de p")"'
-grep -n "v144" app.js sw.js styles.css    # las 3 versiones iguales
+grep -n "v147" app.js sw.js styles.css    # las 3 versiones iguales
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-Todas deben decir «ninguno» salvo `comentarios.js` (ver «Pendiente técnico»). El 21-dic las 4 tareas automáticas acabaron en verde y lagenda.org ya está completa (58 eventos). En el móvil: ☰ Más debe poner v144.
+Todas deben decir «ninguno». También `python3 pruebas/lectores.py`. El 21-dic las 4 tareas automáticas acabaron en verde y lagenda.org ya está completa (58 eventos). En el móvil: ☰ Más debe poner v147.

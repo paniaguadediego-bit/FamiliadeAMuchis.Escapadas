@@ -1,15 +1,16 @@
-# 📰 Lee las agendas y noticias de 6 ayuntamientos (La Laguna, Santa Cruz, La Orotava, Puerto de la Cruz, Adeje, Arona)
-# y deja los avisos en data/revision.json para la bandeja «Por revisar» de la app. Cada mañana, a mano o al cambiar el lector.
+# 📰 Lee las agendas y noticias de 8 ayuntamientos (Arona, Adeje, La Orotava, Puerto de la Cruz, La Laguna, Candelaria, El Sauzal
+# y Tacoronte) y las deja en data/revision.json: con fecha salen en Eventos; sin ella, en «Anunciados sin fecha». Cada mañana, a mano o al cambiar el lector.
 name: Avisos de los ayuntamientos
 
 on:
   schedule:
-    - cron: '41 5 * * *'
+    - cron: '41 0 * * *'  # (v147) GitHub las lanza con 5-8 h de retraso: así llegan a primera hora
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'herramientas/noticias_aytos.py'
+      - 'herramientas/conservar.py'
       - '.github/workflows/noticias.yml'
 
 permissions:
@@ -47,7 +48,10 @@ jobs:
           git commit -m "Avisos de los ayuntamientos actualizados"
           # Si mientras tanto otra ejecución subió datos, gana lo recién leído (es lo más nuevo); hasta 3 intentos.
           for i in 1 2 3; do
-            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            # (v147) Tras juntar lo de otro robot, se rehace la lista de miniaturas: si no, se perderían las suyas.
+            git pull --rebase -X theirs origin main && python3 herramientas/miniaturas_eventos.py \
+              && git add data/miniaturas.json fotos/ev && { git diff --cached --quiet || git commit -q --amend --no-edit; } \
+              && git push origin HEAD:main && exit 0
             git rebase --abort 2>/dev/null || true
             sleep $((i * 10))
           done
