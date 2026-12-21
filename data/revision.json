@@ -1,7 +1,9 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-21T13:34Z",
-"notas": [],
+"actualizado": "2026-12-21T23:01Z",
+"notas": [
+"Santa Cruz de Tenerife: su web no responde a programas"
+],
 "avisos": [
 {
 "id": "rv-oro-concurso-de-cuentos-de-navidad-2026",
@@ -164,17 +166,17 @@
 "visto": "2026-12-07"
 },
 {
-"id": "rv-lag-familienqo-00001",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "agenda",
-"titulo": "Familienqo",
-"url": "https://www.aytolalaguna.es/actualidad/eventos/Familienqo-00001/",
+"id": "rv-pue-31477",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Puerto de la Cruz organiza tres campamentos infantiles con 160 plazas y una ludoteca móvil para facilitar la conciliació",
+"url": "https://www.puertodelacruz.es/noticias/2026/12/21/puerto-de-la-cruz-organiza-tres-campamentos-infantiles-con-160-plazas-y-una-ludoteca-movil-para-facilitar-la-conciliacion-durante-la-navidad/",
 "desde": "2026-12-21",
-"categoria": "otros",
+"categoria": "expo",
 "hasta": "2026-12-21",
-"lugar": "Teatro Leal",
-"extracto": "",
-"foto": "http://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/10/familenqo.jpg",
+"lugar": "",
+"extracto": "Los dos campamentos de la Concejalía de Infancia cuentan ya con 120 niños y niñas inscritos, mientras que el Museo Arqueológico ha ofertado otras 40 plazas para descubrir la historia de los guanches a través del juego. La ludoteca móvil…",
+"foto": "",
 "lat": null,
 "lon": null,
 "visto": "2026-12-21"
@@ -205,7 +207,7 @@
 "categoria": "feria",
 "hasta": "2026-12-22",
 "lugar": "Plaza La Pescadora",
-"extracto": "Arona Folk Fest 2026-2027 , tradición, artesanía, gastronomía y folclore canario se unen en este evento único que se celebra en el Paseo Marítimo de Los Cristianos. Cada jueves de 16:00 a 21:30 horas , disfruta de un mercado con artesanía…",
+"extracto": "Y 12 fechas más en la agenda. Arona Folk Fest 2026-2027 , tradición, artesanía, gastronomía y folclore canario se unen en este evento único que se celebra en el Paseo Marítimo de Los Cristianos. Cada jueves de 16:00 a 21:30 horas , disfruta de un mercado con artesanía…",
 "foto": "https://www.arona.org/Portals/0/agenda/91689_00000.jpg",
 "lat": 28.050612,
 "lon": -16.71951,
@@ -446,7 +448,7 @@
 "categoria": "feria",
 "hasta": "2026-12-26",
 "lugar": "Mercado del Agricultor",
-"extracto": "El área de Promoción Económica y Empleo del Ayuntamiento de Arona le invita a la Navidad en el Mercado del Agricultor de Arona . Taller de manualidades navideñas. Pintacaras navideño.",
+"extracto": "Y 1 fecha más en la agenda. El área de Promoción Económica y Empleo del Ayuntamiento de Arona le invita a la Navidad en el Mercado del Agricultor de Arona . Taller de manualidades navideñas. Pintacaras navideño.",
 "foto": "https://www.arona.org/Portals/0/agenda/91998_00000.jpg",
 "lat": 28.091316,
 "lon": -16.659801,
@@ -495,7 +497,7 @@
 "categoria": "cine",
 "hasta": "2026-12-26",
 "lugar": "",
-"extracto": "Sábado 26 de Diciembre. 20:00 horas Espacio Cultural Cine Viejo. .",
+"extracto": "Y 1 fecha más en la agenda. Sábado 26 de Diciembre. 20:00 horas Espacio Cultural Cine Viejo. .",
 "foto": "",
 "lat": null,
 "lon": null,
@@ -711,6 +713,22 @@
 "visto": "2026-12-11"
 },
 {
+"id": "rv-lag-feel-the-talent-00001",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "agenda",
+"titulo": "FEEL THE TALENT",
+"url": "https://www.aytolalaguna.es/actualidad/eventos/FEEL-THE-TALENT-00001/",
+"desde": "2026-12-29",
+"categoria": "otros",
+"hasta": "2026-12-29",
+"lugar": "Teatro Leal",
+"extracto": "",
+"foto": "http://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/10/talent.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-21"
+},
+{
 "id": "rv-aro-91957",
 "municipio": "Arona",
 "clase": "agenda",
@@ -903,6 +921,22 @@
 "visto": ""
 },
 {
+"id": "rv-pue-31442",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "La Joven Orquesta de Canarias celebra su décimo aniversario con ‘Carmina Burana’",
+"url": "https://www.puertodelacruz.es/noticias/sin-categorizar/2026/12/18/la-joven-orquesta-de-canarias-celebra-su-decimo-aniversario-con-carmina-burana/",
+"desde": "2027-01-02",
+"categoria": "musica",
+"hasta": "2027-01-03",
+"lugar": "",
+"extracto": "Los conciertos de Año Nuevo serán los días 1, 2 y 3 de enero en Tenerife, Gran Canaria y Fuerteventura, bajo la dirección de Víctor Pablo Pérez Acompañan a la orquesta el Coro Contemporáneo de Tenerife y la Coral Reyes Bartlet La Joven…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-21"
+},
+{
 "id": "rv-can-48061",
 "municipio": "Candelaria",
 "clase": "agenda",
@@ -912,7 +946,7 @@
 "categoria": "deporte",
 "hasta": "2027-01-03",
 "lugar": "",
-"extracto": "Domingo 3 de Enero 2027. 10.00 a 19.00 h. Campo de fútbol Bruno Alberto Sabina de Punta Larga. Atracciones hinchables y actividades: tirachinas humano, giroscopio, realidad virtual, torre de escalada, puente de equilibrio, pistas…",
+"extracto": "Y 1 fecha más en la agenda. Domingo 3 de Enero 2027. 10.00 a 19.00 h. Campo de fútbol Bruno Alberto Sabina de Punta Larga. Atracciones hinchables y actividades: tirachinas humano, giroscopio, realidad virtual, torre de escalada, puente de equilibrio, pistas…",
 "foto": "",
 "lat": null,
 "lon": null,
@@ -1379,7 +1413,7 @@
 "hasta": "2027-02-14",
 "lugar": "VARIOS",
 "extracto": "Desde el lunes 1 al domingo 14 de febrero de 2027: Se encuentra vigente la campaña comercial de San Valentín «El Sauzal, te enamora». Premiando a los clientes que realicen sus compras o consumiciones, superiores a 10 €, en El Sauzal a…",
-"foto": "https://www.elsauzal.es/wp-content/uploads/2020/12/san-valentin-245x300.jpg",
+"foto": "https://www.elsauzal.es/wp-content/uploads/2026/12/san-valentin-2027-copia-212x300.jpeg",
 "lat": null,
 "lon": null,
 "visto": ""
@@ -1481,6 +1515,22 @@
 "visto": ""
 },
 {
+"id": "rv-pue-30781",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "«Jazz en el Mercado» cierra este viernes su programación en el Mercado Municipal de Puerto de la Cruz",
+"url": "https://www.puertodelacruz.es/noticias/2026/10/13/jazz-en-el-mercado-cierra-este-viernes-su-programacion-en-el-mercado-municipal-de-puerto-de-la-cruz/",
+"desde": "2027-10-16",
+"categoria": "musica",
+"hasta": "2027-10-16",
+"lugar": "",
+"extracto": "El último concierto tendrá lugar el 16 de octubre, a las 19:00 horas, con entrada libre y gratuita, tras un ciclo que ha llegado a superar los 130 asistentes en una de sus sesiones Puerto de la Cruz, 13 de octubre de 2026.– viernes, 16 de…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-21"
+},
+{
 "id": "rv-oro-taller-de-fotografia-2026-0",
 "municipio": "La Orotava",
 "clase": "agenda",
@@ -1495,6 +1545,38 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-20"
+},
+{
+"id": "rv-pue-31006",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Puerto de la Cruz homenajea a los turistas que mantienen su fidelidad a la ciudad año tras año",
+"url": "https://www.puertodelacruz.es/noticias/2026/11/24/puerto-de-la-cruz-homenajea-a-los-turistas-que-mantienen-su-fidelidad-a-la-ciudad-ano-tras-ano/",
+"desde": "",
+"categoria": "otros",
+"hasta": "",
+"lugar": "",
+"extracto": "El Centro de Iniciativas y Turismo (CIT), en colaboración con el Ayuntamiento, reconoce la vinculación de los visitantes con el municipio mediante la entrega de distinciones en las categorías de oro, plata y bronce. Puerto de la Cruz…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-21"
+},
+{
+"id": "rv-pue-31367",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Puerto de la Cruz reivindica veinte años de autoría documental canaria con la Muestra de Cine D.O. Canarias",
+"url": "https://www.puertodelacruz.es/noticias/2026/12/11/puerto-de-la-cruz-reivindica-veinte-anos-de-autoria-documental-canaria-con-la-muestra-de-cine-d-o-canarias/",
+"desde": "",
+"categoria": "cine",
+"hasta": "",
+"lugar": "",
+"extracto": "La iniciativa propone un recorrido por dos décadas de cinematografía de no ficción realizada por cineastas del archipiélago, poniendo en valor su trayectoria, su riqueza narrativa y su proyección internacional. El proyecto cuenta con el…",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-21"
 },
 {
 "id": "rv-lagn-asaga-canarias-y-el-ayuntamiento-de-la-laguna-pres",
@@ -1529,22 +1611,6 @@
 "visto": "2026-12-17"
 },
 {
-"id": "rv-lagn-kike-perez-celebra-veinte-anos-sobre-los-escenario",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "Kike Pérez celebra veinte años sobre los escenarios en el Teatro Leal",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/Kike-Perez-celebra-veinte-anos-sobre-los-escenarios-en-el-Teatro-Leal/",
-"desde": "",
-"categoria": "teatro",
-"hasta": "",
-"lugar": "",
-"extracto": "En ‘Humor 20.27’, el cómico reflexiona sobre cómo las redes sociales y la inmediatez han cambiado la sociedad",
-"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Kike-Perez.jpg_1055712919.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-14"
-},
-{
 "id": "rv-lagn-la-casa-de-la-navidad-abre-sus-puertas-en-la-lagun",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "noticia",
@@ -1559,6 +1625,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-14"
+},
+{
+"id": "rv-lagn-la-laguna-retrata-la-esencia-de-su-navidad-a-trave",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "noticia",
+"titulo": "La Laguna retrata la esencia de su Navidad a través de un documental sobre sus tradiciones y señas de identidad",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/La-Laguna-retrata-la-esencia-de-su-Navidad-a-traves-de-un-documental-sobre-sus-tradiciones-y-senas-de-identidad/",
+"desde": "",
+"categoria": "feria",
+"hasta": "",
+"lugar": "",
+"extracto": "La producción audiovisual, impulsada por el área de Turismo, bajo la dirección de Benito Cabrera, recorre la historia y las costumbres navideñas del...",
+"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/_SAN4789.jpg_1055712919.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-21"
 },
 {
 "id": "rv-lagn-la-laguna-reune-el-talento-de-38-profesionales-del",
