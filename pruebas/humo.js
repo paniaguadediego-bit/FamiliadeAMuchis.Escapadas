@@ -8,6 +8,7 @@ const P = require('./comun');
   await P.conGrupo(p);
   for (const t of ['finde', 'sitios', 'mapa']) { await P.tab(p, t); caps.push(await P.captura(p, 'grupo-' + t)); }
   const datos = await p.evaluate(() => ({ version: VERSION, sitios: SITIOS.length, eventos: SITIOS.filter(s => s.tipo === 'evento').length, festivos: !!FESTIVOS }));
+  P.ok('Datos cargados', datos.sitios > 600 && datos.eventos > 100 && datos.festivos, datos);
   console.log('Datos:', JSON.stringify(datos));
   console.log('Errores de página:', errores.length ? errores.join(' | ') : 'ninguno');
   console.log('Capturas:', caps.length, '→', caps[0].replace(/[^/]+$/, ''));

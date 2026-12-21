@@ -14,7 +14,12 @@ function seguirPlanes(gid) {
   }, () => {});
 }
 const finPlan = p => p.hasta && p.hasta > p.fecha ? p.hasta : p.fecha;
-const proximosPlanes = () => (NUBE.planes || []).filter(p => finPlan(p) >= hoyISO());
+// (v145) Un plan en votación sigue vivo mientras quede alguna de sus fechas por llegar (antes desaparecía al pasar la primera).
+const proximosPlanes = () => (NUBE.planes || []).filter(p => finPlan(p) >= hoyISO() || (enVotacion(p) && p.opciones.some(f => f >= hoyISO())));
+// ¿Cae (o puede caer, si se está votando) entre a y b?
+const planEntre = (p, a, b) => (p.fecha <= b && finPlan(p) >= a) || (enVotacion(p) && p.opciones.some(f => f >= a && f <= b && f >= hoyISO()));
+// Día por el que se ordena y se anuncia: el suyo o, si se vota, la primera fecha que aún no ha pasado.
+const diaPlan = p => enVotacion(p) ? p.opciones.find(f => f >= hoyISO()) || p.fecha : p.fecha;
 
 // ---------- fechas ----------
 const isoDe = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -30,6 +35,15 @@ const fechaPlan = p => {
 
 // ---------- crear, apuntarse, cancelar ----------
 let planForm = null; // { sitioId?, sabado? } del formulario abierto
+// (v145) Borrador de lo que se escribe en un plan, su plan B, un comentario o el código de grupo: si alguien del grupo marca algo
+// mientras tanto, la vista se repinta y antes se perdía. Se vuelve a poner tras cada repintado (render y repintarFicha, app.js).
+const BORRADOR = {}, ES_BORRADOR = /^(pl|pb|cm)-|^(codigo|nombre-grupo)$/;
+const borrarBorrador = re => { for (const k in BORRADOR) if (re.test(k)) delete BORRADOR[k]; };
+function ponerBorrador() {
+  for (const k in BORRADOR) { const el = document.getElementById(k); if (el && el.value !== BORRADOR[k]) el.value = BORRADOR[k]; }
+  if (BORRADOR['pl-op2'] || BORRADOR['pl-op3']) { const d = document.querySelector('.pl-votar'); if (d) d.open = true; }
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (t.id && ES_BORRADOR.test(t.id)) BORRADOR[t.id] = t.value; }));
 async function proponerPlan(d) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha || '')) return alert('Elige un día.');
   if (d.fecha < hoyISO()) return alert('Ese día ya ha pasado.');
@@ -40,7 +54,7 @@ async function proponerPlan(d) {
   if (sitioId && sitioId.startsWith('ag-')) destino = ((sitio(sitioId) || {}).nombre || destino).slice(0, 80);
   if (!sitioId && !destino) destino = isla !== 'tenerife' ? `Finde en ${ISLAS[isla].nombre}` : '';
   if (!sitioId && !destino) return alert('¿A dónde? Escribe un sitio o un destino.');
-  planForm = null;
+  planForm = null; borrarBorrador(/^pl-/);
   const planB = leerB(d.planB);
   // 🗳️ Varias fechas para votar: la primera hace de fecha del plan hasta que quien propone fije una.
   const opciones = [...new Set([d.fecha, ...(d.opciones || [])].filter(f => /^\d{4}-\d{2}-\d{2}$/.test(f || '') && f >= hoyISO()))].sort().slice(0, 3);
@@ -60,7 +74,7 @@ function leerB(texto) {
 }
 function guardarB(id, b) {
   colPlanes().doc(id).update({ planB: b ? b : firebase.firestore.FieldValue.delete() }).catch(e => alert('No se pudo (' + (e.code || e.message) + ').'));
-  planBForm = null; refrescarVista();
+  planBForm = null; borrarBorrador(/^pb-/); refrescarVista();
 }
 let planBForm = null; // id del plan con el formulario de plan B abierto
 // ¿Pinta mal el tiempo para ese plan? Solo con previsión (próximos días) y sitios de Tenerife con zona.
@@ -108,7 +122,7 @@ function votacionHTML(p) {
   if (!enVotacion(p)) return '';
   const votos = p.votos || {}, yo = NUBE.user.uid, quien = f => Object.keys(votos).filter(u => (votos[u] || []).includes(f));
   const max = Math.max(...p.opciones.map(f => quien(f).length));
-  return `<div class="votacion"><div class="gl-t">🗳️ ¿Qué día os va mejor?</div>${p.opciones.map(f => { const q = quien(f), mio = q.includes(yo);
+  return `<div class="votacion"><div class="gl-t">🗳️ ¿Qué día os va mejor?</div>${p.opciones.filter(f => f >= hoyISO()).map(f => { const q = quien(f), mio = q.includes(yo);
     return `<div class="voto ${max && q.length === max ? 'lider' : ''}"><button class="mini ${mio ? '' : 'sec'}" data-plan="votar" data-id="${esc(p.id)}" data-f="${f}" aria-pressed="${mio}">${mio ? '✓ ' : ''}${esc(diaCorto(f))} ${esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }))}</button>
       <span class="voto-n">${q.length}</span><span class="voto-caras">${q.map(u => esc(perfilDe(u).emoji)).join('')}</span>
       ${p.propone === yo ? `<button class="sec mini" data-plan="fijar" data-id="${esc(p.id)}" data-f="${f}">Fijar</button>` : ''}</div>`; }).join('')}
@@ -122,7 +136,8 @@ function votar(id, f) {
 }
 function fijar(id, f) {
   const D = firebase.firestore.FieldValue;
-  colPlanes().doc(id).update({ fecha: f, opciones: D.delete(), votos: D.delete() }).catch(e => alert('No se pudo (' + (e.code || e.message) + ').'));
+  const p = (NUBE.planes || []).find(x => x.id === id) || {};
+  colPlanes().doc(id).update({ fecha: f, ...(p.hasta && p.hasta < f ? { hasta: '' } : {}), opciones: D.delete(), votos: D.delete() }).catch(e => alert('No se pudo (' + (e.code || e.message) + ').'));
 }
 // 💬 Comentarios de cada plan (idea de Howbout): grupos/{gid}/comentarios/{id} = { planId, uid, texto, creado }.
 // Una sola escucha para todo el grupo; cada uno escribe y borra solo lo suyo.
@@ -144,7 +159,7 @@ function comentariosHTML(p) {
 }
 function comentar(planId) {
   const i = document.getElementById('cm-' + planId), t = (i && i.value || '').trim().slice(0, 300); if (!t) return;
-  i.value = ''; i.blur();
+  i.value = ''; borrarBorrador(/^cm-/); i.blur();
   NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('comentarios').add({ planId, uid: NUBE.user.uid, texto: t, creado: Date.now() })
     .catch(e => alert('No se pudo enviar (' + (e.code || e.message) + ').'));
 }
@@ -224,7 +239,7 @@ function bloqueDe(f) {
   if (fest) return { tipo: 'festivo', sab: fest, dias: vale([...(esVispera(masDias(fest, -1)) ? [masDias(fest, -1) + 'T'] : []), fest]) };
   return { tipo: 'suelto', sab: f, dias: vale([f]) }; // cualquier otro día (un cumpleaños un miércoles…)
 }
-const planesDelDia = f => proximosPlanes().filter(p => (p.fecha <= f && finPlan(p) >= f) || (enVotacion(p) && p.opciones.includes(f)));
+const planesDelDia = f => proximosPlanes().filter(p => planEntre(p, f, f));
 let calMes = null, calSel = null; // mes que se ve ('AAAA-MM') y día elegido
 const CAL_DIAS = 7 * SEMANAS_CAL; // hasta dónde se puede decir si puedes y proponer
 // 💫 Mejor día: en las próximas 4 semanas, el día de finde, festivo o víspera en que más gente ha dicho 👍 (y menos 🙅).
@@ -264,7 +279,7 @@ function calendarioHTML() {
   const nav = `<div class="cal-nav"><button class="sec mini" data-calmes="${prev}" ${prev < hoy.slice(0, 7) ? 'disabled' : ''} aria-label="Mes anterior">‹</button>
     <b>${esc(mesNom[0].toUpperCase() + mesNom.slice(1))}</b><button class="sec mini" data-calmes="${next}" ${next > limite.slice(0, 7) ? 'disabled' : ''} aria-label="Mes siguiente">›</button></div>`;
   const enDia = new Set(bloqueDe(calSel).dias.map(k => k.slice(0, 10)));
-  const ps = proximosPlanes(), mas = ps.filter(p => p.fecha > masDias(proximoSabado(), 9) && ![...enDia].some(d => p.fecha <= d && finPlan(p) >= d));
+  const ps = proximosPlanes(), mas = ps.filter(p => diaPlan(p) > masDias(proximoSabado(), 9) && ![...enDia].some(d => planEntre(p, d, d)));
   // (v77) Un solo título; la leyenda, detrás de «?».
   return `<div class="cal-cab"><h2>📅 Calendario</h2><button class="cal-ayuda" data-calley aria-label="Qué significa cada marca" aria-expanded="${calLey}">?</button></div>${miMuni() ? '' : '<p class="muted mini-nota">Para ver los festivos locales de tu municipio, elígelo en ☰ Más.</p>'}
     <div class="card cal"><div class="cal-g">${celdas}</div>
@@ -276,7 +291,7 @@ function calendarioHTML() {
 function diaHTML(f) {
   const b = bloqueDe(f), fest = festivo(f), visp = esVispera(f);
   const titulo = new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-  const dias = [...new Set(b.dias.map(k => k.slice(0, 10)))], ps = proximosPlanes().filter(p => dias.some(d => p.fecha <= d && finPlan(p) >= d));
+  const dias = [...new Set(b.dias.map(k => k.slice(0, 10)))], ps = proximosPlanes().filter(p => dias.some(d => planEntre(p, d, d)));
   const fests = dias.map(d => [d, festivo(d)]).filter(([, n]) => n);
   const abierto = planForm && !planForm.sitioId && !planForm.rapido && planForm.sabado === f;
   return `<section class="finde dia-sel ${b.tipo}">
@@ -302,17 +317,29 @@ function verPistas() {
   if (pistasVer === null) { const n = load('esc.pistas', 0); pistasVer = n < 3; save('esc.pistas', n + 1); }
   return pistasVer;
 }
+// Días que abarca la página i de la rueda (0 = este finde): [primero, último], con sus puentes.
+function rangoRueda(i) {
+  const sab = masDias(proximoSabado(), 7 * i), ds = bloqueDe(sab).dias;
+  return ds.length ? [ds[0].slice(0, 10), ds[ds.length - 1].slice(0, 10)] : [sab, masDias(sab, 1)];
+}
+// (v145) 📅 Próximos planes: en modo sencillo no hay calendario, así que aquí van los que no salen en los 3 findes de la rueda
+// (entre semana o más adelante).
+function proximosPlanesHTML() {
+  if (!enGrupo()) return '';
+  const rs = [0, 1, 2].map(rangoRueda), ps = proximosPlanes().filter(p => !rs.some(([a, b]) => planEntre(p, a, b))).sort((x, y) => diaPlan(x).localeCompare(diaPlan(y)));
+  return ps.length ? `<h2>📅 Próximos planes</h2>${ps.map(p => planHTML(p, { compacto: true })).join('')}` : '';
+}
 function carruselFindeHTML(i) {
   const sab = masDias(proximoSabado(), 7 * i), b = bloqueDe(sab), g = typeof enGrupo === 'function' && enGrupo();
-  const d0 = b.dias[0] ? b.dias[0].slice(0, 10) : sab, dN = b.dias.length ? b.dias[b.dias.length - 1].slice(0, 10) : masDias(sab, 1);
-  const ps = g ? proximosPlanes().filter(p => p.fecha <= dN && finPlan(p) >= d0) : [];
+  const [d0, dN] = rangoRueda(i);
+  const ps = g ? proximosPlanes().filter(p => planEntre(p, d0, dN)) : [];
   const evs = ordenarEventos(eventosEntre(masDias(sab, -1), dN), masDias(sab, -1)).filter(e => typeof evSoloFav !== 'function' || !evSoloFav() || esFav(e[0])); // (v143) 💛 de la cabecera
   const hoy = hoyISO();
   const caras = us => us.slice(0, 5).map(u => carita(perfilDe(u))).join('') + (us.length > 5 ? `<small>+${us.length - 5}</small>` : '');
   const tPlan = p => {
     const s = p.sitioId && sitio(p.sitioId), voy = (p.apuntados || []).includes(NUBE.user.uid), isla = ISLAS[p.isla] || ISLAS.tenerife;
-    return `<div class="ev-tarjeta t-plan"><button class="ev-ban banner-plano" ${s ? `data-irficha="${esc(s.id)}"` : `data-cal-ir="${p.fecha}"`} style="${s ? varsMuni(s.municipio) : '--h:200'}">${s ? fotoImg(s.id, 'banner-foto') : ''}
-      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta c-plan">🙋 Plan · ${esc(nomDia(p.fecha))}</span><b>${s ? esc(s.nombre) : `${isla.ic} ${esc(p.destino || 'Plan')}`}</b><small>${p.nota ? '«' + esc(p.nota) + '»' : s ? esc(s.municipio) : ''}</small></span></span></button>
+    return `<div class="ev-tarjeta t-plan"><button class="ev-ban banner-plano" ${s ? `data-irficha="${esc(s.id)}"` : `data-cal-ir="${diaPlan(p)}"`} style="${s ? varsMuni(s.municipio) : '--h:200'}">${s ? fotoImg(s.id, 'banner-foto') : ''}
+      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta c-plan">${enVotacion(p) ? '🗳️ Plan · por decidir' : `🙋 Plan · ${esc(nomDia(p.fecha))}`}</span><b>${s ? esc(s.nombre) : `${isla.ic} ${esc(p.destino || 'Plan')}`}</b><small>${p.nota ? '«' + esc(p.nota) + '»' : s ? esc(s.municipio) : ''}</small></span></span></button>
       <div class="ev-acc"><span class="t-caras">${caras(p.apuntados || [])}</span><button class="mini ${voy ? 'sec' : ''}" data-plan="${voy ? 'no' : 'si'}" data-id="${esc(p.id)}">${voy ? '✓ Vas' : '🙋 Me apunto'}</button></div></div>`;
   };
   const tEv = ([s, f]) => {
@@ -324,7 +351,7 @@ function carruselFindeHTML(i) {
   };
   // (v48) Sin ideas; planes y eventos juntos por orden cronológico (a igual día, los planes primero).
   const fv = () => 0; // (v105) los 💛 ya no cambian el orden de la rueda, solo llevan el corazón
-  const tarjetas = [...ps.map(p => [p.fecha, '', tPlan(p), 9]), ...evs.map(e => [e[1][0], e[1][1], tEv(e), fv(e[0])])]
+  const tarjetas = [...ps.map(p => [diaPlan(p), '', tPlan(p), 9]), ...evs.map(e => [e[1][0], e[1][1], tEv(e), fv(e[0])])]
     .sort((a, b) => a[0].localeCompare(b[0]) || b[3] - a[3] || a[1].localeCompare(b[1])).map(x => x[2]);
   const fests = b.dias.map(k => festivo(k)).filter(Boolean);
   const rango = `${d0 === dN ? '' : nomDia(d0) + ' – '}${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
@@ -336,7 +363,7 @@ function carruselFindeHTML(i) {
       : `<div class="rueda-marco"><button class="rueda-btn" data-ruedaexp="1" aria-label="Expandir: ver todos en cascada">⤢ Expandir</button><div class="rueda" data-rueda="${i}" aria-label="Desliza para girar">${tarjetas.join('')}</div>${verPistas() ? '<span class="rueda-asa" aria-hidden="true">↕ gira aquí</span>' : ''}</div>`)
       : `<div class="ev-lista">${tarjetas.join('')}</div>`}${form}`;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-cal-ir]'); if (b) { calSel = b.dataset.calIr; calMes = calSel.slice(0, 7); render(); const x = document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-cal-ir]'); if (b) { calSel = b.dataset.calIr; calMes = calSel.slice(0, 7); render(); const x = document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); else { const pr = document.querySelector('.pl-prox'); if (pr) pr.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } });
 
 // ---------- 👍 / 🙅 ¿Puedes ese día? ----------
 // grupos/{gid}/disponibilidad/{uid}: { uid, no: [claves de día], si: [claves de día], actualizado }. Cada uno el suyo.
@@ -396,8 +423,8 @@ const avisoPlanesHTML = () => { const n = proximosPlanes().length; return n ? `<
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   const a = b.dataset.plan, id = b.dataset.id, val = k => (document.getElementById(k) || {}).value || '';
-  if (a === 'abrir') { planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado }; render(); const f = document.querySelector('.plan-form'); if (f) f.scrollIntoView({ block: 'center' }); }
-  else if (a === 'cerrar') { planForm = null; render(); }
+  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado }; render(); const f = document.querySelector('.plan-form'); if (f) f.scrollIntoView({ block: 'center' }); }
+  else if (a === 'cerrar') { planForm = null; borrarBorrador(/^pl-/); render(); }
   else if (a === 'crear') proponerPlan({ sitioId: planForm && planForm.sitioId, destino: val('pl-destino'), isla: val('pl-isla') || 'tenerife', fecha: val('pl-fecha'), opciones: [val('pl-op2'), val('pl-op3')], hasta: val('pl-hasta'), nota: val('pl-nota'), planB: val('pl-b') });
   else if (a === 'si' || a === 'no') apuntarse(id, a === 'si');
   else if (a === 'votar') votar(id, b.dataset.f);
@@ -406,8 +433,8 @@ document.addEventListener('click', e => {
   else if (a === 'coment-borrar') { confirmar({ ic: '💬', titulo: '¿Borrar tu comentario?', si: 'Sí, borrar', peligro: true }).then(ok => { if (ok) NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('comentarios').doc(id).delete().catch(() => {}); }); }
   else if (a === 'fijar') fijar(id, b.dataset.f);
   else if (a === 'cancelar') cancelarPlan(id);
-  else if (a === 'b-abrir') { planBForm = id; render(); const f = document.getElementById('pb-' + id); if (f) f.focus(); }
-  else if (a === 'b-cerrar') { planBForm = null; render(); }
+  else if (a === 'b-abrir') { planBForm = id; borrarBorrador(/^pb-/); render(); const f = document.getElementById('pb-' + id); if (f) f.focus(); }
+  else if (a === 'b-cerrar') { planBForm = null; borrarBorrador(/^pb-/); render(); }
   else if (a === 'b-guardar') { const b = leerB(val('pb-' + id)); if (!b) return alert('Escribe el plan B.'); guardarB(id, b); }
   else if (a === 'b-quitar') guardarB(id, null);
   else if (a === 'b-usar') guardarB(id, { sitioId: b.dataset.sitio, destino: '' });

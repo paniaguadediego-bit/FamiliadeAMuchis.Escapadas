@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v144';
+const VERSION = 'v145';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -64,6 +64,7 @@ Promise.all([...AG_ARCHIVOS.map(([, f]) => fetch(`data/${f}.json`).then(r => r.j
   const t = AGENDAS.tenerife; AGENDA_INFO = t && { fuente: t.fuente, actualizado: t.actualizado };
   if (rev) cargarRevision(rev); else cargarAgenda(t, 'tenerife'); // las dos juntan todas las agendas una vez
   AGENDAS_LISTAS = true; mezclarSitios(); render();
+  abrirEnlace(); // (v145) los enlaces a eventos de las agendas: al cargar el catálogo aún no existían
 }));
 // (v118) Eventos: en las listas, su miniatura propia de 160 px (fotos/ev, herramientas/miniaturas_eventos.py); las originales
 // (1200 px o más) agotaban la memoria del móvil y Eventos se pintaba a trozos al desplazar. La grande, solo al abrir la ficha.
@@ -141,6 +142,7 @@ if (!VISTAS[tab]) tab = 'finde';
 function ir(t) {
   if (t === 'explorar') t = 'sitios';
   if (t === 'cine' || t === 'teatro') { culSec = t; save('esc.cultura', t); t = 'cultura'; } // (v98) dos pestañas, una vista
+  if (!irFicha) evFoco = null; // (v145)
   const antes = tab; if (typeof zonasAbierto !== 'undefined') zonasAbierto = false;
   tab = t; save('esc.tab', t); window.scrollTo(0, 0); render();
   // (v122) Botón «atrás» del móvil: desde cualquier pestaña vuelve a Planes (y desde Planes, sale de la app como siempre).
@@ -171,6 +173,7 @@ function render() {
   if (v.dataset.vista !== tab) { v.dataset.vista = tab; v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); clearTimeout(v._entra); v._entra = setTimeout(() => v.classList.remove('entra'), 700); }
   v.innerHTML = tab === 'finde' ? viewFinde() : tab === 'tiempo' ? viewTiempo() : tab === 'eventos' ? viewEventos() : tab === 'cultura' ? viewCultura() : tab === 'sitios' ? viewSitios() : tab === 'mapa' ? viewMapa()
     : tab === 'grupo' ? viewGrupo() : viewMas();
+  if (typeof ponerBorrador === 'function') ponerBorrador(); // (v145) lo que se estaba escribiendo no se pierde al repintar
   if (tab === 'mapa') pintarMapa();
   if ((tab === 'cultura' || tab === 'eventos') && typeof girarCines === 'function') girarCines();
   if (tab === 'finde' && typeof girarRuedas === 'function') { montarPaginador(); girarRuedas(); if (typeof moverPase === 'function') moverPase(); }
@@ -202,10 +205,14 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-comp
 function abrirEnlace() {
   const h = decodeURIComponent(location.hash.slice(1)); if (!h || !SITIOS.length) return;
   if (h.startsWith('f=') && sitio(h.slice(2))) { const b = document.createElement('button'); b.dataset.irficha = h.slice(2); b.hidden = true; document.body.append(b); b.click(); b.remove(); }
-  else if (/^d=\d{4}-\d{2}-\d{2}$/.test(h) && typeof calSel !== 'undefined') { calSel = h.slice(2); calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'start' }); }, 300); }
+  else if (/^d=\d{4}-\d{2}-\d{2}$/.test(h) && typeof calSel !== 'undefined') { calSel = h.slice(2); calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.cal') || document.querySelector('.pl-prox'); if (x) x.scrollIntoView({ block: 'start' }); }, 300); }
+  else if (h.startsWith('f=') && (!AGENDAS_LISTAS || (h.startsWith('f=g-') && grupoEsperado() && !NUBE.propiosListos))) return; // (v145) aún falta por cargar: se reintenta
+  else if (h.startsWith('f=')) avisoEnlace();
   else return;
   history.replaceState(null, '', location.pathname + location.search);
 }
+// (v145) El enlace es de algo que ya no está (un evento pasado) o de un sitio de un grupo en el que no estás.
+function avisoEnlace() { confirmar({ ic: '🔗', titulo: 'Este enlace ya no se puede abrir', texto: 'Puede ser un evento que ya pasó o un sitio de un grupo en el que no estás.', si: 'Ver eventos', no: 'Cerrar' }).then(ok => { if (ok) ir('eventos'); }); }
 addEventListener('hashchange', abrirEnlace);
 
 // ---------- fichas ----------
@@ -272,7 +279,7 @@ function fijarFicha(id) {
 }
 const repintarFicha = id => {
   const el = document.getElementById('f-' + id), s = sitio(id);
-  if (el && s) el.outerHTML = fichaHTML(s);
+  if (el && s) { el.outerHTML = fichaHTML(s); if (typeof ponerBorrador === 'function') ponerBorrador(); }
   document.querySelectorAll('[data-cuenta]').forEach(c => { c.outerHTML = cuentaHTML(); });
 };
 document.addEventListener('toggle', e => {
@@ -301,10 +308,11 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset && t.dataset.nota) { clearTimeout(notaT); const id = t.dataset.nota, v = t.value; notaT = setTimeout(() => setMarca(id, { nota: v.trim() }), 400); }
 });
-let irFicha = null;
+let irFicha = null, evFoco = null; // evFoco (v145): el evento que se acaba de abrir, para enseñarlo aunque los filtros o el modo sencillo no lo listen
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-irficha]'); if (!b) return;
   const id = b.dataset.irficha, s = sitio(id); if (!s) return;
+  evFoco = s.tipo === 'evento' ? id : null;
   // Los eventos tienen su pestaña.
   if (s.tipo === 'evento' && typeof CULTURA !== 'undefined' && CULTURA.includes(catDe(s))) { abiertas.add(id); irFicha = id; culSec = catDe(s); culRango = 'anio'; evZonas().clear(); evCerradas.clear(); ir('cultura'); return; }
   if (s.tipo === 'evento') { abiertas.add(id); irFicha = id; ponerCats(catsEventos()); evRango = 'anio'; evZonas().clear(); evCerradas.clear(); ir('eventos'); return; }
@@ -706,7 +714,7 @@ function viewMas() {
       <li>Ábrela una vez con conexión: desde entonces funciona sin ella (las calles del mapa, solo las zonas que hayas visto).</li></ol></div>`],
     ['datos', '📚', 'Sobre los datos', () => `<div class="card"><p>Cada sitio lleva su fuente. Lo marcado con <span class="ver">⚠️ VERIFICAR</span> está pendiente de comprobar (coordenadas, horarios, precios o accesos): confírmalo antes de ir.</p>
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
-    ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas de este móvil (no se puede deshacer, salvo con una copia).</p><button class="danger" data-borrar>Borrar todas mis marcas de este móvil</button></div>`],
+    ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas${grupoEsperado() ? ', también las que ve el grupo' : ' de este móvil'} (no se puede deshacer, salvo con una copia).</p><button class="danger" data-borrar>Borrar todas mis marcas</button></div>`],
   ].filter(Boolean);
   return `${sencilloHTML()}<h2>🔠 Letra</h2>
     <div class="chips">${Object.entries(LETRAS).map(([k, n]) => `<button class="chip ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" style="font-size:${k === 'compacta' ? '.78rem' : k === 'normal' ? '.88rem' : '1rem'}">Aa ${n}</button>`).join('')}</div>
@@ -732,7 +740,9 @@ document.addEventListener('click', async e => {
     return;
   }
   if (e.target.closest('[data-importar]')) { $('#file').click(); return; }
-  if (e.target.closest('[data-borrar]') && await confirmar({ ic: '🧹', titulo: '¿Seguro que quieres borrar tus marcas?', texto: 'Se borran todas las de este móvil. No se puede deshacer (salvo con una copia).', si: 'Sí, borrar', peligro: true })) { marcas = {}; save(K_MARCAS, marcas); render(); }
+  if (e.target.closest('[data-borrar]') && await confirmar({ ic: '🧹', titulo: '¿Seguro que quieres borrar tus marcas?', texto: grupoEsperado() ? 'Se borran de este móvil y también del grupo. No se puede deshacer (salvo con una copia).' : 'Se borran todas las de este móvil. No se puede deshacer (salvo con una copia).', si: 'Sí, borrar', peligro: true })) {
+    const ids = Object.keys(marcas); marcas = {}; save(K_MARCAS, marcas); ids.forEach(subirMarca); render(); // (v145) también en la nube: si no, volvían al sincronizar
+  }
 });
 // Descarga todas las fotos (grande y miniatura) para que el service worker las guarde.
 let fotosBajando = false;
@@ -751,9 +761,13 @@ $('#file').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     const d = JSON.parse(await f.text()), m = d && d.marcas; if (!m || typeof m !== 'object') throw 0;
-    let n = 0;
-    for (const [id, v] of Object.entries(m)) if (v && typeof v === 'object' && (!marcas[id] || (v.actualizado || 0) > (marcas[id].actualizado || 0))) { marcas[id] = v; n++; }
-    save(K_MARCAS, marcas); alert(`Importadas ${n} marcas.`); render();
+    const nuevas = [], quitadas = load('esc.borradas', {});
+    for (const [id, v] of Object.entries(m)) if (v && typeof v === 'object' && (!marcas[id] || (v.actualizado || 0) > (marcas[id].actualizado || 0))) {
+      marcas[id] = v; nuevas.push(id);
+      if (quitadas[id]) { v.actualizado = Date.now(); delete quitadas[id]; } // la habías quitado y ahora la recuperas: manda la copia
+    }
+    save('esc.borradas', quitadas);
+    save(K_MARCAS, marcas); nuevas.forEach(subirMarca); alert(`Importadas ${nuevas.length} marcas.`); render(); // (v145) y al grupo, si lo hay
   } catch { alert('Ese archivo no es una copia de marcas de Escapadas.'); }
 });
 
@@ -859,7 +873,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-buscacine]');
   if (c) { cerrarBusca(); culSec = 'cine'; save('esc.cultura', culSec); cineSel = c.dataset.buscacine; save('esc.cine', cineSel); ir('cultura'); return; }
   const d = e.target.closest('[data-buscaplan], [data-buscadia]');
-  if (d) { cerrarBusca(); calSel = d.dataset.buscaplan || d.dataset.buscadia; calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.dia-sel') || document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'center' }); }, 80); return; }
+  if (d) { cerrarBusca(); calSel = d.dataset.buscaplan || d.dataset.buscadia; calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.dia-sel') || document.querySelector('.cal') || document.querySelector('.pl-prox'); if (x) x.scrollIntoView({ block: 'center' }); }, 80); return; }
   const o = e.target.closest('[data-buscaop]');
   if (o) { cerrarBusca(); const k = o.dataset.buscaop; if (['tiempo', 'grupo', 'mapa', 'cine', 'teatro'].includes(k) || (k === 'pasaporte' && grupoEsperado())) ir(k === 'pasaporte' ? 'grupo' : k); else { masSec = k; ir('mas'); } }
 });

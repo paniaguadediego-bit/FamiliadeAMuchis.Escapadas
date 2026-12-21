@@ -36,6 +36,7 @@ async function abrir({ dispositivo = 'Pixel 7', sencillo = false } = {}) { // (v
   p.on('dialog', d => d.accept());
   await p.route('**/firebase-config.js', r => r.fulfill({ contentType: 'application/javascript', body: 'window.FIREBASE_CONFIG={apiKey:"x"};' }));
   await p.route('**/vendor/**', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
+  await p.route(u => /^https?:$/.test(u.protocol) && u.hostname !== '127.0.0.1', r => r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/png', body: PIXEL }) : r.abort()); // (v145) nada de internet: las fotos de las agendas retrasaban la carga
   await p.route(/wikimedia\.org|webtenerife\.com\/-\/media|tile\.openstreetmap\.org/, r => r.fulfill({ contentType: 'image/png', body: PIXEL }));
   await p.route('https://api.open-meteo.com/**', r => r.fulfill({ contentType: 'application/json', body: tiempoFalso() }));
   await p.goto(url); await p.evaluate(sen => { localStorage.clear(); if (!sen) localStorage.setItem('esc.sencillo', 'false'); }, sencillo); await p.reload();
@@ -55,7 +56,7 @@ async function conGrupo(p) {
       doc: id => ({ set: async d => { (store[c] = store[c] || {})[id] = d; emit(c); }, delete: async () => { delete store[c][id]; emit(c); },
         update: async u => { const d = store[c][id]; for (const [k0, v] of Object.entries(u)) { const ps = k0.split('.'), k = ps.pop(), o = ps.reduce((a, x) => (a[x] = a[x] || {}), d);
           if (v && v.del) delete o[k]; else o[k] = v && v.u ? [...new Set([...(o[k] || []), v.u])] : v && v.r ? (o[k] || []).filter(x => x !== v.r) : v; } emit(c); } }) });
-    NUBE.db = { collection: top => ({ doc: id => ({ collection: c => col(c), update: async u => { const t = store[top] = store[top] || {}; t[id] = Object.assign(t[id] || {}, u); } }) }) }; window.__store = store;
+    NUBE.db = { collection: top => ({ doc: id => ({ collection: c => col(c), update: async u => { const t = store[top] = store[top] || {}; t[id] = Object.assign(t[id] || {}, u); } }) }) }; window.__store = store; window.__emit = emit;
     NUBE.estado = 'lista'; NUBE.user = { uid: 'u1', email: 'x' }; NUBE.perfil = { nombre: 'Yo', emoji: '🌋', color: '#d97706' };
     NUBE.grupo = { id: 'PRUEBA23', nombre: 'Familia', miembros: ['u1', 'u2', 'u3'] };
     NUBE.miembros = { u1: NUBE.perfil, u2: { nombre: 'Ana', emoji: '🐢', color: '#db2777' }, u3: { nombre: 'Leo', emoji: '🦎', color: '#2563eb' } };
@@ -66,4 +67,10 @@ async function conGrupo(p) {
 // Pestaña de abajo si existe (planes, explorar, eventos, grupo, mas); si no, la vista (sitios, mapa, tiempo).
 const tab = async (p, t) => { if (await p.locator(`#tabs [data-tab="${t}"]`).count()) await p.click(`#tabs [data-tab="${t}"]`); else await p.evaluate(x => ir(x), t); await p.waitForTimeout(300); };
 const captura = async (p, nombre, entera = false) => { fs.mkdirSync(CAPTURAS, { recursive: true }); const f = path.join(CAPTURAS, nombre + '.png'); await p.screenshot({ path: f, fullPage: entera }); return path.relative(RAIZ, f); };
-module.exports = { abrir, conGrupo, tab, captura };
+// (v145) Un «false» impreso en un resultado cuenta como fallo: la prueba acaba en rojo aunque no haya errores de JavaScript.
+// Lo que sea solo informativo no debe imprimirse como booleano suelto. ok(nombre, condición, detalle) = comprobación con ✅ / ❌.
+let fallos = 0; const log = console.log;
+console.log = (...a) => { if (a.includes(false)) fallos++; log(...a); };
+const ok = (n, c, det) => { if (!c) fallos++; log(c ? '✅' : '❌', n, c || det === undefined ? '' : JSON.stringify(det)); };
+process.on('exit', () => { if (fallos) { log(`❌ ${fallos} comprobaciones fallidas`); process.exitCode = 1; } });
+module.exports = { ok, abrir, conGrupo, tab, captura };

@@ -1,5 +1,14 @@
 # PROGRESO
 
+## v145 · Arreglos de la auditoría, 1.ª parte (2026-12-21)
+- Enlaces `#f=` a eventos de las agendas y a sitios del grupo: ahora abren (se reintentan al cargar); si ya no existe, avisa.
+- Modo sencillo: «📅 Próximos planes» bajo la rueda con los planes que no caen en sus 3 findes (`proximosPlanesHTML`).
+- El evento que abres (enlace, buscador, rueda) se ve siempre, aunque lo oculten el 💛 o las fechas (`evFoco`, `focoHTML`).
+- Formularios de plan, plan B, comentario y sitio: no se vacían si el grupo cambia algo mientras escribes (`BORRADOR`).
+- Votaciones: siguen vivas mientras quede una fecha por llegar; las pasadas no se ofrecen (`planEntre`, `diaPlan`).
+- Borrar mis marcas las quita también del grupo (antes volvían); importar una copia las sube. `esc.borradas` ya no se vacía.
+- Pruebas: `pruebas/auditoria.js`; un `false` impreso cuenta como fallo; sin internet; `comentarios.js` corregida.
+
 ## v144 · Pantallas muy estrechas y arreglo del 💛 en modo sencillo (2026-12-21)
 - **Arreglo**: en modo sencillo (el de por defecto) el 💛 de la cabecera no filtraba Eventos; ahora sí (`eventosSencillo`).
 - Móvil con zoom al 200 % (~188 px): marcas de la ficha en varias filas, cabecera sin título ni bandera, «Expandir» encima de la

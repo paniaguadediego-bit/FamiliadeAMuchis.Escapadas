@@ -3,7 +3,7 @@ const P = require('./comun');
 (async () => {
   const { p, errores, cerrar } = await P.abrir(); await P.tab(p, 'finde'); await p.waitForTimeout(400);
   console.log('Páginas:', await p.locator('.finde-pag').count(), '| botones Proponer en la rueda:', await p.locator('.rueda [data-plan="abrir"]').count());
-  console.log('Noche en Blanco este finde:', await p.evaluate(() => eventosEntre(masDias(proximoSabado(), -1), masDias(proximoSabado(), 1)).some(([s]) => s.id === 'noche-blanco-laguna')));
+  console.log('Noche en Blanco este finde (solo en su fecha):', '' + await p.evaluate(() => eventosEntre(masDias(proximoSabado(), -1), masDias(proximoSabado(), 1)).some(([s]) => s.id === 'noche-blanco-laguna')));
   await p.$eval('[data-pager]', x => x.scrollIntoView({ block: 'start' })); console.log('Captura 1:', await P.captura(p, 'pagina1'));
   await p.$eval('[data-pager]', x => { x.scrollLeft = x.clientWidth; }); await p.waitForTimeout(400);
   console.log('Tras deslizar: página', await p.evaluate(() => paginaFinde), '|', await p.$eval('.pager-puntos .on', b => b.getAttribute('aria-label')));

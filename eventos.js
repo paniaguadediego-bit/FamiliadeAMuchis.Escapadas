@@ -310,6 +310,11 @@ function abrirSemanaDe(id) { for (const k in SEMS) if (SEMS[k].ids.has(id)) { co
 const RANGOS = { finde: 'Este finde', siguiente: 'El finde que viene', mes: 'Próximo mes', dos: 'Próximos 2 meses', todo: 'Próximos 4 meses', anio: 'Próximo año' };
 // (v77) Pie plegado: de dónde salen los eventos y la búsqueda en Tomaticket, en una sola línea.
 const fuentesHTML = (nota, extra) => `<details class="ag-fuentes"><summary>📚 De dónde salen los eventos ›</summary><p class="muted ag-nota">${nota}</p>${extra}</details>`;
+// (v145) El evento que se acaba de abrir (enlace, buscador, rueda…) si los filtros, el 💛 o el modo sencillo no lo listan: arriba, aparte.
+function focoHTML(lista) {
+  const s = evFoco && sitio(evFoco); if (!s || lista.some(([x]) => x.id === s.id)) return '';
+  return `<section class="ev-foco"><p class="muted mini-nota">El que has abierto:</p>${fichaHTML(s)}</section>`;
+}
 function viewEventos() {
   if (!SITIOS.length || !AGENDAS_LISTAS) return '<div class="vacio"><div class="grande">⏳</div>Cargando eventos…</div>';
   const sab = proximoSabado(), hoy = hoyISO();
@@ -323,7 +328,7 @@ function viewEventos() {
   const titulo = sb => sb === sab ? 'Este finde y estos días' : sb === isoMas(sab, 7) ? 'La semana que viene' : `Semana del finde ${+isoMas(sb, 0).slice(8)}-${+isoMas(sb, 1).slice(8)} de ${new Date(sb + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`;
   const act = AGENDA_INFO && AGENDA_INFO.actualizado ? new Date(AGENDA_INFO.actualizado).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : '';
   // (v141) Orden: fechas y zonas, iconos de categoría, ¡Nuevo! y la lista; las categorías también filtran ¡Nuevo!
-  return filtrosArribaHTML('eventos') + `<div class="ev-cats ev-cats-g">${Object.entries(CAT_EV).filter(([k]) => !CULTURA.includes(k)).map(([k, [ic, n]]) => `<button class="fm ${evCats.has(k) ? 'on' : ''}" data-evcat="${k}" aria-pressed="${evCats.has(k)}">${CAT_IMG.has(k) ? `<img class="cat-img" src="icons/cat/${k}.webp" alt="" loading="lazy">` : `<span>${ic}</span>`}${esc(n.replace(' y espectáculos', '').replace(' y mercados', '').replace('Exposiciones', 'Expos'))}</button>`).join('')}
+  return filtrosArribaHTML('eventos') + focoHTML(lista) + `<div class="ev-cats ev-cats-g">${Object.entries(CAT_EV).filter(([k]) => !CULTURA.includes(k)).map(([k, [ic, n]]) => `<button class="fm ${evCats.has(k) ? 'on' : ''}" data-evcat="${k}" aria-pressed="${evCats.has(k)}">${CAT_IMG.has(k) ? `<img class="cat-img" src="icons/cat/${k}.webp" alt="" loading="lazy">` : `<span>${ic}</span>`}${esc(n.replace(' y espectáculos', '').replace(' y mercados', '').replace('Exposiciones', 'Expos'))}</button>`).join('')}
 </div>` + novedadesHTML('eventos') + `
     ${typeof propioBotonHTML === 'function' && enGrupo() ? propioBotonHTML('evento') : ''}
     ${evSoloCine() && !lista.length ? '' : `<p class="muted cuenta-lista">${lista.length} evento${lista.length === 1 ? '' : 's'}${act ? ` · agenda de Turismo de Tenerife del ${esc(act)}` : ''}</p>`}
@@ -341,7 +346,7 @@ function eventosSencillo(sab) {
   const bloques = [[a, isoMas(sab, 1), 'Este finde y estos días'], [isoMas(sab, 2), isoMas(sab, 8), 'El finde que viene']];
   const html = bloques.map(([x, y, t]) => { const l = lista.filter(([, f]) => (f[0] < a ? a : f[0]) >= x && (f[0] < a ? a : f[0]) <= y); if (!l.length) return '';
     return `<section class="ev-sem ${x === a ? 'sem-hoy' : 'sem-1'}"><h2 class="sem-cab"><span><i class="sem-ic">📅</i> ${t}</span><small>${l.length} evento${l.length === 1 ? '' : 's'}</small></h2>${ordenarEventos(l, x).map(([s]) => fichaHTML(s)).join('')}</section>`; }).join('');
-  return (html || sinFavHTML() || '<div class="card muted">No hay eventos para estos dos findes.</div>') + sinFechaHTML();
+  return focoHTML(lista) + (html || sinFavHTML() || '<div class="card muted">No hay eventos para estos dos findes.</div>') + sinFechaHTML();
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
@@ -376,7 +381,7 @@ function viewCultura() {
   lista.forEach(([s, f]) => { const ini = f[0] < ra ? ra : f[0], sb = sabadoDe(ini); (semanas[sb] = semanas[sb] || []).push([s, f]); });
   const titulo = sb => sb === sab ? 'Este finde y estos días' : sb === isoMas(sab, 7) ? 'La semana que viene' : `Semana del finde ${+sb.slice(8)}-${+isoMas(sb, 1).slice(8)} de ${new Date(sb + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`;
   const que = culSec === 'teatro' ? ['obra', 'obras', 'teatro y espectáculos'] : ['concierto', 'conciertos', 'música'];
-  return nov + sw + `<p class="muted cuenta-lista">${lista.length} ${lista.length === 1 ? que[0] : que[1]} · ${esc(RANGOS[rangoAct('teatro')].toLowerCase())}</p>
+  return nov + sw + focoHTML(lista) + `<p class="muted cuenta-lista">${lista.length} ${lista.length === 1 ? que[0] : que[1]} · ${esc(RANGOS[rangoAct('teatro')].toLowerCase())}</p>
     <div class="cine-lista cul-fondo">
     <div class="fila-lista">${favBotonHTML()}${lista.length > 1 ? '<span class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></span>' : ''}</div>
     ${lista.length ? Object.keys(semanas).sort().map((sb, i) => { const k = culSec + ':' + sb; return semHTML(k, sb === sab ? 'sem-hoy' : 'sem-' + i % 5, titulo(sb), String(semanas[sb].length), semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5), semAbierta(k, sb === sab)); }).join('')

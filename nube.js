@@ -130,7 +130,7 @@ function cambiarGrupo(gid) {
   if (!gid || (NUBE.grupo && NUBE.grupo.id === gid)) return;
   if (NUBE.offGrupo) { NUBE.offGrupo(); NUBE.offGrupo = null; }
   dejarMarcas(); NUBE.grupo = null;
-  if (typeof planForm !== 'undefined') planForm = null;
+  if (typeof planForm !== 'undefined') { planForm = null; borrarBorrador(/./); }
   seguirGrupo(gid); refrescarVista(); repintarNube();
 }
 function selectorGruposHTML(donde) {
@@ -270,7 +270,7 @@ function sincronizarMias(mias) {
       const r = mias[id], tl = Math.max((marcas[id] && marcas[id].actualizado) || 0, b[id] || 0);
       if (!r ? !!marcas[id] : tl > (r.actualizado || 0)) refMarca(id).set(datosMarca(id)).catch(() => {});
     }
-    save(K_BORRADAS, {});
+    save(K_BORRADAS, b); // (v145) se guardan: con varios grupos, al cambiar al otro la marca quitada volvía
   }
 }
 // Repinta sin molestar: si estás escribiendo una nota, espera a que termines.

@@ -75,7 +75,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - **Modo sencillo, el de por defecto** (`sencillo()` = `esc.sencillo !== false`, `data-sencillo` en <html>). Interruptor
   «Activar modo completo» (`sencilloHTML()`, `[data-alternasencillo]`; NUNCA `[data-sencillo]`, que es el atributo de <html>)
   en el menú ⋮ y en Más. Sencillo: barra Planes · Mapa · Eventos · Grupo · Más (`TABS_SENCILLO`); Explorar, Teatro, Cine y
-  Tiempo desde Más; Planes = portada + rueda; fichas solo con foto, descripción, marcas y 🌐; Eventos sin ¡Nuevo!, dibujos ni
+  Tiempo desde Más; Planes = portada + rueda + «📅 Próximos planes» (`proximosPlanesHTML`: los que no caen en los 3 findes); fichas solo con foto, descripción, marcas y 🌐; Eventos sin ¡Nuevo!, dibujos ni
   filtros (`eventosSencillo`). Completo: 8 pestañas (`TABS`). Las pruebas abren en completo (`abrir({ sencillo: true })`).
 - Botón atrás: desde cualquier pestaña vuelve a Planes (`history.pushState({escTab:1})` al salir de Planes; `popstate`).
   No añadir más entradas de historial. Enlaces `#f=<id>` (ficha) y `#d=AAAA-MM-DD` (día del calendario): `abrirEnlace()`.
@@ -159,12 +159,14 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - `overflow-anchor: none` en las listas de eventos (con franjas pegadas, el navegador desplazaba la ficha abierta).
 - Foco visible (`:focus-visible` verde), botones táctiles ≥ 40 px y `aria-label` en todo campo con placeholder (v142).
 - Probar lo nuevo TAMBIÉN en modo sencillo (`eventosSencillo` va aparte): el 💛 salió sin filtrar ahí en la v143.
+- Las vistas se repintan solas (llega algo del grupo): todo campo nuevo debe conservar lo escrito (`BORRADOR` en `planes.js`) (v145).
+- Lo que se abre por enlace o buscador puede estar filtrado: `evFoco` lo enseña aparte; los enlaces se reintentan al cargar las agendas (v145).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo).
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `abrir`,
+  `auditoria`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con

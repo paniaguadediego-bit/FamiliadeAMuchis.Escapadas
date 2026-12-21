@@ -27,5 +27,5 @@ const P = require('./comun');
   const s1 = await fichas(); await p.click('#favbtn'); await p.waitForTimeout(300); const s2 = await fichas();
   console.log('Modo sencillo, Eventos:', s1, '→ con 💛', s2, '| filtra:', s2 < s1);
   console.log('Errores de página:', errores.length ? errores.join('|') : 'ninguno');
-  await cerrar();
+  await cerrar(); process.exit(errores.length ? 1 : 0);
 })();

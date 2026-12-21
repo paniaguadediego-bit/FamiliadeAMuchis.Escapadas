@@ -20,10 +20,10 @@ function seguirPropios(gid) {
   if (NUBE.offPropios) NUBE.offPropios();
   NUBE.offPropios = NUBE.db.collection('grupos').doc(gid).collection('sitios').onSnapshot(q => {
     NUBE.propios = q.docs.map(d => ({ _id: d.id, ...d.data() })).filter(d => d.nombre && isFinite(d.lat) && isFinite(d.lon));
-    mezclarSitios(); refrescarVista();
+    NUBE.propiosListos = true; mezclarSitios(); refrescarVista(); abrirEnlace(); // (v145) enlaces a sitios del grupo
   }, () => {});
 }
-function dejarPropios() { if (NUBE.offPropios) { NUBE.offPropios(); NUBE.offPropios = null; } NUBE.propios = []; if (BASE.length) mezclarSitios(); }
+function dejarPropios() { if (NUBE.offPropios) { NUBE.offPropios(); NUBE.offPropios = null; } NUBE.propios = []; NUBE.propiosListos = false; if (BASE.length) mezclarSitios(); }
 
 // ---------- ubicación ----------
 // Coordenadas de un enlace de Google Maps (…/@28.41,-16.54,17z · ?q=28.41,-16.54 · !3d28.41!4d-16.54) o «28.41, -16.54».
@@ -104,6 +104,7 @@ function accionesPropio(s) {
 
 document.addEventListener('change', e => { if (e.target.id === 'pf-t' && propioForm) { leerForm(); render(); } });
 document.addEventListener('input', e => {
+  if (propioForm && e.target.id !== 'pf-l' && e.target.closest('#propio-form')) leerForm(); // (v145) no se pierde si el grupo repinta la vista
   if (e.target.id === 'pf-l' && propioForm) {
     const c = coordsDeTexto(e.target.value);
     if (c) { leerForm(); ponerUbicacion(c); render(); }

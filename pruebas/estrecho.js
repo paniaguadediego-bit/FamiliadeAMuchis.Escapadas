@@ -13,9 +13,10 @@ const P = require('./comun');
           if (e.closest('svg, #mapa, .mapa, [class*=rueda], .paginador')) return;
           f.push(e.tagName + '.' + String(e.className).slice(0, 24) + ' ' + Math.round(b.left) + '..' + Math.round(b.right)); });
         const t = document.getElementById('title'); return { fuera: f.length, ej: f.slice(0, 4), cab: Math.round(document.querySelector('header').offsetHeight), titulo: t.scrollWidth <= t.clientWidth + 1 }; });
+      if (r.fuera) P.ok(`${w} ${v}: nada se sale`, false);
       console.log(w, v, r.fuera ? 'SE SALE ' + JSON.stringify(r) : `bien (cabecera ${r.cab} px, título entero: ${r.titulo})`);
       if (w === 188 || v === 'finde') await P.captura(p, `estrecho_${v}_${w}`);
     }
   }
-  console.log('Errores de página:', errores.length ? errores.join('|') : 'ninguno'); await cerrar();
+  console.log('Errores de página:', errores.length ? errores.join('|') : 'ninguno'); await cerrar(); process.exit(errores.length ? 1 : 0);
 })();
