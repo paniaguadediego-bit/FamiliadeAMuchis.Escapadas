@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v144 · Pantallas muy estrechas y arreglo del 💛 en modo sencillo (2026-12-21)
+- **Arreglo**: en modo sencillo (el de por defecto) el 💛 de la cabecera no filtraba Eventos; ahora sí (`eventosSencillo`).
+- Móvil con zoom al 200 % (~188 px): marcas de la ficha en varias filas, cabecera sin título ni bandera, «Expandir» encima de la
+  rueda sin tapar tarjetas, pasaporte en 2 columnas. Hasta 350 px se oculta la bandera para que quepa el título con el 💛.
+- Prueba nueva: `pruebas/estrecho.js` (188, 320 y 375 px: nada se sale de la pantalla).
+
 ## v143 · 💛 Favoritos en la barra de arriba (2026-12-20)
 - Fuera «Solo mis favoritos» de las listas de Eventos y Teatro. Ahora hay un botón 💛/🤍 (`#favbtn`) en la cabecera, antes de 🔍,
   visible solo en Planes, Eventos y Teatro. Activa/desactiva `esc.evsolofav`.
@@ -16,7 +22,7 @@ Revisión manual de la skill (sin instalarla): detector + capturas a 375 y 1280 
 - Estética: fuera la franja lateral de `.cuando`, `.aviso-tiempo` y `t-lluvia` (borde fino); morado/rosa (semana 3, «con ganas»)
   → granate del pasaporte; etiquetas pequeñas sin mayúsculas ni tracking; sin brillos en pestaña activa, `.celda.on`, pantalla y ¡Nuevo! abierto.
 - Se mantienen a propósito: emojis como iconos, ✨ de «Curioso», pasaporte en mayúsculas, franjas de ¡Nuevo! y «sin fecha».
-- Detector: 160 → 132 avisos (los que quedan son los emoji-icono y los puntos con función).
+- Detector: 159 → 132 avisos (los que quedan son los emoji-icono y los puntos con función).
 
 ## v141 · Iconos de categoría justo bajo los filtros (2026-12-20)
 - Eventos: orden = fechas y zonas → iconos de categoría (Música, Fiestas, Deporte…) → ¡Nuevo! → lista. Las categorías marcadas
