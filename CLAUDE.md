@@ -139,7 +139,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
   empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
 - `agenda_otras.py` (también en `eventos.yml`, v139): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
   del sitemap, schema.org «Event») → `data/agenda_tenerifemusic|hoytenerife|canariasevents.json`; caché `ignorar` por lastmod y
-  `completo`; todo con VERIFICAR. lagenda.org pendiente (Crawl-delay 10 s, sin datos estándar). Tomaticket NO se lee.
+  `completo`; todo con VERIFICAR. Tomaticket NO se lee.
 - `lagenda.yml` (2:17 UTC, de madrugada, v140): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
   nuevas o 40 min por noche, caché `ignorar`/`completo`; ficha leída por su texto (no hay datos estándar).
 - `cine.yml` (5:41 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).
@@ -158,12 +158,13 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - Animaciones solo con transform/opacity y dentro de `prefers-reduced-motion: no-preference`.
 - `overflow-anchor: none` en las listas de eventos (con franjas pegadas, el navegador desplazaba la ficha abierta).
 - Foco visible (`:focus-visible` verde), botones táctiles ≥ 40 px y `aria-label` en todo campo con placeholder (v142).
+- Probar lo nuevo TAMBIÉN en modo sencillo (`eventosSencillo` va aparte): el 💛 salió sin filtrar ahí en la v143.
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo).
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `abrir`,
+  `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `v36`…). `comun.js`: `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con

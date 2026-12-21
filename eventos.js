@@ -337,11 +337,11 @@ function viewEventos() {
 }
 // (v112) Modo sencillo: sin ¡Nuevo!, sin dibujos de categorías ni filtros; este finde y el siguiente, todo (menos cine y teatro).
 function eventosSencillo(sab) {
-  const hoy = hoyISO(), a = hoy < isoMas(sab, -1) ? hoy : isoMas(sab, -1), lista = eventosEntre(a, isoMas(sab, 8)).filter(([s]) => !CULTURA.includes(catDe(s)));
+  const hoy = hoyISO(), a = hoy < isoMas(sab, -1) ? hoy : isoMas(sab, -1), lista = eventosEntre(a, isoMas(sab, 8)).filter(([s]) => !CULTURA.includes(catDe(s)) && (!evSoloFav() || esFav(s))); // (v144) el 💛 también en sencillo
   const bloques = [[a, isoMas(sab, 1), 'Este finde y estos días'], [isoMas(sab, 2), isoMas(sab, 8), 'El finde que viene']];
   const html = bloques.map(([x, y, t]) => { const l = lista.filter(([, f]) => (f[0] < a ? a : f[0]) >= x && (f[0] < a ? a : f[0]) <= y); if (!l.length) return '';
     return `<section class="ev-sem ${x === a ? 'sem-hoy' : 'sem-1'}"><h2 class="sem-cab"><span><i class="sem-ic">📅</i> ${t}</span><small>${l.length} evento${l.length === 1 ? '' : 's'}</small></h2>${ordenarEventos(l, x).map(([s]) => fichaHTML(s)).join('')}</section>`; }).join('');
-  return (html || '<div class="card muted">No hay eventos para estos dos findes.</div>') + sinFechaHTML();
+  return (html || sinFavHTML() || '<div class="card muted">No hay eventos para estos dos findes.</div>') + sinFechaHTML();
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
