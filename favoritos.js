@@ -12,7 +12,8 @@ let favZonaAbierta = '';
 
 const favCorazon = (clave, v, on, nombre) => `<button class="fav-cor ${on ? 'on' : ''}" data-fav="${clave}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${on ? 'Quitar' : 'Añadir'} ${esc(nombre)} ${on ? 'de' : 'a'} favoritos">${on ? '💛' : '🤍'}</button>`;
 function favZonasHTML() {
-  return `<div class="fav-grid">${favAreas().map(([k, ic, n, ms]) => {
+  // (v148) La zona «La Laguna» del tiempo ya va dentro de la primera: solo sale si alguien la tenía marcada (para poder quitarla).
+  return `<div class="fav-grid">${favAreas().filter(([k]) => k !== 'laguna' || favs().areas.has(k)).map(([k, ic, n, ms]) => {
     const on = favs().areas.has(k), sueltos = ms.filter(m => favs().munis.has(m)).length, ab = favZonaAbierta === k;
     return `<div class="fav-card ${on ? 'on' : ''} ${k === 'metro' ? 'ancha' : ''} fz-${k}">${fotoImg(FAV_FOTO[k], 'banner-foto')}
         <button class="fav-abre" data-favzona="${k}" aria-expanded="${ab}"><b>${ic} ${esc(n)}</b><small>${on ? 'Toda la zona' : sueltos ? `${sueltos} de ${ms.length} municipios` : ms.length === 1 ? '1 municipio' : `${ms.length} municipios`} ${ab ? '▴' : '▾'}</small></button>
@@ -66,9 +67,10 @@ function pintarBienvenida(arriba) {
     : bvPaso === 2 ? ['¿Y para salir?', 'Los teatros, salas y cines a los que sueles ir.', `<h3>🎭 Teatros y salas</h3>${favTeatrosHTML()}<h3>🎬 Cines</h3>${favCinesHTML()}`]
     : [l.length ? '¡Listo! Estos son tus 💛' : 'Puedes elegirlos cuando quieras', l.length ? '' : 'Ahora no has marcado ninguno, y no pasa nada.', `${l.length ? favPastillas(l) : ''}
       <ul class="bv-donde"><li><span class="bv-ic">☰</span><div><b>Cambiarlos: Más → 💛 Favoritos</b><small>«☰ Más» es el último botón de la barra de abajo.</small></div></li>
-        <li><span class="bv-ic">🤍</span><div><b>Ver solo lo tuyo: el corazón de arriba</b><small>Sale en Planes, Eventos y Teatro. En 💛 filtra; otro toque y vuelves a verlo todo.</small></div></li></ul>`];
+        <li><span class="bv-ic">🤍</span><div><b>Ver solo lo tuyo: el corazón de arriba</b><small>Sale en Planes, Eventos y Teatro. En 💛 filtra; otro toque y vuelves a verlo todo.</small></div></li>
+        <li><span class="bv-ic">👥</span><div><b>Planes con tu gente: Grupo</b><small>Entra con Google para ver qué quiere hacer cada persona y apuntarte a los planes.</small></div></li></ul>`];
   caja.innerHTML = `<div class="bv-cab"><div class="bv-puntos" aria-label="Paso ${bvPaso} de 3">${[1, 2, 3].map(i => `<i class="${i === bvPaso ? 'on' : ''}"></i>`).join('')}</div>${bvPaso < 3 ? '<button class="enlace" data-bienvenida="saltar">Saltar</button>' : ''}</div>
-    <h2 id="bv-t">${t}</h2>${sub ? `<p class="muted">${sub}</p>` : ''}<div class="bv-cuerpo">${cuerpo}</div>
+    ${bvPaso === 1 ? '<p class="bv-lema"><b>👋 Descubre Tenerife y organiza planes con tu gente</b>Sitios, eventos y rutas de toda la isla, aunque no tengas cobertura.</p>' : ''}<h2 id="bv-t">${t}</h2>${sub ? `<p class="muted">${sub}</p>` : ''}<div class="bv-cuerpo">${cuerpo}</div>
     <div class="bv-pie">${bvPaso > 1 ? '<button class="sec" data-bienvenida="atras">Atrás</button>' : ''}<button data-bienvenida="${bvPaso < 3 ? 'seguir' : 'fin'}">${bvPaso < 3 ? 'Seguir' : 'Empezar'}${bvPaso < 3 && l.length ? ` · ${l.length} 💛` : ''}</button></div>`;
   caja.querySelector('.bv-cuerpo').scrollTop = y;
   if (!arriba) caja.querySelectorAll('.fav-fila').forEach((x, i) => { x.scrollLeft = filas[i] || 0; });

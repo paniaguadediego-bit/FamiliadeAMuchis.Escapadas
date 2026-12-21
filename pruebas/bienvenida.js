@@ -2,7 +2,7 @@
 const P = require('./comun'), { ok } = P;
 async function primera() {
   const { p, errores, cerrar } = await P.abrir({ nuevo: true });
-  ok('Móvil nuevo: sale la ventana', await p.locator('.bv').count() === 1); ok('Paso 1: 7 zonas con foto', await p.locator('.bv .fav-card img').count() === 7);
+  ok('Móvil nuevo: sale la ventana', await p.locator('.bv').count() === 1); ok('Paso 1: 6 zonas con foto', await p.locator('.bv .fav-card img').count() === 6);
   await p.waitForTimeout(400); await P.captura(p, 'bienvenida1');
   await p.click('.bv [data-fav="esc.favareas"][data-v="norte"]'); await p.click('.bv [data-favzona="sur"]'); await p.click('.bv [data-fav="esc.favmunis"][data-v="Adeje"]');
   ok('Marca zona y municipio', await p.evaluate(() => load('esc.favareas', []).join() === 'norte' && load('esc.favmunis', []).join() === 'Adeje' && favMuni('Garachico'))); await P.captura(p, 'bienvenida1b');

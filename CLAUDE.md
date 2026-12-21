@@ -58,6 +58,7 @@ cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea.
   GeoJSON) → trazados en `senderos.json`. Guachinches: censo del Cabildo (`guachinches_cabildo.py`, ids `gua-`, solo nombre,
   municipio y coordenadas, VERIFICAR). Fiestas patronales: día festivo local del BOC (`fiestas_boc.py`, ids `fiesta-`).
   Restaurantes y lo que falte: los añade el grupo. El portal de datos del Cabildo devuelve ahora una página de bloqueo.
+- Senderos que están en Wikipedia y en el Cabildo: `UNIDOS` en `app.js` (se enseña uno, con las marcas de los dos); no borrar del JSON.
 - Fotos (`data/fotos.json` = `{id: {src 960px, archivo}}`): foto principal del artículo (Commons), sin banderas, escudos,
   logos ni mapas; miniatura = 330px. Sin foto → icono o banner de color, nunca inventada.
 - Eventos con regla de fecha `cuando` (de la fuente, literal): `fija` {mes, dia, dias} · `pascua` {desde, hasta} · `semana`
@@ -69,15 +70,15 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 finde de la rueda · 💡 idea ·
 🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾/🍷 modos del mapa ·
-🌿 modo sencillo/completo · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona.
+🌿 modo sencillo/completo · 🔗 web y entradas · 🕰️ sigue abierto · 📋 lista · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona.
 
 ## Navegación y modos
 - Vistas internas: `finde` (Planes), `sitios` (Explorar), `mapa`, `eventos`, `cultura` (Teatro o Cine según `culSec`),
   `tiempo`, `grupo`, `mas`. `ir(t)` (`'explorar'` → sitios; `'cine'|'teatro'` → cultura) y `pestañaDe(t)` marca la de abajo.
 - **Modo sencillo, el de por defecto** (`sencillo()` = `esc.sencillo !== false`, `data-sencillo` en <html>). Interruptor
   «Activar modo completo» (`sencilloHTML()`, `[data-alternasencillo]`; NUNCA `[data-sencillo]`, que es el atributo de <html>)
-  en el menú ⋮ y en Más. Sencillo: barra Planes · Mapa · Eventos · Grupo · Más (`TABS_SENCILLO`); Explorar, Teatro, Cine y
-  Tiempo desde Más; Planes = portada + rueda + «📅 Próximos planes» (`proximosPlanesHTML`: los que no caen en los 3 findes); fichas solo con foto, descripción, marcas y 🌐; Eventos sin ¡Nuevo!, dibujos ni
+  en el menú ⋮ y en Más. Sencillo: barra Planes · Explorar · Eventos · Grupo · Más (`TABS_SENCILLO`; el Mapa, dentro de Explorar con
+  📋 Lista / 🗺️ Mapa, `listaMapaHTML`, v148); Teatro, Cine y Tiempo desde Más; Planes = portada + rueda + «📅 Próximos planes» (`proximosPlanesHTML`: los que no caen en los 3 findes); fichas solo con foto, descripción, lugar, marcas y los botones de web y cómo llegar; Eventos sin ¡Nuevo!, dibujos ni
   filtros (`eventosSencillo`). Completo: 8 pestañas (`TABS`). Las pruebas abren en completo (`abrir({ sencillo: true })`).
 - Botón atrás: desde cualquier pestaña vuelve a Planes (`history.pushState({escTab:1})` al salir de Planes; `popstate`).
   No añadir más entradas de historial. Enlaces `#f=<id>` (ficha) y `#d=AAAA-MM-DD` (día del calendario): `abrirEnlace()`.
@@ -99,12 +100,15 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - **Fichas** (`fichaHTML`): marcas arriba; ⭐/🧸/nota solo con marca; caritas del grupo; planes; pie con fuente, 🌐, 📤, 🗺️.
   Eventos: hojita de fecha (`hojaHTML`), dibujo de categoría en la esquina (`.cat-esquina`, `catSello`), foto de la sala de
   fondo (`salaFoto`: Leal, Guimerá, Auditorio, Candlelight). Al abrir una ficha no debe saltar (`fijarFicha`).
+  (v148) `irHTML`: «🔗 Web y entradas» / «📚 Más información» y «🌐 Cómo llegar», con texto; `verificarHTML`: frase entera.
 - **Mapa** (propio, sin librerías; calles de OSM con conexión): zoom 9-16 (`MPZ`), puntitos y desde el zoom 11 iconos (12 en
   los modos, `mpzIconos`). Filtros de tipo centrados arriba; debajo del mapa «🥾 Modo pateo» y «🍷 Modo guachincheo»
   (`MP_MODOS`, `mpModo`): con modo solo ese tipo (pateo con trazados); sin modo, el resto. Panel «📍 Municipios».
 - **Eventos / Teatro / Cine**: arriba del todo, fechas (`RANGOS`; Teatro `esc.culrango`) y zonas (`filtrosArribaHTML`) y, solo en Eventos, justo debajo los iconos de
   categoría; todos filtran también ¡Nuevo!; semanas plegadas perezosas (`semHTML`/`llenarSem`: las fichas se crean al abrir); categorías con dibujos (`CAT_EV`, `CAT_IMG`; cine y teatro van aparte, `CULTURA`), rango
   (`RANGOS`, por defecto 2 meses), zonas con casillas (varias, `evZonas`), plegar/desplegar. «Solo mis favoritos» ya no está en la lista: es el botón 💛/🤍 de la cabecera (`#favbtn`, `pintarFavBtn`, solo en Planes, Eventos y Teatro) y filtra también la rueda y ¡Nuevo!.
+  (v148) Dentro de cada semana, por días (`porDiasHTML`); lo ya abierto que dura > 4 días, en «🕰️ También sigue abierto»
+  (`sigueAbierto`, `sigueHTML`; en la rueda, una tarjeta final `data-versiguen`).
   Semanas en franjas de color con degradado (`.sem-hoy`, `.sem-0`…`.sem-4`) pegadas arriba al desplazar (`--cab-h`); se
   abre por defecto la de este finde. «¡Nuevo!» (`novedadesHTML`, Eventos y Teatro, nunca Cine): anunciado en los últimos 7
   días y que empieza dentro de ≥ 3 días, con pegatina del número; abierto, enmarcado y con el banner pegado.
@@ -166,6 +170,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - Foco visible (`:focus-visible` verde), botones táctiles ≥ 40 px y `aria-label` en todo campo con placeholder (v142).
 - Enlaces que escribe el grupo o llegan de fuera: siempre por `webDe` (solo http/https) (v147).
 - Probar lo nuevo TAMBIÉN en modo sencillo (`eventosSencillo` va aparte): el 💛 salió sin filtrar ahí en la v143.
+- Un atributo `hidden` no oculta si el CSS le da `display`: comprobar con `isVisible`, no con `.hidden` (el 🤍 salía en todas) (v148).
 - Las vistas se repintan solas (llega algo del grupo): todo campo nuevo debe conservar lo escrito (`BORRADOR` en `planes.js`) (v145).
 - Lo que se abre por enlace o buscador puede estar filtrado: `evFoco` lo enseña aparte; los enlaces se reintentan al cargar las agendas (v145).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
@@ -173,7 +178,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `v36`…) y
+  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `v36`…) y
   `python3 pruebas/lectores.py` (lectores, sin internet). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`

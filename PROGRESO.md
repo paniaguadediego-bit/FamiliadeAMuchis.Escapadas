@@ -1,5 +1,18 @@
 # PROGRESO
 
+## v148 · Vista con ojos nuevos (2026-12-21)
+Arreglos tras usar la app como alguien que no la conoce (pedido del usuario):
+- **Ficha**: botones con texto «🔗 Web y entradas» (o «📚 Más información») y «🌐 Cómo llegar»; el lugar, también en sencillo; el
+  «⚠️ Verificar» suelto es ahora una frase que dice qué confirmar (`irHTML`, `verificarHTML`).
+- **Eventos, Teatro y rueda**: primero lo de estos días, con el día por delante; lo que ya estaba abierto y dura más de 4 días va
+  plegado en «🕰️ También sigue abierto» (en la rueda, una sola tarjeta al final). La rueda incluye el jueves de los puentes.
+- **Rueda**: la elegida queda más arriba (`RUEDA_PIE`): sin hueco vacío encima.
+- **Modo sencillo**: Explorar en la barra, con 📋 Lista y 🗺️ Mapa dentro (`listaMapaHTML`); el Mapa deja de ser pestaña ahí.
+- **Bienvenida**: dice para qué es la app y habla del Grupo; La Laguna sale una sola vez (zona con Santa Cruz y Tegueste).
+- **Buscador** (y el de Explorar): sin «para/de/en», singular o plural, «niños» = infantil, familia… (`palabrasBusca`).
+- 3 senderos repetidos unidos (`UNIDOS`), conservando marcas y trazado. El 🤍 ya no sale donde no filtra. Textos del mapa y contador.
+- Prueba nueva: `pruebas/ojos_nuevos.js`.
+
 ## v147 · Arreglos de la auditoría, 2.ª parte (2026-12-21)
 - **Auditorio**: el año sale de la cabecera de cada página (antes se suponía). Lohengrin ya no dura un año y desaparecen decenas de
   funciones ya pasadas de 2026 que salían como de 2027.

@@ -972,7 +972,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v147"; }
+:root { --css-ver: "v148"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1481,3 +1481,18 @@ nav#tabs { padding-inline: max(0px, calc((100% - 720px) / 2)); }
 .bv-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; background: var(--bg); border: 1px solid var(--line); }
 @media (max-width: 260px) { .fav-grid { grid-template-columns: 1fr; } .bv { padding: 10px 12px; } .bv h2 { font-size: 1.1rem; } .bv-donde .bv-ic { display: none; } .bv-pie button { padding: 0 .4rem; } }
 @media (prefers-reduced-motion: no-preference) { .bv-fondo { animation: cf-in .2s ease-out; } .fav-card:active, .fav-mini:active { transform: scale(.98); } }
+
+/* v148 · Prueba con ojos nuevos: qué hacer en la ficha, días en Eventos, lista/mapa en Explorar */
+#favbtn[hidden], .mp-zoom[hidden] { display: none; }
+.ficha-ir { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.ficha-ir .btn { flex: 1 1 9rem; min-height: 44px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 8px 10px; font-size: .92rem; text-align: center; text-decoration: none; }
+.ver-txt { margin: 8px 0 4px; padding: 6px 10px; border-left: 4px solid var(--ver-bg); border-radius: 6px; background: color-mix(in srgb, var(--ver-bg) 14%, var(--card)); font-size: .84rem; }
+.ev-sem h3.ev-dia { margin: 14px 0 6px; padding: 0; font-size: .92rem; color: var(--fg); text-transform: none; letter-spacing: 0; }
+.ev-sem.sem-sigue { --sem: #6b5a45; --sem-bg: linear-gradient(115deg, #4a3d2e, #6b5a45 55%, #9a8468); }
+.lista-mapa { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.lista-mapa button { flex: 1; min-height: 40px; margin: 0; padding: 6px; border: 0; border-radius: 999px; background: transparent; color: var(--fg); font-weight: 600; }
+.lista-mapa button.on { background: var(--pri); color: var(--pri-fg, #fff); }
+.bv-lema { margin: 0 0 12px; font-size: .9rem; color: var(--muted); } .bv-lema b { display: block; font-size: 1.05rem; color: var(--pri); }
+.rueda { scroll-padding-bottom: 30%; padding: calc(25rem * .35 - 2.75rem) 0 calc(25rem * .65 - 2.75rem); }
+[data-sencillo] .rueda { padding: calc(var(--rh) * .35 - 2.75rem) 0 calc(var(--rh) * .65 - 2.75rem); }
+.fav-grid .fz-teide { grid-column: 1 / -1; }

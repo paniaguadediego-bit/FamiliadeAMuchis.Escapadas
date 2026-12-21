@@ -232,7 +232,9 @@ function seguirMarcas(gid) {
       const m = d.data(); if (!m || !m.uid || !m.sitioId) return;
       if (m.uid === NUBE.user.uid) mias[m.sitioId] = m;
       if (vacia(m)) return;
-      (porSitio[m.sitioId] = porSitio[m.sitioId] || {})[m.uid] = m; todas.push(m);
+      const sid = UNIDOS[m.sitioId] || m.sitioId, ya = (porSitio[sid] = porSitio[sid] || {})[m.uid];
+      if (!ya || (m.actualizado || 0) > (ya.actualizado || 0)) porSitio[sid][m.uid] = m;
+      todas.push(m);
     });
     NUBE.marcasGrupo = porSitio;
     NUBE.recientes = todas.sort((a, b) => (b.actualizado || 0) - (a.actualizado || 0)).slice(0, 12);

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v147';
+const VERSION = 'v148';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -43,13 +43,22 @@ const conNinos = id => { const s = sitio(id); return !!((s && s.ninos) || marca(
 // (v147) Enlaces de fuera (los escribe el grupo o llegan de una agenda): solo http/https; «www.sitio.es» se completa. Si no, ''.
 const webDe = u => { u = String(u || '').trim(); if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(u)) u = 'https://' + u;
   try { return /^https?:$/.test(new URL(u).protocol) ? u : ''; } catch { return ''; } };
-const sitio = id => SITIOS.find(s => s.id === id) || (AGENDA_ALIAS[id] ? SITIOS.find(s => s.id === AGENDA_ALIAS[id]) : undefined); // (v147) repetido de otra agenda → el que se enseña
+// (v148) El mismo camino en Wikipedia y en la red de senderos del Cabildo: se enseña uno solo (el primero, con los km y el trazado
+// del segundo). Lo que se marcó en el segundo se ve en el que queda (marca) y los enlaces a él lo abren (sitio).
+const UNIDOS = { 'sen-barranco-del-infierno': 'barranco-infierno', 'sen-barranco-de-masca': 'masca-barranco', 'sen-rambla-de-castro': 'rambla-castro' };
+const UNIDO_DE = Object.fromEntries(Object.entries(UNIDOS).map(([a, b]) => [b, a]));
+function unirSitios(l) {
+  for (const [a, b] of Object.entries(UNIDOS)) { const x = l.find(s => s.id === a), y = l.find(s => s.id === b); if (!x || !y) continue;
+    Object.assign(y, { km: x.km, desnivel: x.desnivel, circular: x.circular }); y.desc += ' ' + x.desc; l = l.filter(s => s !== x); }
+  return l;
+}
+const sitio = id => SITIOS.find(s => s.id === id) || ((AGENDA_ALIAS[id] || UNIDOS[id]) ? SITIOS.find(s => s.id === (AGENDA_ALIAS[id] || UNIDOS[id])) : undefined); // (v147) repetido de otra agenda → el que se enseña
 // SITIOS = catálogo (BASE) + los que añade el grupo (propios.js).
 // (v140) Arranque más rápido y sin parpadeos: las pintadas de los archivos que llegan se juntan (renderPronto) y las agendas se
 // cargan todas a la vez, se juntan una sola vez y se pintan una sola vez (antes eran ~13 pintadas completas seguidas).
 let renderT = 0;
 const renderPronto = () => { clearTimeout(renderT); renderT = setTimeout(render, 60); };
-const pSitios = fetch('data/sitios.json').then(r => r.json()).then(d => { BASE = Array.isArray(d) ? d : []; mezclarSitios(); render(); abrirEnlace(); quizaBienvenida(); })
+const pSitios = fetch('data/sitios.json').then(r => r.json()).then(d => { BASE = unirSitios(Array.isArray(d) ? d : []); mezclarSitios(); render(); abrirEnlace(); quizaBienvenida(); })
   .catch(() => { BASE = []; mezclarSitios(); render(); });
 
 // ---------- fotos (Wikimedia Commons, del artículo de Wikipedia de cada sitio) ----------
@@ -59,7 +68,7 @@ fetch('data/fotos.json').then(r => r.json()).then(d => { FOTOS = d || {}; render
 // Agenda de Turismo de Tenerife (eventos.js): eventos con fecha y su foto.
 // Trazados de los senderos oficiales (data/senderos.json: {id: [[lat, lon], …]}), para dibujarlos en el mapa.
 let TRAZOS = {};
-fetch('data/senderos.json').then(r => r.json()).then(d => { TRAZOS = d || {}; if (tab === 'mapa') pintarMapa(); }).catch(() => {});
+fetch('data/senderos.json').then(r => r.json()).then(d => { TRAZOS = d || {}; for (const a in UNIDOS) if (TRAZOS[a]) { TRAZOS[UNIDOS[a]] = TRAZOS[a]; delete TRAZOS[a]; } if (tab === 'mapa') pintarMapa(); }).catch(() => {});
 fetch('data/cine.json').then(r => r.json()).then(d => { CINE = d; if (tab === 'eventos' || tab === 'finde') renderPronto(); }).catch(() => {});
 fetch('data/festivos.json').then(r => r.json()).then(d => { FESTIVOS = d; renderPronto(); }).catch(() => {});
 const AG_ARCHIVOS = [['tenerife', 'agenda'], ['auditorio', 'agenda_auditorio'], ['fever', 'agenda_fever'], ['tmusic', 'agenda_tenerifemusic'], ['htenerife', 'agenda_hoytenerife'],
@@ -96,7 +105,7 @@ const enIsla = s => islaDe(s) === islaSel;
 // ---------- marcas (se guardan en el móvil y, con grupo, nube.js las sube) ----------
 // { [sitioId]: { estado: 'quiero'|'fuimos'|'no', estrellas: 0-5, nota, fecha, actualizado } }
 let marcas = load(K_MARCAS, {});
-const marca = id => marcas[id] || {};
+const marca = id => marcas[id] || marcas[UNIDO_DE[id]] || {};
 function setMarca(id, cambios) {
   const m = { ...marca(id), ...cambios, actualizado: Date.now() };
   if (cambios.estado) m.fecha = hoyISO();
@@ -105,7 +114,9 @@ function setMarca(id, cambios) {
   if (!m.nota) delete m.nota;
   if (!m.ninos) delete m.ninos;
   if (!m.estado && !m.estrellas && !m.nota && !m.ninos) delete marcas[id]; else marcas[id] = m;
+  const gemelo = UNIDO_DE[id], habia = gemelo && marcas[gemelo]; if (habia) delete marcas[gemelo]; // (v148) la marca pasa al que queda
   save(K_MARCAS, marcas);
+  if (habia && typeof subirMarca === 'function') subirMarca(gemelo);
   if (typeof subirMarca === 'function') subirMarca(id); // al grupo (nube.js), o en cola si no hay red
 }
 
@@ -138,10 +149,10 @@ function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo()
 // (v57) El Tiempo ya no es pestaña: va plegado al final de Planes (con un mapita). El Mapa, pestaña propia (fuera de Explorar).
 // (v66) El Tiempo vuelve a ser pestaña, entre Cultura y Grupo (pedido del usuario).
 const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['teatro', 'Teatro', '🎭'], ['cine', 'Cine', '🎬'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
-const TABS_SENCILLO = ['finde', 'mapa', 'eventos', 'grupo', 'mas']; // (v112) Teatro y Cine, desde ☰ Más; (v121) el Mapa en la barra y Explorar en Más
+const TABS_SENCILLO = ['finde', 'explorar', 'eventos', 'grupo', 'mas']; // (v112) Teatro y Cine, desde ☰ Más; (v148) Explorar en la barra, con el Mapa dentro
 const tabsVisibles = () => sencillo() ? TABS.filter(t => TABS_SENCILLO.includes(t[0])) : TABS;
 const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', mas: 'Más' };
-const pestañaDe = t => sencillo() && (t === 'sitios' || t === 'cultura') ? 'mas' : t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
+const pestañaDe = t => sencillo() && t === 'mapa' ? 'explorar' : sencillo() && t === 'cultura' ? 'mas' : t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
 let tab = load('esc.tab', 'finde');
 if (!VISTAS[tab]) tab = 'finde';
 function ir(t) {
@@ -160,6 +171,8 @@ addEventListener('popstate', () => {
   cerrarMenu(); if (typeof cerrarBusca === 'function') cerrarBusca();
   tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render();
 });
+// (v148) En modo sencillo, Explorar tiene dos caras: 📋 Lista y 🗺️ Mapa.
+const listaMapaHTML = () => !sencillo() ? '' : `<div class="lista-mapa" role="group" aria-label="Ver los sitios en">${[['sitios', '📋', 'Lista'], ['mapa', '🗺️', 'Mapa']].map(([k, ic, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}" aria-pressed="${tab === k}">${ic} ${n}</button>`).join('')}</div>`;
 function pintarTabs() {
   const nov = k => !sencillo() && (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
   $('#tabs').innerHTML = tabsVisibles().map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
@@ -230,6 +243,7 @@ function subFicha(s) {
   if (s.tipo === 'evento' && typeof proximaVez === 'function') {
     const f = proximaVez(s), d = x => new Date(x + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
     // (v91) La fecha ya va en la hojita de calendario: aquí el día de la semana, «hasta …» si dura varios días y el municipio.
+    if (f && f[0] < hoyISO() && f[1] > hoyISO()) return ['abierto ' + hastaTxt(f), muniCorto(s.municipio)].filter(Boolean).join(' · '); // (v148) ya empezó: su primer día no dice nada
     if (f) return [new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long' }), hastaTxt(f), muniCorto(s.municipio)].filter(Boolean).join(' · ');
   }
   return `${tipoNom(s.tipo)} · ${s.municipio}`;
@@ -241,6 +255,17 @@ function miniFicha(s) {
   // (v103) Eventos: foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha. Sitios: como siempre.
   if (s.tipo === 'evento') return `<span class="mini-foto">${fotoSrc(s.id) ? fotoImg(s.id, '', true) : ''}</span>`; // (v110) la categoría va en la esquina del recuadro
   return fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`;
+}
+// (v148) Qué hay que comprobar, dicho entero (antes, un «Verificar» suelto que nadie entendía).
+function verificarHTML(s) {
+  if (!s.verificar) return '';
+  const t = typeof s.verificar === 'string' ? s.verificar : 'datos sin confirmar', m = /^Leído de ([^:]+): confirma (.+)$/.exec(t);
+  return `<p class="ver-txt">⚠️ ${m ? `Confirma ${esc(m[2])} antes de ir: lo hemos leído en ${esc(m[1])}.` : `Por comprobar: ${esc(t)}`}</p>`;
+}
+// (v148) Y ahora ¿qué? Los dos pasos siguientes, con texto: su web y cómo llegar.
+function irHTML(s) {
+  const web = webDe(s.url), n = s.agenda ? '🔗 Web y entradas' : s.propio ? '🔗 Abrir enlace' : '📚 Más información';
+  return `<div class="ficha-ir">${web ? `<a class="btn ${s.agenda ? '' : 'sec'}" href="${esc(web)}" target="_blank" rel="noopener">${n}</a>` : ''}<a class="btn sec" href="${gmaps(s)}" target="_blank" rel="noopener">🌐 Cómo llegar</a></div>`;
 }
 function fichaHTML(s) {
   const m = marca(s.id), e = m.estado, sen = sencillo(); // (v112) modo sencillo: foto, descripción y las 3 marcas
@@ -257,7 +282,9 @@ function fichaHTML(s) {
       ${cuandoHTML(s)}
       <p>${esc(s.desc)}</p>
       ${!sen && datos.length ? `<div class="datos">${datos.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
-      ${s.verificar ? (typeof s.verificar === 'string' ? `<details class="ver-mini"><summary>⚠️ Verificar</summary><span>${esc(s.verificar)}</span></details>` : '<span class="ver-mini sola">⚠️ Verificar</span>') : ''}
+      ${sen && s.tipo === 'evento' && s.lugar ? `<div class="datos"><span>📍 ${esc(s.lugar)}</span></div>` : ''}
+      ${verificarHTML(s)}
+      ${irHTML(s)}
       ${grupoEnFicha(s.id)}
       <div class="marcas">${Object.entries(ESTADOS).map(([k, [ic, n]]) => `<button class="${e === k ? 'on' : ''}" data-est="${k}" data-id="${esc(s.id)}">${ic} ${n}</button>`).join('')}</div>
       ${!sen && (e || m.estrellas || m.ninos || m.nota) ? `${e === 'fuimos' || m.estrellas ? `<div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>` : ''}
@@ -266,9 +293,9 @@ function fichaHTML(s) {
       ${m.nota || notasAbiertas.has(s.id) ? `<textarea class="nota" aria-label="Nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>` : ''}` : ''}
       ${sen ? '' : e === 'fuimos' ? fechaFuimosHTML(s) : m.fecha ? `<div class="muted">Marcado el ${esc(new Date(m.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }))}</div>` : ''}
       ${planesEnFicha(s.id)}
-      ${sen ? `<div class="ficha-pie"><span></span><span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a></span></div>` : `<div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${webDe(s.url) ? ` · <a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
+      ${sen ? '' : `<div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${webDe(s.url) ? ` · <a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
         : `<span class="fuente">📚 ${webDe(s.url) ? `<a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</span>`}
-        <span class="pie-ic"><a class="ic-b" href="${gmaps(s)}" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" title="Google Maps">🌐</a><button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>`}
+        <span class="pie-ic"><button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>`}
       ${accionesPropio(s) ? `<div class="acciones">${accionesPropio(s)}</div>` : ''}
     </div></details>`;
 }
@@ -355,7 +382,7 @@ function zonaMuni(m) {
   return (ZMUNI || {})[m] || '';
 }
 // Áreas: las 6 zonas del tiempo y Santa Cruz – La Laguna juntas (pedido del usuario: «tienen que funcionar juntos»).
-const AREAS_EXTRA = { metro: ['🏙️', 'Santa Cruz – La Laguna', ['Santa Cruz de Tenerife', 'San Cristóbal de La Laguna']] };
+const AREAS_EXTRA = { metro: ['🏙️', 'Santa Cruz, La Laguna y Tegueste', ['Santa Cruz de Tenerife', 'San Cristóbal de La Laguna', 'Tegueste']] };
 function favs() {
   if (!FAV) { const munis = new Set(load('esc.favmunis', [])), cines = load('esc.favcines', []), areas = new Set(load('esc.favareas', []));
     const enArea = new Set(MUNICIPIOS.filter(m => areas.has(zonaMuni(m)) || Object.entries(AREAS_EXTRA).some(([k, [, , ms]]) => areas.has(k) && ms.includes(m))));
@@ -388,11 +415,11 @@ function notaMedia(id) {
 }
 const ganas = id => (marca(id).estado === 'quiero' ? 1 : 0) + (enGrupo() ? otrosEn(id).quiero.length : 0);
 function filtrados() {
-  const a = sinTildes(q).trim();
+  const a = sinTildes(q).trim(), pal = a && palabrasBusca(a);
   return SITIOS.filter(s => enIsla(s) && !s.agenda && (!fTipo || s.tipo === fTipo) && (!fZona || zonaNom(s) === fZona)
     && (!fCol || (COLECCIONES[fCol] && COLECCIONES[fCol][2](s))) && (!fNinos || conNinos(s.id)) && (!fEst || (fEst === 'sin' ? !marca(s.id).estado : marca(s.id).estado === fEst))
     && (!fGrupo || !enGrupo() || (fGrupo === 'nadie' ? nadieFue(s.id) : fGrupo === 'ganas' ? otrosEn(s.id).quiero.length > 0 : otrosEn(s.id).fuimos.length > 0))
-    && (!a || sinTildes([s.nombre, s.municipio, s.desc, tipoNom(s.tipo)].join(' ')).includes(a)));
+    && (!a || (h => pal.every(p => tiene(h, p)))(sinTildes([s.nombre, s.municipio, s.desc, tipoNom(s.tipo)].join(' ')))));
 }
 function ordenar(lista) {
   const l = lista.slice(), nom = (x, y) => x.nombre.localeCompare(y.nombre, 'es'), a = sinTildes(q).trim();
@@ -456,7 +483,8 @@ function sinResultadosHTML() {
 function viewSitios() {
   if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando sitios…</div>';
   const lista = ordenar(filtrados()), filtro = !!(q || fTipo || fEst || fGrupo || fZona || fNinos || fCol);
-  const cab = propioBotonHTML() + filtrosHTML(lista) + `<p class="muted cuenta-lista">${lista.length} de ${SITIOS.filter(enIsla).length} sitios${orden === 'cerca' && !casa() ? ' · 📍 buscando dónde estás para ordenar por distancia…' : ''}</p>`;
+  const total = SITIOS.filter(s => enIsla(s) && !s.agenda).length; // (v148) sin los eventos de las agendas, que aquí no salen
+  const cab = listaMapaHTML() + propioBotonHTML() + filtrosHTML(lista) + `<p class="muted cuenta-lista">${lista.length === total ? '' : lista.length + ' de '}${total} sitios${orden === 'cerca' && !casa() ? ' · 📍 buscando dónde estás para ordenar por distancia…' : ''}</p>`;
   if (!lista.length) return cab + sinResultadosHTML();
   // Agrupado: por municipio (banners) o por zona; si no, lista seguida en el orden elegido.
   // Buscando: lista seguida, primero lo que coincide en el nombre (ver ordenar).
@@ -542,7 +570,7 @@ function viewMapa() {
     ${mpMunisAbierto ? `<div class="mp-mu-panel">${zonasM.map(([z, Z, ms]) => `<div class="mp-mu-z"><button class="mp-mu-zona" data-mpzona="${z}">${Z.ic} ${esc(Z.nom)}</button>${ms.map(m => `<button class="mp-tipo ${mpMunis.has(m) ? 'on' : ''}" data-mpmuni="${esc(m)}">${esc(m)}</button>`).join('')}</div>`).join('')}
       <div class="mp-mu-pie"><button class="enlace" data-mpmuni="">✕ Todos los municipios</button><button class="mini" data-mpmunis>Ver en el mapa</button></div></div>` : ''}</div>`;
   const modos = `<div class="mp-modos">${Object.entries(MP_MODOS).filter(([t]) => tiposHay.includes(t)).map(([t, [ic, n]]) => `<button class="mp-modo ${mpModo === t ? 'on' : ''}" data-mpmodo="${t}" aria-pressed="${mpModo === t}"><span>${ic}</span>${n}${mpModo === t ? ' ✓' : ''}</button>`).join('')}</div>`;
-  return munis + `<div class="mp-tipos${mpModo ? ' apagados' : ''}">${tiposHay.filter(t => !MP_MODOS[t]).map(t => `<button class="mp-tipo ${!mpModo && mpTipos.has(t) ? 'on' : ''}" data-mptipo="${t}" aria-pressed="${!mpModo && mpTipos.has(t)}"><span>${tipoIc(t)}</span>${esc(tipoNom(t).split(' ')[0])}</button>`).join('')}${mpTipos.size && !mpModo ? '<button class="mp-tipo todos" data-mptipo="">✕<span class="vh"> Ver todos</span></button>' : ''}</div>
+  return listaMapaHTML() + munis + `<div class="mp-tipos${mpModo ? ' apagados' : ''}">${tiposHay.filter(t => !MP_MODOS[t]).map(t => `<button class="mp-tipo ${!mpModo && mpTipos.has(t) ? 'on' : ''}" data-mptipo="${t}" aria-pressed="${!mpModo && mpTipos.has(t)}"><span>${tipoIc(t)}</span>${esc(tipoNom(t).split(' ')[0])}</button>`).join('')}${mpTipos.size && !mpModo ? '<button class="mp-tipo todos" data-mptipo="">✕<span class="vh"> Ver todos</span></button>' : ''}</div>
     <div class="mapa" id="mapa"><div class="mp-vista"><div class="mp-capa"></div></div>
       <div class="mp-bot"><button data-mpz="1" aria-label="Acercar">+</button><button data-mpz="-1" aria-label="Alejar">−</button><button data-mpfit aria-label="Ver toda la isla">⤢</button><button data-mpyo aria-label="Dónde estoy">🎯</button></div>
       <div class="mp-zoom" aria-live="polite"></div><div class="mp-attr">© OpenStreetMap</div><div class="mp-info"></div></div>
@@ -604,7 +632,7 @@ function mpDibujar(el) {
     h += `<button class="mp-pt ${peq ? 'peq' : ''} ${e ? 'e-' + e : ''} ${MP.sel === s.id ? 'sel' : ''} ${enGrupo() && otrosEn(s.id).fuimos.length ? 'g-fue' : ''}" data-mpp="${esc(s.id)}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" aria-label="${esc(s.nombre)}">${tipoIc(s.tipo)}</button>`;
   });
   if (MP.yo) { const [x, y] = P(MP.yo[0], MP.yo[1]); h += `<span class="mp-yo" style="left:${x}px;top:${y}px"></span>`; }
-  const zb = el.querySelector('.mp-zoom'); if (zb) zb.innerHTML = `🔎 Zoom <b>${z}</b> de ${MPZ[1]}${peq ? ` · iconos desde ${mpzIconos()}` : ''}`;
+  const zb = el.querySelector('.mp-zoom'); if (zb) { zb.textContent = peq ? '🔎 Acerca para ver qué es cada punto' : ''; zb.hidden = !peq; }
   const capa = el.querySelector('.mp-capa'); capa.style.transform = ''; capa.style.setProperty('--mps', S); capa.innerHTML = h;
   const inf = el.querySelector('.mp-info'), s = MP.sel && sitio(MP.sel);
   inf.innerHTML = s ? mpFicha(s) : ''; inf.classList.toggle('on', !!s);
@@ -695,7 +723,7 @@ let masSec = '';
 function viewMas() {
   const secs = [
     ['tiempo', '🌤️', 'El tiempo', null], // (v81) ya no es pestaña: abre su página
-    ...(sencillo() ? [['explorar', '🧭', 'Explorar', null], ['teatro', '🎭', 'Teatro', null], ['cine', '🎬', 'Cine', null]] : []), // (v112/v121) fuera de la barra
+    ...(sencillo() ? [['teatro', '🎭', 'Teatro', null], ['cine', '🎬', 'Cine', null]] : []), // (v112/v121) fuera de la barra
     !grupoEsperado() && ['pasaporte', '🛂', 'Pasaporte y con ganas de ir', () => pasaporteHTML() + ganasHTML()],
     ['favoritos', '💛', 'Favoritos', () => favoritosHTML()],
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
@@ -833,12 +861,22 @@ function abrirBusca() {
   document.body.classList.add('con-capa'); const i = $('#busca-q'); i.focus(); i.select();
 }
 function cerrarBusca() { const c = document.querySelector('.busca-capa'); if (c) c.remove(); document.body.classList.remove('con-capa'); }
+// (v148) Buscar como se habla: sin «para», «de», «en»…, singular o plural, y «niños» = infantil, familia, peques, cuentacuentos.
+// Cada palabra es una lista de alternativas; basta con que aparezca una.
+const BUSCA_VACIAS = new Set('para de del la el los las en con y a un una unos unas por que al donde hay algo'.split(' '));
+const BUSCA_SIN = [['nino', 'infantil', 'familia', 'peque', 'cuentacuentos', 'titere'], ['comer', 'guachinche', 'restaurante'], ['caminar', 'sendero', 'ruta'], ['bano', 'playa', 'charco', 'piscina']];
+function palabrasBusca(t) {
+  const l = sinTildes(t).trim().split(/\s+/).filter(Boolean), utiles = l.filter(w => !BUSCA_VACIAS.has(w));
+  return (utiles.length ? utiles : l).map(w => { const r = w.length > 5 && /[^aeiou]es$/.test(w) ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w;
+    return BUSCA_SIN.find(g => g.includes(r) || (r === 'nina' && g[0] === 'nino')) || [r]; });
+}
+const tiene = (h, p) => p.some(x => x === 'nino' ? /\bnin[oa]s?\b/.test(h) : h.includes(x));
 function buscaResHTML(texto) {
-  const pal = sinTildes(texto).trim().split(/\s+/).filter(Boolean);
+  const pal = palabrasBusca(texto);
   if (!pal.length || sinTildes(texto).trim().length < 2) return '<p class="muted centro">Escribe al menos 2 letras: un pueblo, un sitio, un concierto, una película, un plan del grupo, un festivo…</p>';
-  const casa = (...t) => { const h = sinTildes(t.filter(Boolean).join(' ')); return pal.every(p => h.includes(p)); };
+  const casa = (...t) => { const h = sinTildes(t.filter(Boolean).join(' ')); return pal.every(p => tiene(h, p)); };
   // Relevancia: todas las palabras en el nombre (y si empieza por ellas, mejor) > en el municipio > solo en la descripción.
-  const nota = (nombre, muni) => { const n = sinTildes(nombre), m = sinTildes(muni); return (pal.every(p => n.includes(p)) ? 4 : 0) + (n.startsWith(pal[0]) ? 2 : 0) + (pal.some(p => n.includes(p)) ? 1 : 0) + (pal.every(p => m.includes(p)) ? .5 : 0); };
+  const nota = (nombre, muni) => { const n = sinTildes(nombre), m = sinTildes(muni); return (pal.every(p => tiene(n, p)) ? 4 : 0) + (pal[0].some(x => n.startsWith(x)) ? 2 : 0) + (pal.some(p => tiene(n, p)) ? 1 : 0) + (pal.every(p => tiene(m, p)) ? .5 : 0); };
   const porNota = l => l.map(s => [nota(s.nombre, s.municipio), s]).sort((x, y) => y[0] - x[0]).map(x => x[1]);
   const grupos = [], hoy = hoyISO(), MAX = 6;
   const fila = (attrs, ic, tit, sub) => `<button class="busca-fila" ${attrs}><span class="busca-ic">${ic}</span><span><b>${esc(tit)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;

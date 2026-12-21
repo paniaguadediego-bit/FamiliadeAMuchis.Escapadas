@@ -333,7 +333,9 @@ function carruselFindeHTML(i) {
   const sab = masDias(proximoSabado(), 7 * i), b = bloqueDe(sab), g = typeof enGrupo === 'function' && enGrupo();
   const [d0, dN] = rangoRueda(i);
   const ps = g ? proximosPlanes().filter(p => planEntre(p, d0, dN)) : [];
-  const evs = ordenarEventos(eventosEntre(masDias(sab, -1), dN), masDias(sab, -1)).filter(e => typeof evSoloFav !== 'function' || !evSoloFav() || esFav(e[0])); // (v143) 💛 de la cabecera
+  const ini = d0 < masDias(sab, -1) ? d0 : masDias(sab, -1); // (v148) con puente, también lo del jueves
+  const todos = ordenarEventos(eventosEntre(ini, dN), ini).filter(e => typeof evSoloFav !== 'function' || !evSoloFav() || esFav(e[0])); // (v143) 💛 de la cabecera
+  const evs = todos.filter(([, f]) => !sigueAbierto(f, ini)), siguen = todos.length - evs.length; // (v148) lo que ya estaba abierto, en una sola tarjeta al final
   const hoy = hoyISO();
   const caras = us => us.slice(0, 5).map(u => carita(perfilDe(u))).join('') + (us.length > 5 ? `<small>+${us.length - 5}</small>` : '');
   const tPlan = p => {
@@ -346,13 +348,14 @@ function carruselFindeHTML(i) {
     const ya = f[0] <= hoy && f[1] >= hoy, p = g && proximosPlanes().find(x => x.sitioId === s.id);
     const acc = ''; // (v47) sin «Proponer» en la rueda: se propone desde la ficha
     return `<div class="ev-tarjeta"><button class="ev-ban banner-plano ya" data-irficha="${esc(s.id)}" style="${s.municipio ? varsMuni(s.municipio) : '--h:330'}">${fotoImg(s.id, 'banner-foto')}
-      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta">${catIc(s)} ${ya ? '¡Ahora!' : s.destacado ? '¡No te lo pierdas!' : 'Evento'}${typeof favMuni === 'function' && favMuni(s.municipio) ? ' · 💛' : ''}</span><b>${esc(s.nombre)}</b><small>${esc(fechaCorta(f))}${s.municipio ? ' · ' + esc(muniCorto(s.municipio)) : ''}</small></span></span></button>
+      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta">${catIc(s)} ${ya ? (f[1] > hoy ? '¡Ahora!' : '¡Hoy!') : s.destacado ? '¡No te lo pierdas!' : 'Evento'}${typeof favMuni === 'function' && favMuni(s.municipio) ? ' · 💛' : ''}</span><b>${esc(s.nombre)}</b><small>${esc(fechaCorta(f))}${s.municipio ? ' · ' + esc(muniCorto(s.municipio)) : ''}</small></span></span></button>
       ${acc ? `<div class="ev-acc">${acc}</div>` : ''}</div>`;
   };
   // (v48) Sin ideas; planes y eventos juntos por orden cronológico (a igual día, los planes primero).
   const fv = () => 0; // (v105) los 💛 ya no cambian el orden de la rueda, solo llevan el corazón
   const tarjetas = [...ps.map(p => [diaPlan(p), '', tPlan(p), 9]), ...evs.map(e => [e[1][0], e[1][1], tEv(e), fv(e[0])])]
     .sort((a, b) => a[0].localeCompare(b[0]) || b[3] - a[3] || a[1].localeCompare(b[1])).map(x => x[2]);
+  if (siguen) tarjetas.push(`<div class="ev-tarjeta"><button class="ev-ban banner-plano ya" data-versiguen style="--h:35"><span class="banner-tx"><span class="banner-n"><span class="ev-cuenta">🕰️ También</span><b>${siguen} ${siguen === 1 ? 'cosa sigue abierta' : 'cosas siguen abiertas'}</b><small>Exposiciones, Navidad en cada municipio… · Verlas en Eventos</small></span></span></button></div>`);
   const fests = b.dias.map(k => festivo(k)).filter(Boolean);
   const rango = `${d0 === dN ? '' : nomDia(d0) + ' – '}${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
   const form = g && planForm && planForm.carrusel === String(i) ? formPlanHTML(planForm) : '';
@@ -442,6 +445,10 @@ document.addEventListener('click', e => {
 
 // ---------- 🎡 Rueda de Planes (v46): la tarjeta del centro, grande; las de arriba y abajo giran y se desvanecen ----------
 // Como el selector de hora del móvil: cada tarjeta se inclina, se encoge y se apaga según lo lejos que está del centro.
+document.addEventListener('click', e => { if (!e.target.closest('[data-versiguen]')) return; evAbiertas.add('sigue'); ir('eventos');
+  const ver = () => { const d = document.querySelector('details[data-sem="sigue"]'); if (d) { d.open = true; llenarSem(d); d.scrollIntoView({ block: 'start' }); window.scrollBy(0, -60); } }; requestAnimationFrame(ver); setTimeout(ver, 350); });
+// (v148) La tarjeta elegida queda un poco por encima del medio: menos hueco vacío arriba y se ven más de las que vienen.
+const RUEDA_PIE = 0.3, medioRueda = r => r.clientHeight * (1 - RUEDA_PIE) / 2;
 const posRueda = {}; // dónde se quedó cada rueda (para que no salte al volver a pintar)
 function girarRuedas() {
   document.querySelectorAll('[data-rueda]').forEach(r => {
@@ -449,10 +456,10 @@ function girarRuedas() {
       r._rueda = 1; let pend = 0;
       r.addEventListener('scroll', () => { if (r._listo) posRueda[r.dataset.rueda] = r.scrollTop; if (!pend) pend = requestAnimationFrame(() => { pend = 0; pintarRueda(r); }); }, { passive: true });
       // Tocar una tarjeta que no está en el centro la trae al centro (sin abrirla).
-      r.addEventListener('click', e => { const t = e.target.closest('.ev-tarjeta'); if (t && !t.classList.contains('en-centro')) { e.preventDefault(); e.stopPropagation(); r.scrollTo({ top: t.offsetTop - (r.clientHeight - t.offsetHeight) / 2, behavior: 'smooth' }); } }, true);
+      r.addEventListener('click', e => { const t = e.target.closest('.ev-tarjeta'); if (t && !t.classList.contains('en-centro')) { e.preventDefault(); e.stopPropagation(); r.scrollTo({ top: t.offsetTop + t.offsetHeight / 2 - medioRueda(r), behavior: 'smooth' }); } }, true);
       if (posRueda[r.dataset.rueda] != null) r.scrollTop = posRueda[r.dataset.rueda];
       else if (r.children.length > 2) { // empieza en la 2.ª: la 1.ª asoma arriba, sin hueco (cuando ya está maquetada)
-        const ir2 = () => { if (!r.isConnected || !r.clientHeight) return; const t = r.children[1]; r.scrollTop = t.offsetTop - (r.clientHeight - t.offsetHeight) / 2; pintarRueda(r); }; ir2();
+        const ir2 = () => { if (!r.isConnected || !r.clientHeight) return; const t = r.children[1]; r.scrollTop = t.offsetTop + t.offsetHeight / 2 - medioRueda(r); pintarRueda(r); }; ir2();
         requestAnimationFrame(() => requestAnimationFrame(ir2));
       }
       // Solo se recuerda la posición que pone la persona, no el ajuste automático del navegador al maquetar.
@@ -462,11 +469,11 @@ function girarRuedas() {
   });
 }
 function pintarRueda(r) {
-  const centro = r.scrollTop + r.clientHeight / 2;
+  const centro = r.scrollTop + medioRueda(r);
   [...r.children].forEach(t => {
     const d = (t.offsetTop + t.offsetHeight / 2 - centro) / t.offsetHeight, a = Math.min(Math.abs(d), 3);
     t.style.transform = `perspective(1400px) rotateX(${(-d * 16).toFixed(2)}deg) scale(${(1 - a * 0.07).toFixed(4)})`; // (v48) más sutil
-    t.style.opacity = Math.max(0, 1 - a * (a < 1.2 ? 0.18 : 0.4)).toFixed(3); // (v49) las vecinas se ven más
+    t.style.opacity = Math.max(0, 1 - a * (a < 1.2 ? 0.18 : d > 0 ? 0.28 : 0.4)).toFixed(3); // (v49) las vecinas se ven más
     t.classList.toggle('en-centro', a < 0.5);
   });
 }
