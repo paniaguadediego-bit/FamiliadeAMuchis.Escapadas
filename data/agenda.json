@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-20T12:42Z",
+"actualizado": "2026-12-21T12:05Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -61,38 +61,6 @@
 "extracto": "El Parque Infantil y Juvenil de Tenerife (PIT) celebra su 35ª edición del 18 de diciembre de 2026 al 5 de enero de 2027 en el Recinto Ferial de Tenerife, convirtiéndose un",
 "foto": "https://www.webtenerife.com/-/media/files/events/2026/12/pit_96dpi.png",
 "url": "https://www.webtenerife.com/agenda/2026/12/xxxv-pit-2026/",
-"lat": 28.56154,
-"lon": -16.21826,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-el-elfo",
-"nombre": "El Elfo - Habemus Teatro",
-"desde": "2026-12-19",
-"hasta": "2026-12-20",
-"lugar": "C. Obispo Rey Redondo, 50, 38201 La Laguna, Santa Cruz de Tenerife",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "teatro",
-"extracto": "El Teatro Leal presenta El Elfo, un musical navideño con funciones los días 19 y 20 de diciembre. La historia comienza cuando un bebé llega accidentalmente al Polo Norte dentro",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/el-elfo_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/el-elfo/",
-"lat": 28.56861,
-"lon": -16.32528,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-the-soul-of-gospel",
-"nombre": "The soul of gospel",
-"desde": "2026-12-20",
-"hasta": "2026-12-20",
-"lugar": "Auditorio de Tenerife, Avenida de la Constitucion, 1, , 38003 Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "El Black Heritage Choir llega al Auditorio de Tenerife el 20 de diciembre con The Soul of Gospel, un espectáculo que recorre la historia y evolución de este género musical. Bajo",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/the-soul-of-gospel_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/the-soul-of-gospel/",
 "lat": 28.56154,
 "lon": -16.21826,
 "aprox": true,
