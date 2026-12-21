@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-21",
-"actualizado": "2026-12-21T13:37Z",
+"actualizado": "2026-12-21T20:15Z",
 "cines": [
 {
 "id": "E0627",
@@ -65,7 +65,8 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.5
+"prensa": 3.5,
+"usuarios": 3.7
 }
 },
 {
@@ -112,6 +113,10 @@
 "v": "Doblada"
 },
 {
+"h": "18:50",
+"v": "VOSE"
+},
+{
 "h": "19:00",
 "v": "VOSE"
 },
@@ -146,6 +151,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
+"prensa": 2.5,
 "usuarios": 3.8
 }
 },
@@ -188,6 +194,25 @@
 "sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
 },
 {
+"titulo": "Club Kid",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "19:15",
+"v": "VOSE"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
+"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
+"notas": {
+"prensa": 3.6,
+"usuarios": 3.5
+}
+},
+{
 "titulo": "Hechizo: Bienvenidos a Hexe",
 "generos": [
 "Animación",
@@ -217,6 +242,10 @@
 "Ciencia ficción"
 ],
 "sesiones": [
+{
+"h": "16:00",
+"v": "Doblada"
+},
 {
 "h": "16:30",
 "v": "Doblada"
@@ -285,6 +314,7 @@
 "estreno": true,
 "sinopsis": "Cuando los animales de una granja deciden rebelarse contra las normas y empezar a hacer lo que les venga en gana, la tranquilidad del lugar desaparece por completo. Lo que comienza como una divertida revolución se convierte rápidamente en una aventura llena de planes disparatados, situaciones inesperadas y nuevas amistades.",
 "notas": {
+"prensa": 2.5,
 "usuarios": 3.0
 }
 },
@@ -321,6 +351,10 @@
 "v": "Doblada"
 },
 {
+"h": "20:45",
+"v": "Doblada"
+},
+{
 "h": "21:15",
 "v": "Doblada"
 }
@@ -331,7 +365,8 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.6
+"prensa": 3.5,
+"usuarios": 3.7
 }
 },
 {
@@ -354,7 +389,10 @@
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img3.acsta.net/c_160_213/img/97/ac/97acd25335ec804afda2750dcdd8a0c8.jpg",
 "estreno": true,
-"sinopsis": "Retirada en los Alpes suizos, la escritora Patricia Highsmith acepta idear una nueva historia sobre Ripley junto a un joven agente literario bajo la condición de que él la ayude a diseñar el asesinato perfecto. Sin embargo, a medida que colaboran, la oscura personalidad del visitante sale a la luz y las fronteras entre la realidad y la ficción ..."
+"sinopsis": "Retirada en los Alpes suizos, la escritora Patricia Highsmith acepta idear una nueva historia sobre Ripley junto a un joven agente literario bajo la condición de que él la ayude a diseñar el asesinato perfecto. Sin embargo, a medida que colaboran, la oscura personalidad del visitante sale a la luz y las fronteras entre la realidad y la ficción ...",
+"notas": {
+"prensa": 3.1
+}
 },
 {
 "titulo": "Vengadores: Doomsday",
@@ -402,6 +440,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
+"prensa": 2.5,
 "usuarios": 3.8
 }
 },
@@ -604,6 +643,28 @@
 "prensa": 3.0,
 "usuarios": 3.5
 }
+},
+{
+"titulo": "¡Qué bello es vivir!",
+"generos": [
+"Comedia",
+"Comedia dramática",
+"Drama"
+],
+"sesiones": [
+{
+"h": "18:00",
+"v": "Doblada"
+}
+],
+"original": "It's a Wonderful Life",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/pictures/14/02/05/11/02/262070.jpg",
+"sinopsis": "Clarence (Henry Travers), un ángel de segunda clase, es enviado a la Tierra con la misión de convencer a George Bailey (James Stewart, 'Historias de Filadelfia'), un honrado ciudadano de la pequeña localidad de Bedford Falls, de que no se suicide. El ángel debe mostrar a George cuál habría sido la vida de aquellos que le rodean si él no ...",
+"notas": {
+"prensa": 4.7,
+"usuarios": 4.3
+}
 }
 ]
 },
@@ -669,7 +730,8 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.5
+"prensa": 3.5,
+"usuarios": 3.7
 }
 },
 {
@@ -746,6 +808,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
+"prensa": 2.5,
 "usuarios": 3.8
 }
 },
@@ -947,6 +1010,7 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
+"prensa": 3.5,
 "usuarios": 3.7
 }
 },
@@ -1279,6 +1343,10 @@
 {
 "h": "14:35",
 "v": "Doblada"
+},
+{
+"h": "18:40",
+"v": "Doblada"
 }
 ],
 "original": "Ebenezer",
@@ -1318,6 +1386,7 @@
 "estreno": true,
 "sinopsis": "Cuando los animales de una granja deciden rebelarse contra las normas y empezar a hacer lo que les venga en gana, la tranquilidad del lugar desaparece por completo. Lo que comienza como una divertida revolución se convierte rápidamente en una aventura llena de planes disparatados, situaciones inesperadas y nuevas amistades.",
 "notas": {
+"prensa": 2.5,
 "usuarios": 3.0
 }
 },
@@ -1348,7 +1417,8 @@
 "estreno": true,
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
-"usuarios": 3.6
+"prensa": 3.5,
+"usuarios": 3.7
 }
 },
 {
@@ -1381,6 +1451,7 @@
 "estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
+"prensa": 2.5,
 "usuarios": 3.8
 }
 },
