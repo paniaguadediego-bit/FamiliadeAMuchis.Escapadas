@@ -293,7 +293,7 @@ function diaHTML(f) {
   const titulo = new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   const dias = [...new Set(b.dias.map(k => k.slice(0, 10)))], ps = proximosPlanes().filter(p => dias.some(d => planEntre(p, d, d)));
   const fests = dias.map(d => [d, festivo(d)]).filter(([, n]) => n);
-  const abierto = planForm && !planForm.sitioId && !planForm.rapido && planForm.sabado === f;
+  const abierto = planForm && !planForm.sitioId && planForm.sabado === f;
   return `<section class="finde dia-sel ${b.tipo}">
     <div class="finde-cab"><span class="finde-f"><b>${esc(titulo[0].toUpperCase() + titulo.slice(1))}</b></span>
       ${abierto ? '' : `<button class="mini" data-plan="abrir" data-sabado="${f}">＋ Plan este día</button>`}</div>
@@ -445,7 +445,7 @@ document.addEventListener('click', e => {
 
 // ---------- 🎡 Rueda de Planes (v46): la tarjeta del centro, grande; las de arriba y abajo giran y se desvanecen ----------
 // Como el selector de hora del móvil: cada tarjeta se inclina, se encoge y se apaga según lo lejos que está del centro.
-document.addEventListener('click', e => { if (!e.target.closest('[data-versiguen]')) return; evAbiertas.add('sigue'); ir('eventos');
+document.addEventListener('click', e => { if (!e.target.closest('[data-versiguen]')) return; evAbiertas.add('sigue'); evVer = ''; evCerca = false; ir('eventos');
   const ver = () => { const d = document.querySelector('details[data-sem="sigue"]'); if (d) { d.open = true; llenarSem(d); d.scrollIntoView({ block: 'start' }); window.scrollBy(0, -60); } }; requestAnimationFrame(ver); setTimeout(ver, 350); });
 // (v148) La tarjeta elegida queda un poco por encima del medio: menos hueco vacío arriba y se ven más de las que vienen.
 const RUEDA_PIE = 0.3, medioRueda = r => r.clientHeight * (1 - RUEDA_PIE) / 2;

@@ -1,7 +1,7 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v148**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v149**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. Auditoría completa y corregida.
 
 ## Hecho en esta sesión (v138 → v144; detalle en `PROGRESO.md`)
@@ -19,17 +19,17 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v146** ventana de bienvenida y menú de favoritos con fotos (`favoritos.js`), pedido por el usuario.
 - **v147** 2.ª parte de la auditoría: lectores, repetidos, reglas de Firestore, horas de los robots.
 - **v148** arreglos tras probarla como alguien nuevo (ficha, orden de Eventos, Explorar con el Mapa dentro, buscador, bienvenida).
+- **v149** atajos en Eventos (Hoy, Este finde, Cerca de mí), compartir en la ficha sencilla; fuera Sorpréndeme, ¿Qué hay? y la foto de Candlelight.
+  Siguiente propuesta: recorrer la app como persona nueva DENTRO de un grupo simulado (proponer, votar, comentar).
 
 ## Siguiente paso exacto
 La auditoría está corregida entera (v145 y v147). No hay tarea en curso: mirar `IDEAS.md` y las decisiones abiertas, y preguntar al usuario.
 
 ## Decisiones abiertas (esperan al usuario)
-- **Sorpréndeme y ¿Qué hay?**: ocultos desde v127 (código en `finde.js` y `agenda.js`). ¿Se recuperan en ☰ Más o se quedan fuera?
-- **Foto de Candlelight** (`fotos/salas/candlelight.webp`): repo público y derechos sin aclarar; el usuario respondió «No lo sé».
 - **La Guancha y San Miguel**: muy pocos sitios. ¿Se buscan más? El portal del Cabildo está bloqueado y no se fuerza.
 - **Por probar en el móvil del usuario**: planes con otra persona del grupo (proponer, apuntarse, votar, comentar) y el botón
   atrás con la app instalada.
-- El «x10 más rápido» que pidió no se ha medido en su móvil: preguntarle si sigue viendo parpadeo.
+- Velocidad: el usuario dice (21-12-2026) que ahora ve «menos» parpadeo; sin medir en su móvil.
 
 ## Restricciones activas
 - Reglas de `CLAUDE.md`: repo público sin datos personales ni claves; no inventar datos; no tocar `vendor/`; robots.txt y bloqueos
@@ -45,7 +45,7 @@ La auditoría está corregida entera (v145 y v147). No hay tarea en curso: mirar
 ```bash
 for f in *.js; do node --check $f; done
 ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'echo "{} $(timeout 110 node {} 2>&1 | grep "Errores de p")"'
-grep -n "v148" app.js sw.js styles.css    # las 3 versiones iguales
+grep -n "v149" app.js sw.js styles.css    # las 3 versiones iguales
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-Todas deben decir «ninguno». También `python3 pruebas/lectores.py`. El 21-dic las 4 tareas automáticas acabaron en verde y lagenda.org ya está completa (58 eventos). En el móvil: ☰ Más debe poner v148.
+Todas deben decir «ninguno». También `python3 pruebas/lectores.py`. El 21-dic las 4 tareas automáticas acabaron en verde y lagenda.org ya está completa (58 eventos). En el móvil: ☰ Más debe poner v149.

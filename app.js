@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v148';
+const VERSION = 'v149';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -265,7 +265,7 @@ function verificarHTML(s) {
 // (v148) Y ahora ¿qué? Los dos pasos siguientes, con texto: su web y cómo llegar.
 function irHTML(s) {
   const web = webDe(s.url), n = s.agenda ? '🔗 Web y entradas' : s.propio ? '🔗 Abrir enlace' : '📚 Más información';
-  return `<div class="ficha-ir">${web ? `<a class="btn ${s.agenda ? '' : 'sec'}" href="${esc(web)}" target="_blank" rel="noopener">${n}</a>` : ''}<a class="btn sec" href="${gmaps(s)}" target="_blank" rel="noopener">🌐 Cómo llegar</a></div>`;
+  return `<div class="ficha-ir">${web ? `<a class="btn ${s.agenda ? '' : 'sec'}" href="${esc(web)}" target="_blank" rel="noopener">${n}</a>` : ''}<a class="btn sec" href="${gmaps(s)}" target="_blank" rel="noopener">🌐 Cómo llegar</a>${sencillo() ? `<button class="sec" data-compartir="s:${esc(s.id)}">📤 ${s.tipo === 'evento' ? '¿Vamos? Compartir' : 'Compartir'}</button>` : ''}</div>`; // (v149) compartir también en sencillo
 }
 function fichaHTML(s) {
   const m = marca(s.id), e = m.estado, sen = sencillo(); // (v112) modo sencillo: foto, descripción y las 3 marcas
@@ -274,7 +274,7 @@ function fichaHTML(s) {
   // (v94) Tu marca se ve de un vistazo: tinte y etiqueta (🔖 Quiero ir · ✅ Visitado · ✖️ No me interesa, apagada) y 📅 si hay plan.
   const conPlan = typeof enGrupo === 'function' && enGrupo() && typeof proximosPlanes === 'function' && proximosPlanes().some(p => p.sitioId === s.id);
   const pill = e ? `<span class="est-pill p-${e}">${ESTADOS[e][0]} ${e === 'no' ? 'No me interesa' : ESTADOS[e][1]}</span>` : conPlan ? '<span class="est-pill p-plan">📅 Plan</span>' : '';
-  return `<details class="ficha ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:url('${esc(sala)}')"` : ''}>
+  return `<details class="ficha ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:${sala === 'velas' ? 'linear-gradient(100deg, transparent 30%, #f59e0b 75%, #7c2d12)' : `url('${esc(sala)}')`}"` : ''}>
     <summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${miniFicha(s)}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
       ${s.tipo === 'evento' && typeof catSello === 'function' ? `<span class="cat-esquina">${catSello(s)}</span>` : ''}<span class="est">${caritasMini(s.id)}${pill}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}</span></summary>
     <div class="cuerpo">
@@ -398,7 +398,6 @@ const TEATROS = [['leal', 'Teatro Leal', /teatro leal|obispo rey redondo/i], ['g
 const teatroDe = s => { if (!s || s.tipo !== 'evento') return ''; if (String(s.id).startsWith('au-')) return 'auditorio';
   const t = `${s.lugar || ''} ${s.nombre || ''} ${(s.desc || '').slice(0, 220)}`; return (TEATROS.find(([, , re]) => re.test(t)) || [])[0] || ''; };
 const favTeatro = s => { const t = teatroDe(s); return !!t && load('esc.favteatros', []).includes(t); };
-const favSitio = s => !!s && (favMuni(s.municipio) || favTeatro(s) ? 2 : favs().zonas.has(zonaNom(s)) ? 1 : 0); // 2 dentro de tus 💛, 1 misma zona
 const favIc = s => s && (favMuni(s.municipio) || favTeatro(s)) ? '<span class="fav-ic" title="En tus favoritos">💛</span>' : '';
 function alternarFav(clave, v) {
   const l = load(clave, []), i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v);

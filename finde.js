@@ -1,8 +1,8 @@
 'use strict';
-// 🏠 Planes (antes «Este finde»): tiempo en 6 zonas (Open-Meteo), 🎲 Sorpréndeme y «más cerca de mí».
+// 🏠 Planes (antes «Este finde»): tiempo en 6 zonas (Open-Meteo) y «más cerca de mí».
 // La ubicación del móvil se pide solo al ordenar por cercanía y se queda en memoria: no se guarda en ningún sitio.
 
-const K_TIEMPO = 'esc.tiempo16h', K_SORP = 'esc.sorp'; // 6 zonas, 16 días
+const K_TIEMPO = 'esc.tiempo16h'; // 6 zonas, 16 días
 
 // ---------- zonas ----------
 // Seis zonas con tiempo muy distinto (elegidas por el usuario). El orden es el de la tabla.
@@ -40,16 +40,16 @@ function zonaDe(s) {
 
 // ---------- dónde estoy (solo en memoria, para «📍 Más cerca de mí») ----------
 let aqui = null, aquiPidiendo = false;
-try { localStorage.removeItem('esc.casa'); } catch {} // «Mi casa» ya no existe: se borra lo que quedara guardado
+try { localStorage.removeItem('esc.casa'); localStorage.removeItem('esc.sorp'); } catch {} // «Mi casa» ya no existe: se borra lo que quedara guardado
 const casa = () => aqui;
 function distCasa(s) { return aqui && isFinite(s.lat) && s.lat !== null ? kmEntre(aqui, [s.lat, s.lon]) : null; }
 const fmtKm = km => km < 1 ? 'menos de 1 km' : Math.round(km) + ' km';
 const distTxt = s => { const k = distCasa(s); return k == null ? '' : `📍 a ${fmtKm(k)} de ti`; };
-function pedirAqui() {
-  if (aqui || aquiPidiendo) return; if (!navigator.geolocation) return alert('Este móvil no da la ubicación.');
+function pedirAqui(siFalla) {
+  if (aqui || aquiPidiendo) return; if (!navigator.geolocation) { alert('Este móvil no da la ubicación.'); if (siFalla) siFalla(); return; }
   aquiPidiendo = true;
   navigator.geolocation.getCurrentPosition(p => { aquiPidiendo = false; aqui = [p.coords.latitude, p.coords.longitude]; render(); },
-    () => { aquiPidiendo = false; alert('No se pudo saber dónde estás (activa la ubicación).'); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+    () => { aquiPidiendo = false; alert('No se pudo saber dónde estás (activa la ubicación).'); if (siFalla) siFalla(); }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
 }
 
 // ---------- tiempo (Open-Meteo, sin clave) ----------
@@ -107,19 +107,6 @@ function diasFinde() {
   const dom = new Date(sab); dom.setDate(sab.getDate() + 1);
   const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   return [[iso(sab), 'Sábado'], [iso(dom), 'Domingo']].filter(([f]) => f >= hoyISO());
-}
-// Días para 🎲 Sorpréndeme: viernes por la tarde (o el viernes entero si es festivo), sábado y domingo de este
-// finde, y los festivos de las próximas 4 semanas. [clave del tiempo, nombre corto]; la clave «AAAA-MM-DDT» es la tarde.
-function diasSorp() {
-  const sab = proximoSabado(), vie = masDias(sab, -1), hoy = hoyISO(), r = [];
-  const tardeYa = vie < hoy || (vie === hoy && new Date().getHours() >= 20);
-  if (festivo(vie) && vie >= hoy) r.push([vie, '🎉 Viernes']); else if (!tardeYa) r.push([vie + 'T', 'Viernes tarde']);
-  if (sab >= hoy) r.push([sab, 'Sábado']); r.push([masDias(sab, 1), 'Domingo']);
-  const ya = new Set(r.map(([f]) => f.slice(0, 10)));
-  festivosEntre(hoy, masDias(hoy, 28)).filter(([f]) => !ya.has(f) && ![0, 6].includes(diaSemana(f))).forEach(([f]) => {
-    const v = masDias(f, -1); if (esVispera(v) && tardeAunVale(v)) r.push([v + 'T', '🌆 ' + DSEM[diaSemana(v)].toLowerCase() + ' ' + +v.slice(8) + ' tarde']);
-    r.push([f, '🎉 ' + new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })]); });
-  return r;
 }
 // Findes con previsión (Open-Meteo da 16 días): este, el que viene y, a veces, el siguiente.
 let findeTiempo = 0; // cuál se ve en la tabla de Este finde
@@ -204,68 +191,6 @@ function mapaTiempoHTML() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-mtdia]'); if (b) { mapaTDia = b.dataset.mtdia; render(); } });
 
 
-// ---------- 🎲 Sorpréndeme ----------
-const RATOS = { rato: ['☕', 'Un rato', 25], media: ['🕐', 'Media jornada', 50], dia: ['🎒', 'Día entero', 999] };
-let sorp = null, sorpId = null, sorpVistos = [];
-const leerSorp = () => sorp || (sorp = load(K_SORP, { rato: 'media', quien: 'nadie', dia: 0 }));
-function candidatos() {
-  leerSorp();
-  const dias = diasSorp(), f = (dias[sorp.dia] || dias[0] || [hoyISO()])[0];
-  return SITIOS.filter(s => {
-    if (s.tipo === 'evento') return false;
-    const m = marca(s.id).estado;
-    if (m === 'fuimos' || m === 'no') return false;
-    if (sorp.quien === 'nadie' && typeof enGrupo === 'function' && enGrupo() && !nadieFue(s.id)) return false;
-    if (sorp.rato === 'rato' && s.tipo === 'sendero') return false;
-    if (sorp.rato !== 'dia' && /alta/i.test(s.dificultad || '')) return false;
-    return tiempoVale(s, f).ok;
-  }).map(s => {
-    // Más papeletas si alguien quiere ir y si el tiempo acompaña.
-    let w = 1; if (marca(s.id).estado === 'quiero') w += 3;
-    if (typeof favSitio === 'function') w += favSitio(s); // 💛 tu municipio (+2) o tu zona (+1)
-    if (typeof enGrupo === 'function' && enGrupo()) w += 2 * otrosEn(s.id).quiero.length;
-    return [s, w, f];
-  });
-}
-function sortear() {
-  const c = candidatos().filter(([s]) => !sorpVistos.includes(s.id)), pool = c.length ? c : candidatos();
-  if (!pool.length) { sorpId = ''; return; }
-  if (!c.length) sorpVistos = [];
-  let r = Math.random() * pool.reduce((a, [, w]) => a + w, 0);
-  const elegido = pool.find(([, w]) => (r -= w) <= 0) || pool[0];
-  sorpId = elegido[0].id; sorpVistos.push(sorpId);
-}
-function sorpresaHTML() {
-  leerSorp();
-  const dias = diasSorp();
-  const chips = (k, ops) => `<div class="chips">${ops.map(([v, n]) => `<button class="chip ${String(sorp[k]) === String(v) ? 'on' : ''}" data-sorp="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
-  let res = '';
-  if (sorpId) {
-    const s = sitio(sorpId);
-    if (s) {
-      const f = (dias[sorp.dia] || dias[0] || [hoyISO()])[0], tv = tiempoVale(s, f), por = [];
-      if (tv.nota) por.push(`${tv.nota} (${ZONAS[zonaDe(s)].nom})`);
-      if (typeof enGrupo === 'function' && enGrupo()) { const qq = otrosEn(s.id).quiero.length; por.push(nadieFue(s.id) ? 'nadie del grupo ha ido' : 'tú no has ido'); if (qq) por.push(`${qq} del grupo quiere${qq > 1 ? 'n' : ''} ir`); }
-      if (marca(s.id).estado === 'quiero') por.push('lo tenías en 🔖');
-      abiertas.add(s.id);
-      res = `<div class="sorp-ban banner-plano" style="${varsMuni(s.municipio)}">${fotoImg(s.id, 'banner-foto')}<div class="banner-tx"><span class="banner-ic">${tipoIc(s.tipo)}</span>
-        <span class="banner-n"><b>${esc(s.nombre)}</b><small>${esc(s.municipio)} · ${esc(por.join(' · '))}</small></span></div></div>${fichaHTML(s)}`;
-    }
-  } else if (sorpId === '') res = '<div class="card muted">No encuentro nada que encaje. Prueba con más tiempo o «que yo no haya ido».</div>';
-  return `<div class="card sorp">
-    ${dias.length > 1 ? chips('dia', dias.map(([f, n], i) => [i, n + (festivo(f) && !n.startsWith('🎉') ? ' 🎉' : '')])) : ''}
-    ${festivo((dias[sorp.dia] || dias[0] || [''])[0]) ? `<div class="muted fest-nota">🎉 ${esc(festivo((dias[sorp.dia] || dias[0])[0]))}</div>` : ''}
-    ${chips('rato', Object.entries(RATOS).map(([k, [ic, n]]) => [k, ic + ' ' + n]))}
-    ${typeof enGrupo === 'function' && enGrupo() ? chips('quien', [['nadie', '🌱 Que nadie haya ido'], ['yo', '🙋 Que yo no haya ido']]) : ''}
-    <button data-sortear>🎲 ${sorpId ? 'Otra idea' : 'Sorpréndeme'}</button>
-</div>${res}`;
-}
-document.addEventListener('click', e => {
-  const c = e.target.closest('[data-sorp]');
-  if (c) { leerSorp(); sorp[c.dataset.sorp] = c.dataset.sorp === 'dia' ? +c.dataset.v : c.dataset.v; save(K_SORP, sorp); sorpVistos = []; if (sorpId) sortear(); render(); return; }
-  if (e.target.closest('[data-sortear]')) { sortear(); render(); const r = document.querySelector('.sorp'); if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
-});
-let panelPlanes = ''; // '' | 'plan' | 'sorp' | 'agenda': lo que se despliega bajo los botones rápidos
 // (v117, pedido del usuario) Portada: solo el saludo con tu nombre y 📖 la palabra canaria de la semana (Academia Canaria de la
 // Lengua, palabras.js); al tocarla se despliega su definición. Del resto queda la foto de fondo (con su crédito al abrir).
 let palabraAbierta = false;
@@ -312,21 +237,6 @@ function moverPase() {
     const n = c.querySelector('[data-pfnom]'); if (n) n.textContent = fs[portadaI].dataset.nom;
   }, 7000);
 }
-// (v50) Los 3 botones van abajo del todo: primero se ve qué hay (rueda, calendario, ganas); las acciones, al final.
-function rapidosHTML() {
-  const g = typeof enGrupo === 'function' && enGrupo(), sab = proximoSabado();
-  const boton = (k, ic, n) => `<button class="rapido ${panelPlanes === k ? 'on' : ''}" data-panel="${k}"><span>${ic}</span>${n}</button>`;
-  let panel = '';
-  if (panelPlanes === 'plan') panel = g ? formPlanHTML(planForm && planForm.rapido ? planForm : (planForm = { sabado: sab, rapido: true })) : '<div class="card muted centro">👥 Para proponer planes, entra en el grupo (pestaña Grupo).</div>';
-  else if (panelPlanes === 'sorp') panel = sorpresaHTML();
-  else if (panelPlanes === 'agenda' && typeof agendaHTML === 'function') panel = agendaHTML();
-  return `<h2>¿Algo más?</h2><div class="rapidos">${boton('plan', '➕', 'Plan')}${boton('sorp', '🎲', 'Sorpréndeme')}${boton('agenda', '🎭', '¿Qué hay?')}</div>
-    ${panel ? `<div class="panel-rapido">${panel}</div>` : ''}`;
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-panel]'); if (b) { panelPlanes = panelPlanes === b.dataset.panel ? '' : b.dataset.panel; if (panelPlanes === 'plan') planForm = { sabado: proximoSabado(), rapido: true }; else if (planForm && planForm.rapido) planForm = null; const y = b.getBoundingClientRect().top; render(); // (v66) la pantalla no se mueve: el botón queda donde estaba
-    const b2 = document.querySelector(`[data-panel="${b.dataset.panel}"]`); if (b2) scrollBy(0, b2.getBoundingClientRect().top - y); return; }
-});
 // (v81) «Con ganas de ir» (tuyas y del grupo) y el contador: se movió de Planes a Grupo, debajo del pasaporte (pedido del usuario).
 function ganasHTML() {
   const quiero = SITIOS.filter(s => marca(s.id).estado === 'quiero');
@@ -341,8 +251,7 @@ function ganasHTML() {
 }
 function viewFindeS5() {
   if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando sitios…</div>';
-  pedirTiempo(); // para el resumen del tiempo, el aviso de lluvia del calendario y Sorpréndeme
-  if (panelPlanes === 'plan' && !(planForm && planForm.rapido)) panelPlanes = ''; // el plan ya se creó o se cerró
+  pedirTiempo(); // para el resumen del tiempo y el aviso de lluvia del calendario
   // (v65) Cada sección en su panel, con una franja de color arriba: se nota al pasar de una a otra.
   const sec = (k, html) => html && html.trim() ? `<section class="pl-sec pl-${k}">${html}</section>` : '';
   if (sencillo()) return `<div class="planes">${portadaHTML()}${sec('findes', paginadorFindes())}${sec('prox', proximosPlanesHTML())}</div>`; // (v145) + los planes que no caen en esos 3 findes
@@ -350,6 +259,6 @@ function viewFindeS5() {
   return `<div class="planes">${portadaHTML()}
     ${sec('findes', paginadorFindes())}
     ${sec('cal', typeof enGrupo === 'function' && enGrupo() ? calendarioHTML() : '')}
-    </div>`; // (v127, pedido del usuario) sin «¿Algo más?» (rapidosHTML) por ahora, para simplificar
+    </div>`;
 }
 addEventListener('online', () => { if (typeof tab !== 'undefined' && (tab === 'finde')) { if (leerTiempo()) tiempo.t = 0; pedirTiempo(); } });

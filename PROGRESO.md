@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v149 · Atajos en Eventos y compartir (2026-12-21)
+- **Eventos en modo sencillo**: botones 📅 Hoy, 🎠 Este finde y 📍 Cerca de mí (`atajosHTML`, `evVer`, `evCerca`): se combinan, se apagan
+  con otro toque y no se guardan. «Cerca» = 15 km (`KM_CERCA`), con la ubicación solo en el móvil.
+- **Ficha sencilla**: «📤 ¿Vamos? Compartir» (en sitios, «📤 Compartir»).
+- **Quitado** (decisión del usuario): 🎲 Sorpréndeme, 🎭 ¿Qué hay? (`agenda.js`), «¿Algo más?» y sus estilos. Está en git, en la v148.
+- **Quitada la foto de Candlelight** (derechos sin aclarar): ahora un degradado de color de velas. Sigue en la historia de git.
+- Prueba nueva: `pruebas/atajos.js`.
+
 ## v148 · Vista con ojos nuevos (2026-12-21)
 Arreglos tras usar la app como alguien que no la conoce (pedido del usuario):
 - **Ficha**: botones con texto «🔗 Web y entradas» (o «📚 Más información») y «🌐 Cómo llegar»; el lugar, también en sencillo; el

@@ -183,7 +183,7 @@ function salaFoto(s) {
   const t = `${s.lugar || ''} ${s.nombre || ''} ${(s.desc || '').slice(0, 220)}`;
   let id = (SALAS.find(([re]) => re.test(t)) || [])[1];
   if (!id && String(s.id).startsWith('au-') && /^\s*\(?sala|^\s*$/i.test(s.lugar || '')) id = 'auditorio'; // programación del Auditorio, en sus salas
-  if (!id && /candlelight/i.test(s.nombre || '')) return 'fotos/salas/candlelight.webp'; // (v129) foto que dio el usuario para los conciertos Candlelight
+  if (!id && /candlelight/i.test(s.nombre || '')) return 'velas'; // (v149) Candlelight: un color de velas, sin foto
   return id ? fotoSrc(id) : '';
 }
 // (v62) Ruleta horizontal de cines (como la rueda de Planes, de lado): la del centro es la elegida.
@@ -391,13 +391,24 @@ function viewEventos() {
     `; // (v94) Sin «Por revisar» ni «Sin fecha»: los avisos con fecha ya son eventos
 }
 // (v112) Modo sencillo: sin ¡Nuevo!, sin dibujos de categorías ni filtros; este finde y el siguiente, todo (menos cine y teatro).
+// (v149) Tres atajos para no recorrer toda la lista: 📅 Hoy, 🎠 Este finde y 📍 Cerca de mí (se combina con los otros dos).
+// Se apagan con otro toque y no se guardan: al volver a abrir la app, sale todo. La ubicación no sale del móvil.
+let evVer = '', evCerca = false;
+const KM_CERCA = 15;
+const atajosHTML = () => `<div class="ev-atajos" role="group" aria-label="Ver solo">${[['hoy', '📅', 'Hoy', evVer === 'hoy'], ['finde', '🎠', 'Este finde', evVer === 'finde'], ['cerca', '📍', 'Cerca de mí', evCerca]]
+  .map(([k, ic, n, on]) => `<button class="${on ? 'on' : ''}" data-evver="${k}" aria-pressed="${on}">${ic} ${n}</button>`).join('')}</div>${!evCerca ? '' : `<p class="muted mini-nota">${casa() ? `A menos de ${KM_CERCA} km. Si no se sabe el sitio exacto, cuenta el centro del municipio.` : '⏳ Buscando dónde estás…'}</p>`}`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-evver]'); if (!b) return; const k = b.dataset.evver;
+  if (k !== 'cerca') evVer = evVer === k ? '' : k; else { evCerca = !evCerca; if (evCerca && !casa()) pedirAqui(() => { evCerca = false; render(); }); }
+  evFoco = null; render(); });
 function eventosSencillo(sab) {
-  const hoy = hoyISO(), a = hoy < isoMas(sab, -1) ? hoy : isoMas(sab, -1), lista = eventosEntre(a, isoMas(sab, 8)).filter(([s]) => !CULTURA.includes(catDe(s)) && (!evSoloFav() || esFav(s))); // (v144) el 💛 también en sencillo
-  const bloques = [[a, isoMas(sab, 1), 'Este finde y estos días'], [isoMas(sab, 2), isoMas(sab, 8), 'El finde que viene']];
+  const hoy = hoyISO(), vie = isoMas(sab, -1), [p0, pN] = rangoRueda(0), ini = p0 < vie ? p0 : vie; // con puente, el finde empieza antes
+  const a = evVer === 'finde' ? (hoy > ini ? hoy : ini) : hoy < vie ? hoy : evVer === 'hoy' ? hoy : vie, z = evVer === 'hoy' ? a : evVer === 'finde' ? (pN > isoMas(sab, 1) ? pN : isoMas(sab, 1)) : isoMas(sab, 8);
+  const lista = eventosEntre(a, z).filter(([s]) => (!evCerca || !casa() || (distCasa(s) ?? 1e9) <= KM_CERCA) && !CULTURA.includes(catDe(s)) && (!evSoloFav() || esFav(s))); // (v144) el 💛 también en sencillo
+  const bloques = evVer ? [[a, z, evVer === 'hoy' ? 'Hoy' : 'Este finde']] : [[a, isoMas(sab, 1), 'Este finde y estos días'], [isoMas(sab, 2), isoMas(sab, 8), 'El finde que viene']];
   const siguen = lista.filter(([, f]) => sigueAbierto(f, a)), corta = lista.filter(([, f]) => !sigueAbierto(f, a));
   const html = bloques.map(([x, y, t], i) => { const l = corta.filter(([, f]) => (f[0] < a ? a : f[0]) >= x && (f[0] < a ? a : f[0]) <= y), sg = i ? '' : sigueHTML('sigue', siguen); if (!l.length) return sg;
     return `<section class="ev-sem ${x === a ? 'sem-hoy' : 'sem-1'}"><h2 class="sem-cab"><span><i class="sem-ic">📅</i> ${t}</span><small>${l.length} evento${l.length === 1 ? '' : 's'}</small></h2>${porDiasHTML(l, x)}</section>${sg}`; }).join('');
-  return focoHTML(lista) + (html || sinFavHTML() || '<div class="card muted">No hay eventos para estos dos findes.</div>') + sinFechaHTML();
+  return atajosHTML() + focoHTML(lista) + (html || sinFavHTML() || `<div class="card muted">${evVer || evCerca ? 'Nada con lo que has elegido arriba. Toca otra vez el botón verde para quitarlo.' : 'No hay eventos para estos dos findes.'}</div>`) + (evVer || evCerca ? '' : sinFechaHTML());
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }

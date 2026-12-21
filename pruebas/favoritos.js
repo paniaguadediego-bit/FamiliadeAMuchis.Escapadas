@@ -16,7 +16,6 @@ const P = require('./comun');
   await p.click('[data-fav="esc.favteatros"][data-v="leal"]'); await p.waitForTimeout(150);
   console.log('Teatro Leal favorito:', await p.evaluate(() => load('esc.favteatros', [])), '| un evento del Leal lleva 💛:', await p.evaluate(() => { const s = SITIOS.find(x => teatroDe(x) === 'leal'); return !!s && favIc(s) !== ''; }));
   console.log('Zona primera en el Tiempo:', await p.evaluate(() => zonasOrden()[0][0]));
-  console.log('Sorpréndeme: peso de un sitio de Garachico:', await p.evaluate(() => favSitio(SITIOS.find(s => s.municipio === 'Garachico'))));
   await P.tab(p, 'cultura'); await p.waitForTimeout(300);
   console.log('Primer cine en la cartelera:', await p.$eval('.cine-rueda .pantalla', b => b.textContent.trim()));
   await P.tab(p, 'finde'); await p.waitForTimeout(300);

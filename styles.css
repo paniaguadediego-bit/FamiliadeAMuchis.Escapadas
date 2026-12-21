@@ -202,7 +202,6 @@ button.reciente .carita { width: 32px; height: 32px; font-size: 17px; }
 .t-ic { font-size: 1.3rem; }
 .t-p { font-size: .8rem; color: var(--muted); }
 .t-pie { font-size: .75rem; text-align: right; margin-top: 4px; }
-.sorp .chips { margin-bottom: 2px; }
 
 /* 📅 Planes */
 .plan { border-left: 4px solid var(--quiero); }
@@ -279,11 +278,10 @@ body.con-resumen { overflow: hidden; }
 .mp-f-foto { margin: -10px -12px 8px; height: 110px; overflow: hidden; border-radius: 12px 12px 0 0; }
 .mp-f-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Este finde: portada y Sorpréndeme */
+/* Este finde: portada */
 .portada { min-height: 150px; display: flex; align-items: flex-end; margin: 4px 0 6px; }
 .portada .banner-tx { align-items: flex-end; padding: 16px 14px; }
 .portada .banner-n b { font-size: 1.35rem; }
-.sorp-ban { min-height: 120px; display: flex; align-items: flex-end; margin: 10px 0 0; }
 
 /* Islas: Tenerife activa, el resto «pronto» */
 .islas .chip.pronto { opacity: .55; border-style: dashed; }
@@ -371,7 +369,6 @@ nav#tabs button span { font-size: 1.15rem; }
 .portada { min-height: 6.8rem; margin: 2px 0 4px; }
 .portada .banner-tx { padding: 10px 12px; }
 .portada .banner-n b { font-size: 1.15rem; }
-.sorp-ban { min-height: 5.6rem; }
 .tiempo th, .tiempo td { padding: 4px 2px; }
 .tiempo table { font-size: .84rem; }
 .t-ic { font-size: 1.05rem; }
@@ -415,7 +412,7 @@ header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px
 header { position: sticky; margin-bottom: 11px; }
 header button { background: var(--card); box-shadow: var(--sombra); border: 1px solid var(--line); }
 /* Tarjetas blancas con sombra */
-.card, .ficha, .plan, .muni > summary.banner, .portada, .sorp-ban { box-shadow: var(--sombra); }
+.card, .ficha, .plan, .muni > summary.banner, .portada { box-shadow: var(--sombra); }
 .card, .ficha, .plan { border: 1px solid var(--line); }
 .ficha { background: var(--card); }
 .tiempo { border-top: 3px solid var(--azul-ic); }
@@ -486,14 +483,6 @@ button.plan-b-s { background: none; color: var(--fg); padding: 0; margin: 0; min
 .aviso-elegir button { margin-left: auto; flex: none; }
 .mapa.elegir .mp-vista { cursor: crosshair; }
 
-/* 🎭 ¿Qué hay? (v17) */
-.agenda .rejilla { grid-template-columns: repeat(4, 1fr); }
-.agenda .filtros-barra { margin-top: 8px; }
-.ag-res { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
-.ag-q { font-size: .88rem; margin-bottom: 6px; }
-.ag-sub { font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 10px 0 2px; }
-.ag-sitio { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
-.ag-sitio small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ag-nota { font-size: .76rem; margin: 6px 2px 0; }
 
 /* v18: puntitos del mapa, pestaña Tiempo, eventos arriba */
@@ -572,7 +561,6 @@ button.ev-enlace { display: block; width: 100%; text-align: left; color: var(--f
 .dispo-atajos button { margin: 0; font-size: .74rem; }
 .dispo-quien { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 10px; font-size: .74rem; color: var(--muted); margin-top: 5px; }
 .dispo-quien .carita { width: 1.35rem; height: 1.35rem; font-size: .75rem; }
-.fest-nota { font-size: .76rem; text-align: center; margin: -2px 0 4px; }
 /* Filtros de Sitios: siempre a la vista, pequeños */
 .filtros-mini { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sombra); padding: 6px 6px 4px; margin: 6px 0; }
 .fm-ops { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
@@ -679,14 +667,6 @@ button.enlace { display: inline; width: auto; min-height: 0; margin: 0; padding:
 
 .portada-l { font-size: .86rem; margin: 2px 0; }
 button.enlace.claro { color: #fff; text-decoration: underline; text-underline-offset: 2px; text-shadow: inherit; text-align: left; }
-.rapidos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; }
-button.rapido { margin: 0; width: auto; min-height: 0; padding: 6px 2px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
-  background: none; border: 0; box-shadow: none; color: var(--fg); font-size: .7rem; font-weight: 600; }
-button.rapido span { width: 3.1rem; height: 3.1rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.45rem;
-  background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); }
-button.rapido.on span { background: var(--pri); border-color: transparent; }
-button.rapido.on { color: var(--pri); }
-.panel-rapido { margin: 0 0 10px; animation: abrir .18s ease-out; }
 .car-cab { align-items: center; }
 .car-cab h2 { margin: 14px 2px 2px; }
 
@@ -740,7 +720,6 @@ details.ev-sem { margin: 8px 0; } details.ev-sem > summary { display: flex; just
 details.ev-sem > summary::-webkit-details-marker { display: none; }
 details.ev-sem > summary::after { content: "▾"; color: var(--muted); margin-left: 6px; } details.ev-sem:not([open]) > summary::after { content: "▸"; }
 details.ev-sem > summary small { margin-left: auto; color: var(--muted); font-weight: 500; }
-.rapidos { grid-template-columns: repeat(3, 1fr); }
 .conmutador.cultura button { font-size: .9rem; gap: 5px; }
 nav#tabs button { font-size: .58rem; } nav#tabs button span { font-size: 1.1rem; }
 .mp-traza { position: absolute; left: 0; top: 0; pointer-events: none; }
@@ -972,7 +951,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v148"; }
+:root { --css-ver: "v149"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1489,10 +1468,15 @@ nav#tabs { padding-inline: max(0px, calc((100% - 720px) / 2)); }
 .ver-txt { margin: 8px 0 4px; padding: 6px 10px; border-left: 4px solid var(--ver-bg); border-radius: 6px; background: color-mix(in srgb, var(--ver-bg) 14%, var(--card)); font-size: .84rem; }
 .ev-sem h3.ev-dia { margin: 14px 0 6px; padding: 0; font-size: .92rem; color: var(--fg); text-transform: none; letter-spacing: 0; }
 .ev-sem.sem-sigue { --sem: #6b5a45; --sem-bg: linear-gradient(115deg, #4a3d2e, #6b5a45 55%, #9a8468); }
-.lista-mapa { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
-.lista-mapa button { flex: 1; min-height: 40px; margin: 0; padding: 6px; border: 0; border-radius: 999px; background: transparent; color: var(--fg); font-weight: 600; }
-.lista-mapa button.on { background: var(--pri); color: var(--pri-fg, #fff); }
+.lista-mapa, .ev-atajos { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.lista-mapa button, .ev-atajos button { flex: 1; min-height: 40px; margin: 0; padding: 6px; border: 0; border-radius: 999px; background: transparent; color: var(--fg); font-weight: 600; }
+.lista-mapa button.on, .ev-atajos button.on { background: var(--pri); color: var(--pri-fg, #fff); }
 .bv-lema { margin: 0 0 12px; font-size: .9rem; color: var(--muted); } .bv-lema b { display: block; font-size: 1.05rem; color: var(--pri); }
 .rueda { scroll-padding-bottom: 30%; padding: calc(25rem * .35 - 2.75rem) 0 calc(25rem * .65 - 2.75rem); }
 [data-sencillo] .rueda { padding: calc(var(--rh) * .35 - 2.75rem) 0 calc(var(--rh) * .65 - 2.75rem); }
 .fav-grid .fz-teide { grid-column: 1 / -1; }
+
+/* v149 · Atajos de Eventos y compartir en la ficha sencilla */
+.ev-atajos { flex-wrap: wrap; border-radius: 26px; }
+.ev-atajos button { white-space: nowrap; font-size: .88rem; flex: 1 1 auto; }
+.ficha-ir button { flex: 1 1 9rem; min-height: 44px; margin: 0; padding: 8px 10px; font-size: .92rem; }

@@ -18,7 +18,7 @@ function festivosEntre(a, b) {
 const diaSemana = f => new Date(f.slice(0, 10) + 'T12:00').getDay();
 function festivosHTML() {
   const m = miMuni();
-  return `<div class="card"><p class="muted">Salen en Planes y en 🎲 Sorpréndeme los festivos nacionales, de Canarias y de Tenerife. Elige tu municipio para ver también sus 2 festivos locales (se guarda solo en este móvil).</p>
+  return `<div class="card"><p class="muted">Salen en Planes los festivos nacionales, de Canarias y de Tenerife. Elige tu municipio para ver también sus 2 festivos locales (se guarda solo en este móvil).</p>
     <label class="orden-sel ancho"><span class="vh">Municipio</span><select id="mimuni"><option value="">🎉 Sin festivos locales</option>${MUNICIPIOS.map(x => `<option ${x === m ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
     ${FESTIVOS ? `<p class="muted fuente-fest">📚 ${FESTIVOS.fuentes.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.split(' · ')[0])}</a>`).join(' · ')}</p>` : ''}</div>`;
 }

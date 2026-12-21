@@ -26,20 +26,19 @@ isla y planes de fin de semana. Este archivo describe **cómo es la app ahora**;
 
 ## Archivos
 - `index.html` · `styles.css` · `sw.js` · `manifest.json` · `icons/` (archipiélago; `icons/cat/*.webp` = dibujos del usuario).
-- Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, finde, agenda, diario, favoritos, app.
+- Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, finde, diario, favoritos, app.
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
 - `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, Más, menú ⋮, buscador, modo sencillo).
 - `nube.js`: Firebase (Google, perfil, grupos, marcas compartidas, pestaña Grupo). `firebase-config.js`: `window.FIREBASE_CONFIG`.
 - `eventos.js`: reglas de fecha, agendas automáticas, pestañas Eventos/Teatro/Cine, ¡Nuevo!, avisos de ayuntamientos.
-- `planes.js`: planes del grupo, disponibilidad, calendario, rueda de findes. `finde.js`: Planes (portada), tiempo, Sorpréndeme.
+- `planes.js`: planes del grupo, disponibilidad, calendario, rueda de findes. `finde.js`: Planes (portada), tiempo, ubicación (`pedirAqui`).
 - `propios.js`: sitios del grupo (`mezclarSitios()` → `SITIOS`). `diario.js`: diario, Resumen del año (PDF por Imprimir), pasaporte.
 - `festivos.js` + `data/festivos.json`: festivos (BOE) y locales (BOC). `islas.js`: islas (solo Tenerife activa) y `MUNI`.
-- `agenda.js`: 🎭 ¿Qué hay? y `rapidosHTML` (➕ Plan, 🎲, 🎭): **ocultos por decisión del usuario (v127)**, el código queda.
 - `favoritos.js`: 💛 menú de favoritos con fotos y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `palabras.js`: 📖 palabra canaria de la semana (generado). `firebase/firestore.rules` (+ `firebase.json`).
 - `data/`: `sitios.json` (catálogo), `fotos.json`, `senderos.json`, `agenda*.json`, `revision.json`, `cine.json`, `miniaturas.json`.
-- `fotos/`: `ev/` miniaturas de eventos (automáticas), `cines/` (ilustraciones del usuario), `salas/candlelight.webp` (del usuario).
+- `fotos/`: `ev/` miniaturas de eventos (automáticas), `cines/` (ilustraciones del usuario).
 - `pruebas/`: Playwright (`comun.js`, `humo.js` y uno por función). `herramientas/`: lectores y generadores (abajo).
 - `tareas/`, `logs/`, `ESTADO_AGENTES.md`, `pruebas/capturas/` no se suben (agentes de OpenCode, ver al final).
 
@@ -65,7 +64,7 @@ cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea.
   {mes, dow, n} · `fechas` {lista}. `destacado: true` = los grandes (Carnaval, Corpus de La Orotava, Romería del Socorro…).
 
 ## Iconos (uno por significado)
-🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos · 🎭 Teatro (y el antiguo ¿Qué hay?) · 🎬 Cine · 👥 Grupo · ☰ Más · 🌤️ tiempo.
+🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos · 🎭 Teatro · 🎬 Cine · 👥 Grupo · ☰ Más · 🌤️ tiempo.
 Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 finde de la rueda · 💡 idea ·
@@ -99,14 +98,15 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
   otros órdenes; tipos en una fila y más filtros plegados (marcas, grupo, 🧸, colecciones 🌧️/💦).
 - **Fichas** (`fichaHTML`): marcas arriba; ⭐/🧸/nota solo con marca; caritas del grupo; planes; pie con fuente, 🌐, 📤, 🗺️.
   Eventos: hojita de fecha (`hojaHTML`), dibujo de categoría en la esquina (`.cat-esquina`, `catSello`), foto de la sala de
-  fondo (`salaFoto`: Leal, Guimerá, Auditorio, Candlelight). Al abrir una ficha no debe saltar (`fijarFicha`).
-  (v148) `irHTML`: «🔗 Web y entradas» / «📚 Más información» y «🌐 Cómo llegar», con texto; `verificarHTML`: frase entera.
+  fondo (`salaFoto`: Leal, Guimerá, Auditorio; Candlelight, un degradado `velas`). Al abrir una ficha no debe saltar (`fijarFicha`).
+  (v148) `irHTML`: «🔗 Web y entradas» / «📚 Más información» y «🌐 Cómo llegar», con texto (y 📤 Compartir en sencillo, v149); `verificarHTML`: frase entera.
 - **Mapa** (propio, sin librerías; calles de OSM con conexión): zoom 9-16 (`MPZ`), puntitos y desde el zoom 11 iconos (12 en
   los modos, `mpzIconos`). Filtros de tipo centrados arriba; debajo del mapa «🥾 Modo pateo» y «🍷 Modo guachincheo»
   (`MP_MODOS`, `mpModo`): con modo solo ese tipo (pateo con trazados); sin modo, el resto. Panel «📍 Municipios».
 - **Eventos / Teatro / Cine**: arriba del todo, fechas (`RANGOS`; Teatro `esc.culrango`) y zonas (`filtrosArribaHTML`) y, solo en Eventos, justo debajo los iconos de
   categoría; todos filtran también ¡Nuevo!; semanas plegadas perezosas (`semHTML`/`llenarSem`: las fichas se crean al abrir); categorías con dibujos (`CAT_EV`, `CAT_IMG`; cine y teatro van aparte, `CULTURA`), rango
   (`RANGOS`, por defecto 2 meses), zonas con casillas (varias, `evZonas`), plegar/desplegar. «Solo mis favoritos» ya no está en la lista: es el botón 💛/🤍 de la cabecera (`#favbtn`, `pintarFavBtn`, solo en Planes, Eventos y Teatro) y filtra también la rueda y ¡Nuevo!.
+  (v149) En sencillo, arriba: 📅 Hoy · 🎠 Este finde · 📍 Cerca de mí (`atajosHTML`, `evVer`, `evCerca`, 15 km; no se guardan).
   (v148) Dentro de cada semana, por días (`porDiasHTML`); lo ya abierto que dura > 4 días, en «🕰️ También sigue abierto»
   (`sigueAbierto`, `sigueHTML`; en la rueda, una tarjeta final `data-versiguen`).
   Semanas en franjas de color con degradado (`.sem-hoy`, `.sem-0`…`.sem-4`) pegadas arriba al desplazar (`--cab-h`); se
@@ -178,11 +178,11 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `v36`…) y
+  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `atajos`, `v36`…) y
   `python3 pruebas/lectores.py` (lectores, sin internet). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con
   `herramientas/lanzar_agente.sh <agente> <tema> [modelo]` tras escribir `tareas/<agente>_<tema>.md`; revisar su entrega.
 - Decisiones del usuario vigentes: solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
-  móvil descartados por ahora; Sorpréndeme y ¿Qué hay? ocultos; Trivial descartado.
+  móvil descartados por ahora; Sorpréndeme y ¿Qué hay? quitados (v149; en git, v148); Trivial descartado.
