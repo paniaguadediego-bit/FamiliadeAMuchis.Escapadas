@@ -1,6 +1,6 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2026-12-21T09:01Z",
+"actualizado": "2026-12-21T22:41Z",
 "completo": true,
 "ignorar": [
 "https://lagenda.org/programacion/27-festival-de-navidad-troveros-de-asieta-tenerife-leal-teatro-diciembre-2026-44744",
@@ -20,6 +20,8 @@
 "https://lagenda.org/programacion/esteban-vicente-umbrales-de-luz-tenerife-arte-2026-44282",
 "https://lagenda.org/programacion/estopati-buho-club-la-laguna-2027-enero-tributo-estopa-44808",
 "https://lagenda.org/programacion/familiengo-el-cante-de-las-familias-gitanas-diciembre-tenerife-2026-44296",
+"https://lagenda.org/programacion/father-tereza-nvotova-cine-tea-tenerife-2026-diciembre-45075",
+"https://lagenda.org/programacion/finde-en-costa-magica-beach-club-tenerife-25-27-diciembre-2026-45070",
 "https://lagenda.org/programacion/formas-guillermo-sureda-arte-tenerife-2026-44771",
 "https://lagenda.org/programacion/iv-venezuela-habla-gaiteando-tenerife-leal-teatro-diciembre-2026-44746",
 "https://lagenda.org/programacion/jazz-calo-quartet-43fimc-tenerife-2027-44867",
@@ -36,6 +38,7 @@
 "https://lagenda.org/programacion/pedro-gonzalez-el-nacimiento-de-una-pintura-arte-tenerife-2026-2027-44630",
 "https://lagenda.org/programacion/poderio-market-santa-cruz-tenerife-2026-diciembre-45042",
 "https://lagenda.org/programacion/sentire-ana-lilia-martin-cultura-arte-tenerife-2026-44515",
+"https://lagenda.org/programacion/seras-mito-danza-paula-quintana-tenerife-diciembre-2026-45072",
 "https://lagenda.org/programacion/sinfonica-de-tenerife-43fimc-tenerife-2027-44866",
 "https://lagenda.org/programacion/solo-de-taller-arte-tenerife-2027-ventura-aleman-44766",
 "https://lagenda.org/programacion/todo-es-comienzo-joyeria-arte-tenerife-2026-angeles-marco-44765",
@@ -772,23 +775,6 @@
 "visto": "",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-44816",
-"nombre": "Paco Díaz Qtet plays Charlie Parker",
-"desde": "2026-12-22",
-"hasta": "2026-12-22",
-"lugar": "Auditorio de Adeje",
-"municipio": "Adeje",
-"categoria": "otros",
-"extracto": "Paco Díaz Quartet presenta un proyecto dedicado a la obra de Charlie 'Bird' Parker, figura clave en la evolución del jazz moderno. El ensemble cuenta con los talentos de Iván Rojas, Ruimán Martín y… 20:00. 12 euros.",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/paco-diaz.jpg",
-"url": "https://lagenda.org/programacion/paco-diaz-qtet-plays-charlie-parker-concierto-tenerife-diciembre-2026-adeje-44816",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": 28.10139,
-"lon": -16.75528,
 "aprox": true
 },
 {
