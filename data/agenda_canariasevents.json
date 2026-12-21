@@ -1,6 +1,6 @@
 {
 "fuente": "Canarias Events · canarias.events",
-"actualizado": "2026-12-21T12:20Z",
+"actualizado": "2026-12-21T22:56Z",
 "eventos": [
 {
 "id": "ce-f202266a-concurso-de-belenes-2026",
@@ -919,6 +919,24 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-11-25T08:44:43",
 "visto": ""
+},
+{
+"id": "ce-3d9d1e6e-caf-quijano-gastro-navidad-market-fest",
+"nombre": "Café Quijano - Gastro Navidad Market Fest",
+"desde": "2026-12-26",
+"hasta": "2026-12-26",
+"lugar": "Plaza de España",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "feria",
+"extracto": "Actuación de Café Quijano en el escenario de la Plaza de España, dentro del Gastro Navidad Market Fest, para cantar sus grandes éxitos en ambiente navideño.",
+"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/Image-03974cd754-FbmDN5mnh2M7kNx0bwG2lDGj4A4CUx.jpg",
+"url": "https://canarias.events/es/tenerife/event/3d9d1e6e-caf-quijano-gastro-navidad-market-fest/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12-21T18:57:05",
+"visto": "2026-12-21"
 },
 {
 "id": "ce-872b3474-concierto-gospel-shine-voices",
@@ -2055,6 +2073,24 @@
 "visto": ""
 },
 {
+"id": "ce-a5387889-tenerguera-trail-2027",
+"nombre": "Tenerguera Trail 2027",
+"desde": "2027-01-10",
+"hasta": "2027-01-10",
+"lugar": "El Molledo",
+"municipio": "Santiago del Teide",
+"categoria": "deporte",
+"extracto": "Tenerguera Trail es una carrera de montaña de ocho kilómetros en El Molledo, con aproximadamente 405 metros de desnivel positivo. Los participantes pueden correr individualmente o en pareja.",
+"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/tenerguera-trail-2027_96dpi-4n8rJ6jt2eworklaqqPlBZnOxcTS49.png",
+"url": "https://canarias.events/es/tenerife/event/a5387889-tenerguera-trail-2027/",
+"lat": 28.26833,
+"lon": -16.80697,
+"aprox": true,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12-21T18:55:53",
+"visto": "2026-12-21"
+},
+{
 "id": "ce-6dce7857-sinf-nica-de-tenerife",
 "nombre": "Sinfónica de Tenerife",
 "desde": "2027-01-12",
@@ -2431,6 +2467,24 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-17T16:11:42",
 "visto": ""
+},
+{
+"id": "ce-dbda2ee5-concierto-tributo-a-guns-n-roses-gansos-rosas",
+"nombre": "Concierto tributo a Guns N’ Roses: Gansos Rosas",
+"desde": "2027-01-22",
+"hasta": "2027-01-22",
+"lugar": "Aguere Espacio Cultural",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "musica",
+"extracto": "Gansos Rosas celebran su 20.º aniversario con un concierto tributo a Guns N’ Roses. La banda interpretará algunos de los grandes éxitos del grupo estadounidense. **21:00** Concierto de Gansos Rosas",
+"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/tributo-a-guns-nroses_96dpi-vzb4CphEU94OU66uTAiXbZ1ukDTKKM.png",
+"url": "https://canarias.events/es/tenerife/event/dbda2ee5-concierto-tributo-a-guns-n-roses-gansos-rosas/",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12-21T18:56:43",
+"visto": "2026-12-21"
 },
 {
 "id": "ce-00103a80-dora-cantero-con-cosas-que-caen-del-cielo-en-el",
