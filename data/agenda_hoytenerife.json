@@ -1,6 +1,6 @@
 {
 "fuente": "Hoy Tenerife · hoytenerife.app",
-"actualizado": "2026-12-22T07:08Z",
+"actualizado": "2026-12-22T09:28Z",
 "eventos": [
 {
 "id": "ht-materialidad-y-demora-centro-de-arte-l-recova-santa-cruz",
@@ -417,6 +417,24 @@
 "visto": ""
 },
 {
+"id": "ht-folk-fest-plaza-la-pescadora-arona-10",
+"nombre": "Folk Fest",
+"desde": "2026-12-22",
+"hasta": "2026-12-22",
+"lugar": "Plaza La Pescadora",
+"municipio": "Arona",
+"categoria": "musica",
+"extracto": "Folk Fest es un festival que se celebra el martes 22 de diciembre. Tendrá lugar en la Plaza La Pescadora, en Arona (Tenerife).",
+"foto": "https://www.hoytenerife.app/assets/default-musica-v2_1280x720.jpg",
+"url": "https://www.hoytenerife.app/planes/folk-fest-plaza-la-pescadora-arona_10/",
+"lat": 28.050612,
+"lon": -16.71951,
+"aprox": false,
+"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
+"lm": "2026-11-28",
+"visto": "2026-12-22"
+},
+{
 "id": "ht-folk-fest-plaza-la-pescadora-arona",
 "nombre": "Folk Fest",
 "desde": "2026-12-22",
@@ -775,24 +793,6 @@
 "verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
 "lm": "",
 "visto": ""
-},
-{
-"id": "ht-candlelight-clasicos-de-navidad-espacio-mutua-tinerfena-",
-"nombre": "Candlelight: Clásicos de Navidad",
-"desde": "2026-12-26",
-"hasta": "2026-12-26",
-"lugar": "Espacio Mutua Tinerfeña",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Candlelight: Clásicos de Navidad forma parte del ciclo Candlelight, cuyos conciertos ofrecen una experiencia musical inmersiva con una ambientación basada en la tenue luz de las velas. El ciclo está organizado por Fever y apoya al talento…",
-"foto": "https://www.hoytenerife.app/images/planes/84d317563684e077b4c6ec7225099b361150b0afca896217fe285ef03d0db367/26f89a9dcce529a25d8674cee9361a4450b721e91569211ac0412a35a3da7267/768x432/jpg/",
-"url": "https://www.hoytenerife.app/planes/candlelight-clasicos-de-navidad-espacio-mutua-tinerfena-santa-cruz-de-tenerife/",
-"lat": 28.4882489,
-"lon": -16.3135428,
-"aprox": false,
-"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "",
-"visto": "2026-12-22"
 },
 {
 "id": "ht-carrera-popular-xiii-san-silvestre-avenida-maritima-cand",
@@ -2055,24 +2055,6 @@
 "visto": ""
 },
 {
-"id": "ht-xv-gran-roscon-de-reyes-avenida-emilio-luque-moreno-la-o",
-"nombre": "XV Gran Roscón de Reyes",
-"desde": "2027-01-04",
-"hasta": "2027-01-04",
-"lugar": "Avenida Emilio Luque Moreno",
-"municipio": "La Orotava",
-"categoria": "otros",
-"extracto": "El Ayuntamiento de La Orotava, a través de la Concejalía de Comercio, organiza la decimoquinta edición del Gran Roscón de Reyes en La Orotava, Tenerife. El roscón tendrá más de 400 metros de longitud y se podrá disfrutar mediante un…",
-"foto": "https://www.hoytenerife.app/images/planes/d06f8d5c123003e7f03e66a4c0ad45a21cae600b1fce5f9bc923fd98aa41eeb3/ec84204fec69d4ec55b5c2c93fda810c064c201cefd0ef6c43e979b5a51a1215/1920x1080/jpg/",
-"url": "https://www.hoytenerife.app/planes/xv-gran-roscon-de-reyes-avenida-emilio-luque-moreno-la-orotava/",
-"lat": 28.3924379,
-"lon": -16.5201261,
-"aprox": false,
-"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "2026-12-22",
-"visto": "2026-12-22"
-},
-{
 "id": "ht-batucada-almagec-recinto-junto-al-ayuntamiento-candelari",
 "nombre": "Batucada Almagec",
 "desde": "2027-01-05",
@@ -2503,24 +2485,6 @@
 "verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
 "lm": "2026-12-02",
 "visto": ""
-},
-{
-"id": "ht-malbert-teatro-union-tejina-san-cristobal-de-la-laguna",
-"nombre": "Malbert",
-"desde": "2027-01-09",
-"hasta": "2027-01-09",
-"lugar": "Teatro Unión Tejina",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "teatro",
-"extracto": "Este espectáculo combina humor y magia. Se celebra en el Teatro Unión Tejina, en San Cristóbal de La Laguna (Tenerife).",
-"foto": "https://www.hoytenerife.app/images/planes/c9a8982e1de93a2cde4258ff6b64c14d3198ec9db8c92098f64a87c76aa46944/fce9c0d9f4fa61ef60646a24bc099780fad643f1e036eae8976061eb0444333a/480x270/jpg/",
-"url": "https://www.hoytenerife.app/planes/malbert-teatro-union-tejina-san-cristobal-de-la-laguna/",
-"lat": 28.5336981,
-"lon": -16.3625446,
-"aprox": false,
-"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "2026-12-22",
-"visto": "2026-12-22"
 },
 {
 "id": "ht-piano-loops-en-tenerife-paraninfo-de-la-universidad-de-l",
@@ -5928,6 +5892,19 @@
 "https://www.hoytenerife.app/planes/senderismo-por-el-interior-del-parque-rural-de-teno-santiago-del-teide/": "",
 "https://www.hoytenerife.app/planes/excursion-a-siam-park-con-entradas-desde-el-sur-de-tenerife-los-gigantes/": "",
 "https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-basica-piramides-de-guimar-s-a-u-guimar/": "",
-"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/": ""
+"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/": "",
+"https://www.hoytenerife.app/planes/curso-de-iniciacion-a-la-fotografia-tagoror-joven-de-san-isidro-granadilla-de-abona/": "2026-11-29",
+"https://www.hoytenerife.app/planes/academia-de-baile-dile-que-si-auditorio-infanta-leonor-arona/": "2026-11-28",
+"https://www.hoytenerife.app/planes/la-ruta-de-los-deseos-valle-san-lorenzo-arona/": "2026-12-04",
+"https://www.hoytenerife.app/planes/ronda-de-lo-divino-de-la-agrupacion-folklorica-chajoigo-calles-de-barranco-hondo-candelaria/": "2026-12-04",
+"https://www.hoytenerife.app/planes/taller-familiar-para-elaborar-patines-de-hielo-casa-de-la-cultura-tacoronte/": "2026-12-12",
+"https://www.hoytenerife.app/planes/cabalgata-de-papa-noel-milla-de-oro-arona/": "2026-12-17",
+"https://www.hoytenerife.app/planes/familiengo-el-cante-de-las-familias-gitanas-teatro-leal-san-cristobal-de-la-laguna/": "2026-11-28",
+"https://www.hoytenerife.app/planes/concierto-de-navidad-grupos-folkloricos-de-adeje-teatro-de-adeje/": "2026-12-18",
+"https://www.hoytenerife.app/planes/cajon-desastre-teatro-circo-santa-cruz-de-la-palma/": "2026-12-17",
+"https://www.hoytenerife.app/planes/festival-de-navidad-dile-que-si-en-tenerife-auditorio-infanta-leonor-los-cristianos/": "2026-12-02",
+"https://www.hoytenerife.app/planes/ii-taller-del-proyecto-raices-y-alas-siec-granadilla-de-abona/": "2026-12-09",
+"https://www.hoytenerife.app/planes/ii-taller-del-proyecto-raices-y-alas-salon-de-actos-del-convento-de-granadilla-granadilla-de-abona/": "2026-12-15",
+"https://www.hoytenerife.app/planes/taller-infantil-de-dulces-de-aqui-y-de-alla-siec-san-isidro-granadilla-de-abona/": "2026-11-29"
 }
 }
