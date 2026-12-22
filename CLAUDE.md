@@ -90,8 +90,8 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - `confirmar({…})` en vez de `confirm()`.
 
 ## Pestañas
-- **Planes** (`viewFindeS5`): portada (pase de fotos, saludo + nombre, 📖 palabra canaria de la semana que despliega su
-  definición de la Academia Canaria de la Lengua; crédito de la foto dentro) → rueda de findes en 3 páginas (este, el que
+- **Planes** (`viewFindeS5`): portada «de un vistazo» (v154, elegida por el usuario: pase de fotos que al tocarlas abren su ficha, fecha, tiempo de
+  la zona favorita con `zonaPortada`, y tres botones: hoy, este finde, próximo plan; cuentan con `listaSencillo`, igual que Eventos) → 📖 palabra canaria (`palabraHTML`) → rueda de findes en 3 páginas (este, el que
   viene, en 2 semanas; `paginadorFindes`, `girarRuedas`) → calendario (solo con grupo). En sencillo la rueda ocupa el alto
   libre (`--rh`). Palabras: `palabras.js` (cada una con su `lunes`; dic. 2026 + 52 de 2027, luego se repiten), generado por
   `herramientas/palabras_acl.py` (lista y orden en el propio script).

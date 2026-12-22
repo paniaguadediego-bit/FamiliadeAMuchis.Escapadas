@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v154 · Portada «de un vistazo» (2026-12-22, el usuario eligió la A con un toque de la B)
+- Foto más grande; tocarla abre la ficha de ese sitio (📍 nombre y crédito a la vista). Fecha y tiempo de hoy en tu zona favorita (sin
+  favoritos, Santa Cruz); tocarlo abre el Tiempo.
+- Tres botones: 📅 eventos de hoy, 🎠 este finde (abren Eventos ya filtrado y con el mismo número) y 🙋 el próximo plan, que abre su ventana; sin
+  planes, «Proponer»; sin grupo, «Grupo». La palabra canaria, debajo en su propia franja. La rueda sigue cabiendo sin desplazar.
+- Prueba: `pruebas/portada.js`, rehecha.
+
 ## v153 · El Sauzal por una fuente permitida (2026-12-22)
 - canarias.events (robots.txt: todo permitido) tiene fichas que no están en su sitemap: `de_portada` lee también su página de Tenerife y las
   de cada mes. **60 eventos más** (marzo-diciembre de 2027), con DanzaTTack, la Carrera de Ravelo y Verano de Cuento, que solo daba el

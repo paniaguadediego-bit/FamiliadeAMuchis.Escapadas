@@ -400,12 +400,16 @@ const atajosHTML = () => `<div class="ev-atajos" role="group" aria-label="Ver so
 document.addEventListener('click', e => { const b = e.target.closest('[data-evver]'); if (!b) return; const k = b.dataset.evver;
   if (k !== 'cerca') evVer = evVer === k ? '' : k; else { evCerca = !evCerca; if (evCerca && !casa()) pedirAqui(() => { evCerca = false; render(); }); }
   evFoco = null; render(); });
-function eventosSencillo(sab) {
+// Los del modo sencillo entre a y z: los de esos días (`corta`) y lo que ya estaba abierto (`siguen`). La portada cuenta con esto mismo.
+function listaSencillo(ver, sab = proximoSabado(), cerca = false) {
   const hoy = hoyISO(), vie = isoMas(sab, -1), [p0, pN] = rangoRueda(0), ini = p0 < vie ? p0 : vie; // con puente, el finde empieza antes
-  const a = evVer === 'finde' ? (hoy > ini ? hoy : ini) : hoy < vie ? hoy : evVer === 'hoy' ? hoy : vie, z = evVer === 'hoy' ? a : evVer === 'finde' ? (pN > isoMas(sab, 1) ? pN : isoMas(sab, 1)) : isoMas(sab, 8);
-  const lista = eventosEntre(a, z).filter(([s]) => (!evCerca || !casa() || (distCasa(s) ?? 1e9) <= KM_CERCA) && !CULTURA.includes(catDe(s)) && (!evSoloFav() || esFav(s))); // (v144) el 💛 también en sencillo
+  const a = ver === 'finde' ? (hoy > ini ? hoy : ini) : hoy < vie ? hoy : ver === 'hoy' ? hoy : vie, z = ver === 'hoy' ? a : ver === 'finde' ? (pN > isoMas(sab, 1) ? pN : isoMas(sab, 1)) : isoMas(sab, 8);
+  const lista = eventosEntre(a, z).filter(([s]) => (!cerca || !casa() || (distCasa(s) ?? 1e9) <= KM_CERCA) && !CULTURA.includes(catDe(s)) && (!evSoloFav() || esFav(s))); // (v144) el 💛 también en sencillo
+  return { a, z, lista, siguen: lista.filter(([, f]) => sigueAbierto(f, a)), corta: lista.filter(([, f]) => !sigueAbierto(f, a)) };
+}
+function eventosSencillo(sab) {
+  const { a, z, lista, siguen, corta } = listaSencillo(evVer, sab, evCerca);
   const bloques = evVer ? [[a, z, evVer === 'hoy' ? 'Hoy' : 'Este finde']] : [[a, isoMas(sab, 1), 'Este finde y estos días'], [isoMas(sab, 2), isoMas(sab, 8), 'El finde que viene']];
-  const siguen = lista.filter(([, f]) => sigueAbierto(f, a)), corta = lista.filter(([, f]) => !sigueAbierto(f, a));
   const html = bloques.map(([x, y, t], i) => { const l = corta.filter(([, f]) => (f[0] < a ? a : f[0]) >= x && (f[0] < a ? a : f[0]) <= y), sg = i ? '' : sigueHTML('sigue', siguen); if (!l.length) return sg;
     return `<section class="ev-sem ${x === a ? 'sem-hoy' : 'sem-1'}"><h2 class="sem-cab"><span><i class="sem-ic">📅</i> ${t}</span><small>${l.length} evento${l.length === 1 ? '' : 's'}</small></h2>${porDiasHTML(l, x)}</section>${sg}`; }).join('');
   return atajosHTML() + focoHTML(lista) + postersHTML(corta) + (html || sinFavHTML() || `<div class="card muted">${evVer || evCerca ? 'Nada con lo que has elegido arriba. Toca otra vez el botón verde para quitarlo.' : 'No hay eventos para estos dos findes.'}</div>`) + (evVer || evCerca ? '' : sinFechaHTML());

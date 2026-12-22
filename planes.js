@@ -294,7 +294,7 @@ function diaHTML(f) {
   const titulo = new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   const dias = [...new Set(b.dias.map(k => k.slice(0, 10)))], ps = proximosPlanes().filter(p => dias.some(d => planEntre(p, d, d)));
   const fests = dias.map(d => [d, festivo(d)]).filter(([, n]) => n);
-  const abierto = planForm && !planForm.sitioId && planForm.sabado === f;
+  const abierto = planForm && !planForm.sitioId && !planForm.carrusel && planForm.sabado === f;
   return `<section class="finde dia-sel ${b.tipo}">
     <div class="finde-cab"><span class="finde-f"><b>${esc(titulo[0].toUpperCase() + titulo.slice(1))}</b></span>
       ${abierto ? '' : `<button class="mini" data-plan="abrir" data-sabado="${f}">＋ Plan este día</button>`}</div>
@@ -447,7 +447,7 @@ const avisoPlanesHTML = () => { const n = proximosPlanes().length; return n ? `<
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   const a = b.dataset.plan, id = b.dataset.id, val = k => (document.getElementById(k) || {}).value || '';
-  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado }; render(); const f = document.querySelector('.plan-form'); if (f) f.scrollIntoView({ block: 'center' }); }
+  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado, carrusel: b.dataset.carrusel }; render(); const f = document.querySelector('.plan-form'); if (f) f.scrollIntoView({ block: 'center' }); }
   else if (a === 'cerrar') { planForm = null; borrarBorrador(/^pl-/); render(); }
   else if (a === 'crear') proponerPlan({ sitioId: planForm && planForm.sitioId, destino: val('pl-destino'), isla: val('pl-isla') || 'tenerife', fecha: val('pl-fecha'), opciones: [val('pl-op2'), val('pl-op3')], hasta: val('pl-hasta'), nota: val('pl-nota'), planB: val('pl-b') });
   else if (a === 'si' || a === 'no') apuntarse(id, a === 'si');
