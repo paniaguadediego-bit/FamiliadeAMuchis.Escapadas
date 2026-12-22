@@ -1,5 +1,16 @@
 # PROGRESO
 
+## v150 · Todos los eventos con foto y más movimiento (2026-12-22)
+- **Fotos que los lectores se dejaban**: tenerife.music (`fotos_tm`: 0 → 120 de 120), avisos de Arona, Candelaria y La Orotava
+  (`foto_pagina`, `completar_fotos`), Tickety sin dominio. Un repetido con foto se la pasa al que se enseña.
+- **Si la web no da foto** (`apoyoDe`): la del sitio donde es o una de su municipio (Commons), dicho con 📍; si no, el dibujo de su categoría.
+  Si una foto no carga, `fotoFalla` pone la siguiente. `miniaturas_eventos.py` respeta el robots.txt de cada servidor de fotos.
+- **Movimiento** (`movimiento.js`): carteles que pasan solos en Eventos (sencillo), la vista entra por el lado al que vas, las tarjetas
+  suben al desplazar y saltan iconos al marcar, votar o apuntarse. Quieto con «reducir movimiento».
+- **Grupo, visto como alguien nuevo**: un evento se propone para su día (antes, el sábado aunque ya hubiera pasado); los planes salen los
+  primeros en la rueda y antes del pasaporte; el código para invitar, arriba si aún no hay nadie; «Toca los que te valgan» al votar.
+- Fallo de la v149: los 3 atajos de Eventos salían apilados. Prueba nueva: `pruebas/movimiento.js`.
+
 ## v149 · Atajos en Eventos y compartir (2026-12-21)
 - **Eventos en modo sencillo**: botones 📅 Hoy, 🎠 Este finde y 📍 Cerca de mí (`atajosHTML`, `evVer`, `evCerca`): se combinan, se apagan
   con otro toque y no se guardan. «Cerca» = 15 km (`KM_CERCA`), con la ubicación solo en el móvil.

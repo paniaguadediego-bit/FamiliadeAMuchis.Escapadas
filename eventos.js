@@ -161,7 +161,7 @@ function cargarAgenda(d, clave = 'tenerife') {
       // misma agenda, dos nombres distintos el mismo día son dos eventos (las obras de un mismo festival) (v94).
       const clv = norm(e.nombre) + '|' + e.desde + '|' + (e.municipio || ''), f = firmaEv(e), dia = porDia[e.desde] || (porDia[e.desde] = []);
       const ya = vistos.get(clv) || (dia.find(o => o.k !== k && mismoEvento(f, o.f)) || {}).id;
-      if (ya) { AGENDA_ALIAS[e.id] = ya; continue; }
+      if (ya) { AGENDA_ALIAS[e.id] = ya; if (e.foto && !FOTOS_AG[ya]) FOTOS_AG[ya] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url, mini: e.id }; continue; } // (v150) si el repetido trae foto y este no, se aprovecha
       dia.push({ id: e.id, f, k }); vistos.set(clv, e.id);
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
       AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: e.lat, lon: e.lon, aprox: !!e.aprox, agenda: true,
@@ -355,7 +355,7 @@ function semHTML(k, cls, titulo, nTxt, lista, desde, abierta, sigue) {
   SEMS[k] = { ids: new Set(lista.map(([s]) => s.id)), lista, desde, sigue };
   return `<details class="ev-sem ${cls}" data-sem="${k}" ${abierta ? 'open data-lleno="1"' : ''}><summary><span><i class="sem-ic">${sigue ? '🕰️' : '📅'}</i> ${esc(titulo)}</span><small>${nTxt}</small></summary>${abierta ? semCuerpo(k) : ''}</details>`;
 }
-function llenarSem(d) { if (!d.open || d.dataset.lleno) return; const k = d.dataset.sem; if (!SEMS[k]) return; d.dataset.lleno = '1'; d.insertAdjacentHTML('beforeend', semCuerpo(k)); }
+function llenarSem(d) { if (!d.open || d.dataset.lleno) return; const k = d.dataset.sem; if (!SEMS[k]) return; d.dataset.lleno = '1'; d.insertAdjacentHTML('beforeend', semCuerpo(k)); alAparecer(d); }
 function abrirSemanaDe(id) { for (const k in SEMS) if (SEMS[k].ids.has(id)) { const d = document.querySelector(`details.ev-sem[data-sem="${k}"]`); if (d) { d.open = true; llenarSem(d); evAbiertas.add(k); evCerradas.delete(k); } return; } }
 const RANGOS = { finde: 'Este finde', siguiente: 'El finde que viene', mes: 'Próximo mes', dos: 'Próximos 2 meses', todo: 'Próximos 4 meses', anio: 'Próximo año' };
 // (v77) Pie plegado: de dónde salen los eventos y la búsqueda en Tomaticket, en una sola línea.
@@ -408,7 +408,7 @@ function eventosSencillo(sab) {
   const siguen = lista.filter(([, f]) => sigueAbierto(f, a)), corta = lista.filter(([, f]) => !sigueAbierto(f, a));
   const html = bloques.map(([x, y, t], i) => { const l = corta.filter(([, f]) => (f[0] < a ? a : f[0]) >= x && (f[0] < a ? a : f[0]) <= y), sg = i ? '' : sigueHTML('sigue', siguen); if (!l.length) return sg;
     return `<section class="ev-sem ${x === a ? 'sem-hoy' : 'sem-1'}"><h2 class="sem-cab"><span><i class="sem-ic">📅</i> ${t}</span><small>${l.length} evento${l.length === 1 ? '' : 's'}</small></h2>${porDiasHTML(l, x)}</section>${sg}`; }).join('');
-  return atajosHTML() + focoHTML(lista) + (html || sinFavHTML() || `<div class="card muted">${evVer || evCerca ? 'Nada con lo que has elegido arriba. Toca otra vez el botón verde para quitarlo.' : 'No hay eventos para estos dos findes.'}</div>`) + (evVer || evCerca ? '' : sinFechaHTML());
+  return atajosHTML() + focoHTML(lista) + postersHTML(corta) + (html || sinFavHTML() || `<div class="card muted">${evVer || evCerca ? 'Nada con lo que has elegido arriba. Toca otra vez el botón verde para quitarlo.' : 'No hay eventos para estos dos findes.'}</div>`) + (evVer || evCerca ? '' : sinFechaHTML());
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-evcat]'); if (c) { leerCats(); const k = c.dataset.evcat; if (evCats.has(k)) evCats.delete(k); else evCats.add(k); ponerCats(evCats); render(); return; }
@@ -483,7 +483,7 @@ function novedadesHTML(area) {
   const grupos = []; l.slice(0, 40).forEach(x => { const h = hace(x.visto), g = grupos.find(y => y[0] === h); if (g) g[1].push(x); else grupos.push([h, [x]]); });
   const fila = x => { const sub = [muniCorto(x.municipio), hastaTxt(x.f), x.a || (x.s && x.s.id.startsWith('rv-')) ? '📰 ayuntamiento' : ''].filter(Boolean).join(' · ');
     // (v91) Con foto o cartel del evento (agendas: su imagen; avisos: la de la noticia), a la derecha como en un banner pequeño.
-    const foto = x.s ? fotoSrc(x.s.id, true) : (x.a.id && MINIS.has(x.a.id) ? `fotos/ev/${miniNombre(x.a.id)}.webp` : ''); // (v118) siempre la miniatura
+    const foto = x.s ? fotoSrc(x.s.id, true) : (x.a.id && MINIS.has(x.a.id) ? `fotos/ev/${miniNombre(x.a.id)}.webp` : (apoyoDe({ ...x.a, tipo: 'evento', municipio: x.municipio }) || {}).mini || ''); // (v118) siempre la miniatura
     // (v103) Foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha, como en la lista.
     const sello = catSello(x.s || x.a);
     const dentro = `${hojaHTML(x.f)}<span class="hoja-tx"><b>${esc(x.nombre)}</b><small>${esc(sub)}</small></span><span class="hoja-foto">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cat-esquina">${sello}</span>`;

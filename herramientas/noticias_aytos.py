@@ -20,7 +20,7 @@ Las noticias solo entran si el titular suena a evento (concierto, festival, feri
 si no hay una clara, el aviso entra «sin fecha». Nunca se inventa: cada aviso lleva su enlace.
 Lo ejecuta GitHub Actions cada mañana (.github/workflows/noticias.yml).
 """
-import datetime, html, json, os, re, time, unicodedata, urllib.request
+import datetime, html, json, os, re, time, unicodedata, urllib.parse, urllib.request
 from conservar import leer
 
 UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
@@ -361,6 +361,29 @@ def laguna():
     return out
 
 
+def foto_pagina(t, base):
+    """(v150) La foto o cartel de una página municipal: la que declara (og:image) o la primera de su contenido. Nunca escudos ni logos."""
+    og = re.search(r'<meta property="og:image" content="([^"]+)"', t)
+    zona = re.search(r'(?:tribe-events-content|entry-content|<article)(.*)', t, re.S)
+    cand = ([og.group(1)] if og else []) + re.findall(r'["\'(](/sites/default/files/(?!css|js|documentos)[^"\')?]+\.(?:jpe?g|png|webp))', t, re.I) \
+        + re.findall(r'<img[^>]+src="([^"]+/wp-content/uploads/[^"]+)"', zona.group(1) if zona else t)
+    for u in cand:
+        u = urllib.parse.urljoin(base, html.unescape(u.strip()))
+        if not re.search(r'logo|escudo|favicon|ayuntamiento|footer|\.svg|\.gif', u.split('/')[-1], re.I):
+            return re.sub(r'^http://', 'https://', u)
+    return ''
+
+
+def completar_fotos(avisos, antes, tope=60):
+    """Avisos con fecha y sin foto: la que ya se encontró otro día o, si no, la de su página (una visita por aviso y día como mucho)."""
+    previas = {a['id']: a.get('foto', '') for a in antes}; FALLOS.clear()
+    for a in avisos:
+        a['foto'] = urllib.parse.urljoin(a['url'], a.get('foto') or previas.get(a['id'], '')) if a.get('foto') or previas.get(a['id']) else ''
+        if a['foto'] or not a['desde'] or tope <= 0 or len(FALLOS) >= 3:  # si las webs no responden, mañana será
+            continue
+        tope -= 1; a['foto'] = foto_pagina(get(a['url']), a['url']); time.sleep(1)
+
+
 def main():
     ruta = os.path.join(REPO, 'data', 'revision.json')
     antes = leer(ruta, 'avisos'); previos = {a['id']: a.get('visto', '') for a in antes}
@@ -402,6 +425,7 @@ def main():
         if a.get('otras') and not a.pop('viejo', False):
             a['extracto'] = (f"Y {a['otras']} fecha{'s' if a['otras'] > 1 else ''} más en la agenda. " + a['extracto'])[:300]
         a.pop('viejo', None)
+    completar_fotos(salida, antes)
     with open(ruta, 'w') as fh:
         json.dump({'fuente': 'Webs de los ayuntamientos (agendas y noticias)', 'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                    'notas': notas, 'avisos': salida}, fh, ensure_ascii=False, indent=0)

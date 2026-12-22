@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v149';
+const VERSION = 'v150';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -85,15 +85,40 @@ Promise.all([...AG_ARCHIVOS.map(([, f]) => fetch(`data/${f}.json`).then(r => r.j
 let MINIS = new Set();
 const miniNombre = id => id.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 90);
 fetch('data/miniaturas.json').then(r => r.json()).then(d => { MINIS = new Set(d || []); renderPronto(); }).catch(() => {});
-const fotoSrc = (id, mini) => { const f = FOTOS[id] || FOTOS_AG[id]; if (!f) return '';
-  if (mini && !FOTOS[id]) return MINIS.has(id) ? `fotos/ev/${miniNombre(id)}.webp` : ''; // sin miniatura, mejor sin foto que la enorme
-  return mini ? f.src.replace('/960px-', '/330px-') : f.src; };
-const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 Wikimedia Commons</a>` : '';
-// <img> perezosa; la miniatura, si no existe en ese tamaño, prueba la grande; si tampoco, desaparece.
+// (v150) Todo evento lleva foto: la suya; si su web no la da, la del sitio donde es o una de su municipio (Wikimedia Commons, y se dice
+// de dónde es: 📍 en la miniatura y su nombre al abrir); y si tampoco, el dibujo de su categoría. Nunca una inventada.
+const fotoPropia = id => FOTOS[id] || FOTOS_AG[id];
+const mini330 = src => src.replace('/960px-', '/330px-');
+let apoyoN = 0, apoyoPor = null, APOYO = {};
+function apoyoDe(s) { // → { src, mini, de } (de = sitio de la foto; sin él, es el dibujo)
+  if (!s || s.tipo !== 'evento') return null; if (APOYO[s.id]) return APOYO[s.id];
+  const n = Object.keys(FOTOS).length + BASE.length;
+  if (n !== apoyoN) { apoyoN = n; APOYO = {}; apoyoPor = {}; BASE.forEach(x => { if (x.tipo !== 'evento' && FOTOS[x.id]) (apoyoPor[x.municipio] = apoyoPor[x.municipio] || []).push(x); }); }
+  const l = (apoyoPor || {})[s.municipio] || [], lug = sinTildes(`${s.lugar || ''} ${s.nombre || ''}`), sala = (SALAS.find(([re]) => re.test(`${s.lugar || ''} ${s.nombre || ''}`)) || [])[1];
+  const x = (sala && FOTOS[sala] && BASE.find(y => y.id === sala)) || l.find(y => y.nombre.length > 6 && lug.includes(sinTildes(y.nombre)))
+    || l[[...String(s.id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % (l.length || 1)]; // la misma siempre para cada evento, y variada entre ellos
+  if (!x) { const d = catDibujo(s) || 'icons/cat/otros.webp'; return { src: d, mini: d }; }
+  return APOYO[s.id] = { src: FOTOS[x.id].src, mini: mini330(FOTOS[x.id].src), de: x.nombre, archivo: FOTOS[x.id].archivo };
+}
+const fotoSrc = (id, mini) => { const f = fotoPropia(id);
+  if (f && !mini) return f.src;
+  if (f && FOTOS[id]) return mini330(f.src);
+  if (f && MINIS.has(f.mini || id)) return `fotos/ev/${miniNombre(f.mini || id)}.webp`; // en listas, nunca la enorme
+  if (f && !MINIS.size) return ''; // aún no se sabe qué miniaturas hay
+  const a = apoyoDe(sitio(id)); return a ? (mini ? a.mini : a.src) : ''; };
+const creditoApoyo = a => a && a.de ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(a.archivo || '')}" target="_blank" rel="noopener">📍 Foto de ${esc(a.de)} · Wikimedia Commons</a>` : '';
+const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 Wikimedia Commons</a>` : creditoApoyo(apoyoDe(sitio(id)));
+// <img> perezosa. Si no carga, prueba las siguientes (data-f): la grande y, en eventos, la del sitio; si ninguna, desaparece.
 function fotoImg(id, cls = '', mini = false) {
-  const src = fotoSrc(id, mini); if (!src) return '';
-  const grande = mini ? fotoSrc(id) : '';
-  return `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" decoding="async"${grande && grande !== src ? ` data-f="${esc(grande)}"` : ''} onerror="if(this.dataset.f){this.src=this.dataset.f;this.dataset.f=''}else{this.remove()}">`;
+  const peq = mini || (cls === 'banner-foto' && !fotoPropia(id)), src = fotoSrc(id, peq); if (!src) return '';
+  const a = apoyoDe(sitio(id)), otras = [mini && fotoPropia(id) ? fotoSrc(id) : '', a ? (peq ? a.mini : a.src) : ''].filter(x => x && x !== src).map(x => x.replace(/ /g, '%20'));
+  return `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" decoding="async"${otras.length ? ` data-f="${esc(otras.join(' '))}" data-fid="${esc(id)}"` : ''} onerror="fotoFalla(this)">`;
+}
+function fotoFalla(img) {
+  const l = (img.dataset.f || '').split(' ').filter(Boolean); if (!l.length) return img.remove();
+  img.dataset.f = l.slice(1).join(' '); img.src = l[0];
+  const a = apoyoDe(sitio(img.dataset.fid)), c = img.parentElement && img.parentElement.querySelector('.credito'); // ya no es la del evento: que lo diga
+  if (a && c && l[0] === a.src.replace(/ /g, '%20')) { if (a.de) c.outerHTML = creditoApoyo(a); else c.remove(); }
 }
 // Banner de municipio: foto de su portada (o del primer sitio con foto) con el degradado de su color.
 const portadaDe = m => { const t = muniTema(m); return (t.portada && FOTOS[t.portada]) ? t.portada : ((SITIOS.find(s => s.municipio === m && FOTOS[s.id]) || {}).id || ''); };
@@ -188,11 +213,12 @@ function render() {
   $('#title').textContent = (tab === 'cultura' ? VISTAS[culSec || load('esc.cultura', 'cine')] : VISTAS[tab]) || 'Escapadas';
   const v = $('#view');
   // (v90) Al cambiar de pestaña (no al repintar dentro de ella), la vista entra con un fundido corto y las tarjetas en cascada.
-  if (v.dataset.vista !== tab) { v.dataset.vista = tab; v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); clearTimeout(v._entra); v._entra = setTimeout(() => v.classList.remove('entra'), 700); }
+  if (v.dataset.vista !== tab) { v.dataset.dir = sentidoVista(v.dataset.vista, tab); v.dataset.vista = tab; v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); clearTimeout(v._entra); v._entra = setTimeout(() => v.classList.remove('entra'), 700); }
   v.innerHTML = tab === 'finde' ? viewFinde() : tab === 'tiempo' ? viewTiempo() : tab === 'eventos' ? viewEventos() : tab === 'cultura' ? viewCultura() : tab === 'sitios' ? viewSitios() : tab === 'mapa' ? viewMapa()
     : tab === 'grupo' ? viewGrupo() : viewMas();
   if (typeof ponerBorrador === 'function') ponerBorrador(); // (v145) lo que se estaba escribiendo no se pierde al repintar
   if (tab === 'mapa') pintarMapa();
+  alAparecer(); if (tab === 'eventos') moverPosters();
   if ((tab === 'cultura' || tab === 'eventos') && typeof girarCines === 'function') girarCines();
   if (tab === 'finde' && typeof girarRuedas === 'function') { montarPaginador(); girarRuedas(); if (typeof moverPase === 'function') moverPase(); }
   if ((tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
@@ -253,7 +279,7 @@ const notasAbiertas = new Set();
 // (v101) Miniatura: la foto con el dibujo de su categoría en la esquina; sin foto, el dibujo de la categoría (eventos) o el icono.
 function miniFicha(s) {
   // (v103) Eventos: foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha. Sitios: como siempre.
-  if (s.tipo === 'evento') return `<span class="mini-foto">${fotoSrc(s.id) ? fotoImg(s.id, '', true) : ''}</span>`; // (v110) la categoría va en la esquina del recuadro
+  if (s.tipo === 'evento') return `<span class="mini-foto${(a => a && a.de && fotoSrc(s.id, true) === a.mini)(apoyoDe(s)) ? ' de-sitio' : ''}">${fotoImg(s.id, '', true)}</span>`; // (v110) la categoría va en la esquina del recuadro
   return fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`;
 }
 // (v148) Qué hay que comprobar, dicho entero (antes, un «Verificar» suelto que nadie entendía).
@@ -638,7 +664,7 @@ function mpDibujar(el) {
 }
 function mpFicha(s) {
   const m = marca(s.id);
-  return `<div class="mp-f">${FOTOS[s.id] ? `<div class="mp-f-foto">${fotoImg(s.id, '', true)}</div>` : ''}<div class="row"><b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b><button class="sec mini" data-mpcerrar aria-label="Cerrar">✕</button></div>
+  return `<div class="mp-f">${fotoSrc(s.id, true) ? `<div class="mp-f-foto">${fotoImg(s.id, '', true)}</div>` : ''}<div class="row"><b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b><button class="sec mini" data-mpcerrar aria-label="Cerrar">✕</button></div>
     <div class="muted">${esc(s.municipio)}${s.km ? ` · 🥾 ${String(s.km).replace('.', ',')} km · ⛰️ +${s.desnivel} m${s.circular ? ' · 🔁' : ''}` : ''}${m.estado ? ' · ' + ESTADOS[m.estado].join(' ') : ''}${m.estrellas ? ' · ' + '⭐'.repeat(m.estrellas) : ''}</div>
     ${grupoEnFicha(s.id)}
     <div class="marcas mp-marcas">${Object.entries(ESTADOS).map(([k, [ic, n]]) => `<button class="${m.estado === k ? 'on' : ''}" data-est="${k}" data-id="${esc(s.id)}">${ic} ${n}</button>`).join('')}</div>

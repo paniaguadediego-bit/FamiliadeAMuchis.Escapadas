@@ -9,7 +9,7 @@ formato que data/agenda.json (la app junta todas las agendas y quita los repetid
   fecha clara o sin municipio, fuera.
 Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/eventos.yml).
 """
-import datetime, html, json, os, re, sys, time, unicodedata, urllib.request
+import datetime, html, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 from conservar import leer, rescatar, sospechoso
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -90,7 +90,7 @@ def evento(url, pag):
     # (v72) Categoría: la de la lista de Tickety donde sale (el título suele llevar «Teatro Leal» aunque sea un concierto).
     cat = 'deporte' if re.search(r'rfef|jornada|partido|f[uú]tbol|baloncesto|carrera', nombre, re.I) else ORIGEN.get(url) or categoria(nombre + ' ' + corto[:120])
     return {'id': 'tk-' + url.rstrip('/').split('/')[-1][:56], 'nombre': nombre[:100], 'desde': d, 'hasta': h, 'lugar': lugar[:140],
-            'municipio': muni, 'categoria': cat, 'extracto': corto, 'foto': og('image'), 'url': url}
+            'municipio': muni, 'categoria': cat, 'extracto': corto, 'foto': urllib.parse.urljoin('https://tickety.es/', og('image')) if og('image') else '', 'url': url}  # (v150) a veces viene sin dominio
 
 
 def main():

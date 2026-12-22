@@ -122,7 +122,7 @@ function votacionHTML(p) {
   if (!enVotacion(p)) return '';
   const votos = p.votos || {}, yo = NUBE.user.uid, quien = f => Object.keys(votos).filter(u => (votos[u] || []).includes(f));
   const max = Math.max(...p.opciones.map(f => quien(f).length));
-  return `<div class="votacion"><div class="gl-t">🗳️ ¿Qué día os va mejor?</div>${p.opciones.filter(f => f >= hoyISO()).map(f => { const q = quien(f), mio = q.includes(yo);
+  return `<div class="votacion"><div class="gl-t">🗳️ ¿Qué día os va mejor? <small class="muted">Toca los que te valgan</small></div>${p.opciones.filter(f => f >= hoyISO()).map(f => { const q = quien(f), mio = q.includes(yo);
     return `<div class="voto ${max && q.length === max ? 'lider' : ''}"><button class="mini ${mio ? '' : 'sec'}" data-plan="votar" data-id="${esc(p.id)}" data-f="${f}" aria-pressed="${mio}">${mio ? '✓ ' : ''}${esc(diaCorto(f))} ${esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }))}</button>
       <span class="voto-n">${q.length}</span><span class="voto-caras">${q.map(u => esc(perfilDe(u).emoji)).join('')}</span>
       ${p.propone === yo ? `<button class="sec mini" data-plan="fijar" data-id="${esc(p.id)}" data-f="${f}">Fijar</button>` : ''}</div>`; }).join('')}
@@ -170,13 +170,13 @@ function planHTML(p, { conSitio = true, compacto = false } = {}) {
   const caras = us => us.map(u => `<span class="gm">${carita(perfilDe(u))}<span>${esc(perfilDe(u).nombre)}</span></span>`).join('');
   const titulo = s ? `<button class="plan-s" data-irficha="${esc(s.id)}">${tipoIc(s.tipo)} ${esc(s.nombre)} <small>· ${esc(s.municipio)}</small></button>`
     : `<div class="plan-s">${isla.ic} ${esc(p.destino || 'Plan')}${p.isla && p.isla !== 'tenerife' ? ` <small>· ${esc(isla.nombre)}</small>` : ''}</div>`;
-  const foto = s && FOTOS[s.id] ? fotoImg(s.id, 'plan-foto') : '';
+  const foto = s ? fotoImg(s.id, 'plan-foto') : '';
   return `<div class="plan ${foto ? 'con-foto' : ''} ${compacto ? 'compacto' : ''}" style="${s ? varsMuni(s.municipio) : '--h:200'}">
     ${conSitio ? `<div class="plan-cab">${foto}<div class="plan-cab-tx"><div class="plan-f">${enVotacion(p) ? '🗳️ Día por decidir' : '📅 ' + esc(fechaPlan(p))}</div>${titulo}</div></div>` : `<div class="plan-f solo">${enVotacion(p) ? '🗳️ Día por decidir' : '📅 ' + esc(fechaPlan(p))}</div>`}
     <div class="plan-cuerpo">
       <div class="muted">Propone ${esc(perfilDe(p.propone).emoji)} ${esc(perfilDe(p.propone).nombre)}${p.nota ? ` · «${esc(p.nota)}»` : ''}</div>
       <div class="gl"><span class="gl-t">🙋 Van (${(p.apuntados || []).length})</span>${caras(p.apuntados || [])}</div>
-      ${s ? (fueron.length ? `<div class="gl"><span class="gl-t">✅ Ya lo visitaron</span>${caras(fueron)}</div>` : '<div class="muted">🌱 Nadie del grupo ha ido todavía.</div>') : ''}
+      ${s ? (fueron.length ? `<div class="gl"><span class="gl-t">✅ Ya lo visitaron</span>${caras(fueron)}</div>` : s.tipo === 'evento' ? '' : '<div class="muted">🌱 Nadie del grupo ha ido todavía.</div>') : ''}
       ${votacionHTML(p)}
       ${comentariosHTML(p)}
       ${planBHTML(p)}
@@ -188,7 +188,8 @@ function planHTML(p, { conSitio = true, compacto = false } = {}) {
 }
 // Formulario: desde una ficha (sitio fijo) o desde un finde del calendario (sitio, destino libre u otra isla).
 function formPlanHTML(f) {
-  const sab = f.sabado || proximoSabado(), s = f.sitioId && sitio(f.sitioId);
+  const s = f.sitioId && sitio(f.sitioId), v = s && esEvento(s) ? proximaVez(s) : null; // (v150) un evento se propone para su día, no para el sábado
+  const sab = v ? (v[0] > hoyISO() ? v[0] : hoyISO()) : f.sabado || proximoSabado(), unDia = v && v[0] === v[1];
   return `<div class="card plan-form">
     ${s ? `<b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b>` : `${Object.values(ISLAS).filter(i => i.activa).length > 1 ? `<label class="muted" for="pl-isla">Isla</label>
       <select id="pl-isla">${Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => `<option value="${k}">${i.ic} ${esc(i.nombre)}</option>`).join('')}</select>` : ''}
@@ -196,10 +197,10 @@ function formPlanHTML(f) {
       <input id="pl-destino" list="pl-sitios" maxlength="80" aria-label="Un sitio de la app o lo que queráis («Finde en La Palma»)" placeholder="Un sitio de la app o lo que queráis («Finde en La Palma»)">
       <datalist id="pl-sitios">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>`}
     <div class="row"><div style="flex:1"><label class="muted" for="pl-fecha">Día</label><input type="date" id="pl-fecha" value="${sab}" min="${hoyISO()}"></div>
-      <div style="flex:1"><label class="muted" for="pl-hasta">Hasta (opcional)</label><input type="date" id="pl-hasta" min="${hoyISO()}"></div></div>
-    <details class="pl-votar"><summary>🗳️ ¿No sabéis qué día? Añade otras fechas y que el grupo vote</summary>
+      ${unDia ? '' : `<div style="flex:1"><label class="muted" for="pl-hasta">Hasta (opcional)</label><input type="date" id="pl-hasta" min="${hoyISO()}"></div>`}</div>
+    ${unDia ? '' : `<details class="pl-votar"><summary>🗳️ ¿No sabéis qué día? Añade otras fechas y que el grupo vote</summary>
       <div class="row"><div style="flex:1"><label class="muted" for="pl-op2">Otra fecha</label><input type="date" id="pl-op2" min="${hoyISO()}"></div>
-        <div style="flex:1"><label class="muted" for="pl-op3">Y otra</label><input type="date" id="pl-op3" min="${hoyISO()}"></div></div></details>
+        <div style="flex:1"><label class="muted" for="pl-op3">Y otra</label><input type="date" id="pl-op3" min="${hoyISO()}"></div></div></details>`}
     <input id="pl-nota" maxlength="300" aria-label="Hora, punto de encuentro, barco… (opcional)" placeholder="Hora, punto de encuentro, barco… (opcional)">
     <input id="pl-b" list="pl-sitios-b" maxlength="80" aria-label="Plan B por si acaso (opcional)" placeholder="🅱️ Plan B por si acaso (opcional)">
     <datalist id="pl-sitios-b">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>
@@ -354,7 +355,8 @@ function carruselFindeHTML(i) {
   // (v48) Sin ideas; planes y eventos juntos por orden cronológico (a igual día, los planes primero).
   const fv = () => 0; // (v105) los 💛 ya no cambian el orden de la rueda, solo llevan el corazón
   const tarjetas = [...ps.map(p => [diaPlan(p), '', tPlan(p), 9]), ...evs.map(e => [e[1][0], e[1][1], tEv(e), fv(e[0])])]
-    .sort((a, b) => a[0].localeCompare(b[0]) || b[3] - a[3] || a[1].localeCompare(b[1])).map(x => x[2]);
+    .sort((a, b) => (b[3] === 9) - (a[3] === 9) || a[0].localeCompare(b[0]) || // (v150) los planes del grupo, los primeros: entre 70 eventos no se veían
+      b[3] - a[3] || a[1].localeCompare(b[1])).map(x => x[2]);
   if (siguen) tarjetas.push(`<div class="ev-tarjeta"><button class="ev-ban banner-plano ya" data-versiguen style="--h:35"><span class="banner-tx"><span class="banner-n"><span class="ev-cuenta">🕰️ También</span><b>${siguen} ${siguen === 1 ? 'cosa sigue abierta' : 'cosas siguen abiertas'}</b><small>Exposiciones, Navidad en cada municipio… · Verlas en Eventos</small></span></span></button></div>`);
   const fests = b.dias.map(k => festivo(k)).filter(Boolean);
   const rango = `${d0 === dN ? '' : nomDia(d0) + ' – '}${nomDia(dN)} ${new Date(dN + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}`;
@@ -459,7 +461,7 @@ function girarRuedas() {
       r.addEventListener('click', e => { const t = e.target.closest('.ev-tarjeta'); if (t && !t.classList.contains('en-centro')) { e.preventDefault(); e.stopPropagation(); r.scrollTo({ top: t.offsetTop + t.offsetHeight / 2 - medioRueda(r), behavior: 'smooth' }); } }, true);
       if (posRueda[r.dataset.rueda] != null) r.scrollTop = posRueda[r.dataset.rueda];
       else if (r.children.length > 2) { // empieza en la 2.ª: la 1.ª asoma arriba, sin hueco (cuando ya está maquetada)
-        const ir2 = () => { if (!r.isConnected || !r.clientHeight) return; const t = r.children[1]; r.scrollTop = t.offsetTop + t.offsetHeight / 2 - medioRueda(r); pintarRueda(r); }; ir2();
+        const ir2 = () => { if (!r.isConnected || !r.clientHeight) return; const t = r.children[r.children[0].classList.contains('t-plan') && !r.children[1].classList.contains('t-plan') ? 0 : 1]; r.scrollTop = t.offsetTop + t.offsetHeight / 2 - medioRueda(r); pintarRueda(r); }; ir2();
         requestAnimationFrame(() => requestAnimationFrame(ir2));
       }
       // Solo se recuerda la posición que pone la persona, no el ajuste automático del navegador al maquetar.

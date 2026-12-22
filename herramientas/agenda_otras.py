@@ -138,10 +138,24 @@ def previo(nombre):
 
 
 # ---------- tenerife.music: páginas de mes ----------
+def fotos_tm(pag):
+    """(v150) {evento: foto}. La foto no viene en los datos schema.org, sino en la miniatura de cada fila de la lista (una fila
+    puede llevar varias fechas de la misma sesión). Se pide a 640 px, un tamaño que ofrece su propia web."""
+    out = {}
+    for fila in pag.split('data-discovery-result="row"')[1:]:
+        img = re.search(r'data-compact-thumb=.{0,1500}?(https://media\.tenerife\.music/)(?:cdn-cgi/image/[^/]+/)?(images/[\w/.-]+)', fila, re.S)
+        if img:
+            corte = fila[:img.start()]
+            for s in re.findall(r'href="/events/([a-z0-9-]+)"', corte):
+                out.setdefault(s, f'{img.group(1)}cdn-cgi/image/width=640,format=auto/{img.group(2)}')
+    return out
+
+
 def tenerife_music(hoy):
     nombre, eventos, vistos = 'agenda_tenerifemusic.json', [], set()
     p = previo(nombre)
     antes = {e['id']: e.get('visto', '') for e in (p or {}).get('eventos', [])}
+    fotos_antes = {e['id']: e.get('foto', '') for e in (p or {}).get('eventos', [])}
     d = datetime.date.fromisoformat(hoy)
     meses = [(d.year + (d.month - 1 + k) // 12, (d.month - 1 + k) % 12) for k in range(4)]
     leidos, sin_leer = 0, []
@@ -151,7 +165,7 @@ def tenerife_music(hoy):
             pref = f'{a}-{m + 1:02d}'
             sin_leer += [e for e in (p or {}).get('eventos', []) if e['desde'].startswith(pref) and e['hasta'] >= hoy]
             continue
-        leidos += 1
+        leidos += 1; fotos = fotos_tm(pag)
         for b in bloques(pag):
             for it in (b.get('itemListElement') or []) if b.get('@type') == 'ItemList' else []:
                 x = it.get('item', it) if isinstance(it, dict) else {}
@@ -159,6 +173,7 @@ def tenerife_music(hoy):
                     continue
                 e = a_evento(x, 'tm-', x.get('url') or '', 'tenerife.music', musica=True)
                 if e and e['hasta'] >= hoy and e['id'] not in vistos:
+                    e['foto'] = e['foto'] or fotos.get(e['url'].rstrip('/').split('/')[-1], '') or fotos_antes.get(e['id'], '')
                     vistos.add(e['id']); e['visto'] = antes.get(e['id'], hoy) if p else ''; eventos.append(e)
     if not leidos:
         print('tenerife.music: sin respuesta, se deja el archivo como estaba'); return

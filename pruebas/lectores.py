@@ -89,10 +89,20 @@ def rota(): raise ValueError('web cambiada')
 no.orotava = rota
 for n in ('puerto', 'laguna', 'tacoronte'): setattr(no, n, lambda: [])
 no.tribe = lambda *a, **k: []
+no.get = lambda u: ''
 corre(no.main); R = lee('revision.json', 'avisos'); por = {a['id']: a for a in R}
 ok('ayuntamiento sin respuesta: se conserva lo suyo (no lo pasado)', 'rv-adj-1' in por and 'rv-adj-v' not in por)
 ok('ayuntamiento con error: se conserva lo suyo', 'rv-oro-1' in por)
 ok('«Y 2 fechas más» llega al archivo', por['rv-aro-1']['extracto'].startswith('Y 2 fechas más'))
 corre(no.main); ok('y no se repite al día siguiente', all(a['extracto'].count('más en la agenda') <= 1 for a in lee('revision.json', 'avisos')))
+# (v150) Fotos que no vienen en los datos: la miniatura de la lista (tenerife.music) y el cartel de la página municipal.
+F = ot.fotos_tm('<a data-discovery-result="row" href="/events/uno-20270101">Uno</a><a href="/events/uno-20270108">8</a><div data-compact-thumb=""><img srcSet="https://media.tenerife.music/cdn-cgi/image/width=320,format=auto/images/aa/aa1.webp 320w"></div>'
+                '<a data-discovery-result="row" href="/events/sin-20270102">Sin foto</a>')
+ok('tenerife.music: foto de cada fila, también de sus otras fechas', F == {k: 'https://media.tenerife.music/cdn-cgi/image/width=640,format=auto/images/aa/aa1.webp' for k in ('uno-20270101', 'uno-20270108')})
+ok('página municipal: el cartel, no el escudo', no.foto_pagina('<img src="/wp-content/uploads/logo-ayto.png"><div class="tribe-events-content"><img src="https://a.es/wp-content/uploads/cartel.jpg">', 'https://a.es/e/1') == 'https://a.es/wp-content/uploads/cartel.jpg')
+ok('og:image en http pasa a https', no.foto_pagina('<meta property="og:image" content="http://a.es/f.png" />', 'https://a.es/') == 'https://a.es/f.png')
+ok('sin foto, nada', no.foto_pagina('<img src="/themes/escudo.png">', 'https://a.es/') == '')
+AV = [{'id': 'x', 'url': 'https://a.es/x', 'desde': '2027-01-01', 'foto': ''}]; no.completar_fotos(AV, [{'id': 'x', 'foto': 'https://a.es/ayer.png'}])
+ok('la foto ya encontrada se recuerda', AV[0]['foto'] == 'https://a.es/ayer.png')
 shutil.rmtree(TMP)
 print('MAL:' if MAL else 'Todo bien', MAL or ''); sys.exit(bool(MAL))

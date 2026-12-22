@@ -315,8 +315,7 @@ function caritasMini(id) {
 document.addEventListener('toggle', e => { if (e.target.dataset && 'ajustesg' in e.target.dataset) NUBE.ajustesAbiertos = e.target.open; }, true);
 function resumenGrupoHTML() {
   const total = typeof SITIOS !== 'undefined' ? SITIOS.length : 0, nadie = total ? SITIOS.filter(x => nadieFue(x.id)).length : 0;
-  return `${avisoPlanesHTML()}
-    ${nadie === total ? '' : `<h2>🌱 Nadie ha ido todavía</h2><div class="card"><p><b>${nadie}</b> de ${total} sitios sin estrenar por nadie del grupo.</p><button class="sec" data-nadie>Ver cuáles</button></div>`}`; // (v78) solo cuando el grupo ya ha estrenado alguno
+  return `${nadie === total ? '' : `<h2>🌱 Nadie ha ido todavía</h2><div class="card"><p><b>${nadie}</b> de ${total} sitios sin estrenar por nadie del grupo.</p><button class="sec" data-nadie>Ver cuáles</button></div>`}`; // (v78) solo cuando el grupo ya ha estrenado alguno
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-nadie]')) { fTipo = fEst = fZona = ''; q = ''; fGrupo = 'nadie'; ir('sitios'); } });
 
@@ -361,15 +360,19 @@ function viewNube() {
       <button data-nube="unirse" ${NUBE.ocupado ? 'disabled' : ''}>Unirme con código</button>
       <input id="nombre-grupo" aria-label="Nombre del grupo nuevo (p. ej. Hermanos)" placeholder="Nombre del grupo nuevo (p. ej. Hermanos)" maxlength="60">
       <button class="sec" data-nube="crear" ${NUBE.ocupado ? 'disabled' : ''}>Crear grupo</button></details>`;
+  // (v150) Los planes, antes del pasaporte; y si aún no hay nadie más en el grupo, el código para invitar también.
+  const invitar = `<div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
+      <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>`;
   return `${yo}${aviso}
     ${mis.length > 1 ? `<h2>👥 Tus grupos</h2>${selectorGruposHTML('en-grupo')}<p class="muted grupos-ayuda">Toca uno para cambiar: Planes, calendario y marcas del grupo pasan a ser los de ese.</p>` : ''}
     <h2>${esc(grupoIc(g))} ${esc(g.nombre)}</h2>
     <div class="card">${ms.map(([id, m]) => `<div class="row miembro">${carita(m)}<span>${esc((m && m.nombre) || '…')}${id === NUBE.user.uid ? ' <span class="muted">(tú)</span>' : ''}</span></div>`).join('')}</div>
+    ${avisoPlanesHTML()}
+    ${ms.length < 2 ? invitar : ''}
     ${typeof pasaporteHTML === 'function' ? pasaporteHTML() : ''}
     ${typeof ganasHTML === 'function' ? ganasHTML() : ''}
     ${resumenGrupoHTML()}
-    <div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
-      <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>
+    ${ms.length < 2 ? '' : invitar}
     <details class="card ajustes-g" data-ajustesg ${NUBE.ajustesAbiertos ? 'open' : ''}><summary>⚙️ Ajustes del grupo</summary>
     <p class="muted">Icono de «${esc(g.nombre)}» (lo ve todo el grupo)</p><div class="elige">${ICONOS_GRUPO.map(e => `<button class="${grupoIc(g) === e ? 'on' : ''}" data-grupoic="${e}">${e}</button>`).join('')}</div>
     ${otros}
