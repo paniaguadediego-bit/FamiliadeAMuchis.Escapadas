@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v161 · Documentos al día y créditos de todas las fotos (2026-12-22)
+- Autor y licencia en las 180 fotos que solo enlazaban a Wikimedia, y también en las fotos «prestadas» de los eventos (`autorDe`).
+- `CLAUDE.md` revisado contra el código (contradicciones y datos viejos corregidos) y repartido: lo de siempre ahí, el detalle en
+  `.claude/rules/` (catálogo, pantallas, grupo, eventos). `HANDOFF.md`, `README.md` y `AGENTS.md` al día.
+- Prueba nueva `pruebas/coherencia.js`: versiones iguales, lo que citan los documentos existe y toda foto lleva autor y licencia.
+
 ## v160 · Fotos para 9 sitios más (2026-12-22)
 - Arico Nuevo, Barranco de Ruiz, Isla Cangrejo, Fortín de San Fernando, La Crucita, Lomo Molino, Montaña Grande, San Pedro y El Abrigo
   (Commons, con autor y licencia, miradas una a una). Van 36 de los 65 sitios de webtenerife.com.

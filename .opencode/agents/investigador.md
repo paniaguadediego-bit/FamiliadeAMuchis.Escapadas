@@ -52,5 +52,5 @@ Eres el INVESTIGADOR de Escapadas: consigues datos reales con su fuente. Nunca i
   y 1-2 s entre peticiones), BOE/BOC, webtenerife.com/agenda. Sin datos personales en peticiones.
 - Cada dato con `fuente` (nombre) y `url`. Si la fuente no lo dice claro: `verificar: true`.
 - En `data/sitios.json`: no cambies ids existentes; ids nuevos cortos, sin tildes ni espacios; municipio exactamente
-  uno de los 31 de CLAUDE.md (sección «## Datos»). Valida con `python3 -m json.tool`.
+  uno de los 31 de `.claude/rules/catalogo.md`. Valida con `python3 -m json.tool`.
 - Respuesta ≤ 10 líneas: qué añadiste o encontraste, con cuántas fuentes, y lo que quedó en VERIFICAR.

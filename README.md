@@ -1,7 +1,7 @@
 # FamiliadeAMuchis · Escapadas
 
 PWA para el móvil para descubrir Tenerife en grupo: sitios por municipio,
-marcas (🔖 Quiero ir / ✅ Fuimos / ✖️ No), ⭐ y notas. Funciona sin conexión.
+marcas (🔖 Quiero ir / ✅ Visitado / ✖️ No), ⭐ y notas. Funciona sin conexión.
 HTML, CSS y JS puro, en GitHub Pages.
 
 - Reglas del proyecto: [CLAUDE.md](CLAUDE.md) · Diario: [PROGRESO.md](PROGRESO.md)

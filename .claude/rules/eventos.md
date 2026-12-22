@@ -1,0 +1,48 @@
+---
+paths:
+  - "eventos.js"
+  - "data/agenda*.json"
+  - "data/revision.json"
+  - "data/cine.json"
+  - "data/miniaturas.json"
+  - "herramientas/agenda_*.py"
+  - "herramientas/noticias_aytos.py"
+  - "herramientas/cartelera_sensacine.py"
+  - "herramientas/miniaturas_eventos.py"
+  - "herramientas/conservar.py"
+  - ".github/workflows/*.yml"
+  - "pruebas/repetidos.js"
+  - "pruebas/lectores.py"
+---
+# Eventos automáticos (GitHub Actions)
+- `eventos.yml` (cada mañana): `agenda_webtenerife.py` (agenda de Turismo, schema.org Event, 12 meses), `agenda_auditorio.py`
+  (sitemap), `agenda_tickety.py`, `agenda_fever.py` → `data/agenda*.json`; luego `miniaturas_eventos.py`.
+- `noticias.yml` (cada mañana): `noticias_aytos.py` → `data/revision.json` y miniaturas. Lee: Arona (RSS), Adeje (agenda),
+  La Orotava (agenda y noticias), Puerto de la Cruz (WordPress), La Laguna (eventos y la LISTA de noticias, porque cada
+  noticia carga el texto con JavaScript), Candelaria (API «The Events Calendar»), Tacoronte (WordPress).
+  NO se leen: Santa Cruz (no responde a programas), Santa Úrsula y El Sauzal (robots.txt lo prohíbe; El Sauzal, fuera en la v152: sus eventos llegan por canarias.events, tenerife.music y Tickety), Los Realejos (certificado no
+  válido), Granadilla (corta), Icod (noticias de 2025). Las noticias entran si suenan a evento (`EVENTO`/`NO_EVENTO`, sin
+  empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
+- `agenda_otras.py` (también en `eventos.yml`): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
+  del sitemap, schema.org «Event») → `data/agenda_tenerifemusic|hoytenerife|canariasevents.json`; caché `ignorar` por lastmod y
+  `completo`; todo con VERIFICAR. canarias.events: sitemap + portada y páginas de mes (`de_portada`, v153: el sitemap no las trae todas). Tomaticket NO se lee.
+- `lagenda.yml` (0:17 UTC, de madrugada): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
+  nuevas o 40 min por noche, caché `ignorar`/`completo`; ficha leída por su texto (no hay datos estándar).
+- `cine.yml` (0:11, 6:17 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).
+- Bloquean y NO se leen: FilmAffinity, Tomaticket, El Corte Inglés (solo enlaces de búsqueda que abre la persona).
+- GitHub lanza lo programado con 5-8 h de retraso: horas de madrugada. En una misma cola (`concurrency`) solo espera uno: cine y
+  lagenda tienen la suya. Si una web falla se conserva lo anterior (`conservar.py`: `leer`, `rescatar`, `sospechoso`; `FORZAR=1`).
+- Auditorio: el año, de la cabecera de la página («15 | nov 26»); nunca suponerlo.
+- Al subir datos: `git pull --rebase -X theirs` con 3 intentos y se rehace `miniaturas.json`. Fuente nueva → su primera lectura con `visto: ''` (no ¡Nuevo!).
+- En la app: `cargarAgenda(d, fuente)` junta las agendas (`FUENTE_AG`) quitando repetidos: mismo nombre, día y municipio; y entre
+  agendas distintas, `mismoEvento` (firma sin genéricas ni ordinales, inglés → español, mismo municipio y día, sitio compatible).
+  Probar cambios con `pruebas/repetidos.js`. `AGENDA_ALIAS`: id del repetido → el que se enseña (`sitio()` lo resuelve).
+  Avisos de ayuntamientos con fecha → eventos (`aplicarRevision`, `REV_NO` filtra); sin fecha → caja plegada
+  «📰 Anunciados sin fecha» al final de Eventos (`sinFechaHTML`: `SF_SI`/`SF_NO`/`SF_PASADO`, ≤ 45 días, ✖️ `data-sfno`). Sin coordenadas → centro del
+  municipio (`aprox`): fuera de Explorar; en el mapa solo con el tipo Evento.
+- **Todo evento lleva foto** (pedido del usuario): la suya → la de su sitio o municipio (`apoyoDe`, siempre dicho: 📍 y crédito) → el dibujo
+  de su categoría. Fuente nueva: comprobar que su lector recoge la foto (a veces no va en schema.org ni en og:image).
+- robots.txt: `permitida(url)` (`conservar.py`: True/False/None) en avisos y miniaturas. Arona deja leer su agenda, no sus fotos (`/Portals/`): sin miniatura.
+  Fuente nueva: comprobarlo ANTES de la primera lectura, también para el servidor de las fotos.
+- Miniaturas de eventos: en listas, SIEMPRE `fotos/ev/<id>.webp` (160 px, `MINIS`, `fotoSrc(id, true)`), nunca la foto original
+  (agotaba la memoria del móvil). La grande solo al abrir la ficha.

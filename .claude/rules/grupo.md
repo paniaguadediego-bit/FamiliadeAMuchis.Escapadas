@@ -1,0 +1,25 @@
+---
+paths:
+  - "nube.js"
+  - "planes.js"
+  - "propios.js"
+  - "firebase/**"
+  - "firebase-config.js"
+  - "firebase.json"
+  - ".github/workflows/reglas-firestore.yml"
+---
+# Marcas y grupo (Firebase)
+- Marcas en el móvil: `esc.marcas` = `{id: {estado quiero|fuimos|no, estrellas 0-5, nota, fecha, actualizado, ninos?}}`.
+  En el grupo: `grupos/{gid}/marcas/{uid}_{id}`. Quitar = subirla vacía, nunca borrar el documento (`esc.borradas`).
+  Al conectar gana lo más reciente (`sincronizarMias`). Las de todos por `onSnapshot` → `NUBE.marcasGrupo`.
+- Firestore: `perfiles/{uid}` {nombre, emoji, color} · `grupos/{gid}` {nombre, codigoInvitacion, miembros, creadoPor, creado,
+  icono} (el id ES el código de 8 caracteres de `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`; uno se añade a sí mismo) ·
+  subcolecciones `marcas`, `planes` {sitioId, destino, fecha, hasta, nota, propone, apuntados, planB, opciones, votos},
+  `disponibilidad/{uid}` {si, no: claves 'AAAA-MM-DD' o 'AAAA-MM-DDT' (tarde)}, `comentarios` {planId, uid, texto ≤300},
+  `sitios` (del grupo; solo el autor edita), `revision`. Varios grupos: `NUBE.misGrupos`, `cambiarGrupo`, `esc.grupo`.
+- Entrada con Google por `signInWithPopup` (el redirect falla en la PWA instalada). `grupoEsperado()` evita parpadeos.
+- Reglas en `firebase/firestore.rules`: las publica GitHub Actions al cambiar en `main` (secreto `FIREBASE_REGLAS_KEY`, que
+  NUNCA va al repo ni al chat). Tras cambiarlas, comprobar que la ejecución acaba en verde.
+- Tocar un plan en la rueda abre su ventana (`planVisto`, `pintarPlanVisto`, `[data-verplan]`): votar, comentar, plan B, cancelar. Va la primera de `<body>`.
+- Planes: proponer (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
+  vísperas 🌆 y puentes; aviso «🌧️ El tiempo pinta mal» con plan B o ideas.

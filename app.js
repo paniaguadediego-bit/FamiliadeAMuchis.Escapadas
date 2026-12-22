@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v160';
+const VERSION = 'v161';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -98,7 +98,7 @@ function apoyoDe(s) { // → { src, mini, de } (de = sitio de la foto; sin él, 
   const x = (sala && FOTOS[sala] && BASE.find(y => y.id === sala)) || l.find(y => y.nombre.length > 6 && lug.includes(sinTildes(y.nombre)))
     || l[[...String(s.id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % (l.length || 1)]; // la misma siempre para cada evento, y variada entre ellos
   if (!x) { const d = catDibujo(s) || 'icons/cat/otros.webp'; return { src: d, mini: d }; }
-  return APOYO[s.id] = { src: FOTOS[x.id].src, mini: mini330(FOTOS[x.id].src), de: x.nombre, archivo: FOTOS[x.id].archivo };
+  return APOYO[s.id] = { src: FOTOS[x.id].src, mini: mini330(FOTOS[x.id].src), de: x.nombre, archivo: FOTOS[x.id].archivo, autor: autorDe(x.id) };
 }
 const fotoSrc = (id, mini) => { const f = fotoPropia(id);
   if (f && !mini) return f.src;
@@ -106,8 +106,9 @@ const fotoSrc = (id, mini) => { const f = fotoPropia(id);
   if (f && MINIS.has(f.mini || id)) return `fotos/ev/${miniNombre(f.mini || id)}.webp`; // en listas, nunca la enorme
   if (f && !MINIS.size) return ''; // aún no se sabe qué miniaturas hay
   const a = apoyoDe(sitio(id)); return a ? (mini ? a.mini : a.src) : ''; };
-const creditoApoyo = a => a && a.de ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(a.archivo || '')}" target="_blank" rel="noopener">📍 Foto de ${esc(a.de)} · Wikimedia Commons</a>` : '';
-const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 ${FOTOS[id].autor ? esc(`${FOTOS[id].autor} · ${FOTOS[id].licencia} · `) : ''}Wikimedia Commons</a>` : creditoApoyo(apoyoDe(sitio(id)));
+const autorDe = id => FOTOS[id] && FOTOS[id].autor ? `${FOTOS[id].autor} · ${FOTOS[id].licencia} · ` : ''; // (v161) autor y licencia, también cuando la foto es prestada
+const creditoApoyo = a => a && a.de ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(a.archivo || '')}" target="_blank" rel="noopener">📍 Foto de ${esc(a.de)} · ${esc(a.autor || '')}Wikimedia Commons</a>` : '';
+const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 ${esc(autorDe(id))}Wikimedia Commons</a>` : creditoApoyo(apoyoDe(sitio(id)));
 // <img> perezosa. Si no carga, prueba las siguientes (data-f): la grande y, en eventos, la del sitio; si ninguna, desaparece.
 function fotoImg(id, cls = '', mini = false) {
   const peq = mini || (cls === 'banner-foto' && !fotoPropia(id)), src = fotoSrc(id, peq); if (!src) return '';
