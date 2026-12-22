@@ -7,6 +7,7 @@ const P = require('./comun');
     await p.setViewportSize({ width: w, height: w < 200 ? 406 : 700 });
     for (const v of ['finde', 'eventos', 'mapa', 'grupo', 'mas', 'ficha']) {
       if (v === 'ficha') { await p.evaluate(i => { location.hash = '#f=' + i; abrirEnlace(); }, playa); await p.waitForTimeout(1100); } else await P.tab(p, v);
+      await p.waitForFunction(() => { const m = document.querySelector('main'); return m && !m.getAnimations().some(x => x.playState === 'running'); }); // (v160) medir con la vista ya quieta: entra deslizándose por el lado
       const r = await p.evaluate(() => { const f = [];
         document.querySelectorAll('header *, main *').forEach(e => { const b = e.getBoundingClientRect(); if (!b.width || (b.right <= innerWidth + 1 && b.left >= -1)) return;
           for (let q = e.parentElement; q; q = q.parentElement) if (/auto|scroll/.test(getComputedStyle(q).overflowX) && q !== document.body && q !== document.documentElement) return; // filas que se deslizan

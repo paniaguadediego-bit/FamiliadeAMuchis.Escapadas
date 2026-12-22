@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v160 · Fotos para 9 sitios más (2026-12-22)
+- Arico Nuevo, Barranco de Ruiz, Isla Cangrejo, Fortín de San Fernando, La Crucita, Lomo Molino, Montaña Grande, San Pedro y El Abrigo
+  (Commons, con autor y licencia, miradas una a una). Van 36 de los 65 sitios de webtenerife.com.
+- Leídos unos 50 álbumes de Commons: de los 29 que quedan no hay foto libre clara (de La Centinela, solo una panorámica
+  demasiado estrecha). Para esos, fotos del grupo.
+
 ## v159 · La portada nunca se queda sin foto (2026-12-22)
 - El Médano va dentro de la app (`fotos/portada.webp`, dominio público): sale al abrir y siempre que las otras no lleguen. Las demás se piden de
   una en una (antes, las 10 a la vez) y solo se enseñan cuando ya han cargado; la que falla se salta 10 minutos.
