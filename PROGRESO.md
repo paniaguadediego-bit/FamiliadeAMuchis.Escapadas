@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v157 · 58 sitios más en 21 municipios (2026-12-22)
+- Miradores, charcos, playas, naturaleza y lugares con historia, de las fichas de webtenerife.com (132 leídas, con pausas): ningún municipio se
+  queda ya con menos de 4 sitios. Textos propios; sin sus fotos (no son libres).
+- Descartados: los que ya estaban (Rambla de Castro, Malpaís de Güímar, Ifonche, Montaña de Tejina, Chinyero) y el Mirador Piedra de la Rosa
+  (coordenadas equivocadas en su web). Coordenadas contrastadas con las UTM de la ficha cuando las trae.
+- Ermita de Santa Catalina (La Guancha, v156): el punto oficial cae junto a San Juan de la Rambla; queda en VERIFICAR.
+
 ## v156 · Siete sitios más y portada legible (2026-12-22)
 - La Guancha (de 2 a 5): Ermita de Santa Catalina, Mirador El Topete y El Pinalete. San Miguel de Abona (de 2 a 6): Casa del Capitán, Guargacho,
   Playa de San Blas y Mirador de La Centinela. Fuente: fichas de webtenerife.com (el sitemap las lista; coordenadas del mapa de cada ficha o de
