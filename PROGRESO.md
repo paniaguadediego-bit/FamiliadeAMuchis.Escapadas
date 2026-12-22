@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v153 · El Sauzal por una fuente permitida (2026-12-22)
+- canarias.events (robots.txt: todo permitido) tiene fichas que no están en su sitemap: `de_portada` lee también su página de Tenerife y las
+  de cada mes. **60 eventos más** (marzo-diciembre de 2027), con DanzaTTack, la Carrera de Ravelo y Verano de Cuento, que solo daba el
+  ayuntamiento de El Sauzal, cuya web ya no se lee.
+
 ## v152 · La ventana del plan (2026-12-22)
 - **Fallo**: en modo sencillo, los planes de los 3 findes solo estaban en la rueda y ahí no se podía votar el día, comentar, poner plan B ni
   cancelar; un plan libre («Comida en casa de Leo») no abría nada. Ahora tocarlo abre su ventana desde abajo, con todo, y se actualiza sola.

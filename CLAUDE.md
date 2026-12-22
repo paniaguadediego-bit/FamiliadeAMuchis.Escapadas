@@ -142,12 +142,12 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - `noticias.yml` (cada mañana): `noticias_aytos.py` → `data/revision.json` y miniaturas. Lee: Arona (RSS), Adeje (agenda),
   La Orotava (agenda y noticias), Puerto de la Cruz (WordPress), La Laguna (eventos y la LISTA de noticias, porque cada
   noticia carga el texto con JavaScript), Candelaria (API «The Events Calendar»), Tacoronte (WordPress).
-  NO se leen: Santa Cruz (no responde a programas), Santa Úrsula y El Sauzal (robots.txt lo prohíbe; El Sauzal, fuera en la v152), Los Realejos (certificado no
+  NO se leen: Santa Cruz (no responde a programas), Santa Úrsula y El Sauzal (robots.txt lo prohíbe; El Sauzal, fuera en la v152: sus eventos llegan por canarias.events, tenerife.music y Tickety), Los Realejos (certificado no
   válido), Granadilla (corta), Icod (noticias de 2025). Las noticias entran si suenan a evento (`EVENTO`/`NO_EVENTO`, sin
   empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
 - `agenda_otras.py` (también en `eventos.yml`, v139): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
   del sitemap, schema.org «Event») → `data/agenda_tenerifemusic|hoytenerife|canariasevents.json`; caché `ignorar` por lastmod y
-  `completo`; todo con VERIFICAR. Tomaticket NO se lee.
+  `completo`; todo con VERIFICAR. canarias.events: sitemap + portada y páginas de mes (`de_portada`, v153: el sitemap no las trae todas). Tomaticket NO se lee.
 - `lagenda.yml` (0:17 UTC, de madrugada, v140): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
   nuevas o 40 min por noche, caché `ignorar`/`completo`; ficha leída por su texto (no hay datos estándar).
 - `cine.yml` (0:11, 6:17 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).

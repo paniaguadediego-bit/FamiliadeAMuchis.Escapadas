@@ -207,6 +207,7 @@ def por_fichas(nombre, fuente, prefijo, web, urls, hoy):
     cache = {e['url']: e for e in (p or {}).get('eventos', [])}
     ignorar = dict((p or {}).get('ignorar', {}))
     inicial = not p or not p.get('completo', False)
+    sin_portada = not (p or {}).get('portada')  # (v153) la primera vez que se lee la portada, sus fichas no son «¡Nuevo!»
     vigentes = {u for u, _ in urls}
     eventos, nuevas, pendientes, fallidas = [], 0, 0, 0
     for u, lm in urls:
@@ -234,15 +235,26 @@ def por_fichas(nombre, fuente, prefijo, web, urls, hoy):
             ignorar[u] = lm
             continue
         e['url'], e['lm'] = u, lm
-        e['visto'] = (c or {}).get('visto', '' if inicial else hoy)
+        e['visto'] = (c or {}).get('visto', '' if inicial or (sin_portada and len(lm) == 7) else hoy)
         eventos.append(e); ignorar.pop(u, None)
     ignorar = {u: l for u, l in ignorar.items() if u in vigentes}
     vistos, unicos = set(), []
     for e in eventos:
         if e['id'] not in vistos:
             vistos.add(e['id']); unicos.append(e)
-    guardar(nombre, fuente, unicos, {'completo': pendientes == 0, 'ignorar': ignorar})
+    guardar(nombre, fuente, unicos, {'completo': pendientes == 0, 'portada': any(len(l) == 7 for _, l in urls), 'ignorar': ignorar})
     print(f'{web}: {len(urls)} fichas en el sitemap; {nuevas} leídas ahora, {pendientes} pendientes, {fallidas} sin respuesta; {len(unicos)} eventos en Tenerife')
+
+
+def de_portada(urls, hoy):
+    """(v153) canarias.events no pone todas las fichas en su sitemap (faltaban unas 70, casi todas de más adelante): se añaden las que
+    enlazan su página de Tenerife y las de cada mes. Sin fecha de cambio, así que se vuelven a leer una vez al mes."""
+    base = 'https://canarias.events/es/tenerife/'
+    pag = get(base); time.sleep(PAUSA)
+    for m in sorted(set(re.findall(r'href="/es/tenerife/([a-z]+-20\d\d/)"', pag))):
+        pag += get(base + m); time.sleep(PAUSA)
+    ya = {u for u, _ in urls}
+    return urls + [(u, hoy[:7]) for u in sorted({base + 'event/' + s for s in re.findall(r'/es/tenerife/event/([a-z0-9-]+/)', pag)} - ya)]
 
 
 def main():
@@ -258,6 +270,7 @@ def main():
         urls = sitemap('https://canarias.events/sitemap.xml', lambda u: '/en/tenerife/event/' in u)
         # La ficha se lee en español (misma dirección con /es/); el enlace de la app es la ficha en español.
         urls = [(u.replace('/en/tenerife/', '/es/tenerife/'), lm) for u, lm in urls]
+        if urls: urls = de_portada(urls, hoy)
         por_fichas('agenda_canariasevents.json', 'Canarias Events · canarias.events', 'ce-', 'canarias.events', urls, hoy)
 
 

@@ -104,5 +104,10 @@ ok('og:image en http pasa a https', no.foto_pagina('<meta property="og:image" co
 ok('sin foto, nada', no.foto_pagina('<img src="/themes/escudo.png">', 'https://a.es/') == '')
 AV = [{'id': 'x', 'url': 'https://a.es/x', 'desde': '2027-01-01', 'foto': ''}]; no.completar_fotos(AV, [{'id': 'x', 'foto': 'https://a.es/ayer.png'}])
 ok('la foto ya encontrada se recuerda', AV[0]['foto'] == 'https://a.es/ayer.png')
+# (v153) canarias.events: las fichas de su portada y de cada mes que faltan en el sitemap, sin repetir las que ya están.
+VISTO, base = [], 'https://canarias.events/es/tenerife/'
+def pags(u): VISTO.append(u); return {base: '<a href="/es/tenerife/march-2027/">Marzo</a><a href="/es/tenerife/event/a1-uno/">', base + 'march-2027/': '<a href="/es/tenerife/event/b2-dos/">'}.get(u, '')
+ot.get, ot.PAUSA = pags, 0
+ok('canarias.events: portada y meses, sin repetir', ot.de_portada([(base + 'event/a1-uno/', '2026-12-01T00:00:00')], '2026-12-22') == [(base + 'event/a1-uno/', '2026-12-01T00:00:00'), (base + 'event/b2-dos/', '2026-12')])
 shutil.rmtree(TMP)
 print('MAL:' if MAL else 'Todo bien', MAL or ''); sys.exit(bool(MAL))
