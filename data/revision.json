@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-22T07:14Z",
+"actualizado": "2026-12-22T09:11Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas"
 ],
@@ -1114,6 +1114,22 @@
 "visto": ""
 },
 {
+"id": "rv-aro-92020",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Gran gala presentación de la fantasía 2027 K´NADUM",
+"url": "https://www.arona.org/Agenda?id=92020",
+"desde": "2027-01-16",
+"categoria": "otros",
+"hasta": "2027-01-16",
+"lugar": "Auditorio Infanta Leonor",
+"extracto": "El Paatronato Municipal de Cultura del Ayuntamiento de Arona le invita a la Gran gala presentación de la fantasía 2027 K´NADUM . Los niños menores de un año, no necesitan pagar entradas pero tampoco tienen derecho a ocupar asiento. NO ESTÁ…",
+"foto": "https://www.arona.org/Portals/0/agenda/92020_00000.jpg",
+"lat": 28.052973,
+"lon": -16.713093,
+"visto": "2026-12-22"
+},
+{
 "id": "rv-sau-40938",
 "municipio": "El Sauzal",
 "clase": "agenda",
@@ -1194,6 +1210,38 @@
 "visto": "2026-12-14"
 },
 {
+"id": "rv-aro-92017",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "El Kanka - Concierto Acústico",
+"url": "https://www.arona.org/Agenda?id=92017",
+"desde": "2027-01-27",
+"categoria": "musica",
+"hasta": "2027-01-27",
+"lugar": "Centro Cívico de Cabo Blanco",
+"extracto": "El Patronato Municipal de Cultura del Ayuntamiento de Arona le invita al Concierto Acústico - El Kanka .",
+"foto": "https://www.arona.org/Portals/0/agenda/92017_00000.png",
+"lat": 28.073638,
+"lon": -16.670617,
+"visto": "2026-12-22"
+},
+{
+"id": "rv-aro-92016",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Espectáculo Pinacos - La Otra Mirada",
+"url": "https://www.arona.org/Agenda?id=92016",
+"desde": "2027-01-27",
+"categoria": "teatro",
+"hasta": "2027-01-27",
+"lugar": "Casa La Bodega",
+"extracto": "El Patronato Municipal de Cultura del Ayuntamiento de Arona le invita al Espectáculo Pinacos - La Otra Mirada, el próximo 27 de enero en la Casa La Bodega - Arona Casco . La Compañía Jaster & Luis presenta una propuesta artística que aúna…",
+"foto": "https://www.arona.org/Portals/0/agenda/92016_00000.png",
+"lat": 28.10092,
+"lon": -16.679362,
+"visto": "2026-12-22"
+},
+{
 "id": "rv-ade-27269",
 "municipio": "Adeje",
 "clase": "agenda",
@@ -1208,6 +1256,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-21"
+},
+{
+"id": "rv-aro-92018",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Concierto Pedro Umpiérrez y Zaida Almeida",
+"url": "https://www.arona.org/Agenda?id=92018",
+"desde": "2027-01-29",
+"categoria": "musica",
+"hasta": "2027-01-29",
+"lugar": "Centro Cívico Eduardo Oramas Alayón El Fraile",
+"extracto": "El Patronato Municipal de Cultura del Ayuntamiento de Arona le invita al Concierto Pedro Umpiérrez y Zaida Almeida.",
+"foto": "https://www.arona.org/Portals/0/agenda/92018_00000.jpg",
+"lat": 28.012845,
+"lon": -16.670808,
+"visto": "2026-12-22"
 },
 {
 "id": "rv-aro-91805",
@@ -1225,6 +1289,22 @@
 "lon": -16.713093,
 "visto": "2026-11-28",
 "otras": 0
+},
+{
+"id": "rv-aro-92019",
+"municipio": "Arona",
+"clase": "agenda",
+"titulo": "Pedro Contra Viento y Marea - Espectáculo Músico Literario",
+"url": "https://www.arona.org/Agenda?id=92019",
+"desde": "2027-01-30",
+"categoria": "teatro",
+"hasta": "2027-01-30",
+"lugar": "Centro Cívico Las Galletas",
+"extracto": "El Patronato Municipal de Cultura del Ayuntamiento de Arona le invita al Espectáculo Músico Literario - Pedro Contra Viento y Marea.",
+"foto": "https://www.arona.org/Portals/0/agenda/92019_00000.jpg",
+"lat": 28.007263,
+"lon": -16.65461,
+"visto": "2026-12-22"
 },
 {
 "id": "rv-sau-40942",
