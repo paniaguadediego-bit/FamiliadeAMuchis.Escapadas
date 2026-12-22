@@ -951,7 +951,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v150"; }
+:root { --css-ver: "v151"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1504,3 +1504,15 @@ button.poster { position: relative; flex: 0 0 100%; width: auto; height: 12.5rem
   .poster img { animation: poster-zoom 14s ease-in-out infinite alternate; }
   @keyframes poster-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
 }
+
+/* v151 · Remates (captura del usuario): la línea de cada semana asomaba por las esquinas redondas de su franja. Ahora sale del borde de
+   abajo de la franja y las dos esquinas de arriba se tapan con el color del papel, también cuando la franja va pegada arriba. */
+details.ev-sem > summary, .ev-sem > .sem-cab, .cine-lista details.ev-sem > summary { background-origin: border-box; } /* sin la raya oscura del borde derecho */
+details.ev-sem[open] > summary, section.ev-sem > .sem-cab { border-bottom-left-radius: 0; }
+details.ev-sem[open] > summary::before, section.ev-sem > .sem-cab::before { content: ""; position: absolute; inset: -1px -1px auto; height: 12px; pointer-events: none;
+  background: radial-gradient(circle at 100% 100%, transparent 11.5px, var(--papel) 12px) left / 12px 12px no-repeat, radial-gradient(circle at 0 100%, transparent 11.5px, var(--papel) 12px) right / 12px 12px no-repeat; }
+details.novedades > summary.nuevo-ban { border-radius: 14px; background-origin: border-box; }
+.pl-sec .finde-pag { padding-bottom: 12px; } /* «gira aquí» salía cortado */
+.muni > summary.banner::after { top: 50%; right: 10px; transform: translateY(-50%); text-shadow: 0 0 3px rgba(0,0,0,.6); } .muni > summary.banner .n { margin-right: 16px; }
+.ficha > summary > .hojas.rango .hoja { width: 1.48rem; }
+.ses.vo { border-color: color-mix(in srgb, var(--azul-ic) 55%, var(--fg)); color: color-mix(in srgb, var(--azul-ic) 55%, var(--fg)); } /* legible también en oscuro */

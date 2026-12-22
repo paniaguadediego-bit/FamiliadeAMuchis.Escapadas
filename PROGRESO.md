@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v151 · Remates visuales (2026-12-22, captura del usuario)
+- La línea de color de cada semana asomaba por las esquinas de su franja: ahora sale de su borde de abajo, también con la franja pegada arriba.
+- Fuera la raya oscura del borde derecho de las franjas; «¡Nuevo!» plegado, con esquinas redondas; «gira aquí» ya no sale cortado; la flecha de
+  los municipios no pisa el contador; aire entre las fechas dobles y la foto; horas VOSE legibles en oscuro. Prueba: `pruebas/remates.js`.
+
 ## v150 · Todos los eventos con foto y más movimiento (2026-12-22)
 - **Fotos que los lectores se dejaban**: tenerife.music (`fotos_tm`: 0 → 120 de 120), avisos de Arona, Candelaria y La Orotava
   (`foto_pagina`, `completar_fotos`), Tickety sin dominio. Un repetido con foto se la pasa al que se enseña.
