@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v152 · La ventana del plan (2026-12-22)
+- **Fallo**: en modo sencillo, los planes de los 3 findes solo estaban en la rueda y ahí no se podía votar el día, comentar, poner plan B ni
+  cancelar; un plan libre («Comida en casa de Leo») no abría nada. Ahora tocarlo abre su ventana desde abajo, con todo, y se actualiza sola.
+- La tarjeta del plan lleva «🗳️ Votar día» o «💬 N»; la rueda empieza por el primer plan (con dos, empezaba por el segundo).
+- **robots.txt** (regla 7): El Sauzal prohíbe entrar a programas → ya no se lee (fuera sus 19 avisos). Arona prohíbe la carpeta de sus fotos
+  → fuera sus 18 miniaturas; en listas sale la foto del lugar. `permitida()` en `conservar.py` lo comprueba ahora en avisos y miniaturas.
+- Prueba nueva: `pruebas/plan_ventana.js`.
+
 ## v151 · Remates visuales (2026-12-22, captura del usuario)
 - La línea de color de cada semana asomaba por las esquinas de su franja: ahora sale de su borde de abajo, también con la franja pegada arriba.
 - Fuera la raya oscura del borde derecho de las franjas; «¡Nuevo!» plegado, con esquinas redondas; «gira aquí» ya no sale cortado; la flecha de

@@ -3,8 +3,9 @@ lista de Eventos, el móvil se quedaba sin memoria y dejaba zonas sin pintar al 
 vez y guarda una copia cuadrada de 160 px en WebP (sin EXIF) en fotos/ev/<id>.webp; borra las de eventos que ya no están.
 data/miniaturas.json = [ids con miniatura]. La foto grande se sigue viendo al abrir la ficha (desde su web).
 Uso: python3 herramientas/miniaturas_eventos.py (lo ejecutan eventos.yml y noticias.yml tras leer las agendas)."""
-import io, json, os, re, time, urllib.parse, urllib.request, urllib.robotparser
+import io, json, os, re, time, urllib.request
 from PIL import Image, ImageOps
+from conservar import permitida
 UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 DATOS = ['data/agenda.json', 'data/agenda_auditorio.json', 'data/agenda_tickety.json', 'data/agenda_fever.json', 'data/agenda_tenerifemusic.json', 'data/agenda_hoytenerife.json', 'data/agenda_canariasevents.json', 'data/agenda_lagenda.json', 'data/revision.json']
 DIR, LADO = 'fotos/ev', 160
@@ -19,20 +20,7 @@ def fotos():
             if e.get('id') and e.get('foto', '').startswith('http'): out[e['id']] = e['foto']
     return out
 
-ROBOTS = {}
-def permitida(url):
-    """(v150) ¿Deja su servidor leer esta foto? Un robots.txt por servidor; si no hay (o no responde), no prohíbe nada."""
-    p = urllib.parse.urlsplit(url); base = f'{p.scheme}://{p.netloc}'
-    if base not in ROBOTS:
-        r = urllib.robotparser.RobotFileParser()
-        try:
-            t = urllib.request.urlopen(urllib.request.Request(base + '/robots.txt', headers={'User-Agent': UA}), timeout=15).read().decode('utf-8', 'replace')
-        except Exception: t = ''
-        r.parse([] if '<html' in t[:600].lower() else t.splitlines()); ROBOTS[base] = r
-    return ROBOTS[base].can_fetch(UA, url)
-
 def mini(url, dest):
-    if not permitida(url): raise PermissionError('robots.txt')
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     raw = urllib.request.urlopen(req, timeout=25).read()
     if len(raw) > 15_000_000: raise ValueError('demasiado grande')
@@ -43,10 +31,12 @@ def mini(url, dest):
 
 if __name__ == '__main__':
     os.makedirs(DIR, exist_ok=True)
-    fs, hechas, nuevas, fallos = fotos(), [], 0, 0
+    fs, hechas, nuevas, fallos, vetadas = fotos(), [], 0, 0, 0
     for i, url in fs.items():
-        dest = f'{DIR}/{nombre(i)}.webp'
+        dest = f'{DIR}/{nombre(i)}.webp'; ok = permitida(url)
+        if ok is False: vetadas += 1; continue  # (v152) su robots.txt no deja leer las fotos: ni nuevas ni guardadas
         if not os.path.exists(dest):
+            if ok is None: fallos += 1; continue
             try: mini(url, dest); nuevas += 1; time.sleep(0.4)
             except Exception as e: fallos += 1; print('sin miniatura:', i, type(e).__name__); continue
         hechas.append(i)
@@ -54,4 +44,4 @@ if __name__ == '__main__':
     borradas = [f for f in os.listdir(DIR) if f.endswith('.webp') and f not in vivas]
     for f in borradas: os.remove(f'{DIR}/{f}')
     json.dump(sorted(hechas), open('data/miniaturas.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f'{len(hechas)} miniaturas ({nuevas} nuevas, {len(borradas)} borradas, {fallos} sin foto)')
+    print(f'{len(hechas)} miniaturas ({nuevas} nuevas, {len(borradas)} borradas, {fallos} sin foto, {vetadas} que su web no deja leer)')

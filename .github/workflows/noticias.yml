@@ -1,4 +1,4 @@
-# 📰 Lee las agendas y noticias de 8 ayuntamientos (Arona, Adeje, La Orotava, Puerto de la Cruz, La Laguna, Candelaria, El Sauzal
+# 📰 Lee las agendas y noticias de 7 ayuntamientos (Arona, Adeje, La Orotava, Puerto de la Cruz, La Laguna, Candelaria
 # y Tacoronte) y las deja en data/revision.json: con fecha salen en Eventos; sin ella, en «Anunciados sin fecha». Cada mañana, a mano o al cambiar el lector.
 name: Avisos de los ayuntamientos
 

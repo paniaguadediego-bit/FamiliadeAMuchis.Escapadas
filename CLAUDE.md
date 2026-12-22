@@ -132,6 +132,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - Entrada con Google por `signInWithPopup` (el redirect falla en la PWA instalada). `grupoEsperado()` evita parpadeos.
 - Reglas en `firebase/firestore.rules`: las publica GitHub Actions al cambiar en `main` (secreto `FIREBASE_REGLAS_KEY`, que
   NUNCA va al repo ni al chat). Tras cambiarlas, comprobar que la ejecución acaba en verde.
+- (v152) Tocar un plan en la rueda abre su ventana (`planVisto`, `pintarPlanVisto`, `[data-verplan]`): votar, comentar, plan B, cancelar. Va la primera de `<body>`.
 - Planes: proponer (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
   vísperas 🌆 y puentes; aviso «🌧️ El tiempo pinta mal» con plan B o ideas.
 
@@ -140,8 +141,8 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
   (sitemap), `agenda_tickety.py`, `agenda_fever.py` → `data/agenda*.json`; luego `miniaturas_eventos.py`.
 - `noticias.yml` (cada mañana): `noticias_aytos.py` → `data/revision.json` y miniaturas. Lee: Arona (RSS), Adeje (agenda),
   La Orotava (agenda y noticias), Puerto de la Cruz (WordPress), La Laguna (eventos y la LISTA de noticias, porque cada
-  noticia carga el texto con JavaScript), Candelaria y El Sauzal (API «The Events Calendar»), Tacoronte (WordPress).
-  NO se leen: Santa Cruz (no responde a programas), Santa Úrsula (robots.txt lo prohíbe), Los Realejos (certificado no
+  noticia carga el texto con JavaScript), Candelaria (API «The Events Calendar»), Tacoronte (WordPress).
+  NO se leen: Santa Cruz (no responde a programas), Santa Úrsula y El Sauzal (robots.txt lo prohíbe; El Sauzal, fuera en la v152), Los Realejos (certificado no
   válido), Granadilla (corta), Icod (noticias de 2025). Las noticias entran si suenan a evento (`EVENTO`/`NO_EVENTO`, sin
   empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
 - `agenda_otras.py` (también en `eventos.yml`, v139): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
@@ -163,6 +164,8 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
   municipio (`aprox`): fuera de Explorar; en el mapa solo con el tipo Evento.
 - **Todo evento lleva foto** (pedido del usuario, v150): la suya → la de su sitio o municipio (`apoyoDe`, siempre dicho: 📍 y crédito) → el dibujo
   de su categoría. Fuente nueva: comprobar que su lector recoge la foto (a veces no va en schema.org ni en og:image).
+- robots.txt: `permitida(url)` (`conservar.py`: True/False/None) en avisos y miniaturas. Arona deja leer su agenda, no sus fotos (`/Portals/`): sin miniatura.
+  Fuente nueva: comprobarlo ANTES de la primera lectura, también para el servidor de las fotos.
 - Miniaturas: en listas, SIEMPRE `fotos/ev/<id>.webp` (160 px, `MINIS`, `fotoSrc(id, true)`), nunca la foto original
   (agotaba la memoria del móvil). La grande solo al abrir la ficha.
 
@@ -183,7 +186,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `atajos`, `movimiento`, `remates`, `v36`…) y
+  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `atajos`, `movimiento`, `remates`, `plan_ventana`, `v36`…) y
   `python3 pruebas/lectores.py` (lectores, sin internet). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`

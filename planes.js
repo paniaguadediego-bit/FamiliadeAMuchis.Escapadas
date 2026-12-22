@@ -341,9 +341,9 @@ function carruselFindeHTML(i) {
   const caras = us => us.slice(0, 5).map(u => carita(perfilDe(u))).join('') + (us.length > 5 ? `<small>+${us.length - 5}</small>` : '');
   const tPlan = p => {
     const s = p.sitioId && sitio(p.sitioId), voy = (p.apuntados || []).includes(NUBE.user.uid), isla = ISLAS[p.isla] || ISLAS.tenerife;
-    return `<div class="ev-tarjeta t-plan"><button class="ev-ban banner-plano" ${s ? `data-irficha="${esc(s.id)}"` : `data-cal-ir="${diaPlan(p)}"`} style="${s ? varsMuni(s.municipio) : '--h:200'}">${s ? fotoImg(s.id, 'banner-foto') : ''}
+    return `<div class="ev-tarjeta t-plan"><button class="ev-ban banner-plano" data-verplan="${esc(p.id)}" aria-haspopup="dialog" style="${s ? varsMuni(s.municipio) : '--h:200'}">${s ? fotoImg(s.id, 'banner-foto') : ''}
       <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta c-plan">${enVotacion(p) ? '🗳️ Plan · por decidir' : `🙋 Plan · ${esc(nomDia(p.fecha))}`}</span><b>${s ? esc(s.nombre) : `${isla.ic} ${esc(p.destino || 'Plan')}`}</b><small>${p.nota ? '«' + esc(p.nota) + '»' : s ? esc(s.municipio) : ''}</small></span></span></button>
-      <div class="ev-acc"><span class="t-caras">${caras(p.apuntados || [])}</span><button class="mini ${voy ? 'sec' : ''}" data-plan="${voy ? 'no' : 'si'}" data-id="${esc(p.id)}">${voy ? '✓ Vas' : '🙋 Me apunto'}</button></div></div>`;
+      <div class="ev-acc"><span class="t-caras">${caras(p.apuntados || [])}</span><button class="mini sec" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${enVotacion(p) ? '🗳️ Votar día' : `💬 ${((NUBE.coment || {})[p.id] || []).length || 'Ver'}`}</button><button class="mini ${voy ? 'sec' : ''}" data-plan="${voy ? 'no' : 'si'}" data-id="${esc(p.id)}">${voy ? '✓ Vas' : '🙋 Me apunto'}</button></div></div>`;
   };
   const tEv = ([s, f]) => {
     const ya = f[0] <= hoy && f[1] >= hoy, p = g && proximosPlanes().find(x => x.sitioId === s.id);
@@ -368,7 +368,26 @@ function carruselFindeHTML(i) {
       : `<div class="rueda-marco"><button class="rueda-btn" data-ruedaexp="1" aria-label="Expandir: ver todos en cascada">⤢ Expandir</button><div class="rueda" data-rueda="${i}" aria-label="Desliza para girar">${tarjetas.join('')}</div>${verPistas() ? '<span class="rueda-asa" aria-hidden="true">↕ gira aquí</span>' : ''}</div>`)
       : `<div class="ev-lista">${tarjetas.join('')}</div>`}${form}`;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-cal-ir]'); if (b) { calSel = b.dataset.calIr; calMes = calSel.slice(0, 7); render(); const x = document.querySelector('.cal'); if (x) x.scrollIntoView({ block: 'start', behavior: 'smooth' }); else { const pr = document.querySelector('.pl-prox'); if (pr) pr.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } });
+// (v152) Tocar un plan en la rueda abre el plan entero: votar el día, comentar, plan B, cancelar. En sencillo no había otro sitio donde hacerlo,
+// y un plan libre («Comida en casa de Leo») no abría nada. Va el primero de <body>: si el mismo plan está también detrás, sus campos mandan.
+let planVisto = null, planVistoDe = null;
+function pintarPlanVisto() {
+  let c = document.querySelector('.plan-capa'); const p = planVisto && enGrupo() && (NUBE.planes || []).find(x => x.id === planVisto);
+  if (!p) { if (c) { c.remove(); document.body.classList.remove('con-capa'); if (planVistoDe && planVistoDe.isConnected) planVistoDe.focus({ preventScroll: true }); } planVisto = null; return; }
+  const a = document.activeElement;
+  if (c && a && a.tagName === 'INPUT' && c.contains(a)) { a.addEventListener('blur', () => setTimeout(pintarPlanVisto, 400), { once: true }); return; } // escribiendo: espera
+  const nueva = !c; if (nueva) { c = document.createElement('div'); c.className = 'confirma-fondo plan-capa'; document.body.prepend(c); document.body.classList.add('con-capa'); }
+  const y = nueva ? 0 : c.firstElementChild.scrollTop;
+  c.innerHTML = `<div class="plan-hoja" role="dialog" aria-modal="true" aria-label="Plan del grupo"><button class="sec plan-x" data-cierraplan aria-label="Cerrar">✕</button>${planHTML(p)}</div>`;
+  c.firstElementChild.scrollTop = y; ponerBorrador(); if (nueva) c.querySelector('.plan-x').focus({ preventScroll: true });
+}
+const cerrarPlanVisto = () => { planVisto = null; pintarPlanVisto(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-verplan]'); if (b) { planVisto = b.dataset.verplan; planVistoDe = b; comentAbiertos.add(planVisto); pintarPlanVisto(); return; }
+  if (e.target.closest('[data-cierraplan], .plan-hoja [data-irficha]') || (e.target.classList && e.target.classList.contains('plan-capa'))) cerrarPlanVisto();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && planVisto && !document.querySelector('.confirma')) cerrarPlanVisto(); });
+addEventListener('popstate', () => { if (planVisto) cerrarPlanVisto(); });
 
 // ---------- 👍 / 🙅 ¿Puedes ese día? ----------
 // grupos/{gid}/disponibilidad/{uid}: { uid, no: [claves de día], si: [claves de día], actualizado }. Cada uno el suyo.
@@ -461,7 +480,7 @@ function girarRuedas() {
       r.addEventListener('click', e => { const t = e.target.closest('.ev-tarjeta'); if (t && !t.classList.contains('en-centro')) { e.preventDefault(); e.stopPropagation(); r.scrollTo({ top: t.offsetTop + t.offsetHeight / 2 - medioRueda(r), behavior: 'smooth' }); } }, true);
       if (posRueda[r.dataset.rueda] != null) r.scrollTop = posRueda[r.dataset.rueda];
       else if (r.children.length > 2) { // empieza en la 2.ª: la 1.ª asoma arriba, sin hueco (cuando ya está maquetada)
-        const ir2 = () => { if (!r.isConnected || !r.clientHeight) return; const t = r.children[r.children[0].classList.contains('t-plan') && !r.children[1].classList.contains('t-plan') ? 0 : 1]; r.scrollTop = t.offsetTop + t.offsetHeight / 2 - medioRueda(r); pintarRueda(r); }; ir2();
+        const ir2 = () => { if (!r.isConnected || !r.clientHeight) return; const t = r.children[r.children[0].classList.contains('t-plan') ? 0 : 1]; r.scrollTop = t.offsetTop + t.offsetHeight / 2 - medioRueda(r); pintarRueda(r); }; ir2();
         requestAnimationFrame(() => requestAnimationFrame(ir2));
       }
       // Solo se recuerda la posición que pone la persona, no el ajuste automático del navegador al maquetar.

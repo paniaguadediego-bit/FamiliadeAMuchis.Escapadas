@@ -951,7 +951,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v151"; }
+:root { --css-ver: "v152"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1516,3 +1516,12 @@ details.novedades > summary.nuevo-ban { border-radius: 14px; background-origin: 
 .muni > summary.banner::after { top: 50%; right: 10px; transform: translateY(-50%); text-shadow: 0 0 3px rgba(0,0,0,.6); } .muni > summary.banner .n { margin-right: 16px; }
 .ficha > summary > .hojas.rango .hoja { width: 1.48rem; }
 .ses.vo { border-color: color-mix(in srgb, var(--azul-ic) 55%, var(--fg)); color: color-mix(in srgb, var(--azul-ic) 55%, var(--fg)); } /* legible también en oscuro */
+
+/* v152 · Ventana de un plan (al tocarlo en la rueda): sube desde abajo, al alcance del pulgar */
+.plan-capa { place-items: end center; padding: 0; }
+.plan-hoja { position: relative; width: min(100%, 36rem); max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px calc(16px + env(safe-area-inset-bottom));
+  background: var(--papel); color: var(--fg); border-radius: 20px 20px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.3); }
+.plan-hoja .plan { margin: 0; }
+button.plan-x { position: sticky; top: 0; z-index: 2; display: block; width: 2.75rem; height: 2.75rem; min-height: 0; margin: 0 0 8px auto; padding: 0; border-radius: 50%; }
+.ev-acc { flex-wrap: wrap; }
+@media (prefers-reduced-motion: no-preference) { .plan-capa .plan-hoja { animation: hoja-sube .26s cubic-bezier(.2,.7,.2,1); } @keyframes hoja-sube { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } } }

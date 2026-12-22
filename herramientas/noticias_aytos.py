@@ -21,7 +21,7 @@ si no hay una clara, el aviso entra «sin fecha». Nunca se inventa: cada aviso 
 Lo ejecuta GitHub Actions cada mañana (.github/workflows/noticias.yml).
 """
 import datetime, html, json, os, re, time, unicodedata, urllib.parse, urllib.request
-from conservar import leer
+from conservar import permitida, leer
 
 UA = "EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +68,8 @@ FALLOS = []  # páginas que hoy no han respondido (se vacía con cada ayuntamien
 def get(url):
     if os.environ.get('NOTICIAS_TRAZA'):
         print('  ·', url[:100], flush=True)
+    if permitida(url) is False:  # (v152) por si una web cambia de idea
+        print('  robots.txt no deja:', url[:80]); return ''
     for i in range(3):
         try:
             with ABRIR.open(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=25) as r:
@@ -387,11 +389,10 @@ def completar_fotos(avisos, antes, tope=60):
 def main():
     ruta = os.path.join(REPO, 'data', 'revision.json')
     antes = leer(ruta, 'avisos'); previos = {a['id']: a.get('visto', '') for a in antes}
-    avisos, notas = [], ['Santa Cruz de Tenerife: su web no responde a programas']
+    avisos, notas = [], ['Santa Cruz de Tenerife: su web no responde a programas', 'El Sauzal: su robots.txt no deja entrar a programas']
     limite = (HOY - datetime.timedelta(days=45)).isoformat()
     for nombre, f in [('Arona', arona), ('Adeje', adeje), ('La Orotava', orotava), ('Puerto de la Cruz', puerto), ('La Laguna', laguna),
                     ('Candelaria', lambda: tribe('Candelaria', 'can', 'https://www.candelaria.es')),
-                    ('El Sauzal', lambda: tribe('El Sauzal', 'sau', 'https://www.elsauzal.es')),
                     ('Tacoronte', lambda: wp_noticias('Tacoronte', 'tac', 'https://www.tacoronte.es'))]:
         FALLOS.clear(); r, mal = [], ''
         try:

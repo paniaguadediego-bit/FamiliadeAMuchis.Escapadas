@@ -1,5 +1,6 @@
 """(v147) Qué hacer cuando una web falla: no perder lo que ya se había leído bien.
 Antes, si la web estaba caída esa mañana, el archivo se quedaba vacío y al día siguiente todo volvía a salir como «¡Nuevo!»."""
+import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 import json, os
 
 
@@ -27,3 +28,20 @@ def sospechoso(salida, previos, hoy):
     if mal:
         print(f'::warning::Solo {len(salida)} eventos y ayer había {len(vivos)}: se deja el archivo como estaba')
     return mal
+
+
+UA = 'EscapadasCatalogo/1.0 (https://github.com/paniaguadediego-bit/FamiliadeAMuchis.Escapadas)'
+ROBOTS = {}
+def permitida(url):
+    """(v152) ¿Deja el robots.txt de esa web leer esta dirección? True, False o None (no se ha podido saber: hoy, mejor no)."""
+    p = urllib.parse.urlsplit(url); base = f'{p.scheme}://{p.netloc}'
+    if base not in ROBOTS:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(base + '/robots.txt', headers={'User-Agent': UA}), timeout=15) as r:
+                t = r.read().decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e: t = '' if e.code in (404, 410) else None
+        except Exception: t = None
+        if t is not None:
+            r = urllib.robotparser.RobotFileParser(); r.parse([] if '<html' in t[:600].lower() else t.splitlines()); ROBOTS[base] = r
+        else: ROBOTS[base] = None
+    return ROBOTS[base].can_fetch(UA, url) if ROBOTS[base] else None

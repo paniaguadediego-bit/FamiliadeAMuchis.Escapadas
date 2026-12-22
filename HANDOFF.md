@@ -1,7 +1,7 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v151**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v152**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. Auditoría completa y corregida.
 
 ## Hecho en esta sesión (v138 → v144; detalle en `PROGRESO.md`)
@@ -22,6 +22,7 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v149** atajos en Eventos (Hoy, Este finde, Cerca de mí), compartir en la ficha sencilla; fuera Sorpréndeme, ¿Qué hay? y la foto de Candlelight.
 - **v150** todos los eventos con foto (lectores y `apoyoDe`), `movimiento.js` y arreglos del recorrido en grupo.
 - **v151** remates visuales (esquinas de las franjas y otros), `pruebas/remates.js`.
+- **v152** ventana del plan (`planVisto`), robots.txt comprobado en código (El Sauzal fuera).
 
 ## Siguiente paso exacto
 La auditoría está corregida entera (v145 y v147). No hay tarea en curso: mirar `IDEAS.md` y las decisiones abiertas, y preguntar al usuario.
@@ -46,7 +47,7 @@ La auditoría está corregida entera (v145 y v147). No hay tarea en curso: mirar
 ```bash
 for f in *.js; do node --check $f; done
 ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'echo "{} $(timeout 110 node {} 2>&1 | grep "Errores de p")"'
-grep -n "v151" app.js sw.js styles.css    # las 3 versiones iguales
+grep -n "v152" app.js sw.js styles.css    # las 3 versiones iguales
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-Todas deben decir «ninguno». También `python3 pruebas/lectores.py`. El 21-dic las 4 tareas automáticas acabaron en verde y lagenda.org ya está completa (58 eventos). En el móvil: ☰ Más debe poner v151.
+Todas deben decir «ninguno». También `python3 pruebas/lectores.py`. El 21-dic las 4 tareas automáticas acabaron en verde y lagenda.org ya está completa (58 eventos). En el móvil: ☰ Más debe poner v152.
