@@ -951,7 +951,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v155"; }
+:root { --css-ver: "v156"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1557,3 +1557,6 @@ button.portada-t { width: auto; min-height: 2.75rem; margin: -.55rem 0; padding:
 button.punto, button.punto.on { width: 40px; height: 40px; margin: -10px 0; background: none; box-shadow: none; border-radius: 12px; display: grid; place-items: center; }
 button.punto::after { position: static; inset: auto; width: 9px; height: 9px; border-radius: 999px; background: var(--line); }
 button.punto.on::after { width: 22px; background: var(--pri); }
+/* v156 · Portada: el texto se lee aunque la foto sea muy clara (medido con una foto blanca: contraste de 4,5 o más) */
+.portada-h::after { background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.58) 34%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.5) 100%); }
+.pf-nom { align-self: flex-start; max-width: 100%; padding: 3px 9px; margin-left: -3px; border-radius: 12px; background: rgba(0,0,0,.6); }

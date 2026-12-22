@@ -57,7 +57,8 @@ cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea.
   Senderos: «Itinerarios de la isla» del Cabildo (`senderos_cabildo.py`, ids `sen-<matrícula>`; datos del CSV, línea del
   GeoJSON) → trazados en `senderos.json`. Guachinches: censo del Cabildo (`guachinches_cabildo.py`, ids `gua-`, solo nombre,
   municipio y coordenadas, VERIFICAR). Fiestas patronales: día festivo local del BOC (`fiestas_boc.py`, ids `fiesta-`).
-  Restaurantes y lo que falte: los añade el grupo. El portal de datos del Cabildo devuelve ahora una página de bloqueo.
+  Donde Wikipedia no llega: fichas de webtenerife.com (`…/municipios/<x>/lugares-interes/`, en su sitemap; coordenadas en `/api/custom/Map/MapGetItemLocation?id=`),
+  sin copiar sus fotos (v156). Restaurantes y lo que falte: los añade el grupo. El portal de datos del Cabildo devuelve ahora una página de bloqueo.
 - Senderos que están en Wikipedia y en el Cabildo: `UNIDOS` en `app.js` (se enseña uno, con las marcas de los dos); no borrar del JSON.
 - Fotos (`data/fotos.json` = `{id: {src 960px, archivo}}`): foto principal del artículo (Commons), sin banderas, escudos,
   logos ni mapas; miniatura = 330px. Sin foto → icono o banner de color, nunca inventada.

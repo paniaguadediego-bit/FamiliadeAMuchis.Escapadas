@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v156 · Siete sitios más y portada legible (2026-12-22)
+- La Guancha (de 2 a 5): Ermita de Santa Catalina, Mirador El Topete y El Pinalete. San Miguel de Abona (de 2 a 6): Casa del Capitán, Guargacho,
+  Playa de San Blas y Mirador de La Centinela. Fuente: fichas de webtenerife.com (el sitemap las lista; coordenadas del mapa de cada ficha o de
+  su texto). Sin foto: las de Turismo no son libres.
+- Portada: con una foto muy clara el texto no se leía (contraste 1,4-3,2). Velo más oscuro arriba y una pastilla bajo el nombre del sitio.
+- Pendiente si se quiere: La Guancha tiene más ermitas en esa web (Santo Domingo, San Lucas, Coromoto).
+
 ## v155 · Botones que no recibían su toque (2026-12-22)
 - «⤡ Contraer» (rueda expandida): el texto transparente de la primera tarjeta se llevaba el toque y abría la ficha. Ahora va por encima y en su hueco.
 - Puntitos de los findes: se pisaban y «El que viene» abría el de dentro de 2 semanas. Ahora cada uno tiene sus 40 px.
