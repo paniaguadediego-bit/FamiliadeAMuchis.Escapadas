@@ -60,7 +60,8 @@ cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea.
   Donde Wikipedia no llega: fichas de webtenerife.com (`…/municipios/<x>/lugares-interes/`, en su sitemap; coordenadas en `/api/custom/Map/MapGetItemLocation?id=`),
   sin copiar sus fotos (v156). Restaurantes y lo que falte: los añade el grupo. El portal de datos del Cabildo devuelve ahora una página de bloqueo.
 - Senderos que están en Wikipedia y en el Cabildo: `UNIDOS` en `app.js` (se enseña uno, con las marcas de los dos); no borrar del JSON.
-- Fotos (`data/fotos.json` = `{id: {src 960px, archivo}}`): foto principal del artículo (Commons), sin banderas, escudos,
+- Fotos (`data/fotos.json` = `{id: {src 960px, archivo, autor?, licencia?}}`): foto principal del artículo (Commons) o, si no hay, de las
+  categorías de Commons (`categorymembers` del municipio: el buscador se satura; autor y licencia obligatorios y mirarlas antes, v158), sin banderas, escudos,
   logos ni mapas; miniatura = 330px. Sin foto → icono o banner de color, nunca inventada.
 - Eventos con regla de fecha `cuando` (de la fuente, literal): `fija` {mes, dia, dias} · `pascua` {desde, hasta} · `semana`
   {mes, dow, n} · `fechas` {lista}. `destacado: true` = los grandes (Carnaval, Corpus de La Orotava, Romería del Socorro…).

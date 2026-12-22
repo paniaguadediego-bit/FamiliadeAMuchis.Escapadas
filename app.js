@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v157';
+const VERSION = 'v158';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -62,7 +62,7 @@ const pSitios = fetch('data/sitios.json').then(r => r.json()).then(d => { BASE =
   .catch(() => { BASE = []; mezclarSitios(); render(); });
 
 // ---------- fotos (Wikimedia Commons, del artículo de Wikipedia de cada sitio) ----------
-// data/fotos.json = { sitioId: { src (960 px), archivo } }. El service worker guarda cada foto vista (sin conexión).
+// data/fotos.json = { sitioId: { src (960 px), archivo, autor?, licencia? } }. El service worker guarda cada foto vista (sin conexión).
 let FOTOS = {};
 fetch('data/fotos.json').then(r => r.json()).then(d => { FOTOS = d || {}; renderPronto(); if (bvCapa()) pintarBienvenida(); }).catch(() => {});
 // Agenda de Turismo de Tenerife (eventos.js): eventos con fecha y su foto.
@@ -107,7 +107,7 @@ const fotoSrc = (id, mini) => { const f = fotoPropia(id);
   if (f && !MINIS.size) return ''; // aún no se sabe qué miniaturas hay
   const a = apoyoDe(sitio(id)); return a ? (mini ? a.mini : a.src) : ''; };
 const creditoApoyo = a => a && a.de ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(a.archivo || '')}" target="_blank" rel="noopener">📍 Foto de ${esc(a.de)} · Wikimedia Commons</a>` : '';
-const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 Wikimedia Commons</a>` : creditoApoyo(apoyoDe(sitio(id)));
+const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 ${FOTOS[id].autor ? esc(`${FOTOS[id].autor} · ${FOTOS[id].licencia} · `) : ''}Wikimedia Commons</a>` : creditoApoyo(apoyoDe(sitio(id)));
 // <img> perezosa. Si no carga, prueba las siguientes (data-f): la grande y, en eventos, la del sitio; si ninguna, desaparece.
 function fotoImg(id, cls = '', mini = false) {
   const peq = mini || (cls === 'banner-foto' && !fotoPropia(id)), src = fotoSrc(id, peq); if (!src) return '';

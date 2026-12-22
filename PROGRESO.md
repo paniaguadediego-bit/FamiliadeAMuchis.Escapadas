@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v158 · Fotos para 27 de los sitios nuevos (2026-12-22)
+- Fotos libres de Wikimedia Commons, miradas una a una, con su autor y su licencia en la ficha (`autor` y `licencia` en `data/fotos.json`).
+  Descartadas las que no enseñaban el sitio (La Crucita con un quitanieves, vista aérea de San Blas…). Las demás siguen con su icono.
+- El Pino Gordo ya está en su punto exacto del mapa (posición de las fotos), antes en el centro del pueblo.
+
 ## v157 · 58 sitios más en 21 municipios (2026-12-22)
 - Miradores, charcos, playas, naturaleza y lugares con historia, de las fichas de webtenerife.com (132 leídas, con pausas): ningún municipio se
   queda ya con menos de 4 sitios. Textos propios; sin sus fotos (no son libres).
