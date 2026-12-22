@@ -39,7 +39,7 @@ isla y planes de fin de semana. Este archivo describe **cómo es la app ahora**;
 - `movimiento.js` (v150): carteles de Eventos (`postersHTML`), entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
 - `palabras.js`: 📖 palabra canaria de la semana (generado). `firebase/firestore.rules` (+ `firebase.json`).
 - `data/`: `sitios.json` (catálogo), `fotos.json`, `senderos.json`, `agenda*.json`, `revision.json`, `cine.json`, `miniaturas.json`.
-- `fotos/`: `ev/` miniaturas de eventos (automáticas), `cines/` (ilustraciones del usuario).
+- `fotos/`: `ev/` miniaturas de eventos (automáticas), `cines/` (ilustraciones del usuario), `portada.webp` (El Médano, la de repuesto de la portada, v159).
 - `pruebas/`: Playwright (`comun.js`, `humo.js` y uno por función). `herramientas/`: lectores y generadores (abajo).
 - `tareas/`, `logs/`, `ESTADO_AGENTES.md`, `pruebas/capturas/` no se suben (agentes de OpenCode, ver al final).
 
@@ -93,7 +93,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pestañas
 - **Planes** (`viewFindeS5`): portada «de un vistazo» (v154, elegida por el usuario: pase de fotos que al tocarlas abren su ficha, fecha, tiempo de
-  la zona favorita con `zonaPortada`, y tres botones: hoy, este finde, próximo plan; cuentan con `listaSencillo`, igual que Eventos) → 📖 palabra canaria (`palabraHTML`) → rueda de findes en 3 páginas (este, el que
+  la zona favorita con `zonaPortada`, y tres botones: hoy, este finde, próximo plan; cuentan con `listaSencillo`, igual que Eventos; fotos de una en una y solo ya cargadas, `pfPide`/`pfPon`, con `PF_BASE` de repuesto, v159) → 📖 palabra canaria (`palabraHTML`) → rueda de findes en 3 páginas (este, el que
   viene, en 2 semanas; `paginadorFindes`, `girarRuedas`) → calendario (solo con grupo). En sencillo la rueda ocupa el alto
   libre (`--rh`). Palabras: `palabras.js` (cada una con su `lunes`; dic. 2026 + 52 de 2027, luego se repiten), generado por
   `herramientas/palabras_acl.py` (lista y orden en el propio script).
@@ -184,12 +184,13 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - Un botón puede verse y no recibir el toque (texto transparente encima, zonas táctiles ampliadas que se pisan): `pruebas/tapados.js` (v155).
 - Las vistas se repintan solas (llega algo del grupo): todo campo nuevo debe conservar lo escrito (`BORRADOR` en `planes.js`) (v145).
 - Lo que se abre por enlace o buscador puede estar filtrado: `evFoco` lo enseña aparte; los enlaces se reintentan al cargar las agendas (v145).
+- Service worker: una respuesta `opaque` puede ser un error; de Wikimedia y OSM se pide con CORS y solo se guarda si `r.ok` (`guardarSiVale`) (v159).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo).
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `atajos`, `movimiento`, `remates`, `plan_ventana`, `tapados`, `v36`…) y
+  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `atajos`, `movimiento`, `remates`, `plan_ventana`, `tapados`, `fotos_red`, `v36`…) y
   `python3 pruebas/lectores.py` (lectores, sin internet). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v158';
+const VERSION = 'v159';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -755,7 +755,7 @@ function viewMas() {
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
     ['diario', '📔', 'Mi diario', () => diarioHTML()],
     ['resumen', '🖨️', 'Resumen del año', () => resumenBotonesHTML()],
-    ['fotos', '📷', 'Fotos sin conexión', () => `<div class="card"><p class="muted">Las fotos que ves se quedan en el móvil. Para tenerlas todas antes de ir a una zona sin cobertura (unos 15 MB, mejor con wifi):</p>
+    ['fotos', '📷', 'Fotos sin conexión', () => `<div class="card"><p class="muted">Las fotos que ves se quedan en el móvil. Para tenerlas todas antes de ir a una zona sin cobertura (unos 45 MB, mejor con wifi):</p>
       <button class="sec" data-fotosdl>⬇️ Descargar todas las fotos</button></div>`],
     ['copia', '💾', 'Copia de mis marcas', () => `<div class="card"><p class="muted">Tus marcas viven en este móvil. Guarda una copia por si cambias de móvil o borras datos del navegador.</p>
       <div class="row"><button class="sec" data-exportar>⬇️ Exportar</button><button class="sec" data-importar>⬆️ Importar</button></div></div>`],
@@ -799,12 +799,13 @@ let fotosBajando = false;
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-fotosdl]'); if (!b || fotosBajando) return;
   if (!navigator.onLine) return alert('Sin conexión: prueba con wifi.');
-  fotosBajando = true; const ids = Object.keys(FOTOS); let n = 0, ok = 0;
+  fotosBajando = true; const ids = Object.keys(FOTOS); let n = 0, mal = 0, seguidas = 0;
   for (const id of ids) {
-    for (const src of new Set([fotoSrc(id), fotoSrc(id, true)])) { try { await fetch(src, { mode: 'no-cors' }); ok++; } catch {} }
+    for (const src of new Set([fotoSrc(id), fotoSrc(id, true)])) { let v = false; try { v = (await fetch(src)).ok; } catch {} if (v) seguidas = 0; else { mal++; seguidas++; } }
+    if (seguidas >= 4) break; // Wikimedia pide una pausa: insistir solo la alarga
     n++; const bb = document.querySelector('[data-fotosdl]'); if (bb) bb.textContent = `⬇️ Descargando… ${n} de ${ids.length}`;
   }
-  fotosBajando = false; const bb = document.querySelector('[data-fotosdl]'); if (bb) bb.textContent = `✅ Fotos guardadas (${n})`;
+  fotosBajando = false; const bb = document.querySelector('[data-fotosdl]'); if (bb) bb.textContent = mal ? `⏳ Faltan fotos: Wikimedia pide una pausa. Toca aquí dentro de un rato y sigue donde iba` : `✅ Fotos guardadas (${n})`;
 });
 // Importar: se juntan con las que hay; si un sitio está en los dos, gana la marca más reciente.
 $('#file').addEventListener('change', async e => {

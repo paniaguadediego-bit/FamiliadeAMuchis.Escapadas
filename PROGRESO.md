@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v159 · La portada nunca se queda sin foto (2026-12-22)
+- El Médano va dentro de la app (`fotos/portada.webp`, dominio público): sale al abrir y siempre que las otras no lleguen. Las demás se piden de
+  una en una (antes, las 10 a la vez) y solo se enseñan cuando ya han cargado; la que falla se salta 10 minutos.
+- Fallo arreglado en `sw.js`: el «espera» (429) de Wikimedia se guardaba como si fuera la foto y quedaba rota para siempre. Ahora solo se guarda
+  lo que vale (también las calles del mapa), y lo guardado antes se renueva solo al volver a verlo.
+- «Descargar fotos» (☰ Más) decía «✅ guardadas» aunque fallaran: ahora lo dice y sigue donde iba; y son unos 45 MB (medido), no 15. Autor y licencia en las 10 fotos de la portada.
+- Prueba nueva: `pruebas/fotos_red.js`.
+
 ## v158 · Fotos para 27 de los sitios nuevos (2026-12-22)
 - Fotos libres de Wikimedia Commons, miradas una a una, con su autor y su licencia en la ficha (`autor` y `licencia` en `data/fotos.json`).
   Descartadas las que no enseñaban el sitio (La Crucita con un quitanieves, vista aérea de San Blas…). Las demás siguen con su icono.

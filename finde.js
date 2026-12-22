@@ -225,9 +225,9 @@ function portadaHTML() {
   const saludo = hora < 13 ? 'Buenos días' : hora < 21 ? 'Buenas tardes' : 'Buenas noches';
   const nombre = g && NUBE.perfil && NUBE.perfil.nombre ? ', ' + NUBE.perfil.nombre.split(' ')[0] : '';
   const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }), z = zonaPortada(), t = tiempoDe(z, hoyISO());
-  // (v60) Pase de fotos de la isla en fundido (Wikimedia Commons, las de sus fichas), con un leve zoom.
-  const pfs = PORTADA_FOTOS.filter(id => sitio(id) && fotoSrc(id)), i0 = portadaI % Math.max(1, pfs.length), s0 = sitio(pfs[i0]);
-  const fotos = pfs.map((id, i) => `<img class="portada-foto pf ${i === i0 ? 'on' : ''}" data-pf="${esc(id)}" data-nom="${esc(sitio(id).nombre)}" src="${esc(fotoSrc(id))}" alt="" ${Math.abs(i - i0) <= 1 ? '' : 'loading="lazy"'} onerror="this.remove()">`).join('');
+  // (v60) Pase de fotos de la isla en fundido (Wikimedia Commons, las de sus fichas). (v159) Solo se enseña la que ya ha cargado.
+  if (portadaId !== PF_BASE && !PF_OK.has(portadaId)) portadaId = PF_BASE;
+  const s0 = sitio(portadaId), fotos = pfImg(portadaId, true);
   return `<div class="portada-h" data-pase>${fotos}${s0 ? `<button class="pf-ir" data-irficha="${esc(s0.id)}" aria-label="Ver ${esc(s0.nombre)}"></button>` : ''}<div class="portada-tx">
       <div class="portada-hola">${esc(saludo + nombre)} 👋</div>
       <div class="portada-l"><span>${esc(fecha[0].toUpperCase() + fecha.slice(1))}</span>${t ? ` <button class="portada-t" data-tab="tiempo" aria-label="Tiempo de hoy en ${esc(ZONAS[z].lugar)}: ${esc(cielo(t.c)[1])}, máxima ${Math.round(t.max)} grados">${cielo(t.c)[0]} ${Math.round(t.max)}° ${esc(ZONAS[z].lugar)}</button>` : ''}</div>
@@ -249,18 +249,43 @@ document.addEventListener('click', e => {
 // Vistas de la isla para el pase de la portada (todas con foto en data/fotos.json); el orden se baraja en cada visita.
 const PORTADA_FOTOS = ['roques-garcia', 'los-gigantes', 'masca', 'benijo', 'garachico-caleton', 'teresitas', 'taganana', 'punta-teno', 'el-medano', 'teide']
   .map(id => [id, Math.random()]).sort((a, b) => a[1] - b[1]).map(([id]) => id);
-let portadaI = 0, portadaT = 0;
+// (v159) El Médano va dentro de la app (fotos/portada.webp, Berthold Werner, dominio público): la portada nunca se queda sin foto. Las demás
+// se piden de una en una y entran cuando ya han cargado; la que falla (Wikimedia frena si se le piden muchas) se salta 10 minutos.
+const PF_BASE = 'el-medano', PF_OK = new Set([PF_BASE]), PF_MAL = new Map();
+let portadaId = PF_BASE, portadaT = 0, pfVista = false;
+const pfImg = (id, on) => `<img class="portada-foto pf ${on ? 'on' : ''}" data-pf="${esc(id)}" src="${esc(id === PF_BASE ? './fotos/portada.webp' : fotoSrc(id))}" alt="" onload="pfCarga(this)" onerror="pfFalla(this)">`;
+function pfSig() {
+  const l = PORTADA_FOTOS.filter(id => id === PF_BASE || (sitio(id) && fotoSrc(id) && !(Date.now() - PF_MAL.get(id) < 600000)));
+  return l[(l.indexOf(portadaId) + 1) % l.length];
+}
+const pfEn = id => document.querySelector(`[data-pase] .pf[data-pf="${id}"]`);
+function pfPide() { // pone en espera, sin enseñarla, la foto siguiente
+  const c = document.querySelector('[data-pase]'), id = pfSig(); if (!c || id === portadaId || pfEn(id)) return;
+  c.insertAdjacentHTML('afterbegin', pfImg(id));
+}
+function pfPon(id) {
+  const c = document.querySelector('[data-pase]'), s = sitio(id); if (!c || !s || !pfEn(id)) return;
+  const antes = portadaId; portadaId = id;
+  c.querySelectorAll('.pf').forEach(x => { x.classList.toggle('on', x.dataset.pf === id); if (![id, antes].includes(x.dataset.pf)) x.remove(); });
+  const n = c.querySelector('[data-pfnom]'); if (n) n.textContent = s.nombre;
+  const b = c.querySelector('.pf-ir'); if (b) { b.dataset.irficha = id; b.setAttribute('aria-label', 'Ver ' + s.nombre); }
+}
+function pfCarga(img) { const id = img.dataset.pf; PF_OK.add(id); PF_MAL.delete(id); if (!pfVista && id !== PF_BASE) { pfVista = true; pfPon(id); } } // la primera entra en cuanto llega
+function pfFalla(img) {
+  const id = img.dataset.pf, on = img.classList.contains('on'); img.remove(); if (id === PF_BASE) return; PF_OK.delete(id); PF_MAL.set(id, Date.now());
+  if (on) { const c = document.querySelector('[data-pase]'); if (c && !pfEn(PF_BASE)) c.insertAdjacentHTML('afterbegin', pfImg(PF_BASE)); pfPon(PF_BASE); }
+  setTimeout(pfPide, 3000);
+}
+addEventListener('online', () => { PF_MAL.clear(); pfPide(); });
 function moverPase() {
-  clearInterval(portadaT);
+  clearInterval(portadaT); pfPide();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   portadaT = setInterval(() => {
-    const c = document.querySelector('[data-pase]'); if (!c) return clearInterval(portadaT);
-    const fs = [...c.querySelectorAll('.pf')]; if (fs.length < 2) return;
-    portadaI = (portadaI + 1) % fs.length;
-    fs.forEach((x, i) => x.classList.toggle('on', i === portadaI));
-    const sig = fs[(portadaI + 1) % fs.length]; if (sig) sig.loading = 'eager'; // que la siguiente ya esté cargada
-    const n = c.querySelector('[data-pfnom]'); if (n) n.textContent = fs[portadaI].dataset.nom;
-    const b = c.querySelector('.pf-ir'); if (b) { b.dataset.irficha = fs[portadaI].dataset.pf; b.setAttribute('aria-label', 'Ver ' + fs[portadaI].dataset.nom); }
+    if (!document.querySelector('[data-pase]')) return clearInterval(portadaT);
+    const id = pfSig(), x = pfEn(id); if (id === portadaId) return;
+    if (x && x.complete && x.naturalWidth) { pfPon(id); pfPide(); }
+    else if (!x) pfPide();
+    else if ((x.dataset.n = +(x.dataset.n || 0) + 1) > 2) pfFalla(x); // más de 14 s sin llegar: a por otra
   }, 7000);
 }
 // (v81) «Con ganas de ir» (tuyas y del grupo) y el contador: se movió de Planes a Grupo, debajo del pasaporte (pedido del usuario).
