@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-21",
-"actualizado": "2026-12-21T22:40Z",
+"fecha": "2026-12-22",
+"actualizado": "2026-12-22T06:35Z",
 "cines": [
 {
 "id": "E0627",
@@ -36,10 +36,6 @@
 },
 {
 "h": "19:00",
-"v": "Doblada"
-},
-{
-"h": "19:45",
 "v": "Doblada"
 },
 {
@@ -117,10 +113,6 @@
 "v": "VOSE"
 },
 {
-"h": "19:00",
-"v": "VOSE"
-},
-{
 "h": "19:30",
 "v": "Doblada"
 },
@@ -152,7 +144,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.8
+"usuarios": 3.7
 }
 },
 {
@@ -194,6 +186,25 @@
 "sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
 },
 {
+"titulo": "Club Kid",
+"generos": [
+"Comedia dramática"
+],
+"sesiones": [
+{
+"h": "19:15",
+"v": "VOSE"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
+"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
+"notas": {
+"prensa": 3.6,
+"usuarios": 3.5
+}
+},
+{
 "titulo": "Hechizo: Bienvenidos a Hexe",
 "generos": [
 "Animación",
@@ -225,10 +236,6 @@
 "sesiones": [
 {
 "h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "16:30",
 "v": "Doblada"
 }
 ],
@@ -325,10 +332,6 @@
 },
 {
 "h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "20:30",
 "v": "Doblada"
 },
 {
@@ -1070,7 +1073,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.8
+"usuarios": 3.7
 }
 },
 {
@@ -1081,10 +1084,6 @@
 "sesiones": [
 {
 "h": "14:35",
-"v": "Doblada"
-},
-{
-"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -1252,7 +1251,7 @@
 ],
 "sesiones": [
 {
-"h": "20:40",
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1274,7 +1273,7 @@
 ],
 "sesiones": [
 {
-"h": "18:40",
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -1318,7 +1317,7 @@
 ],
 "sesiones": [
 {
-"h": "14:35",
+"h": "18:40",
 "v": "Doblada"
 }
 ],
