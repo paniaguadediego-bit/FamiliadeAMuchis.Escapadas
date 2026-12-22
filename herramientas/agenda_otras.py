@@ -65,8 +65,15 @@ def bloques(pag):
     return out
 
 
+def sin_marcas(t):
+    """(v155) Quita las marcas de formato de canarias.events: «**Horario:**», «*Niebla*» y los guiones de sus listas."""
+    t = re.sub(r'(^|\s)-\s+(?=\*\*)', lambda m: ' · ' if m.group(1) else '', t or '')
+    t = re.sub(r'\*([^\s*][^*]*)\*', r'\1', t.replace('**', ''))
+    return re.sub(r'(^|[\s«(])\*(?=[^\s*])', r'\1', t).strip()  # la que quedó sin cerrar al recortar
+
+
 def limpio(t, n=240):
-    t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
+    t = sin_marcas(re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip())
     return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
 
 
@@ -123,6 +130,7 @@ def centros():
 def guardar(nombre, fuente, eventos, extra=None):
     eventos.sort(key=lambda e: (e['desde'], e['nombre']))
     for e in eventos:
+        if e.get('extracto'): e['extracto'] = sin_marcas(e['extracto'])  # también lo guardado de otros días
         if e['lat'] is None:
             c = CENTROS.get(e['municipio'])
             e['lat'], e['lon'], e['aprox'] = (c[0], c[1], True) if c else (None, None, False)

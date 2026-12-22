@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v155 · Botones que no recibían su toque (2026-12-22)
+- «⤡ Contraer» (rueda expandida): el texto transparente de la primera tarjeta se llevaba el toque y abría la ficha. Ahora va por encima y en su hueco.
+- Puntitos de los findes: se pisaban y «El que viene» abría el de dentro de 2 semanas. Ahora cada uno tiene sus 40 px.
+- canarias.events: fuera las marcas de formato («**Horario:**») de los textos (`sin_marcas`), también en lo ya guardado.
+- Prueba nueva `pruebas/tapados.js`: recorre todas las pantallas buscando botones visibles que otra cosa tape.
+- Miniaturas: el servidor de imágenes de 39 eventos de Tickety no deja leerlas a programas (robots.txt): en la lista llevan foto de apoyo o dibujo.
+
 ## v154 · Portada «de un vistazo» (2026-12-22, el usuario eligió la A con un toque de la B)
 - Foto más grande; tocarla abre la ficha de ese sitio (📍 nombre y crédito a la vista). Fecha y tiempo de hoy en tu zona favorita (sin
   favoritos, Santa Cruz); tocarlo abre el Tiempo.

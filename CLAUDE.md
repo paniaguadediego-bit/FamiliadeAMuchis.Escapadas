@@ -179,6 +179,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 - Un atributo `hidden` no oculta si el CSS le da `display`: comprobar con `isVisible`, no con `.hidden` (el 🤍 salía en todas) (v148).
 - `button` mide 100 % de ancho por defecto: en filas de botones, `width: auto` (los atajos salieron apilados en la v149). Capturar también tras el ÚLTIMO cambio de CSS (v150).
 - Degradado con borde semitransparente: `background-origin: border-box` (si no, se repite bajo el borde y sale una raya). Revisar capturas AMPLIADAS (v151).
+- Un botón puede verse y no recibir el toque (texto transparente encima, zonas táctiles ampliadas que se pisan): `pruebas/tapados.js` (v155).
 - Las vistas se repintan solas (llega algo del grupo): todo campo nuevo debe conservar lo escrito (`BORRADOR` en `planes.js`) (v145).
 - Lo que se abre por enlace o buscador puede estar filtrado: `evFoco` lo enseña aparte; los enlaces se reintentan al cargar las agendas (v145).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
@@ -186,7 +187,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 
 ## Pruebas y agentes
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y los de cada función (`sencillo`, `cultura`,
-  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `atajos`, `movimiento`, `remates`, `plan_ventana`, `v36`…) y
+  `auditoria`, `bienvenida`, `novedades`, `revision`, `sinfecha`, `agendas_otras`, `filtros_arriba`, `favbtn`, `estrecho`, `favoritos`, `menu_busca`, `senderos`, `guachinches`, `portada`, `repetidos`, `ojos_nuevos`, `atajos`, `movimiento`, `remates`, `plan_ventana`, `tapados`, `v36`…) y
   `python3 pruebas/lectores.py` (lectores, sin internet). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; no instalados por defecto en la nube): `AGENTS.md` (sus reglas) y `.opencode/agents/`

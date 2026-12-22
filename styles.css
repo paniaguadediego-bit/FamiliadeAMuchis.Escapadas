@@ -951,7 +951,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v154"; }
+:root { --css-ver: "v155"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1549,3 +1549,11 @@ button.portada-t { width: auto; min-height: 2.75rem; margin: -.55rem 0; padding:
 .palabra-c > button b { font-size: 1.02rem; color: var(--pri); }
 .palabra-c .palabra-def { margin: 0; padding: 0 12px 10px; background: none; border-radius: 0; } .palabra-c .palabra-pie { color: var(--pri); font-size: .78rem; opacity: 1; }
 [data-sencillo] .rueda { --rh: max(23.5rem, calc(100svh - 34.5rem)); }
+/* v155 · «Contraer», por encima del texto de la primera tarjeta (que se llevaba el toque) y en su propio hueco */
+.rueda-btn { z-index: 4; }
+.rueda-marco.exp { padding-top: calc(40px + 16px); }
+/* Puntitos de los findes: cada uno con su hueco de 40 px (antes se pisaban y respondía el de al lado) */
+.pager-puntos { gap: 0; }
+button.punto, button.punto.on { width: 40px; height: 40px; margin: -10px 0; background: none; box-shadow: none; border-radius: 12px; display: grid; place-items: center; }
+button.punto::after { position: static; inset: auto; width: 9px; height: 9px; border-radius: 999px; background: var(--line); }
+button.punto.on::after { width: 22px; background: var(--pri); }
