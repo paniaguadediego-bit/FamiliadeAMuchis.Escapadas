@@ -1,0 +1,65 @@
+/* (v162) Diseño nuevo, a prueba: todo cuelga de [data-nuevo] (nuevo.js). Apagado, este archivo no pinta nada. */
+@font-face { font-family: Archivo; src: url("fuentes/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root[data-nuevo] {
+  --ink: #1b1026; --coral: #ff7a59; --bg: #ffffff; --papel: #ffffff; --fg: #1b1026; --muted: #5a4a69; --card: #f6f0fb; --line: #e2d6ee; --nav: #ffffff;
+  --pri: #5b2f7a; --pri-fg: #ffffff; --bloque: #efe6f7; --pastilla: #e2cff2; --sombra: none; --quiero: #1a5fbd; --fuimos: #0f7454;
+}
+@media (prefers-color-scheme: dark) { :root[data-nuevo]:not([data-theme="light"]) {
+  --bg: #1b1026; --papel: #1b1026; --fg: #ffffff; --muted: #cbbcd8; --card: #2a1b39; --line: #443057; --nav: #1b1026;
+  --pri: #ff9a80; --pri-fg: #1b1026; --bloque: #2a1b39; --pastilla: #5b2f7a; --sombra: none; --quiero: #8ab8ff; --fuimos: #5fd0ab; } }
+:root[data-nuevo][data-theme="dark"] {
+  --bg: #1b1026; --papel: #1b1026; --fg: #ffffff; --muted: #cbbcd8; --card: #2a1b39; --line: #443057; --nav: #1b1026;
+  --pri: #ff9a80; --pri-fg: #1b1026; --bloque: #2a1b39; --pastilla: #5b2f7a; --sombra: none; --quiero: #8ab8ff; --fuimos: #5fd0ab; }
+[data-nuevo] body { font-family: Archivo, system-ui, sans-serif; background-image: none; }
+[data-nuevo] :is(button, input, select, textarea, .btn) { font-family: inherit; }
+.ic-n { width: 1.45rem; height: 1.45rem; display: block; margin: auto; }
+
+/* Cabecera y barra */
+[data-nuevo] header { margin-bottom: 6px; }
+[data-nuevo] header::after, [data-nuevo] header::before { display: none; }
+[data-nuevo] header h1 { font-size: 1.75rem; font-weight: 900; font-stretch: 75%; line-height: 1.1; }
+[data-nuevo] header button { background: var(--bloque); border: 0; border-radius: 50%; }
+[data-nuevo] header #yo { border-radius: 999px; }
+[data-nuevo] #favbtn { color: var(--fg); } [data-nuevo] #favbtn.on { background: var(--coral); color: var(--ink); }
+[data-nuevo] nav#tabs { box-shadow: none; }
+[data-nuevo] nav#tabs button.on { color: var(--fg); }
+[data-nuevo] nav#tabs button.on span { background: var(--pastilla); color: var(--fg); }
+[data-nuevo] #view h2:not(.sem-cab) { color: var(--fg); font-size: 1.15rem; font-weight: 800; text-transform: none; letter-spacing: 0; }
+[data-nuevo] .ev-sem[class] { --sem-bg: var(--sem); }
+
+/* Días */
+.tira-dias { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 4px -10px 14px; padding: 0 10px; overscroll-behavior-x: contain; position: relative; }
+.tira-dias::-webkit-scrollbar { display: none; }
+.tira-dias button { flex: 0 0 calc((100% - 32px) / 5.35); width: auto; min-width: 3.4rem; min-height: 4rem; margin: 0; padding: 6px 2px; border: 0; border-radius: 16px; background: var(--bloque); color: var(--fg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.tira-dias small { font-size: .82rem; font-weight: 600; } .tira-dias b { font-size: 1.4rem; font-weight: 800; line-height: 1; }
+.tira-dias button.on, .ct-cab button.on { background: var(--coral); color: var(--ink); }
+.ct-cab { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+[data-nuevo] #view .ct-cab h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.9rem; font-weight: 900; font-stretch: 75%; line-height: 1; }
+.ct-cab h2 small { display: block; margin-top: 4px; font-size: .88rem; font-weight: 500; font-stretch: 100%; color: var(--muted); }
+.ct-cab button { flex: none; width: auto; min-width: 44px; min-height: 44px; margin: 0; padding: 0 14px; border: 0; border-radius: 999px; background: var(--bloque); color: var(--fg); font-weight: 700; font-size: .9rem; }
+.ct-cab button:last-child { padding: 0; }
+.ct-nota { font-size: .85rem; margin: -4px 0 12px; }
+#view h3.ct-dia { margin: 20px 0 10px; font-size: 1.15rem; font-weight: 800; }
+
+/* Carteles: la ficha de siempre con otra tapa */
+.cartelera { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 10px; margin-bottom: 10px; }
+.ficha.ct { --c: #cdb0f2; --t: #1b1026; margin: 0; border: 0; border-radius: 18px; background: var(--card); color: var(--fg); box-shadow: none; overflow: hidden; }
+.ficha.ct:not([open]) { background: var(--c); }
+.ct.ct-musica { --c: #ffd400; } .ct.ct-fiestas { --c: #ff7a59; } .ct.ct-deporte { --c: #1a63c4; --t: #ffffff; } .ct.ct-expo { --c: #ff9ec0; } .ct.ct-feria { --c: #2fb08a; }
+.ficha.ct > summary { min-height: 11.5rem; padding: 14px; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 8px; background: var(--c); color: var(--t); border-radius: 18px; }
+.ct-nom { font-size: 1.5rem; font-weight: 900; font-stretch: 75%; line-height: 1; overflow-wrap: anywhere; hyphens: auto; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ct-largo .ct-nom { font-size: 1.22rem; line-height: 1.04; -webkit-line-clamp: 5; }
+.ct-pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.ct-txt { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; font-size: .84rem; font-weight: 600; line-height: 1.25; }
+.ct-txt b { font-weight: 800; }
+.ct .est { color: inherit; } .ct .est:empty { display: none; }
+.ct .ct-foto { flex: none; display: block; } .ct .ct-foto .mini-foto { display: block; width: 4.6rem; height: 4.6rem; border-radius: 12px; background: color-mix(in srgb, var(--t) 14%, transparent); }
+.ficha.ct-grande, .ficha.ct[open], .ev-foco .ficha.ct { grid-column: 1 / -1; }
+.ct-grande > summary .ct-foto { margin: -14px -14px 4px; height: 12rem; overflow: hidden; background: color-mix(in srgb, var(--t) 14%, transparent) center / cover; } /* debajo, la miniatura: nunca vacío mientras llega la grande */
+.ct-grande > summary .ct-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ct-grande .ct-nom { font-size: 2.1rem; -webkit-line-clamp: 3; } .ct-grande.ct-largo .ct-nom { font-size: 1.6rem; }
+.ficha.ct[open] > summary { min-height: 0; border-radius: 18px 18px 0 0; } .ficha.ct[open] > summary .ct-foto { display: none; }
+.ficha.ct[open] .ct-nom { -webkit-line-clamp: none; display: block; }
+.ficha.ct .ficha-foto { margin-top: 0; }
+.ficha.ct .cuerpo { padding-bottom: 14px; }
+@media (min-width: 600px) { .cartelera { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

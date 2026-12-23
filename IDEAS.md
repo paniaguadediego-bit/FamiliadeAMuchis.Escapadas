@@ -21,7 +21,8 @@ Pedidas por el usuario (2026-11-20). Se van tachando al hacerlas; cada una se an
 Lienzo privado del usuario: https://claude.ai/artifact/8iYX2vcTBe2T8DMLdpuZcH (no borrar ninguna; puede cambiar de idea).
 - [ ] **Mezcla elegida para probar**: la interfaz de la C en toda la app, la ficha de sendero de la A y las ideas de fotos de la B.
       Fondo ciruela `#1b1026` (claro: blanco y lila `#efe6f7`), bloques planos amarillo, coral, azul, verde y rosa, titulares gruesos y
-      estrechos (Archivo), iconos dibujados en vez de emojis en los menús. Falta que el usuario dé el sí para pasarla a la app.
+      estrechos (Archivo), iconos dibujados en vez de emojis en los menús. El usuario dio el sí (23-12-2026): en la app, con interruptor apagado de serie.
+      Parte 1 (colores, barra y Eventos) hecha en la v162; faltan Explorar y sendero (2) y Planes, Grupo y Más (3).
 - **A · El mapa manda** (como AllTrails): Explorar se abre en el mapa, con fichas que suben desde abajo; sendero con km, subida y trazado.
 - **B · El escaparate** (como GetYourGuide): fotos grandes, buscador a mano, filas de fotos por tema, botón «Proponer al grupo». Azul y amarillo.
 - **C · La cartelera** (como Fever): días arriba, eventos como carteles, «Nuestro finde» día a día con votos.

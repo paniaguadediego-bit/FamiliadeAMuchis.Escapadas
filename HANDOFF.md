@@ -1,10 +1,11 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v161**, en `main` y en la rama
-`claude/claude-md-s1-1yc1xi`. No hay ninguna tarea a medias.
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v162**, en `main` y en la rama
+`claude/claude-md-s1-1yc1xi`. A medias: el diseño nuevo (parte 1 de 3 hecha).
 
 ## Últimas versiones (todas, con detalle, en `PROGRESO.md`)
+- **v162** 🎨 diseño nuevo a prueba (apagado de serie): `nuevo.js`, `nuevo.css`, cartelera de Eventos.
 - **v161** `CLAUDE.md` revisado y repartido en `.claude/rules/`; `pruebas/coherencia.js`; autor y licencia en todas las fotos.
 - **v160** fotos para 9 sitios más; los 29 que quedan sin foto no la tienen libre en Commons (no volver a buscar: pedirlas al grupo).
 - **v159** portada siempre con foto (El Médano dentro de la app) y el 429 de Wikimedia ya no se guarda como foto.
@@ -16,7 +17,8 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v153** canarias.events por portada y meses (60 eventos más; cubre El Sauzal).
 
 ## Siguiente paso
-Mirar `IDEAS.md` y preguntar al usuario. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
+Diseño nuevo (`IDEAS.md`), parte 2: Explorar (foto grande, bloques por tipo, filas de fotos) y ficha de sendero (km, subida y trazado); parte 3:
+Planes con «Nuestro finde», Grupo y Más. Al acabar, preguntar si pasa a ser el de serie. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
 (¿la ve el grupo o se queda en el móvil?). Hay 29 sitios sin foto libre: solo con fotos del grupo.
 
 ## Por probar en el móvil del usuario
@@ -36,4 +38,4 @@ ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/t
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-En el móvil: ☰ Más debe poner v161.
+En el móvil: ☰ Más debe poner v162.

@@ -28,7 +28,7 @@ function tiempoFalso() {
     hourly: { time: horas, weather_code: horas.map(() => 2), temperature_2m: horas.map(() => mx - 3), precipitation_probability: horas.map(() => 10), wind_speed_10m: horas.map(() => 15) } });
   return JSON.stringify([z(false, 24), z(false, 25), z(false, 23), z(true, 18), z(true, 20), z(false, 11)]);
 }
-async function abrir({ dispositivo = 'Pixel 7', sencillo = false, nuevo = false } = {}) { // (v113) las pruebas, en modo completo salvo que se pida
+async function abrir({ dispositivo = 'Pixel 7', sencillo = false, nuevo = false, diseno = process.env.DISENO === 'nuevo' } = {}) { // (v113) las pruebas, en modo completo salvo que se pida
   const srv = await servidor(), url = `http://127.0.0.1:${srv.address().port}/index.html`;
   const b = await chromium.launch(), ctx = await b.newContext({ ...devices[dispositivo], serviceWorkers: 'block' });
   const p = await ctx.newPage(), errores = [];
@@ -39,7 +39,7 @@ async function abrir({ dispositivo = 'Pixel 7', sencillo = false, nuevo = false 
   await p.route(u => /^https?:$/.test(u.protocol) && u.hostname !== '127.0.0.1', r => r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/png', body: PIXEL }) : r.abort()); // (v145) nada de internet: las fotos de las agendas retrasaban la carga
   await p.route(/wikimedia\.org|webtenerife\.com\/-\/media|tile\.openstreetmap\.org/, r => r.fulfill({ contentType: 'image/png', body: PIXEL }));
   await p.route('https://api.open-meteo.com/**', r => r.fulfill({ contentType: 'application/json', body: tiempoFalso() }));
-  await p.goto(url); await p.evaluate(([sen, nue]) => { localStorage.clear(); if (nue) return; localStorage.setItem('esc.bienvenida', '"hecha"'); if (!sen) localStorage.setItem('esc.sencillo', 'false'); }, [sencillo, nuevo]); // (v146) nuevo: con la ventana de bienvenida
+  await p.goto(url); await p.evaluate(([sen, nue, dis]) => { localStorage.clear(); if (nue) return; if (dis) localStorage.setItem('esc.nuevo', 'true'); localStorage.setItem('esc.bienvenida', '"hecha"'); if (!sen) localStorage.setItem('esc.sencillo', 'false'); }, [sencillo, nuevo, diseno]); // (v146) nuevo: con la ventana de bienvenida
   await p.reload();
   await p.waitForFunction(() => typeof SITIOS !== 'undefined' && SITIOS.length > 100, null, { timeout: 15000 });
   await p.waitForTimeout(500);

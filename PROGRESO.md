@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v162 · 🎨 Diseño nuevo a prueba, parte 1: colores, letra, barra y Eventos (2026-12-23)
+- Interruptor «Probar el diseño nuevo» en el menú ⋮ y en ☰ Más, apagado de serie y solo en ese móvil. Apagado, la app es la de siempre.
+- Elegido por el usuario entre 3 maquetas (`IDEAS.md`): ciruela y colores planos, letra Archivo (copiada en `fuentes/`), iconos dibujados en barra y cabecera.
+- Eventos en modo sencillo es una cartelera: tira de días, un cartel grande y los demás de dos en dos, del color de su categoría; «Todo el finde»
+  y «Cerca de mí». Cada cartel es su ficha de siempre (se marca, se comparte y se abre igual). En modo completo cambian los colores, no la lista.
+- Faltan: Explorar y ficha de sendero (parte 2), y Planes, Grupo y Más (parte 3). Prueba nueva: `pruebas/nuevo.js`.
+
 ## v161 · Documentos al día y créditos de todas las fotos (2026-12-22)
 - Autor y licencia en las 180 fotos que solo enlazaban a Wikimedia, y también en las fotos «prestadas» de los eventos (`autorDe`).
 - `CLAUDE.md` revisado contra el código (contradicciones y datos viejos corregidos) y repartido: lo de siempre ahí, el detalle en

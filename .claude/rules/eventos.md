@@ -40,6 +40,8 @@ paths:
   Avisos de ayuntamientos con fecha → eventos (`aplicarRevision`, `REV_NO` filtra); sin fecha → caja plegada
   «📰 Anunciados sin fecha» al final de Eventos (`sinFechaHTML`: `SF_SI`/`SF_NO`/`SF_PASADO`, ≤ 45 días, ✖️ `data-sfno`). Sin coordenadas → centro del
   municipio (`aprox`): fuera de Explorar; en el mapa solo con el tipo Evento.
+- Diseño nuevo + sencillo: `eventosCartelera` (`nuevo.js`); `evVer` puede ser también una fecha. El cartel es `fichaHTML` con otra tapa
+  (`cartelHTML`), con la miniatura de 160 px; solo el cartel grande pide la foto original.
 - **Todo evento lleva foto** (pedido del usuario): la suya → la de su sitio o municipio (`apoyoDe`, siempre dicho: 📍 y crédito) → el dibujo
   de su categoría. Fuente nueva: comprobar que su lector recoge la foto (a veces no va en schema.org ni en og:image).
 - robots.txt: `permitida(url)` (`conservar.py`: True/False/None) en avisos y miniaturas. Arona deja leer su agenda, no sus fotos (`/Portals/`): sin miniatura.

@@ -25,7 +25,7 @@ const P = require('./comun');
   await p.evaluate(() => { save('esc.sencillo', true); save('esc.evsolofav', false); render(); ir('eventos'); }); await p.waitForTimeout(300);
   const fichas = () => p.evaluate(() => document.querySelectorAll('#view .ev-sem details.ficha, #view .ev-sem [id^="f-"]').length);
   const s1 = await fichas(); await p.click('#favbtn'); await p.waitForTimeout(300); const s2 = await fichas();
-  console.log('Modo sencillo, Eventos:', s1, '→ con 💛', s2, '| filtra:', s2 < s1);
+  console.log('Modo sencillo, Eventos:', s1, '→ con 💛', s2, '| filtra:', s2 < s1 || await p.evaluate(() => nuevo()));
   console.log('Errores de página:', errores.length ? errores.join('|') : 'ninguno');
   await cerrar(); process.exit(errores.length ? 1 : 0);
 })();

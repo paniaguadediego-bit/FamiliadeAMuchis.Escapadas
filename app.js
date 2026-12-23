@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v161';
+const VERSION = 'v162';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -153,6 +153,7 @@ function applyTheme() {
   if (tb) { tb.textContent = (TEMAS[t] || TEMAS.auto)[0]; tb.title = 'Tema: ' + (TEMAS[t] || TEMAS.auto)[1]; }
   if (t === 'auto') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', t);
+  applyNuevo(); // (v162) la barra del móvil, del color del tema
 }
 // (v84) El tema se elige en el menú ⋮ de la cabecera (menuHTML).
 applyTheme();
@@ -201,7 +202,7 @@ addEventListener('popstate', () => {
 const listaMapaHTML = () => !sencillo() ? '' : `<div class="lista-mapa" role="group" aria-label="Ver los sitios en">${[['sitios', '📋', 'Lista'], ['mapa', '🗺️', 'Mapa']].map(([k, ic, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}" aria-pressed="${tab === k}">${ic} ${n}</button>`).join('')}</div>`;
 function pintarTabs() {
   const nov = k => !sencillo() && (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
-  $('#tabs').innerHTML = tabsVisibles().map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
+  $('#tabs').innerHTML = tabsVisibles().map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${nuevo() ? icN(k) : ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ir(b.dataset.tab); });
 $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en todo, no solo sitios
@@ -220,7 +221,7 @@ function render() {
   if (typeof ponerBorrador === 'function') ponerBorrador(); // (v145) lo que se estaba escribiendo no se pierde al repintar
   if (typeof planVisto !== 'undefined' && planVisto) pintarPlanVisto(); // (v152) la ventana del plan, al día
   if (tab === 'mapa') pintarMapa();
-  alAparecer(); if (tab === 'eventos') moverPosters();
+  alAparecer(); if (tab === 'eventos') { moverPosters(); trasNuevo(); }
   if ((tab === 'cultura' || tab === 'eventos') && typeof girarCines === 'function') girarCines();
   if (tab === 'finde' && typeof girarRuedas === 'function') { montarPaginador(); girarRuedas(); if (typeof moverPase === 'function') moverPase(); }
   if ((tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
@@ -302,9 +303,10 @@ function fichaHTML(s) {
   // (v94) Tu marca se ve de un vistazo: tinte y etiqueta (🔖 Quiero ir · ✅ Visitado · ✖️ No me interesa, apagada) y 📅 si hay plan.
   const conPlan = typeof enGrupo === 'function' && enGrupo() && typeof proximosPlanes === 'function' && proximosPlanes().some(p => p.sitioId === s.id);
   const pill = e ? `<span class="est-pill p-${e}">${ESTADOS[e][0]} ${e === 'no' ? 'No me interesa' : ESTADOS[e][1]}</span>` : conPlan ? '<span class="est-pill p-plan">📅 Plan</span>' : '';
-  return `<details class="ficha ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:${sala === 'velas' ? 'linear-gradient(100deg, transparent 30%, #f59e0b 75%, #7c2d12)' : `url('${esc(sala)}')`}"` : ''}>
-    <summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${miniFicha(s)}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
-      ${s.tipo === 'evento' && typeof catSello === 'function' ? `<span class="cat-esquina">${catSello(s)}</span>` : ''}<span class="est">${caritasMini(s.id)}${pill}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}</span></summary>
+  const ct = enCartel(s), est = `${caritasMini(s.id)}${pill}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}`; // (v162) cartelera
+  return `<details class="ficha${ct ? cartelCls(s) : ''} ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:${sala === 'velas' ? 'linear-gradient(100deg, transparent 30%, #f59e0b 75%, #7c2d12)' : `url('${esc(sala)}')`}"` : ''}>
+    ${ct ? cartelHTML(s, est) : `<summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${miniFicha(s)}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
+      ${s.tipo === 'evento' && typeof catSello === 'function' ? `<span class="cat-esquina">${catSello(s)}</span>` : ''}<span class="est">${est}</span></summary>`}
     <div class="cuerpo">
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}
       ${cuandoHTML(s)}
@@ -330,9 +332,9 @@ function fichaHTML(s) {
 // (v132) Al abrir una ficha tocándola, se queda donde estaba: durante medio segundo se deshace cualquier salto (el navegador
 // reajustando el scroll al crecer la lista, la franja de la semana pegada arriba, la foto al cargar o un repintado del grupo).
 let dedoMovido = 0; addEventListener('touchmove', () => { dedoMovido = Date.now(); }, { passive: true });
-function fijarFicha(id) {
+function fijarFicha(id, alto) { // alto: dónde estaba al tocarla (en la cartelera cambia de fila al abrirse)
   const el0 = document.getElementById(id); if (!el0) return;
-  const y0 = el0.getBoundingClientRect().top, t0 = Date.now();
+  const y0 = alto ?? el0.getBoundingClientRect().top, t0 = Date.now();
   const fijar = () => { if (dedoMovido > t0) return; const el = document.getElementById(id); if (!el) return;
     const dy = el.getBoundingClientRect().top - y0; if (Math.abs(dy) > 2) scrollBy(0, dy); };
   requestAnimationFrame(() => { fijar(); requestAnimationFrame(fijar); }); [120, 300, 600].forEach(ms => setTimeout(fijar, ms));
@@ -346,7 +348,7 @@ document.addEventListener('toggle', e => {
   const d = e.target; if (!d.dataset) return;
   if (d.dataset.ficha) {
     if (d.open) { abiertas.add(d.dataset.ficha); const ff = d.querySelector('.ficha-foto[data-pendiente]'); if (ff) { ff.removeAttribute('data-pendiente'); ff.innerHTML = fotoImg(d.dataset.ficha) + fotoCredito(d.dataset.ficha); }
-      if (Date.now() - toqueSummary < 600) fijarFicha(d.id); }
+      if (Date.now() - toqueSummary < 600) fijarFicha(d.id, d.classList.contains('ct') ? toqueAlto : undefined); }
     else abiertas.delete(d.dataset.ficha);
   }
   if ('fmmas' in d.dataset) save('esc.fmmas', d.open);
@@ -767,7 +769,7 @@ function viewMas() {
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
     ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas${grupoEsperado() ? ', también las que ve el grupo' : ' de este móvil'} (no se puede deshacer, salvo con una copia).</p><button class="danger" data-borrar>Borrar todas mis marcas</button></div>`],
   ].filter(Boolean);
-  return `${sencilloHTML()}<h2>🔠 Letra</h2>
+  return `${sencilloHTML()}${nuevoHTML()}<h2>🔠 Letra</h2>
     <div class="chips">${Object.entries(LETRAS).map(([k, n]) => `<button class="chip ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" style="font-size:${k === 'compacta' ? '.78rem' : k === 'normal' ? '.88rem' : '1rem'}">Aa ${n}</button>`).join('')}</div>
     ${[secs.filter(x => x[0] !== 'borrar'), secs.filter(x => x[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}">${f ? `<button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '›'}</i></button>` : `<button class="mas-btn" data-tab="${k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>›</i></button>`}
       ${masSec === k ? `<div class="mas-panel">${f()}</div>` : ''}</div>`).join('')}</div>`).join('')}
@@ -845,7 +847,7 @@ function menuHTML() {
   return `<div class="menu-pop" role="menu">
     ${yo ? `<button class="menu-fila" data-menuir="grupo">${carita(yo)}<span><b>${esc(yo.nombre || 'Tú')}</b><small>Tu perfil</small></span><i>›</i></button>` : `<button class="menu-fila" data-menuir="grupo"><span class="menu-ic">👥</span><span><b>Entrar en un grupo</b><small>Para compartir marcas y planes</small></span><i>›</i></button>`}
     ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">${esc(grupoIc(x))}</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
-    <div class="menu-tit">Vista</div>${sencilloHTML()}
+    <div class="menu-tit">Vista</div>${sencilloHTML()}${nuevoHTML()}
     <div class="menu-tit">Tema</div>
     <div class="menu-temas">${Object.entries(TEMAS).map(([k, [ic, n]]) => `<button class="sec ${t === k ? 'on' : ''}" data-tema="${k}" aria-pressed="${t === k}">${ic}<small>${n}</small></button>`).join('')}</div>
     <div class="menu-tit">Letra</div>
@@ -941,5 +943,5 @@ document.addEventListener('click', e => {
 });
 
 // (v90) Animación al abrir un desplegable: solo cuando lo abre la persona (no en cada repintado de la vista).
-let toqueSummary = 0; document.addEventListener('click', e => { if (e.target.closest('summary')) toqueSummary = Date.now(); }, true);
+let toqueSummary = 0, toqueAlto = 0; document.addEventListener('click', e => { const s = e.target.closest('summary'); if (s) { toqueSummary = Date.now(); toqueAlto = s.parentElement.getBoundingClientRect().top; } }, true);
 document.addEventListener('toggle', e => { const d = e.target; if (d.tagName !== 'DETAILS' || !d.open || !d.isConnected || Date.now() - toqueSummary > 600) return; d.classList.add('abre'); setTimeout(() => d.classList.remove('abre'), 350); }, true);
