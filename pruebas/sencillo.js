@@ -6,6 +6,7 @@ const P = require('./comun');
   const tabs = () => p.$$eval('#tabs button', b => b.map(x => x.dataset.tab).join(','));
   console.log('Primera vez (por defecto), pestañas:', await tabs());
   await p.mouse.click(200, 400); await p.mouse.click(100, 600); await p.waitForTimeout(200); // (v115) tocar en cualquier sitio NO lo quita
+  if (await p.locator('.bv').count()) await p.evaluate(() => cerrarBienvenida()); // en el diseño nuevo ahí cae «Mis favoritos», que deja elegirlos
   console.log('Sigue sencillo tras tocar la pantalla:', await p.evaluate(() => sencillo()));
   await p.click('#menubtn'); await p.waitForTimeout(150);
   await p.click('.menu-pop [data-alternasencillo]'); await p.waitForTimeout(300);

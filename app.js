@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v164';
+const VERSION = 'v165';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -319,6 +319,7 @@ function fichaHTML(s) {
       ${irHTML(s)}
       ${grupoEnFicha(s.id)}
       <div class="marcas">${Object.entries(ESTADOS).map(([k, [ic, n]]) => `<button class="${e === k ? 'on' : ''}" data-est="${k}" data-id="${esc(s.id)}">${ic} ${n}</button>`).join('')}</div>
+      ${nuevo() ? favFichaHTML(s) : ''}
       ${!sen && (e || m.estrellas || m.ninos || m.nota) ? `${e === 'fuimos' || m.estrellas ? `<div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>` : ''}
       <div class="ficha-extra">${s.tipo !== 'evento' ? `<button class="sec mini ${m.ninos ? 'on' : ''}" data-ninos="${esc(s.id)}" aria-pressed="${!!m.ninos}">🧸 ${m.ninos ? 'Bien con niños ✓' : 'Bien con niños'}</button>` : ''}${m.nota || notasAbiertas.has(s.id) ? '' : `<button class="sec mini" data-notaabrir="${esc(s.id)}">📝 Añadir nota</button>`}</div>
       ${s.tipo !== 'evento' && enGrupo() && quienNinos(s.id).length ? `<div class="muted mini-nota">🧸 También: ${quienNinos(s.id).map(u => esc(perfilDe(u).emoji + ' ' + perfilDe(u).nombre)).join(', ')}</div>` : ''}
@@ -438,7 +439,8 @@ function alternarFav(clave, v) {
 }
 const zonasOrden = () => Object.entries(ZONAS).sort(([a], [b]) => favs().zonas.has(b) - favs().zonas.has(a));
 // favoritosHTML() y la ventana de bienvenida: favoritos.js
-document.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (b) { e.preventDefault(); e.stopPropagation(); alternarFav(b.dataset.fav, b.dataset.v); } }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (b) { e.preventDefault(); e.stopPropagation();
+  const f = b.closest('.ff') && b.closest('.ficha'), y = f && f.getBoundingClientRect().top; alternarFav(b.dataset.fav, b.dataset.v); if (f) fijarFicha(f.id, y); } }, true);
 // ⭐ media de tus estrellas y las del grupo; 🔖 cuántos quieren ir (tú incluido).
 function notaMedia(id) {
   const v = [marca(id).estrellas || 0, ...(enGrupo() ? Object.entries(NUBE.marcasGrupo[id] || {}).filter(([u]) => u !== NUBE.user.uid).map(([, m]) => m.estrellas || 0) : [])].filter(Boolean);
@@ -851,6 +853,7 @@ function menuHTML() {
   const yo = g && NUBE.perfil ? NUBE.perfil : null;
   return `<div class="menu-pop" role="menu">
     ${yo ? `<button class="menu-fila" data-menuir="grupo">${carita(yo)}<span><b>${esc(yo.nombre || 'Tú')}</b><small>Tu perfil</small></span><i>›</i></button>` : `<button class="menu-fila" data-menuir="grupo"><span class="menu-ic">👥</span><span><b>Entrar en un grupo</b><small>Para compartir marcas y planes</small></span><i>›</i></button>`}
+    ${nuevo() ? `<button class="menu-fila" data-favir><span class="menu-ic">💛</span><span><b>Mis favoritos</b><small>Zonas, teatros y cines</small></span><i>›</i></button>` : ''}
     ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">${esc(grupoIc(x))}</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
     <div class="menu-tit">Vista</div>${sencilloHTML()}${nuevoHTML()}
     <div class="menu-tit">Tema</div>

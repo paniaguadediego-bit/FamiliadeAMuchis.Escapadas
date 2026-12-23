@@ -1,5 +1,14 @@
 # PROGRESO
 
+## v165 · 🎨 Diseño nuevo: cabecera y favoritos (2026-12-23)
+Queja del usuario: la barra de arriba (grupo + persona) y la forma de marcar favoritos no funcionaban. Solo en el diseño nuevo.
+- **Cabecera**: 🔍 y tu cara, nada más. Antes el círculo doble y ⋮ abrían el mismo menú. Tu cara lo abre: perfil, 💛 Mis favoritos, grupos, tema y letra.
+  Con varios grupos, bajo el título se lee en cuál estás. Sin sesión sigue siendo ⋮.
+- **Ver solo lo tuyo**: el corazón de arriba parecía «guardar» y era un filtro. Ahora es «Todo | Mis favoritos», encima de las listas de Planes, Eventos y
+  Teatro, con «Cambiar» al lado. Si aún no tienes ninguno, los eliges ahí mismo y al acabar ya filtra.
+- **Marcar**: dentro de cada ficha, «Añadir Garachico a favoritos» (y el teatro, si lo es), sin ir a ☰ Más.
+- Prueba nueva: `pruebas/nuevo_cabecera.js`.
+
 ## v164 · 🎨 Diseño nuevo, parte 3: Grupo, Más y Mapa (2026-12-23)
 Con esto el diseño nuevo cubre toda la app; sigue apagado de serie y el de siempre no cambia.
 - **Grupo**: primero la gente (caras grandes, código e «Invitar»), luego el próximo plan con «Me apunto», lo que apetece con foto y caras, y el pasaporte

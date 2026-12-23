@@ -284,12 +284,12 @@ document.addEventListener('click', e => {
 // ---------- 🎟️ pestaña Eventos ----------
 const evSoloFav = () => load('esc.evsolofav', false); // (v109) «💛 Solo mis favoritos» en Eventos y Teatro
 const esFav = s => typeof favIc === 'function' && favIc(s) !== '';
-const favBotonHTML = () => ''; // (v143) el filtro vive en la barra de arriba (#favbtn)
+const favBotonHTML = () => nuevo() ? loMioHTML() : ''; // (v143) el filtro vive en la barra de arriba (#favbtn)
 // (v143) 💛/🤍 en la cabecera: filtra Planes (rueda), Eventos y Teatro por tus favoritos. Se ve solo en esas vistas.
 function pintarFavBtn() {
   const b = document.getElementById('favbtn'); if (!b) return;
   const aqui = tab === 'finde' || tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro'), on = evSoloFav();
-  b.hidden = !aqui; if (nuevo()) b.innerHTML = icN('corazon', on); else b.textContent = on ? '💛' : '🤍'; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on);
+  b.hidden = !aqui || nuevo(); b.textContent = on ? '💛' : '🤍'; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on);
   const t = on ? 'Solo tus favoritos: activado. Toca para ver todo' : 'Filtrar por mis favoritos';
   b.dataset.tip = t; b.setAttribute('aria-label', t); b.title = t;
 }

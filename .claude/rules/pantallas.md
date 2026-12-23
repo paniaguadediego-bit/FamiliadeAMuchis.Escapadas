@@ -36,6 +36,8 @@ paths:
   `planCartelHTML` y «¿Vamos?» (`data-carrusel="a"`: el formulario sale en ese día y con esa fecha). `ladoX` recuerda lo deslizado de lado.
 - Explorar: `explorarCab` + `explorarHTML` sin búsqueda ni filtros; si no, la lista de siempre. Senderos: `trazoSVG` con `TRAZOS`.
 - Grupo: `grupoNuevoHTML` (lo llama `viewNube` cuando hay grupo); `ganasNuevoHTML`, `pasaporteNuevoHTML` (`pasAbierto`; los números, de `datosPasaporte`).
+- Cabecera: `#yo` y `#favbtn` ocultos; `#menubtn` lleva tu cara (`pintarMenuBtn`). Favoritos: `loMioHTML` («Todo | Mis favoritos», `esc.evsolofav`),
+  `favFichaHTML` en la ficha y `[data-favir]` abre ☰ Más → Favoritos.
 - Más: `masNuevoHTML(secs)` con las mismas secciones de `viewMas`; las de `MS_LISTA` van en lista y el resto en bloques con su dato (`sub`).
 - Mapa: `mapaNuevoHTML`; el color de puntos y filtros sale de la clase `ct-t-<tipo>` de `nuevo.css`, la misma de Explorar.
 

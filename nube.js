@@ -21,6 +21,7 @@ const repintarNube = () => { pintarYo(); if (typeof tab !== 'undefined' && tab =
 function pintarYo() {
   const b = document.getElementById('yo'); if (!b) return;
   const p = NUBE.user && NUBE.perfil && !NUBE.editarPerfil ? NUBE.perfil : null;
+  if (nuevo()) { b.hidden = true; pintarMenuBtn(p); return; } // (v165) un solo botón: tu cara
   b.hidden = !p; if (!p) return;
   b.innerHTML = `${NUBE.grupo ? `<span class="yo-g">${esc(grupoIc(NUBE.grupo))}</span>` : ''}<span class="yo-u">${esc(p.emoji || '👤')}</span>`;
   b.setAttribute('aria-label', (NUBE.grupo ? 'Grupo ' + NUBE.grupo.nombre + ' · ' : '') + (p.nombre || '') + ': cambiar de grupo y opciones');
