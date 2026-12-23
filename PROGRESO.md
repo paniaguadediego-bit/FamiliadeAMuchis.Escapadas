@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v164 · 🎨 Diseño nuevo, parte 3: Grupo, Más y Mapa (2026-12-23)
+Con esto el diseño nuevo cubre toda la app; sigue apagado de serie y el de siempre no cambia.
+- **Grupo**: primero la gente (caras grandes, código e «Invitar»), luego el próximo plan con «Me apunto», lo que apetece con foto y caras, y el pasaporte
+  resumido por zonas («Ver los sellos» lo abre entero). El perfil se edita tocando tu cara; el resto, en «Ajustes del grupo».
+- **Más**: lo que se mira, en bloques de color con su dato (tiempo de hoy, próximo festivo, visitados); lo que se ajusta, en lista debajo.
+- **Mapa**: llena la pantalla, filtros en una fila que se desliza de lado y cada punto del color de su tipo, el mismo que en Explorar. 🔖/✅ en la esquina.
+- Prueba nueva: `pruebas/nuevo_grupo.js`.
+
 ## v163 · 🎨 Diseño nuevo, parte 2: Planes sin rueda, Explorar y senderos (2026-12-23)
 Todo dentro del diseño nuevo (apagado de serie); el de siempre no cambia.
 - **Planes**: la rueda vertical atrapaba el dedo al bajar (queja del usuario). Ella y el calendario se juntan en una agenda por días: hoy y el finde con su

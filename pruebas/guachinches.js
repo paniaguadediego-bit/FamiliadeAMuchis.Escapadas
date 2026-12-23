@@ -2,7 +2,7 @@
 const P = require('./comun');
 (async () => {
   const { p, errores, cerrar } = await P.abrir();
-  await P.tab(p, 'sitios'); await p.click('button.fm[data-v="guachinche"]'); await p.waitForTimeout(300);
+  await P.tab(p, 'sitios'); if (await p.evaluate(() => nuevo())) await p.click('[data-exfiltros]'); await p.click('button.fm[data-v="guachinche"]'); await p.waitForTimeout(300);
   console.log('Filtro guachinche:', await p.evaluate(() => filtrados().length), 'sitios');
   await p.click('button.fm[data-v="guachinche"]'); await p.fill('#q', 'guachinche'); await p.waitForTimeout(400);
   console.log('Buscar «guachinche»:', await p.evaluate(() => filtrados().length));

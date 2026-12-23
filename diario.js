@@ -1,7 +1,7 @@
 'use strict';
 // 🛂 Pasaporte de Tenerife (idea de Been/Polarsteps): los 31 municipios, coloreados al visitar algo allí (✅).
 // Con grupo cuenta lo de todos (con sus caritas); sin grupo, lo tuyo.
-function pasaporteHTML() {
+function datosPasaporte() {
   const g = typeof enGrupo === 'function' && enGrupo(), yo = g ? NUBE.user.uid : null;
   const quien = s => { const us = new Set(); if (marca(s.id).estado === 'fuimos') us.add(yo || 'yo');
     if (g) Object.entries(NUBE.marcasGrupo[s.id] || {}).forEach(([u, m]) => { if (m.estado === 'fuimos') us.add(u); }); return us; };
@@ -12,6 +12,10 @@ function pasaporteHTML() {
   const hechos = MUNICIPIOS.filter(m => porMuni[m].vistos), zonaM = m => zonaDe(SITIOS.find(s => s.municipio === m && !s.agenda) || { municipio: m });
   const zonas = Object.entries(ZONAS).map(([z, Z]) => { const ms = MUNICIPIOS.filter(m => zonaM(m) === z); return [Z, ms, ms.filter(m => porMuni[m].vistos)]; }).filter(([, ms]) => ms.length);
   const reto = zonas.filter(([, ms, h]) => h.length && h.length < ms.length).sort((a, b) => (a[1].length - a[2].length) - (b[1].length - b[2].length))[0];
+  return { porMuni, hechos, zonas, reto };
+}
+function pasaporteHTML() {
+  const { porMuni, hechos, zonas, reto } = datosPasaporte();
   const caras = P => [...P.gente].slice(0, 3).map(u => u === 'yo' ? '🙂' : esc(perfilDe(u).emoji)).join('');
   // (v56) Aspecto de pasaporte: tapa granate con letras doradas, páginas con fondo de seguridad muy suave, municipios como sellos.
   return `<div class="card pasaporte"><div class="pas-tapa"><div><small>PASAPORTE · PASSPORT</small><b>Tenerife</b><span>Islas Canarias</span></div>

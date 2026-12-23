@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v163';
+const VERSION = 'v164';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -602,6 +602,7 @@ function viewMapa() {
     ${mpMunisAbierto ? `<div class="mp-mu-panel">${zonasM.map(([z, Z, ms]) => `<div class="mp-mu-z"><button class="mp-mu-zona" data-mpzona="${z}">${Z.ic} ${esc(Z.nom)}</button>${ms.map(m => `<button class="mp-tipo ${mpMunis.has(m) ? 'on' : ''}" data-mpmuni="${esc(m)}">${esc(m)}</button>`).join('')}</div>`).join('')}
       <div class="mp-mu-pie"><button class="enlace" data-mpmuni="">✕ Todos los municipios</button><button class="mini" data-mpmunis>Ver en el mapa</button></div></div>` : ''}</div>`;
   const modos = `<div class="mp-modos">${Object.entries(MP_MODOS).filter(([t]) => tiposHay.includes(t)).map(([t, [ic, n]]) => `<button class="mp-modo ${mpModo === t ? 'on' : ''}" data-mpmodo="${t}" aria-pressed="${mpModo === t}"><span>${ic}</span>${n}${mpModo === t ? ' ✓' : ''}</button>`).join('')}</div>`;
+  if (nuevo()) return mapaNuevoHTML(tiposHay, munis); // (v164)
   return listaMapaHTML() + munis + `<div class="mp-tipos${mpModo ? ' apagados' : ''}">${tiposHay.filter(t => !MP_MODOS[t]).map(t => `<button class="mp-tipo ${!mpModo && mpTipos.has(t) ? 'on' : ''}" data-mptipo="${t}" aria-pressed="${!mpModo && mpTipos.has(t)}"><span>${tipoIc(t)}</span>${esc(tipoNom(t).split(' ')[0])}</button>`).join('')}${mpTipos.size && !mpModo ? '<button class="mp-tipo todos" data-mptipo="">✕<span class="vh"> Ver todos</span></button>' : ''}</div>
     <div class="mapa" id="mapa"><div class="mp-vista"><div class="mp-capa"></div></div>
       <div class="mp-bot"><button data-mpz="1" aria-label="Acercar">+</button><button data-mpz="-1" aria-label="Alejar">−</button><button data-mpfit aria-label="Ver toda la isla">⤢</button><button data-mpyo aria-label="Dónde estoy">🎯</button></div>
@@ -661,7 +662,7 @@ function mpDibujar(el) {
   if (hilos.length) h += `<svg class="mp-hilo" width="${W}" height="${H}">${hilos.map(o => `<line x1="${o.x0.toFixed(1)}" y1="${o.y0.toFixed(1)}" x2="${o.x.toFixed(1)}" y2="${o.y.toFixed(1)}"/>`).join('')}</svg>`;
   vis.forEach(({ s, x, y }) => {
     const e = marca(s.id).estado;
-    h += `<button class="mp-pt ${peq ? 'peq' : ''} ${e ? 'e-' + e : ''} ${MP.sel === s.id ? 'sel' : ''} ${enGrupo() && otrosEn(s.id).fuimos.length ? 'g-fue' : ''}" data-mpp="${esc(s.id)}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" aria-label="${esc(s.nombre)}">${tipoIc(s.tipo)}</button>`;
+    h += `<button class="mp-pt ${peq ? 'peq' : ''} ${e ? 'e-' + e : ''} ${MP.sel === s.id ? 'sel' : ''} ${enGrupo() && otrosEn(s.id).fuimos.length ? 'g-fue' : ''}${nuevo() ? ' ct-t-' + s.tipo : ''}" data-mpp="${esc(s.id)}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" aria-label="${esc(s.nombre)}">${tipoIc(s.tipo)}</button>`;
   });
   if (MP.yo) { const [x, y] = P(MP.yo[0], MP.yo[1]); h += `<span class="mp-yo" style="left:${x}px;top:${y}px"></span>`; }
   const zb = el.querySelector('.mp-zoom'); if (zb) { zb.textContent = peq ? '🔎 Acerca para ver qué es cada punto' : ''; zb.hidden = !peq; }
@@ -772,6 +773,7 @@ function viewMas() {
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
     ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas${grupoEsperado() ? ', también las que ve el grupo' : ' de este móvil'} (no se puede deshacer, salvo con una copia).</p><button class="danger" data-borrar>Borrar todas mis marcas</button></div>`],
   ].filter(Boolean);
+  if (nuevo()) return masNuevoHTML(secs); // (v164)
   return `${sencilloHTML()}${nuevoHTML()}<h2>🔠 Letra</h2>
     <div class="chips">${Object.entries(LETRAS).map(([k, n]) => `<button class="chip ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" style="font-size:${k === 'compacta' ? '.78rem' : k === 'normal' ? '.88rem' : '1rem'}">Aa ${n}</button>`).join('')}</div>
     ${[secs.filter(x => x[0] !== 'borrar'), secs.filter(x => x[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}">${f ? `<button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '›'}</i></button>` : `<button class="mas-btn" data-tab="${k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>›</i></button>`}

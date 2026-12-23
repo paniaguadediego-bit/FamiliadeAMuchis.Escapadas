@@ -168,3 +168,60 @@ function senderoHTML(s) {
   return `<div class="sd">${st.length ? `<div class="sd-n">${st.map(([k, v, t]) => `<div class="sd-${k}"><b>${esc(v)}</b><small>${t}</small></div>`).join('')}</div>` : ''}
     ${tz ? `<div class="sd-m">${tz}${s.circular ? '' : '<span class="sd-ley"><i class="tz-a"></i>un extremo <i class="tz-z"></i>el otro</span>'}<button data-vermapa="${esc(s.id)}">${icN('mapa')} Ampliar en el mapa</button></div>` : ''}</div>`;
 }
+
+// ---------- 👥 Grupo (v164) ----------
+// Primero la gente, el próximo plan y lo que apetece; el pasaporte, resumido (entero al tocarlo) y los ajustes al final.
+let pasAbierto = false;
+function grupoNuevoHTML({ yo, aviso, g, ms, mis, otros }) {
+  const uid = NUBE.user.uid, solo = ms.length < 2, ps = proximosPlanes().sort((a, b) => diaPlan(a).localeCompare(diaPlan(b)));
+  const caras = ms.map(([id, m]) => { const n = (m && m.nombre) || '…', x = `${carita(m)}<span>${esc(n)}</span>`; return id === uid ? `<button class="gr-p" data-nube="editar" aria-label="${esc(n)}: editar tu perfil">${x}<small>Editar</small></button>` : `<div class="gr-p">${x}</div>`; }).join('');
+  return `${aviso}${mis.length > 1 ? selectorGruposHTML('en-grupo') : ''}
+    <section class="gr-h"><h2>${esc(grupoIc(g))} ${esc(g.nombre)}</h2><div class="gr-ps">${caras}</div>
+      <div class="gr-inv"><span><small>${solo ? 'Aún no hay nadie más. Pásales este código' : 'Código para invitar'}</small><b class="codigo">${esc(codigoBonito(g.id))}</b></span><button data-nube="compartir">Invitar</button></div></section>
+    <div class="ex-tit"><h2>${ps.length ? 'Próximo plan' : 'Sin planes todavía'}</h2><button data-tab="finde">${ps.length > 1 ? `Ver los ${ps.length}` : ps.length ? 'Ver en Planes' : 'Proponer uno'}</button></div>
+    ${ps.length ? planCartelHTML(ps[0]) : ''}
+    ${ganasNuevoHTML()}${pasaporteNuevoHTML()}
+    ${(n => n && n < SITIOS.length ? `<button class="gr-nadie" data-nadie><b>${n}</b><span>sitios donde no ha ido nadie del grupo</span><i aria-hidden="true">›</i></button>` : '')(SITIOS.filter(s => nadieFue(s.id)).length)}
+    <details class="card ajustes-g" data-ajustesg ${NUBE.ajustesAbiertos ? 'open' : ''}><summary>⚙️ Ajustes del grupo</summary>${yo}
+      <p class="muted">Icono de «${esc(g.nombre)}» (lo ve todo el grupo)</p><div class="elige">${ICONOS_GRUPO.map(e => `<button class="${grupoIc(g) === e ? 'on' : ''}" data-grupoic="${e}">${e}</button>`).join('')}</div>
+      ${otros}<div class="row"><button class="sec" data-nube="salirgrupo">Salir de «${esc(g.nombre)}»</button><button class="sec" data-nube="salir">Cerrar sesión</button></div></details>`;
+}
+function ganasNuevoHTML() {
+  const mio = s => marca(s.id).estado === 'quiero', l = SITIOS.filter(s => mio(s) || (marca(s.id).estado !== 'fuimos' && otrosEn(s.id).quiero.length)).sort((a, b) => ganas(b.id) - ganas(a.id));
+  return `<div class="ex-tit"><h2>Con ganas de ir</h2></div>${l.length ? `<div class="ex-fila" data-lado="gganas">${l.slice(0, 20).map(s => `<button class="ex-s" data-irficha="${esc(s.id)}"><span class="ex-f ct-t-${s.tipo}">${fotoImg(s.id, '', true) || `<i aria-hidden="true">${tipoIc(s.tipo)}</i>`}<span class="gr-q">${[mio(s) && NUBE.perfil, ...otrosEn(s.id).quiero.map(([u]) => perfilDe(u))].filter(Boolean).slice(0, 4).map(p => carita(p)).join('')}</span></span><b>${esc(s.nombre)}</b><small>${esc(muniCorto(s.municipio))}</small></button>`).join('')}</div>`
+    : '<p class="muted">Nada todavía. En Explorar, toca «Quiero ir» en lo que os apetezca y saldrá aquí.</p>'}`;
+}
+function pasaporteNuevoHTML() {
+  const { porMuni, hechos, zonas, reto } = datosPasaporte(), falta = reto ? reto[1].length - reto[2].length : 0;
+  return `<div class="ex-tit"><h2>Pasaporte de Tenerife</h2><button data-pasabre aria-expanded="${pasAbierto}">${pasAbierto ? 'Resumir' : 'Ver los sellos'}</button></div>
+    ${pasAbierto ? pasaporteHTML() : `<div class="ps"><div class="ps-n"><b>${hechos.length}</b><span>de 31 municipios con algún sitio visitado${reto ? `<small>${falta === 1 ? 'Solo falta 1' : `Faltan ${falta}`} para completar ${esc(reto[0].nom)}</small>` : ''}</span></div>
+      ${zonas.map(([Z, l, h]) => `<div class="ps-z"><span>${esc(Z.nom.replace(' y alrededores', ''))}</span><span class="ps-c" role="img" aria-label="${h.length} de ${l.length}">${[...l].sort((a, b) => !!porMuni[b].vistos - !!porMuni[a].vistos).map(m => `<i class="${porMuni[m].vistos ? 'si' : ''}"></i>`).join('')}</span><small>${h.length}/${l.length}</small></div>`).join('')}</div>`}`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-pasabre]')) { pasAbierto = !pasAbierto; render(); } });
+
+// ---------- ☰ Más (v164): lo que se mira, en bloques; lo que se ajusta, en lista ----------
+const MS_LISTA = ['fotos', 'copia', 'instalar', 'datos', 'borrar'];
+function masNuevoHTML(secs) {
+  const t = tiempoDe(zonaPortada(), hoyISO()), pf = festivosEntre(hoyISO(), masDias(hoyISO(), 120))[0], nv = Object.values(marcas).filter(m => m.estado === 'fuimos').length;
+  const sub = { tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Municipios, cines y teatros', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
+  const boton = ([k, ic, n, f], tile) => `<button class="mas-btn" ${f ? `data-massec="${k}" aria-expanded="${masSec === k}"` : `data-tab="${k}"`}><span class="mas-ic">${ic}</span><span>${esc(n)}${tile ? `<small>${esc(sub[k] || '')}</small>` : ''}</span><i>${f && masSec === k ? '▴' : '›'}</i></button>`;
+  const item = (s, tile) => `<div class="mas-item ${tile ? 'ms-t ms-' + s[0] : ''} ${masSec === s[0] ? 'on' : ''}">${boton(s, tile)}${masSec === s[0] && s[3] ? `<div class="mas-panel">${s[3]()}</div>` : ''}</div>`;
+  const tiles = secs.filter(s => !MS_LISTA.includes(s[0])), lista = secs.filter(s => MS_LISTA.includes(s[0])), L = load('esc.letra', 'compacta');
+  return `<div class="ms-g${tiles.length % 2 ? ' impar' : ''}">${tiles.map(s => item(s, true)).join('')}</div>
+    <div class="ex-tit"><h2>Ajustes</h2></div>${sencilloHTML()}${nuevoHTML()}
+    <div class="ms-letra"><span>Tamaño de letra</span><div role="group" aria-label="Tamaño de letra">${Object.entries(LETRAS).map(([k, n]) => `<button class="${L === k ? 'on' : ''}" data-setletra="${k}" aria-pressed="${L === k}">${esc(n)}</button>`).join('')}</div></div>
+    ${[lista.filter(s => s[0] !== 'borrar'), lista.filter(s => s[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(s => item(s)).join('')}</div>`).join('')}
+    <p class="muted" style="text-align:center">Escapadas · Familia de A Muchis · ${VERSION}</p>`;
+}
+
+// ---------- 🗺️ Mapa (v164): llena la pantalla; cada tipo, con el color que tiene en Explorar ----------
+function mapaNuevoHTML(tiposHay, munis) {
+  const chip = (t, attr, on, n) => `<button class="mc ct-t-${t} ${on ? 'on' : ''}" ${attr}="${t}" aria-pressed="${on}"><i aria-hidden="true"></i>${esc(n)}</button>`;
+  const N = { ...Object.fromEntries(EX_TIPOS), evento: 'Eventos', restaurante: 'Restaurantes' }, filtro = mpModo || mpTipos.size;
+  return `<div class="mc-cab"><button data-tab="sitios">‹ Lista</button>${munis}</div>
+    <div class="mc-fila" data-lado="mapa" role="group" aria-label="Qué ver en el mapa">${filtro ? '<button class="mc todo" data-mptipo="">✕ Quitar</button>' : ''}${Object.keys(MP_MODOS).filter(t => tiposHay.includes(t)).map(t => chip(t, 'data-mpmodo', mpModo === t, N[t])).join('')}${tiposHay.filter(t => !MP_MODOS[t]).map(t => chip(t, 'data-mptipo', !mpModo && mpTipos.has(t), N[t] || tipoNom(t))).join('')}</div>
+    <div class="mapa" id="mapa"><div class="mp-vista"><div class="mp-capa"></div></div>
+      <div class="mp-bot"><button data-mpz="1" aria-label="Acercar">+</button><button data-mpz="-1" aria-label="Alejar">−</button><button data-mpfit aria-label="Ver toda la isla">⤢</button><button data-mpyo aria-label="Dónde estoy">${icN('cerca')}</button></div>
+      <div class="mp-zoom" aria-live="polite"></div><div class="mp-attr">© OpenStreetMap</div><div class="mp-info"></div></div>
+    ${filtro ? '' : '<p class="muted mc-nota">Los senderos y los guachinches salen al elegirlos arriba.</p>'}`;
+}

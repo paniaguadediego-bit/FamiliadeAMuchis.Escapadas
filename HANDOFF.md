@@ -1,10 +1,11 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v163**, en `main` y en la rama
-`claude/claude-md-s1-1yc1xi`. A medias: el diseño nuevo (partes 1 y 2 de 3 hechas).
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v164**, en `main` y en la rama
+`claude/claude-md-s1-1yc1xi`. A medias: el diseño nuevo (las 3 partes hechas).
 
 ## Últimas versiones (todas, con detalle, en `PROGRESO.md`)
+- **v164** 🎨 diseño nuevo, parte 3: Grupo, Más y Mapa.
 - **v163** 🎨 diseño nuevo, parte 2: agenda de Planes sin rueda, Explorar y ficha de sendero.
 - **v162** 🎨 diseño nuevo a prueba (apagado de serie): `nuevo.js`, `nuevo.css`, cartelera de Eventos.
 - **v161** `CLAUDE.md` revisado y repartido en `.claude/rules/`; `pruebas/coherencia.js`; autor y licencia en todas las fotos.
@@ -18,7 +19,7 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v153** canarias.events por portada y meses (60 eventos más; cubre El Sauzal).
 
 ## Siguiente paso
-Diseño nuevo (`IDEAS.md`), parte 3: Grupo, Más y Mapa. Preguntar qué tal la agenda de Planes. Al acabar, preguntar si pasa a ser el de serie. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
+Diseño nuevo completo: preguntar si pasa a ser el de serie (y si se quita el de siempre, con su rueda) y qué tal la agenda de Planes. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
 (¿la ve el grupo o se queda en el móvil?). Hay 29 sitios sin foto libre: solo con fotos del grupo.
 
 ## Por probar en el móvil del usuario
@@ -38,4 +39,4 @@ ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/t
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-En el móvil: ☰ Más debe poner v163.
+En el móvil: ☰ Más debe poner v164.

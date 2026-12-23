@@ -363,6 +363,7 @@ function viewNube() {
   // (v150) Los planes, antes del pasaporte; y si aún no hay nadie más en el grupo, el código para invitar también.
   const invitar = `<div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
       <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>`;
+  if (nuevo()) return grupoNuevoHTML({ yo, aviso, g, ms, mis, otros }); // (v164)
   return `${yo}${aviso}
     ${mis.length > 1 ? `<h2>👥 Tus grupos</h2>${selectorGruposHTML('en-grupo')}<p class="muted grupos-ayuda">Toca uno para cambiar: Planes, calendario y marcas del grupo pasan a ser los de ese.</p>` : ''}
     <h2>${esc(grupoIc(g))} ${esc(g.nombre)}</h2>
