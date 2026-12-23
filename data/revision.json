@@ -1,26 +1,12 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-22T09:11Z",
+"actualizado": "2026-12-23T06:39Z",
 "notas": [
-"Santa Cruz de Tenerife: su web no responde a programas"
+"Santa Cruz de Tenerife: su web no responde a programas",
+"El Sauzal: su robots.txt no deja entrar a programas",
+"Arona: no se pudo leer entero (no ha dado nada)"
 ],
 "avisos": [
-{
-"id": "rv-oro-concurso-de-cuentos-de-navidad-2026",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Concurso de Cuentos de Navidad 2026",
-"url": "https://www.laorotava.es/es/agenda/concurso-de-cuentos-de-navidad-2026",
-"desde": "2026-12-01",
-"categoria": "feria",
-"hasta": "2026-12-22",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.laorotava.es/sites/default/files/agenda/5_1.png",
-"lat": null,
-"lon": null,
-"visto": "2026-12-21"
-},
 {
 "id": "rv-aron-94770",
 "municipio": "Arona",
@@ -81,22 +67,6 @@
 "lugar": "",
 "extracto": "El concurso, impulsado por La Laguna Zona Comercial con la colaboración del área de Comercio, se desarrollará hasta el 5 de enero e incorpora este...",
 "foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/_SAN6091.jpg_1055712919.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-21"
-},
-{
-"id": "rv-aron-94786",
-"municipio": "Arona",
-"clase": "noticia",
-"titulo": "Kike Pérez pone humor a la Navidad de Los Cristianos en una tarde de música, comercio y actividades familiares",
-"url": "https://www.arona.org/Tu-Ayuntamiento/Prensa/Noticias?id=94786",
-"desde": "2026-12-22",
-"categoria": "teatro",
-"hasta": "2026-12-22",
-"lugar": "",
-"extracto": "El 22 de diciembre, “Sabor y Comercio por Navidad” llevará talleres, espectáculos infantiles, personajes navideños y actuaciones musicales a la avenida de Los Playeros y las plazas de La Pescadora y La Alpispa",
-"foto": "https://www.arona.org/Portals/0/noticias/94786_00000.png",
 "lat": null,
 "lon": null,
 "visto": "2026-12-21"
@@ -489,6 +459,22 @@
 "visto": "2026-12-11"
 },
 {
+"id": "rv-lagn-el-teatro-leal-acoge-familienqo-el-cante-de-las-fa",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "noticia",
+"titulo": "El Teatro Leal acoge ‘Familienqo: El cante de las familias gitanas’, prolegómeno al Festival Flamenco Romí",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/El-Teatro-Leal-acoge-Familienqo-El-cante-de-las-familias-gitanas-prolegomeno-al-Festival-Flamenco-Romi/",
+"desde": "2026-12-28",
+"categoria": "teatro",
+"hasta": "2026-12-28",
+"lugar": "",
+"extracto": "Figuras como Duquende, Guadiana, Jorge Pardo y Alain Pérez coinciden este lunes sobre el escenario lagunero",
+"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/_SAN4680.jpg_1055712919.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-23"
+},
+{
 "id": "rv-aro-91956",
 "municipio": "Arona",
 "clase": "agenda",
@@ -711,6 +697,22 @@
 "lat": null,
 "lon": null,
 "visto": ""
+},
+{
+"id": "rv-oro-los-cantadores-presentan-villanos-el-reino-del-mal",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "Los Cantadores presentan «Villanos: El reino del mal»",
+"url": "https://www.laorotava.es/es/agenda/los-cantadores-presentan-villanos-el-reino-del-mal",
+"desde": "2027-01-02",
+"categoria": "otros",
+"hasta": "2027-01-02",
+"lugar": "",
+"extracto": "",
+"foto": "https://www.laorotava.es/sites/default/files/agenda/image_1.png",
+"lat": null,
+"lon": null,
+"visto": "2026-12-23"
 },
 {
 "id": "rv-pue-31442",
@@ -1115,6 +1117,22 @@
 "visto": "2026-11-28"
 },
 {
+"id": "rv-pue-31494",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Puerto de la Cruz será la capital de las murgas del norte de Tenerife con 16 agrupaciones en el Carnaval de 2027",
+"url": "https://www.puertodelacruz.es/noticias/2026/12/22/puerto-de-la-cruz-sera-la-capital-de-las-murgas-del-norte-de-tenerife-con-16-agrupaciones-en-el-carnaval-de-2027/",
+"desde": "2027-02-14",
+"categoria": "fiestas",
+"hasta": "2027-02-14",
+"lugar": "",
+"extracto": "Cinco murgas infantiles y once adultas participarán en una de las citas más esperadas del Carnaval norteño, cuyo orden de actuación ya se conoce tras el sorteo celebrado en el Ayuntamiento portuense Puerto de la Cruz, 22 de diciembre de…",
+"foto": "https://www.puertodelacruz.es/sitecontent/uploads/2026/12/2.jpeg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-23"
+},
+{
 "id": "rv-aro-91782",
 "municipio": "Arona",
 "clase": "agenda",
@@ -1145,22 +1163,6 @@
 "lat": 28.052973,
 "lon": -16.713093,
 "visto": "2026-11-28"
-},
-{
-"id": "rv-pue-30781",
-"municipio": "Puerto de la Cruz",
-"clase": "noticia",
-"titulo": "«Jazz en el Mercado» cierra este viernes su programación en el Mercado Municipal de Puerto de la Cruz",
-"url": "https://www.puertodelacruz.es/noticias/2026/10/13/jazz-en-el-mercado-cierra-este-viernes-su-programacion-en-el-mercado-municipal-de-puerto-de-la-cruz/",
-"desde": "2027-10-16",
-"categoria": "musica",
-"hasta": "2027-10-16",
-"lugar": "",
-"extracto": "El último concierto tendrá lugar el 16 de octubre, a las 19:00 horas, con entrada libre y gratuita, tras un ciclo que ha llegado a superar los 130 asistentes en una de sus sesiones Puerto de la Cruz, 13 de octubre de 2026.– viernes, 16 de…",
-"foto": "https://www.puertodelacruz.es/sitecontent/uploads/2026/10/Captura-de-pantalla-2026-10-13-121211.png",
-"lat": null,
-"lon": null,
-"visto": "2026-12-21"
 },
 {
 "id": "rv-oro-taller-de-fotografia-2026-0",
@@ -1241,22 +1243,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-17"
-},
-{
-"id": "rv-lagn-la-casa-de-la-navidad-abre-sus-puertas-en-la-lagun",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "La Casa de la Navidad abre sus puertas en La Laguna para despertar la ilusión de pequeños y mayores",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/La-Casa-de-la-Navidad-abre-sus-puertas-en-La-Laguna-para-despertar-la-ilusion-de-pequenos-y-mayores/",
-"desde": "",
-"categoria": "feria",
-"hasta": "",
-"lugar": "",
-"extracto": "La iniciativa de la Fundación México Canarias, ubicada en el número 16 de la plaza de la Concepción, invita a las familias a disfrutar de un espacio...",
-"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Casa-de-la-Navidad-3.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
-"lat": null,
-"lon": null,
-"visto": "2026-12-14"
 },
 {
 "id": "rv-lagn-la-laguna-retrata-la-esencia-de-su-navidad-a-trave",
