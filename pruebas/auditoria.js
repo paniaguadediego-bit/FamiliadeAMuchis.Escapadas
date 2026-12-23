@@ -30,14 +30,14 @@ async function enlaces(sen) {
 async function planesSencillo() {
   const { p, errores, cerrar } = await P.abrir({ sencillo: true }); await P.conGrupo(p); await p.waitForFunction(() => AGENDAS_LISTAS);
   for (const [n, d] of [['mañana', 1], ['pasado mañana', 2], ['en 3 días', 3], ['en 4 días', 4], ['este finde', 5], ['en 5 semanas', 35]]) {
-    await ponerPlan(p, { fecha: d }); const c = await p.evaluate(() => [document.querySelectorAll('.finde-pag .t-plan').length ? 1 : 0, document.querySelectorAll('.pl-prox .plan').length]);
+    await ponerPlan(p, { fecha: d }); const c = await p.evaluate(() => nuevo() ? [document.querySelectorAll('.ag-dia .ag-plan').length, document.querySelectorAll('.pl-agenda > .ag-plan').length] : [document.querySelectorAll('.finde-pag .t-plan').length ? 1 : 0, document.querySelectorAll('.pl-prox .plan').length]);
     ok(`[sencillo] plan ${n}: se ve una vez (rueda o «Próximos planes»)`, c[0] + c[1] === 1, c);
   }
   await P.captura(p, 'proximos_planes', true);
   await p.evaluate(() => { location.hash = '#d=' + masDias(hoyISO(), 35); }); await w(p, 600);
-  ok('[sencillo] el enlace a un día baja a «Próximos planes»', await p.evaluate(() => { const r = document.querySelector('.pl-prox').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }));
+  ok('[sencillo] el enlace a un día baja a «Próximos planes»', await p.evaluate(() => { const x = nuevo() ? document.querySelector(`[data-agdia="${masDias(hoyISO(), 35)}"] .ag-plan`) : document.querySelector('.pl-prox'), r = x.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }));
   await p.evaluate(() => { __store.planes = {}; __emit('planes'); }); await w(p, 400);
-  ok('[sencillo] sin planes no sale la caja', await p.locator('.pl-prox').count() === 0);
+  ok('[sencillo] sin planes no sale la caja', await p.locator('.pl-prox, .ag-plan').count() === 0);
   ok('[sencillo] planes sin errores', !errores.length, errores); await cerrar();
 }
 async function grupo() {
@@ -52,13 +52,14 @@ async function grupo() {
   ok('Votación con todas las fechas pasadas: ya no sale', await p.evaluate(() => proximosPlanes().length === 0));
   // Formulario a medias mientras el grupo marca algo.
   await p.evaluate(() => { __store.planes = {}; __emit('planes'); calSel = proximoSabado(); render(); }); await w(p, 400);
-  await p.click('.dia-sel [data-plan="abrir"]'); await p.fill('#pl-destino', 'Cena en Garachico'); await p.fill('#pl-nota', 'A las 21 h'); await p.fill('#pl-b', 'Tasca');
+  const PROP = await p.evaluate(() => nuevo() ? `[data-agdia="${proximoSabado()}"] .ag-prop` : '.dia-sel [data-plan="abrir"]');
+  await p.click(PROP); await p.fill('#pl-destino', 'Cena en Garachico'); await p.fill('#pl-nota', 'A las 21 h'); await p.fill('#pl-b', 'Tasca');
   await p.click('.pl-votar summary'); const op2 = await p.evaluate(() => masDias(proximoSabado(), 7)); await p.fill('#pl-op2', op2);
   await p.evaluate(() => { __store.marcas = __store.marcas || {}; __store.marcas.u2_teide = { uid: 'u2', sitioId: 'teide', estado: 'quiero', estrellas: 0, nota: '', actualizado: Date.now() }; __emit('marcas'); document.activeElement.blur(); document.querySelector('.plan-form').dataset.viejo = 1; });
   await w(p, 600);
   const f = await p.evaluate(() => ({ repintado: !document.querySelector('.plan-form').dataset.viejo, v: ['pl-destino', 'pl-nota', 'pl-b', 'pl-op2'].map(i => document.getElementById(i).value), abierto: document.querySelector('.pl-votar').open }));
   ok('Formulario a medias: se conserva al repintar', f.repintado && f.abierto && f.v.join('|') === ['Cena en Garachico', 'A las 21 h', 'Tasca', op2].join('|'), f);
-  await p.click('.plan-form [data-plan="cerrar"]'); await p.click('.dia-sel [data-plan="abrir"]');
+  await p.click('.plan-form [data-plan="cerrar"]'); await p.click(PROP);
   ok('Al cancelar y volver a abrir, sale vacío', await p.inputValue('#pl-destino') === ''); await p.click('.plan-form [data-plan="cerrar"]');
   // Borrar marcas con grupo, e importar una copia después.
   await p.evaluate(() => { setMarca('teide', { estado: 'fuimos' }); setMarca('masca', { estado: 'quiero' }); }); await w(p, 300);

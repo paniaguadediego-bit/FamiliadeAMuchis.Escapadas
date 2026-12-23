@@ -16,6 +16,7 @@ const TAPADOS = () => { const mal = [], v = e => e.checkVisibility({ opacityProp
     const m = sencillo ? 'sencillo' : 'completo', { p, errores, cerrar } = await abrir({ sencillo }); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS);
     await conGrupo(p); const mira = async n => { await p.waitForTimeout(700); const t = await p.evaluate(TAPADOS); ok(`${m} · ${n}: nada tapado`, !t.length, t.slice(0, 6)); };
     for (const t of ['finde', 'sitios', 'mapa', 'eventos', 'teatro', 'cine', 'tiempo', 'grupo', 'mas']) { await p.evaluate(t => { ir(t); render(); }, t); await mira(t); }
+    if (await p.evaluate(() => nuevo())) { ok(m + ' · sin errores: ' + errores, !errores.length); await cerrar(); return; } // el diseño nuevo no tiene rueda
     await tab(p, 'finde'); await p.evaluate(() => { save('esc.ruedaexp', true); render(); }); await mira('rueda expandida');
     await p.evaluate(() => scrollTo(0, 0)); await p.click('.rueda-btn'); ok(m + ' · «Contraer» contrae', await p.evaluate(() => !load('esc.ruedaexp', true) && tab === 'finde'));
     await p.click('.punto >> nth=1'); await p.waitForTimeout(900); ok(m + ' · el puntito del medio lleva al finde que viene', await p.evaluate(() => paginaFinde === 1));

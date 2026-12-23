@@ -9,9 +9,9 @@ const { abrir, conGrupo, tab, ok, captura } = require('./comun');
     await p.evaluate(() => { save('esc.favmunis', ['La Orotava']); FAV = null; render(); }); ok(m + 'y de tu municipio favorito si lo hay', /La Orotava/.test(await p.textContent('.portada-t')));
     await conGrupo(p); await tab(p, 'finde'); await captura(p, 'portada_' + (sencillo ? 's' : 'c'));
     ok(m + 'nada se corta ni se sale', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.portada-bot button')].every(b => b.scrollHeight <= b.clientHeight + 1)));
-    if (sencillo) { const r = await p.evaluate(() => ({ rueda: document.querySelector('.pl-findes').getBoundingClientRect().bottom, tabs: document.querySelector('#tabs').getBoundingClientRect().top })); ok(m + 'la rueda cabe sin desplazar', r.rueda <= r.tabs + 2, r); }
+    if (sencillo && !(await p.evaluate(() => nuevo()))) { const r = await p.evaluate(() => ({ rueda: document.querySelector('.pl-findes').getBoundingClientRect().bottom, tabs: document.querySelector('#tabs').getBoundingClientRect().top })); ok(m + 'la rueda cabe sin desplazar', r.rueda <= r.tabs + 2, r); }
     for (const v of ['hoy', 'finde']) { const n = +(await p.textContent(`[data-pverev="${v}"] b`)); await p.click(`[data-pverev="${v}"]`); await p.waitForTimeout(400);
-      const en = await p.evaluate(() => [tab, evVer, +((document.querySelector('.sem-cab small') || {}).textContent || '0').split(' ')[0]]);
+      const en = await p.evaluate(() => [tab, evVer, +((document.querySelector('.sem-cab small, .ct-cab small') || {}).textContent || '0').split(' ')[0]]);
       ok(m + v + ': abre Eventos con lo que decía el botón', en[0] === 'eventos' && (!sencillo || (en[1] === v && en[2] === n)), [n, en]); await tab(p, 'finde'); await p.waitForTimeout(200); }
     await p.click('[data-plan="abrir"][data-carrusel]'); ok(m + 'sin planes, «Proponer» abre el formulario', await p.locator('#pl-destino').isVisible()); await p.click('[data-plan="cerrar"]');
     await p.evaluate(() => { __store.planes = { x: { isla: 'tenerife', hasta: '', nota: '', propone: 'u2', apuntados: ['u2'], sitioId: '', destino: 'Asadero con un nombre larguísimo en Las Raíces', fecha: masDias(hoyISO(), 1) } }; __emit('planes'); }); await p.waitForTimeout(500);

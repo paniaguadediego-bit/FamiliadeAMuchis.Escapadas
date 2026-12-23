@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v162';
+const VERSION = 'v163';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -68,7 +68,7 @@ fetch('data/fotos.json').then(r => r.json()).then(d => { FOTOS = d || {}; render
 // Agenda de Turismo de Tenerife (eventos.js): eventos con fecha y su foto.
 // Trazados de los senderos oficiales (data/senderos.json: {id: [[lat, lon], …]}), para dibujarlos en el mapa.
 let TRAZOS = {};
-fetch('data/senderos.json').then(r => r.json()).then(d => { TRAZOS = d || {}; for (const a in UNIDOS) if (TRAZOS[a]) { TRAZOS[UNIDOS[a]] = TRAZOS[a]; delete TRAZOS[a]; } if (tab === 'mapa') pintarMapa(); }).catch(() => {});
+fetch('data/senderos.json').then(r => r.json()).then(d => { TRAZOS = d || {}; for (const a in UNIDOS) if (TRAZOS[a]) { TRAZOS[UNIDOS[a]] = TRAZOS[a]; delete TRAZOS[a]; } if (tab === 'mapa') pintarMapa(); else if (nuevo() && tab === 'sitios') renderPronto(); }).catch(() => {});
 fetch('data/cine.json').then(r => r.json()).then(d => { CINE = d; if (tab === 'eventos' || tab === 'finde') renderPronto(); }).catch(() => {});
 fetch('data/festivos.json').then(r => r.json()).then(d => { FESTIVOS = d; renderPronto(); }).catch(() => {});
 const AG_ARCHIVOS = [['tenerife', 'agenda'], ['auditorio', 'agenda_auditorio'], ['fever', 'agenda_fever'], ['tmusic', 'agenda_tenerifemusic'], ['htenerife', 'agenda_hoytenerife'],
@@ -221,7 +221,7 @@ function render() {
   if (typeof ponerBorrador === 'function') ponerBorrador(); // (v145) lo que se estaba escribiendo no se pierde al repintar
   if (typeof planVisto !== 'undefined' && planVisto) pintarPlanVisto(); // (v152) la ventana del plan, al día
   if (tab === 'mapa') pintarMapa();
-  alAparecer(); if (tab === 'eventos') { moverPosters(); trasNuevo(); }
+  alAparecer(); if (tab === 'eventos') moverPosters(); if (nuevo()) trasNuevo();
   if ((tab === 'cultura' || tab === 'eventos') && typeof girarCines === 'function') girarCines();
   if (tab === 'finde' && typeof girarRuedas === 'function') { montarPaginador(); girarRuedas(); if (typeof moverPase === 'function') moverPase(); }
   if ((tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
@@ -252,7 +252,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-comp
 function abrirEnlace() {
   const h = decodeURIComponent(location.hash.slice(1)); if (!h || !SITIOS.length) return;
   if (h.startsWith('f=') && sitio(h.slice(2))) { const b = document.createElement('button'); b.dataset.irficha = h.slice(2); b.hidden = true; document.body.append(b); b.click(); b.remove(); }
-  else if (/^d=\d{4}-\d{2}-\d{2}$/.test(h) && typeof calSel !== 'undefined') { calSel = h.slice(2); calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.cal') || document.querySelector('.pl-prox'); if (x) x.scrollIntoView({ block: 'start' }); }, 300); }
+  else if (/^d=\d{4}-\d{2}-\d{2}$/.test(h) && typeof calSel !== 'undefined') { calSel = h.slice(2); calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.pl-agenda, .cal') || document.querySelector('.pl-prox'); if (x) x.scrollIntoView({ block: 'start' }); }, 300); }
   else if (h.startsWith('f=') && (!AGENDAS_LISTAS || (h.startsWith('f=g-') && grupoEsperado() && !NUBE.propiosListos))) return; // (v145) aún falta por cargar: se reintenta
   else if (h.startsWith('f=')) avisoEnlace();
   else return;
@@ -283,6 +283,7 @@ const notasAbiertas = new Set();
 function miniFicha(s) {
   // (v103) Eventos: foto (o recuadro vacío) con el dibujo de su categoría diminuto abajo a la derecha. Sitios: como siempre.
   if (s.tipo === 'evento') return `<span class="mini-foto${(a => a && a.de && fotoSrc(s.id, true) === a.mini)(apoyoDe(s)) ? ' de-sitio' : ''}">${fotoImg(s.id, '', true)}</span>`; // (v110) la categoría va en la esquina del recuadro
+  if (nuevo() && s.tipo === 'sendero' && !fotoSrc(s.id) && TRAZOS[s.id]) return `<span class="mini-foto tz-c">${trazoSVG(s.id, 48, 48)}</span>`;
   return fotoSrc(s.id) ? `<span class="mini-foto">${fotoImg(s.id, '', true)}<span class="mini-ic">${icFicha(s)}</span></span>` : `<span class="ic">${icFicha(s)}</span>`;
 }
 // (v148) Qué hay que comprobar, dicho entero (antes, un «Verificar» suelto que nadie entendía).
@@ -311,6 +312,7 @@ function fichaHTML(s) {
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}
       ${cuandoHTML(s)}
       <p>${esc(s.desc)}</p>
+      ${nuevo() && s.tipo === 'sendero' ? senderoHTML(s) : ''}
       ${!sen && datos.length ? `<div class="datos">${datos.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
       ${sen && s.tipo === 'evento' && s.lugar ? `<div class="datos"><span>📍 ${esc(s.lugar)}</span></div>` : ''}
       ${verificarHTML(s)}
@@ -513,7 +515,8 @@ function viewSitios() {
   if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando sitios…</div>';
   const lista = ordenar(filtrados()), filtro = !!(q || fTipo || fEst || fGrupo || fZona || fNinos || fCol);
   const total = SITIOS.filter(s => enIsla(s) && !s.agenda).length; // (v148) sin los eventos de las agendas, que aquí no salen
-  const cab = listaMapaHTML() + propioBotonHTML() + filtrosHTML(lista) + `<p class="muted cuenta-lista">${lista.length === total ? '' : lista.length + ' de '}${total} sitios${orden === 'cerca' && !casa() ? ' · 📍 buscando dónde estás para ordenar por distancia…' : ''}</p>`;
+  const n = nuevo(), portada = n && !filtro && orden === 'municipio'; // (v163) Explorar del diseño nuevo
+  const cab = n ? explorarCab(filtro || orden !== 'municipio') + `<div class="ex-filtros${portada && !exFiltros ? ' cerrado' : ''}">${filtrosHTML(lista)}</div>` + (portada ? explorarHTML(lista) : `<p class="muted cuenta-lista">${lista.length} sitios</p>`) + propioBotonHTML() : listaMapaHTML() + propioBotonHTML() + filtrosHTML(lista) + `<p class="muted cuenta-lista">${lista.length === total ? '' : lista.length + ' de '}${total} sitios${orden === 'cerca' && !casa() ? ' · 📍 buscando dónde estás para ordenar por distancia…' : ''}</p>`;
   if (!lista.length) return cab + sinResultadosHTML();
   // Agrupado: por municipio (banners) o por zona; si no, lista seguida en el orden elegido.
   // Buscando: lista seguida, primero lo que coincide en el nombre (ver ordenar).
@@ -937,7 +940,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-buscacine]');
   if (c) { cerrarBusca(); culSec = 'cine'; save('esc.cultura', culSec); cineSel = c.dataset.buscacine; save('esc.cine', cineSel); ir('cultura'); return; }
   const d = e.target.closest('[data-buscaplan], [data-buscadia]');
-  if (d) { cerrarBusca(); calSel = d.dataset.buscaplan || d.dataset.buscadia; calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.dia-sel') || document.querySelector('.cal') || document.querySelector('.pl-prox'); if (x) x.scrollIntoView({ block: 'center' }); }, 80); return; }
+  if (d) { cerrarBusca(); calSel = d.dataset.buscaplan || d.dataset.buscadia; calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.pl-agenda, .dia-sel') || document.querySelector('.cal') || document.querySelector('.pl-prox'); if (x) x.scrollIntoView({ block: 'center' }); }, 80); return; }
   const o = e.target.closest('[data-buscaop]');
   if (o) { cerrarBusca(); const k = o.dataset.buscaop; if (['tiempo', 'grupo', 'mapa', 'cine', 'teatro'].includes(k) || (k === 'pasaporte' && grupoEsperado())) ir(k === 'pasaporte' ? 'grupo' : k); else { masSec = k; ir('mas'); } }
 });

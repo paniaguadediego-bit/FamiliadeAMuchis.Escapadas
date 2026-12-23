@@ -305,6 +305,7 @@ function viewFindeS5() {
   pedirTiempo(); // para el resumen del tiempo y el aviso de lluvia del calendario
   // (v65) Cada sección en su panel, con una franja de color arriba: se nota al pasar de una a otra.
   const sec = (k, html) => html && html.trim() ? `<section class="pl-sec pl-${k}">${html}</section>` : '';
+  if (nuevo()) return `<div class="planes">${portadaHTML()}${agendaHTML()}</div>`; // (v163) sin rueda ni calendario
   if (sencillo()) return `<div class="planes">${portadaHTML()}${sec('findes', paginadorFindes())}${sec('prox', proximosPlanesHTML())}</div>`; // (v145) + los planes que no caen en esos 3 findes
   // (v112) sin calendario ni «¿Algo más?»; (v123) con los 3 findes (deslizando)
   return `<div class="planes">${portadaHTML()}

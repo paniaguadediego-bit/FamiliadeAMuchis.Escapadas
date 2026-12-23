@@ -45,7 +45,8 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `favoritos.js`: 💛 menú de favoritos con fotos y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `movimiento.js`: carteles de Eventos (`postersHTML`), entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
-- `nuevo.js` + `nuevo.css`: 🎨 diseño nuevo a prueba (`nuevo()`, `esc.nuevo`, apagado de serie): colores, iconos dibujados (`icN`) y cartelera de Eventos.
+- `nuevo.js` + `nuevo.css`: 🎨 diseño nuevo a prueba (`nuevo()`, `esc.nuevo`, apagado de serie): colores, iconos dibujados (`icN`), cartelera
+  de Eventos, agenda de Planes sin rueda (`agendaHTML`), Explorar (`explorarHTML`) y sendero con su trazado (`senderoHTML`).
   Todo su CSS cuelga de `[data-nuevo]`; apagado no cambia nada. Letra Archivo en `fuentes/` (licencia OFL al lado). Maquetas en `IDEAS.md`.
 - `palabras.js`: 📖 palabra canaria de la semana (generado). `firebase/firestore.rules` (+ `firebase.json`).
 - `data/`: `sitios.json` (catálogo), `fotos.json`, `senderos.json`, `agenda*.json`, `revision.json`, `cine.json`, `miniaturas.json`.
@@ -75,6 +76,7 @@ En el diseño nuevo, la barra y la cabecera llevan los mismos significados con i
 - Un botón puede verse y no recibir el toque (texto transparente encima, zonas táctiles ampliadas que se pisan): `pruebas/tapados.js`.
 - Las vistas se repintan solas (llega algo del grupo): todo campo nuevo debe conservar lo escrito (`BORRADOR` en `planes.js`).
 - Lo que se abre por enlace o buscador puede estar filtrado: `evFoco` lo enseña aparte; los enlaces se reintentan al cargar las agendas.
+- Nada que se desplace en vertical dentro de la página: atrapa el dedo al bajar (la rueda de Planes, queja del usuario). Lo que se desliza, de lado (`data-lado`).
 - Service worker: una respuesta `opaque` puede ser un error; de Wikimedia y OSM se pide con CORS y solo se guarda si `r.ok` (`guardarSiVale`).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo).
@@ -82,7 +84,7 @@ En el diseño nuevo, la barra y la cabecera llevan los mismos significados con i
 ## Pruebas y agentes
 - TODAS antes de publicar: `pruebas/*.js` (menos `comun.js`), en partes en paralelo, y `python3 pruebas/lectores.py`. Un `❌` o un error es fallo.
 - `node pruebas/coherencia.js`: las 3 versiones iguales, los nombres que citan estos documentos existen y toda foto tiene autor y licencia.
-- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js`.
+- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js` y `pruebas/nuevo_planes.js`.
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y uno por función (el nombre lo dice). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; mirar antes con `opencode --version` si están instalados): `AGENTS.md` (sus reglas) y `.opencode/agents/`

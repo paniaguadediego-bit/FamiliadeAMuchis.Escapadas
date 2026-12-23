@@ -189,7 +189,7 @@ function planHTML(p, { conSitio = true, compacto = false } = {}) {
 // Formulario: desde una ficha (sitio fijo) o desde un finde del calendario (sitio, destino libre u otra isla).
 function formPlanHTML(f) {
   const s = f.sitioId && sitio(f.sitioId), v = s && esEvento(s) ? proximaVez(s) : null; // (v150) un evento se propone para su día, no para el sábado
-  const sab = v ? (v[0] > hoyISO() ? v[0] : hoyISO()) : f.sabado || proximoSabado(), unDia = v && v[0] === v[1];
+  const sab = f.carrusel === 'a' && f.sabado ? f.sabado : v ? (v[0] > hoyISO() ? v[0] : hoyISO()) : f.sabado || proximoSabado(), unDia = v && v[0] === v[1];
   return `<div class="card plan-form">
     ${s ? `<b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b>` : `${Object.values(ISLAS).filter(i => i.activa).length > 1 ? `<label class="muted" for="pl-isla">Isla</label>
       <select id="pl-isla">${Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => `<option value="${k}">${i.ic} ${esc(i.nombre)}</option>`).join('')}</select>` : ''}

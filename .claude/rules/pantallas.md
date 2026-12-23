@@ -31,6 +31,11 @@ paths:
 - Letra (`esc.letra`: compacta 14,5 px por defecto, normal, grande; `data-letra`): todo en `rem`.
 - `confirmar({…})` en vez de `confirm()`.
 
+## Diseño nuevo (`nuevo()`, `nuevo.js`)
+- Planes = portada + `agendaHTML` en los dos modos: días de `agendaDias` (sin elegir, hoy y el finde; elegido = `calSel`, `[data-agsel]`), `agendaDiaHTML`, planes con
+  `planCartelHTML` y «¿Vamos?» (`data-carrusel="a"`: el formulario sale en ese día y con esa fecha). `ladoX` recuerda lo deslizado de lado.
+- Explorar: `explorarCab` + `explorarHTML` sin búsqueda ni filtros; si no, la lista de siempre. Senderos: `trazoSVG` con `TRAZOS`.
+
 ## Pestañas
 - **Planes** (`viewFindeS5`): portada «de un vistazo» (elegida por el usuario: pase de fotos que al tocarlas abren su ficha, fecha, tiempo de
   la zona favorita con `zonaPortada`, y tres botones: hoy, este finde, próximo plan; cuentan con `listaSencillo`, igual que Eventos; fotos de una en una y solo ya cargadas, `pfPide`/`pfPon`, con `PF_BASE` de repuesto) → 📖 palabra canaria (`palabraHTML`) → rueda de findes en 3 páginas (este, el que

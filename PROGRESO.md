@@ -1,5 +1,15 @@
 # PROGRESO
 
+## v163 · 🎨 Diseño nuevo, parte 2: Planes sin rueda, Explorar y senderos (2026-12-23)
+Todo dentro del diseño nuevo (apagado de serie); el de siempre no cambia.
+- **Planes**: la rueda vertical atrapaba el dedo al bajar (queja del usuario). Ella y el calendario se juntan en una agenda por días: hoy y el finde con su
+  puente, y en cada día el tiempo, «¿Puedes?», «+ Plan», los planes con «Me apunto» y los eventos en una fila que se desliza de lado, cada uno
+  con «¿Vamos?» para proponerlo sin salir. Arriba, 5 semanas de días con planes, 👍/🙅, festivos y 💫 mejor día. Lo de más adelante, en «Más planes».
+- **Explorar**: foto grande que cambia cada día, 8 tipos en bloques de color, filas de fotos (con ganas de ir, cerca, baño, vistas, caminar, lluvia) y los
+  municipios de siempre. Los filtros, detrás de «Filtros y orden».
+- **Sendero**: km, subida y tipo en grande, y su trazado real con escala y la isla en pequeño. En las listas, los que no tienen foto llevan su trazado.
+- Prueba nueva: `pruebas/nuevo_planes.js`. Falta la parte 3: Grupo, Más y Mapa.
+
 ## v162 · 🎨 Diseño nuevo a prueba, parte 1: colores, letra, barra y Eventos (2026-12-23)
 - Interruptor «Probar el diseño nuevo» en el menú ⋮ y en ☰ Más, apagado de serie y solo en ese móvil. Apagado, la app es la de siempre.
 - Elegido por el usuario entre 3 maquetas (`IDEAS.md`): ciruela y colores planos, letra Archivo (copiada en `fuentes/`), iconos dibujados en barra y cabecera.

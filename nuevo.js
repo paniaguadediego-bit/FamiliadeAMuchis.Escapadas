@@ -22,7 +22,7 @@ function nuevoHTML() {
   return `<button class="sencillo-sw ${on ? 'on' : ''}" data-alternanuevo role="switch" aria-checked="${on}"><span class="mas-ic">🎨</span><span><b>Probar el diseño nuevo</b><small>${on ? 'Activado. Apágalo para volver al de siempre.' : 'Otros colores y los eventos como una cartelera. Puedes volver cuando quieras.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
 }
 document.addEventListener('click', e => { if (!e.target.closest('[data-alternanuevo]')) return;
-  save('esc.nuevo', !nuevo()); evVer = ''; evFoco = null; applyNuevo(); cerrarMenu(); render(); });
+  save('esc.nuevo', !nuevo()); evVer = ''; evFoco = null; calSel = null; applyNuevo(); cerrarMenu(); render(); });
 
 // ---------- cartelera ----------
 // Cada evento sigue siendo su ficha de siempre (fichaHTML): solo cambia la tapa. Al tocarla se abre a todo el ancho.
@@ -44,7 +44,7 @@ function eventosCartelera(sab) {
   const g = corta.filter(([s]) => fotoPropia(s.id)).sort((x, y) => (y[0].destacado ? 2 : 0) + (favIc(y[0]) ? 1 : 0) - (x[0].destacado ? 2 : 0) - (favIc(x[0]) ? 1 : 0))[0];
   cartelGrande = g ? g[0].id : '';
   const resto = corta.filter(x => x !== g), dia = f => f[0] < a ? a : f[0], n = corta.length;
-  const tira = `<div class="tira-dias" role="group" aria-label="Elige el día">${dias.map(x => `<button class="${x === d ? 'on' : ''}" data-evdia="${x}" aria-pressed="${x === d}" aria-label="${esc(diaTxt(x))}"><small>${x === hoy ? 'Hoy' : corto(x, { weekday: 'short' }).replace(/^./, c => c.toUpperCase())}</small><b>${+x.slice(8)}</b></button>`).join('')}</div>`;
+  const tira = `<div class="tira-dias" data-lado="eventos" role="group" aria-label="Elige el día">${dias.map(x => `<button class="${x === d ? 'on' : ''}" data-evdia="${x}" aria-pressed="${x === d}" aria-label="${esc(diaTxt(x))}"><small>${x === hoy ? 'Hoy' : corto(x, { weekday: 'short' }).replace(/^./, c => c.toUpperCase())}</small><b>${+x.slice(8)}</b></button>`).join('')}</div>`;
   const tit = d === 'finde' ? 'Este finde' : d === hoy ? 'Hoy' : d === isoMas(hoy, 1) ? 'Mañana' : corto(d, { weekday: 'long', day: 'numeric' }).replace(',', '').replace(/^./, c => c.toUpperCase());
   const cuerpo = d !== 'finde' ? cartelesHTML([...(g ? [g] : []), ...resto])
     : cartelesHTML(g ? [g] : []) + [...new Set(resto.map(x => dia(x[1])))].sort().map(x => `<h3 class="ct-dia">${esc(diaTxt(x))}</h3>${cartelesHTML(resto.filter(y => dia(y[1]) === x))}`).join('');
@@ -55,9 +55,116 @@ function eventosCartelera(sab) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-evdia]'); if (!b) return; const k = b.dataset.evdia;
   evVer = k === 'finde' && evVer === 'finde' ? '' : k; evFoco = null; render(); });
-// La tira de días no vuelve al principio al repintar, y el elegido siempre se ve.
-let diasX = 0;
+// Lo que se desliza de lado (días y filas) no vuelve al principio al repintar, y el día elegido siempre se ve.
+const ladoX = {};
 function trasNuevo() {
-  const t = document.querySelector('.tira-dias'); if (!t) return; t.scrollLeft = diasX; t.addEventListener('scroll', () => { diasX = t.scrollLeft; }, { passive: true });
-  const b = t.querySelector('.on'); if (b && (b.offsetLeft < t.scrollLeft || b.offsetLeft + b.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2;
+  document.querySelectorAll('#view [data-lado]').forEach(t => { const k = t.dataset.lado; t.scrollLeft = ladoX[k] || 0; t.addEventListener('scroll', () => { ladoX[k] = t.scrollLeft; }, { passive: true });
+    const b = t.classList.contains('tira-dias') && t.querySelector('.on'); if (b && (b.offsetLeft < t.scrollLeft || b.offsetLeft + b.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; });
+}
+const mayus = s => s.replace(/^./, c => c.toUpperCase());
+
+// ---------- 📅 Planes: la agenda (v163, en vez de la rueda y del calendario) ----------
+// La rueda vertical atrapaba el dedo al bajar por la página (queja del usuario). Aquí lo vertical es solo la página: los días van uno debajo de
+// otro, con su «¿Puedes?», sus planes y sus eventos en una fila que se desliza de lado. Arriba, 5 semanas de días (lo que era el calendario).
+// Sin elegir día: hoy y el finde con su puente. Al elegir uno, el bloque de ese día (`bloqueDe`). El elegido es `calSel`, como en el calendario.
+const AG_TOPE = 8; // carteles por día antes de «Ver todo»
+function agendaDias() {
+  const hoy = hoyISO(), clave = f => bloqueDe(f).dias.find(k => k.slice(0, 10) === f) || f;
+  if (calSel && calSel < hoy) calSel = null;
+  if (calSel) { const l = bloqueDe(calSel).dias; return l.some(k => k.slice(0, 10) === calSel) ? l : [calSel, ...l]; }
+  return [clave(hoy), ...bloqueDe(proximoSabado()).dias.filter(k => k.slice(0, 10) !== hoy)];
+}
+function agendaHTML() {
+  const g = enGrupo(), hoy = hoyISO(), claves = agendaDias(), dias = claves.map(k => k.slice(0, 10)), mej = g ? mejorDia() : null, yo = g && NUBE.user.uid;
+  const tira = `<div class="tira-dias ag-tira" data-lado="agenda" role="group" aria-label="Elige un día">${Array.from({ length: 35 }, (_, i) => masDias(hoy, i)).map(f => {
+    const k = bloqueDe(f).dias.find(x => x.slice(0, 10) === f) || f, n = g ? planesDelDia(f).length : 0, mio = g ? dispoDe(yo, k) : '', fest = festivo(f), d = +f.slice(8);
+    const marcas = `${n ? `<i class="ag-p">${n > 1 ? n : ''}</i>` : ''}${mej && mej.f === f ? '💫' : mio ? IC_DISPO[mio] : fest ? '🎉' : ''}`;
+    return `<button class="${f === calSel ? 'on' : !calSel && dias.includes(f) ? 'esta' : ''}" data-agsel="${f}" aria-pressed="${f === calSel}" aria-label="${esc(diaTxt(f))}${fest ? ', festivo' : ''}${n ? `, ${n} plan${n > 1 ? 'es' : ''}` : ''}${mio ? `, ${mio === 'si' ? 'puedes' : 'no puedes'}` : ''}${mej && mej.f === f ? ', el mejor día del grupo' : ''}"><small>${f === hoy ? 'Hoy' : DSEM[diaSemana(f)]}</small><b>${d}</b><span class="ag-m">${marcas || (d === 1 ? esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })) : '')}</span></button>`; }).join('')}</div>`;
+  const b = calSel && bloqueDe(calSel), tit = !calSel ? (dias.length > 1 && diaSemana(hoy) !== 6 && diaSemana(hoy) !== 0 ? 'Hoy y el finde' : 'Este finde') : b.tipo === 'finde' ? (b.sab === proximoSabado() ? 'Este finde' : `Finde del ${+b.sab.slice(8)} de ${new Date(b.sab + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`) : mayus(diaTxt(calSel).replace(/^(Hoy|Mañana), /, ''));
+  const fd = planForm && (planForm.carrusel || !planForm.sitioId) ? planForm.sabado : '', hayForm = fd && g; // dónde va el formulario de proponer
+  const vistos = new Set(dias), mas = g ? proximosPlanes().filter(p => ![...vistos].some(d => planEntre(p, d, d))).sort((x, y) => diaPlan(x).localeCompare(diaPlan(y))) : [];
+  return `<section class="pl-agenda"><div class="ct-cab"><h2>${esc(tit)}${mej ? `<small>💫 El mejor día: ${esc(nomDia(mej.k))} (${mej.si} pueden)</small>` : ''}</h2>${calSel ? '<button data-agsel="">Hoy y el finde</button>' : ''}</div>${tira}
+    ${hayForm && !vistos.has(fd) ? formPlanHTML(planForm) : ''}${claves.map((k, i) => agendaDiaHTML(dias[i], k, hayForm && fd === dias[i])).join('')}
+    ${mas.length ? `<h2>Más planes</h2>${mas.map(planCartelHTML).join('')}` : ''}</section>`;
+}
+function agendaDiaHTML(f, k, conForm) {
+  const g = enGrupo(), fest = festivo(f), t = tiempoDe(zonaPortada(), f), hoy = hoyISO();
+  const lista = eventosEntre(f, f).filter(([s, v]) => !sigueAbierto(v, f) && (!evSoloFav() || esFav(s)));
+  // Primero lo que empieza ese día, lo destacado, lo tuyo 💛 y lo que trae foto; así lo que dura toda la semana no sale repetido el primero.
+  const peso = ([s, v]) => (v[0] === f ? 0 : 4) + (s.destacado ? -2 : 0) + (favIc(s) ? -1 : 0) + (fotoPropia(s.id) ? 0 : 1), evs = lista.slice().sort((a, b) => peso(a) - peso(b));
+  const total = lista.length, ps = g ? planesDelDia(f) : [];
+  let puede = '';
+  if (g) { const ms = NUBE.grupo.miembros || [], yo = NUBE.user.uid, mio = dispoDe(yo, k), si = ms.filter(u => dispoDe(u, k) === 'si'), no = ms.filter(u => u !== yo && dispoDe(u, k) === 'no');
+    puede = `<div class="ag-puede"><button class="d-${mio || 'nada'}" data-dia="${k}" aria-label="${esc(nomDia(k))}: ${mio === 'si' ? 'puedes' : mio === 'no' ? 'no puedes' : '¿puedes?'} (toca para cambiar)">${mio === 'si' ? '👍 Puedo' : mio === 'no' ? '🙅 No puedo' : '¿Puedes?'}</button>${conForm ? '' : `<button class="ag-prop" data-plan="abrir" data-sabado="${f}" data-carrusel="a" aria-label="Proponer un plan para ${esc(nomDia(k))}">Plan</button>`}${si.length ? `<span class="ag-caras" title="Pueden: ${esc(si.map(u => perfilDe(u).nombre).join(', '))}">${si.slice(0, 5).map(u => carita(perfilDe(u))).join('')}<small>${si.length === 1 ? 'puede' : 'pueden'}</small></span>` : ''}${no.length ? `<small class="muted">🙅 ${no.length}</small>` : ''}</div>`; }
+  return `<div class="ag-dia" data-agdia="${f}"><div class="ag-f"><small>${f === hoy ? 'Hoy' : DSEM[diaSemana(f)]}</small><b>${+f.slice(8)}</b>${t ? `<span title="${esc(cielo(t.c)[1])}">${cielo(t.c)[0]} ${Math.round(t.max)}°</span>` : ''}</div><div class="ag-c">
+    ${fest ? `<div class="ag-fest">🎉 ${esc(fest)}</div>` : esVispera(f) ? '<div class="ag-fest">🌆 Víspera de festivo</div>' : ''}${puede}
+    ${ps.map(planCartelHTML).join('')}
+    ${conForm ? formPlanHTML(planForm) : ''}
+    ${evs.length ? `<div class="ag-fila" data-lado="d${f}">${evs.slice(0, AG_TOPE).map(([s]) => { const ya = ps.find(p => p.sitioId === s.id);
+      return `<div class="ag-ev ct-${catDe(s)}"><button class="ag-cartel" data-irficha="${esc(s.id)}"><span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${esc(muniCorto(s.municipio))}</span>${miniFicha(s)}</span></button>${g ? ya ? `<button class="ag-va" data-verplan="${esc(ya.id)}" aria-haspopup="dialog">Ya es un plan</button>` : `<button class="ag-va" data-plan="abrir" data-sitio="${esc(s.id)}" data-sabado="${f}" data-carrusel="a" aria-label="Proponer ${esc(s.nombre)} al grupo">¿Vamos?</button>` : ''}</div>`; }).join('')}
+      ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada de tus favoritos este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
+}
+function planCartelHTML(p) {
+  const s = p.sitioId && sitio(p.sitioId), van = p.apuntados || [], voy = van.includes(NUBE.user.uid), nc = ((NUBE.coment || {})[p.id] || []).length, vot = enVotacion(p), foto = s ? fotoImg(s.id) : '';
+  return `<div class="ag-plan"><button class="ag-plan-t" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${foto ? `<span class="ag-plan-f">${foto}</span>` : ''}<span class="ag-plan-x"><span class="ag-van">${vot ? 'Día por decidir' : van.length === 1 ? 'Va 1' : `Van ${van.length}`}</span><b>${esc(s ? s.nombre : p.destino || 'Plan')}</b><small>${esc([fechaPlan(p), s && muniCorto(s.municipio)].filter(Boolean).join(' · '))}</small>${p.nota ? `<small>«${esc(p.nota)}»</small>` : ''}</span></button>
+    <div class="ag-plan-p"><span class="ag-caras">${van.slice(0, 6).map(u => carita(perfilDe(u))).join('')}</span><button class="ag-com" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${vot ? '🗳️ Votar' : `💬 ${nc || 'Comentar'}`}</button><button class="${voy ? 'voy' : 'ir'}" data-plan="${voy ? 'no' : 'si'}" data-id="${esc(p.id)}" aria-pressed="${voy}">${voy ? '✓ Voy' : 'Me apunto'}</button></div></div>`;
+}
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-agsel]'); if (s) { calSel = s.dataset.agsel === calSel ? null : s.dataset.agsel || null; if (calSel) calMes = calSel.slice(0, 7); planForm = null; ladoX.agenda = calSel ? ladoX.agenda : 0; render(); return; }
+  const v = e.target.closest('[data-agver]'); if (v) { evVer = v.dataset.agver; evCerca = false; evFoco = null; if (!sencillo()) { evRango = 'dos'; evCerradas.clear(); } ir('eventos'); }
+});
+// Al abrir un evento desde un día de la agenda, Eventos sale por ese día.
+document.addEventListener('click', e => { const d = e.target.closest('[data-agdia]'); if (d && e.target.closest('[data-irficha]')) { evVer = d.dataset.agdia; evCerca = false; } }, true);
+
+// ---------- 🧭 Explorar ----------
+// Sin buscar ni filtrar: una foto grande que cambia cada día, los tipos en bloques de color y filas de fotos; debajo, los municipios de siempre.
+// Con búsqueda, filtro u otro orden: la lista de siempre, con los filtros a la vista.
+let exFiltros = false;
+const EX_TIPOS = [['sendero', 'Senderos'], ['playa', 'Playas'], ['mirador', 'Miradores'], ['pueblo', 'Pueblos'], ['naturaleza', 'Naturaleza'], ['museo', 'Museos'], ['guachinche', 'Guachinches'], ['curioso', 'Curiosos']];
+// Mezcla fija durante el día (no baila al repintar) y distinta al siguiente.
+const barajaDia = (l, sal) => l.map(s => [[...(hoyISO() + sal + s.id)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261), s]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const exSub = s => s.km ? `${String(s.km).replace('.', ',')} km` : muniCorto(s.municipio);
+function explorarCab(filtrando) {
+  const abierto = filtrando || exFiltros;
+  return `<div class="ex-cab">${filtrando ? '<button data-exvolver>‹ Todo Explorar</button>' : ''}<button data-tab="mapa">${icN('mapa')} Ver mapa</button><button data-exfiltros aria-expanded="${abierto}" class="${abierto ? 'on' : ''}" ${filtrando ? 'hidden' : ''}>Filtros y orden</button></div>`;
+}
+function explorarHTML(lista) {
+  const base = SITIOS.filter(s => enIsla(s) && !s.agenda && s.tipo !== 'evento'), conFoto = base.filter(s => FOTOS[s.id] && marca(s.id).estado !== 'no');
+  const g = barajaDia(conFoto.filter(s => marca(s.id).estado !== 'fuimos' && /sendero|playa|mirador|naturaleza/.test(s.tipo)), 'g')[0];
+  const fila = (k, tit, l, filtro) => l.length < 3 ? '' : `<div class="ex-tit"><h2>${esc(tit)}</h2>${filtro ? `<button data-filtro="${filtro[0]}" data-v="${filtro[1]}">Ver todo</button>` : ''}</div>
+    <div class="ex-fila" data-lado="x${k}">${l.slice(0, 8).map(s => `<button class="ex-s" data-irficha="${esc(s.id)}"><span class="ex-f ct-t-${s.tipo}">${fotoImg(s.id, '', true)}</span><b>${esc(s.nombre)}</b><small>${esc(exSub(s))}${distCasa(s) != null ? ` · a ${esc(fmtKm(distCasa(s)))}` : ''}</small></button>`).join('')}</div>`;
+  const de = (k, f) => barajaDia(conFoto.filter(f), k);
+  const cerca = casa() ? conFoto.filter(s => distCasa(s) != null).sort((a, b) => distCasa(a) - distCasa(b)) : [], quieren = base.filter(s => ganas(s.id) > 0 && marca(s.id).estado !== 'fuimos' && FOTOS[s.id]).sort((a, b) => ganas(b.id) - ganas(a.id));
+  return `${g ? `<button class="ex-g" data-irficha="${esc(g.id)}">${fotoImg(g.id)}<span class="ex-gt"><span class="ex-pill">${esc(tipoNom(g.tipo))}${g.km ? ` · ${esc(exSub(g))}` : ''}</span><b>${esc(g.nombre)}</b><small>${esc(g.municipio)}</small></span></button>` : ''}
+    <div class="ex-tipos">${EX_TIPOS.map(([t, n]) => [t, n, base.filter(s => s.tipo === t).length]).filter(x => x[2]).map(([t, n, c]) => `<button class="ct-t-${t}" data-filtro="fTipo" data-v="${t}"><b>${n}</b><small>${c} sitios</small></button>`).join('')}</div>
+    ${fila('ganas', enGrupo() ? 'Con ganas de ir' : 'Quieres ir', quieren)}${fila('cerca', 'Cerca de ti', cerca)}
+    ${fila('agua', 'Para darse un baño', de('a', s => s.tipo === 'playa'), ['fTipo', 'playa'])}${fila('vista', 'Con vistas', de('v', s => s.tipo === 'mirador'), ['fTipo', 'mirador'])}
+    ${fila('verde', 'Para caminar y respirar', de('n', s => s.tipo === 'sendero' || s.tipo === 'naturaleza'), ['fTipo', 'sendero'])}${fila('lluvia', 'Si llueve', de('m', s => s.tipo === 'museo'), ['fTipo', 'museo'])}
+    <div class="ex-tit"><h2>Por municipio</h2></div>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-exfiltros]')) { exFiltros = !exFiltros; render(); return; }
+  if (e.target.closest('[data-exvolver]')) { fTipo = fEst = fGrupo = fZona = fNinos = fCol = ''; q = ''; if (orden !== 'municipio') { orden = 'municipio'; save('esc.orden', orden); } exFiltros = false; scrollTo(0, 0); render(); return; }
+  if (e.target.closest('.ex-tipos [data-filtro], .ex-tit [data-filtro]')) scrollTo(0, 0);
+});
+
+// ---------- 🥾 ficha de sendero: km, subida y trazado real (data/senderos.json) ----------
+function trazoSVG(id, W, H, grande) {
+  const t = TRAZOS[id]; if (!t || t.length < 2) return '';
+  const cx = Math.cos(28.3 * Math.PI / 180), xs = t.map(p => p[1] * cx), ys = t.map(p => -p[0]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  const m = grande ? 34 : 5, e = Math.min((W - 2 * m) / (w || 1e-6), (H - 2 * m) / (h || 1e-6)), ox = (W - w * e) / 2, oy = (H - h * e) / 2, P = i => [((xs[i] - x0) * e + ox).toFixed(1), ((ys[i] - y0) * e + oy).toFixed(1)];
+  const d = 'M' + t.map((_, i) => P(i).join(' ')).join('L');
+  if (!grande) return `<svg class="tz-mini" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}"/></svg>`;
+  const a = P(0), z = P(t.length - 1), s = sitio(id), km = 111.2, paso = [.2, .5, 1, 2, 5, 10].find(k => k / km * e > 38) || 10, L = paso / km * e; // la escala, medida (1° ≈ 111,2 km)
+  // La isla entera en pequeño, con el punto donde está.
+  const ix = lo => ((lo + 16.93) * 76).toFixed(1), iy = la => ((28.6 - la) * 86).toFixed(1);
+  return `<svg class="tz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trazado del sendero"><path class="tz-b" d="${d}"/><path class="tz-l" d="${d}"/>${s && s.circular ? '' : `<circle class="tz-z" cx="${z[0]}" cy="${z[1]}" r="7"/>`}<circle class="tz-a" cx="${a[0]}" cy="${a[1]}" r="7"/>
+    <g class="tz-e" transform="translate(14 ${H - 14})"><path d="M0 -5V0H${L.toFixed(1)}V-5"/><text x="${(L + 6).toFixed(1)}" y="1">${paso < 1 ? paso * 1000 + ' m' : paso + ' km'}</text></g>
+    <g class="tz-i" transform="translate(${W - 76} 12)"><path d="M${ISLA.map(([lo, la]) => ix(lo) + ' ' + iy(la)).join('L')}Z"/><circle cx="${ix(t[0][1])}" cy="${iy(t[0][0])}" r="4"/></g></svg>`;
+}
+function senderoHTML(s) {
+  const tz = trazoSVG(s.id, 340, 230, true); if (!s.km && !tz) return '';
+  const st = [s.km && ['a', String(s.km).replace('.', ',') + ' km', 'de recorrido'], s.desnivel != null && s.km && ['b', s.desnivel + ' m', 'de subida'], s.km && ['c', s.circular ? 'Circular' : 'Lineal', s.circular ? 'vuelve al inicio' : 'no vuelve al inicio']].filter(Boolean);
+  return `<div class="sd">${st.length ? `<div class="sd-n">${st.map(([k, v, t]) => `<div class="sd-${k}"><b>${esc(v)}</b><small>${t}</small></div>`).join('')}</div>` : ''}
+    ${tz ? `<div class="sd-m">${tz}${s.circular ? '' : '<span class="sd-ley"><i class="tz-a"></i>un extremo <i class="tz-z"></i>el otro</span>'}<button data-vermapa="${esc(s.id)}">${icN('mapa')} Ampliar en el mapa</button></div>` : ''}</div>`;
 }
