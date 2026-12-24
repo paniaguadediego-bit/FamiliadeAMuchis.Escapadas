@@ -39,9 +39,11 @@ function muniCercano(la, lo) {
   for (const s of BASE) { const k = kmEntre([la, lo], [s.lat, s.lon]); if (k < d) { d = k; mejor = s; } }
   return mejor ? mejor.municipio : MUNICIPIOS[0];
 }
-function ponerUbicacion(c, cambiarMuni = true) {
+// (v174) El municipio sale de la ubicación, salvo que lo hayas elegido tú (`muniMano`): entonces manda el tuyo.
+function ponerUbicacion(c) {
+  if (!propioForm) return; // se canceló mientras llegaba la ubicación
   propioForm.lat = c[0]; propioForm.lon = c[1];
-  if (cambiarMuni || !propioForm.municipio) propioForm.municipio = muniCercano(c[0], c[1]);
+  if (!propioForm.muniMano || !propioForm.municipio) { propioForm.municipio = muniCercano(c[0], c[1]); propioForm.muniMano = false; propioForm.muniAuto = true; }
 }
 
 // ---------- formulario ----------
@@ -52,9 +54,9 @@ function propioFormHTML() {
     <input id="pf-n" maxlength="80" aria-label="${ej}" placeholder="${ej}" value="${esc(f.nombre || '')}">
     <div class="row">
       <label class="orden-sel"><span class="vh">Tipo</span><select id="pf-t">${Object.entries(TIPOS).map(([k, [ic, n]]) => `<option value="${k}" ${f.tipo === k ? 'selected' : ''}>${ic} ${n}</option>`).join('')}</select></label>
-      <label class="orden-sel"><span class="vh">Municipio</span><select id="pf-m">${MUNICIPIOS.map(m => `<option ${f.municipio === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
+      <label class="orden-sel"><span class="vh">Municipio</span><select id="pf-m">${f.municipio ? '' : '<option value="" selected>Elige municipio</option>'}${MUNICIPIOS.map(m => `<option ${f.municipio === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
     </div>
-    <div class="pf-ubi ${hay ? 'ok' : ''}">${hay ? `📍 ${f.lat.toFixed(4)}, ${f.lon.toFixed(4)} · <a href="https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}" target="_blank" rel="noopener">comprobar</a>` : '📍 Falta la ubicación'}</div>
+    <div class="pf-ubi ${hay ? 'ok' : ''}">${hay ? `📍 ${f.lat.toFixed(4)}, ${f.lon.toFixed(4)} · <a href="https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}" target="_blank" rel="noopener">comprobar</a>${f.muniAuto ? `<br>Municipio puesto por cercanía: ${esc(f.municipio)}. Si no es ese, cámbialo arriba.` : ''}` : '📍 Falta la ubicación: al ponerla, el municipio se rellena solo'}</div>
     <div class="acciones"><button class="sec mini" data-propio="gps">📍 Estoy aquí</button><button class="sec mini" data-propio="mapa">🗺️ Tocar en el mapa</button></div>
     <input id="pf-l" aria-label="Pega un enlace de Google Maps" placeholder="…o pega un enlace de Google Maps" autocomplete="off">
     ${f.tipo === 'evento' ? `<div class="row"><div style="flex:1"><label class="muted" for="pf-desde">Desde</label><input type="date" id="pf-desde" value="${esc(f.desde || '')}"></div><div style="flex:1"><label class="muted" for="pf-hasta">Hasta</label><input type="date" id="pf-hasta" value="${esc(f.hasta || '')}"></div></div>` : ''}
@@ -114,6 +116,7 @@ function accionesPropio(s) {
 }
 
 document.addEventListener('change', e => { if (e.target.id === 'pf-t' && propioForm) { leerForm(); verFormPropio('pf-t'); } }); // de evento a sitio (o al revés) cambia de pestaña con lo escrito
+document.addEventListener('change', e => { if (e.target.id === 'pf-m' && propioForm) { leerForm(); propioForm.muniMano = !!propioForm.municipio; propioForm.muniAuto = false; render(); const m = document.getElementById('pf-m'); if (m) m.focus({ preventScroll: true }); } });
 document.addEventListener('input', e => {
   if (propioForm && e.target.id !== 'pf-l' && e.target.closest('#propio-form')) leerForm(); // (v145) no se pierde si el grupo repinta la vista
   if (e.target.id === 'pf-l' && propioForm) {

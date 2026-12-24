@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v174 · El municipio, por la ubicación (2026-12-24)
+- Al añadir un sitio o un evento salía «Adeje» ya elegido (el primero de la lista). Ahora empieza en «Elige municipio» y se rellena al poner la ubicación.
+- Es el del sitio del catálogo más cercano, así que cerca de un límite puede fallar: el formulario lo dice y se puede cambiar. Si lo eliges tú, ya no se toca.
+- Arreglado: cancelar mientras llegaba la ubicación del móvil daba un error.
+
 ## v173 · El formulario de añadir, siempre a la vista (2026-12-24)
 - «Añadir un evento» y «Añadir un sitio» se abrían abajo, medio tapados por la barra: ahora quedan justo debajo de la cabecera, también al editar y al volver de tocar el mapa.
 - Arreglado de paso: al cambiar el tipo de evento a sitio (o al revés) el formulario desaparecía de la pantalla; ahora pasa a su pestaña con lo escrito.
