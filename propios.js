@@ -63,6 +63,15 @@ function propioFormHTML() {
     <div class="row"><button data-propio="guardar">💾 Guardar</button><button class="sec" data-propio="cerrar">Cancelar</button></div>
   </div>`;
 }
+// (v173) El formulario, siempre a la vista: justo debajo de la cabecera y en su pestaña (los eventos en Eventos; lo demás, en Explorar).
+function verFormPropio(foco) {
+  if (!propioForm) return;
+  const suya = propioForm.tipo === 'evento' ? 'eventos' : 'sitios';
+  if (document.getElementById('propio-form') && tab === suya) render(); else ir(suya);
+  if (!document.getElementById('propio-form')) return;
+  const n = foco && document.getElementById(foco); if (n) n.focus({ preventScroll: true });
+  const h = document.querySelector('header'); fijarFicha('propio-form', (h ? h.offsetHeight : 0) + 10);
+}
 // En Sitios, arriba: el botón o el formulario.
 function propioBotonHTML(tipo) {
   if (!enGrupo()) return '';
@@ -104,7 +113,7 @@ function accionesPropio(s) {
   return `<button class="sec mini" data-propio="editar" data-id="${esc(s.id)}">✏️ Editar</button><button class="danger mini" data-propio="borrar" data-id="${esc(s.id)}">🗑️ Borrar</button>`;
 }
 
-document.addEventListener('change', e => { if (e.target.id === 'pf-t' && propioForm) { leerForm(); render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'pf-t' && propioForm) { leerForm(); verFormPropio('pf-t'); } }); // de evento a sitio (o al revés) cambia de pestaña con lo escrito
 document.addEventListener('input', e => {
   if (propioForm && e.target.id !== 'pf-l' && e.target.closest('#propio-form')) leerForm(); // (v145) no se pierde si el grupo repinta la vista
   if (e.target.id === 'pf-l' && propioForm) {
@@ -116,8 +125,8 @@ document.addEventListener('input', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-propio]'); if (!b) return;
   const a = b.dataset.propio;
-  if (a === 'nuevo') { propioForm = { tipo: b.dataset.tipo || 'guachinche', municipio: '', lat: null, lon: null, nombre: b.dataset.nombre || '' }; render(); const n = document.getElementById('pf-n'); if (n) n.focus(); }
-  else if (a === 'cerrar') { propioForm = null; render(); }
+  if (a === 'nuevo') { propioForm = { tipo: b.dataset.tipo || 'guachinche', municipio: '', lat: null, lon: null, nombre: b.dataset.nombre || '' }; render(); verFormPropio('pf-n'); }
+  else if (a === 'cerrar') { propioForm = null; render(); const x = document.querySelector('.anadir-propio'); if (x) x.scrollIntoView({ block: 'center' }); }
   else if (a === 'guardar') guardarPropio();
   else if (a === 'gps') {
     leerForm(); if (!navigator.geolocation) return alert('Este móvil no da la ubicación.');
@@ -126,11 +135,11 @@ document.addEventListener('click', e => {
   }
   else if (a === 'mapa') {
     leerForm();
-    const volver = tab; MP.elegir = c => { MP.elegir = null; ponerUbicacion(c); ir(volver); setTimeout(() => { const f = document.getElementById('propio-form'); if (f) f.scrollIntoView({ block: 'center' }); }, 50); };
+    const volver = tab; MP.elegir = c => { MP.elegir = null; ponerUbicacion(c); ir(volver); verFormPropio(); };
     if (isFinite(propioForm.lat) && propioForm.lat !== null) { MP.c = [propioForm.lat, propioForm.lon]; MP.z = 16; }
     MP.sel = null; ir('mapa');
   }
-  else if (a === 'cancelar-mapa') { MP.elegir = null; ir(propioForm && propioForm.tipo === 'evento' ? 'eventos' : 'sitios'); }
-  else if (a === 'editar') { const s = sitio(b.dataset.id); if (s) { propioForm = { _id: s._id, nombre: s.nombre, tipo: s.tipo, municipio: s.municipio, lat: s.lat, lon: s.lon, desc: s.desc, url: s.url, desde: s.desde, hasta: s.hasta }; render(); window.scrollTo(0, 0); } }
+  else if (a === 'cancelar-mapa') { MP.elegir = null; if (propioForm) verFormPropio(); else ir('sitios'); }
+  else if (a === 'editar') { const s = sitio(b.dataset.id); if (s) { propioForm = { _id: s._id, nombre: s.nombre, tipo: s.tipo, municipio: s.municipio, lat: s.lat, lon: s.lon, desc: s.desc, url: s.url, desde: s.desde, hasta: s.hasta }; render(); verFormPropio(); } }
   else if (a === 'borrar') { const s = sitio(b.dataset.id); if (s) borrarPropio(s); }
 });

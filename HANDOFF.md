@@ -1,10 +1,11 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v172**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v173**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. Un solo diseño y un solo modo.
 
 ## Últimas versiones (todas, con detalle, en `PROGRESO.md`)
+- **v173** el formulario de añadir se abre siempre a la vista y no desaparece al cambiar entre sitio y evento (`verFormPropio`).
 - **v172** el formulario dice «evento» cuando lo es; la guagua de El Sauzal al Socorro, con su nombre (no era un duplicado).
 - **v171** 📷 tu foto en un sitio, solo en tu móvil (`misfotos.js`, `pruebas/fotos_mias.js`); va en la copia.
 - **v170** 🧹 quitado del todo el diseño de antes (sigue en git, v169); lo que se ve no cambia.
@@ -48,4 +49,4 @@ ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/t
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v172.
+En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v173.

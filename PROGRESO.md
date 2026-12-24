@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v173 · El formulario de añadir, siempre a la vista (2026-12-24)
+- «Añadir un evento» y «Añadir un sitio» se abrían abajo, medio tapados por la barra: ahora quedan justo debajo de la cabecera, también al editar y al volver de tocar el mapa.
+- Arreglado de paso: al cambiar el tipo de evento a sitio (o al revés) el formulario desaparecía de la pantalla; ahora pasa a su pestaña con lo escrito.
+- Al cancelar vuelves al botón de añadir. Prueba: `pruebas/formulario_propio.js`.
+
 ## v172 · Dos retoques (2026-12-24)
 - «Añadir un evento» abría un formulario titulado «Añadir un sitio al grupo»: ahora el título, el ejemplo de nombre y la descripción hablan de lo que añades o editas.
 - «Bajada de la Virgen del Socorro» y «Romería del Socorro» NO son lo mismo: la primera es la guagua del Ayuntamiento de El Sauzal para ir a ella (7 de septiembre de 2027, 5:30,
