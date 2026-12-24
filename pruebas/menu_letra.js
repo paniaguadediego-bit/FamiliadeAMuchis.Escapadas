@@ -1,6 +1,6 @@
-// v167: con letra grande y en móviles bajos, el menú de la cabecera acaba encima de la barra y se llega a todo. Uso: node pruebas/menu_letra.js
+// v167: con letra grande y en móviles bajos, el menú de la cabecera (el del diseño de antes: en el nuevo ya no hay menú, `nuevo_habitaciones.js`) acaba encima de la barra y se llega a todo. Uso: node pruebas/menu_letra.js
 const { abrir, conGrupo, ok } = require('./comun');
-(async () => { await Promise.all([[true, true], [true, false], [false, true], [false, false]].map(async ([diseno, sencillo]) => {
+(async () => { await Promise.all([[false, true], [false, false]].map(async ([diseno, sencillo]) => {
   const { p, errores, cerrar } = await abrir({ diseno, sencillo }); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS); await conGrupo(p);
   await p.evaluate(() => { NUBE.misGrupos = [{ id: 'PRUEBA23', nombre: 'Familia', n: 3 }, { id: 'X', nombre: 'Hermanos', n: 2 }]; });
   for (const letra of ['compacta', 'grande']) for (const [width, height] of [[412, 839], [360, 640], [320, 560]]) {

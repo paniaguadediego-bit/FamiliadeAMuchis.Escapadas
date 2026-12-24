@@ -1,5 +1,14 @@
 # PROGRESO
 
+## v169 · 🎨 Cuatro habitaciones y un solo modo (2026-12-24)
+- Decisión del usuario. En el diseño nuevo la barra queda en Planes · Explorar · Eventos · Grupo; ☰ Más desaparece y no se pierde nada.
+- Eventos: Todo · Teatro · Cine arriba. Explorar: Lista · Mapa. Planes: + el tiempo y los festivos (tocar el tiempo de un día lo abre). Grupo: + diario y resumen del año, también sin grupo.
+- Tu botón de arriba a la derecha abre «Lo tuyo»: perfil, grupos, favoritos, tema, letra, fotos sin conexión, copia, instalar, datos y borrar. Otro toque, «Volver» o «atrás» te dejan donde estabas.
+- Un solo modo: Eventos va día a día; categorías y fechas, en «Filtros»; las semanas siguientes y ¡Nuevo!, en «Más adelante». Las fichas llevan siempre nota, estrellas y fuente.
+- «Todo» pasa a llamarse «Toda la isla» (había otro «Todo» al lado).
+- Pedido del usuario: al tocar un día en Planes sale solo ese día; «Otra zona» se marca al abrirla y sus zonas van centradas.
+- El diseño de antes no cambia. Prueba nueva: `pruebas/nuevo_habitaciones.js`.
+
 ## v168 · 🎨 El diseño nuevo, de serie, y repaso con letra grande (2026-12-24)
 - El diseño nuevo sale encendido para todos (decisión del usuario). El de antes sigue en el interruptor «Diseño nuevo» (menú de tu cara o ☰ Más);
   quien lo haya apagado a mano lo conserva apagado.

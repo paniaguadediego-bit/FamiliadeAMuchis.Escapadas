@@ -264,3 +264,28 @@
 .inv .lm-z button { background: #ffffff; color: #1b1026; } .inv .lm-z button.on { background: #1b1026; color: #ffffff; }
 .inv-b { display: flex; flex-wrap: wrap; gap: 8px; } .inv-b button { width: auto; min-height: 44px; margin: 0; padding: 0 12px; border: 0; background: none; box-shadow: none; color: #1b1026; font-weight: 700; text-decoration: underline; } .inv-b .inv-ok { border-radius: 14px; padding: 0 20px; background: #ffd400; text-decoration: none; }
 @media (max-width: 380px) { .lm button { font-size: .86rem; } .lm button[data-lomio="1"] .ic-n { display: none; } } @media (max-width: 300px) { .lm > div { grid-template-columns: 1fr; border-radius: 20px; } }
+
+/* (v169) Cuatro habitaciones: selector de caras (Todo · Teatro · Cine, Lista · Mapa), filtros de Eventos y lo tuyo */
+.sel-f { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; margin: 2px 0 10px; }
+.sel { display: flex; gap: 18px; } .sel button { position: relative; width: auto; min-height: 44px; margin: 0; padding: 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--muted); font-size: 1.5rem; font-weight: 900; font-stretch: 75%; line-height: 1; }
+.sel button.on { color: var(--fg); box-shadow: inset 0 -4px 0 var(--coral); }
+.sel-p { display: inline-block; width: .5rem; height: .5rem; margin-left: 4px; border-radius: 50%; background: #d92b46; vertical-align: top; }
+.sel-b, .ev-luego button { width: auto; min-height: 44px; margin: 0; padding: 0 16px; border: 0; border-radius: 999px; background: var(--bloque); color: var(--fg); box-shadow: none; font-size: .92rem; font-weight: 700; } .sel-b.on { background: var(--pastilla); }
+.ev-luego { display: flex; justify-content: center; margin: 14px 0; }
+.ev-fil { margin: 0 0 12px; padding: 12px 14px; border-radius: 20px; background: var(--card); } .ev-fil label, .ev-fil-t { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; } .ev-fil select { width: auto; flex: 0 1 16rem; min-width: 0; min-height: 44px; margin: 0; border: 0; border-radius: 12px; background: var(--bloque); color: var(--fg); font-weight: 700; }
+.ev-fil-t { margin: 8px 0 4px; } .ev-fil-t button { width: auto; min-height: 40px; margin: 0; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--pri); font-weight: 700; text-decoration: underline; } .ev-fil .ev-cats { margin: 0; }
+.tira-dias .tira-mas { font-size: .84rem; font-weight: 700; line-height: 1.15; } .tira-dias .tira-mas .sel-p { margin: 2px 0 0; }
+.ag-f .ag-t { width: auto; min-width: 44px; min-height: 40px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.lt-yo { display: flex; align-items: center; gap: 14px; width: 100%; margin: 4px 0 10px; padding: 14px; border: 0; border-radius: 22px; background: var(--coral); color: var(--ink); box-shadow: none; text-align: left; } .lt-yo > span:nth-of-type(2) { flex: 1; min-width: 0; } .lt-yo b { display: block; font-size: 1.6rem; font-weight: 900; font-stretch: 75%; line-height: 1.05; } .lt-yo small { font-size: .88rem; font-weight: 600; } .lt-yo i { font-style: normal; font-size: 1.4rem; font-weight: 700; }
+.lt-yo .carita, .lt-ic { flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #ffffff; display: grid; place-items: center; font-size: 1.7rem; }
+.pl-agenda + .ms-g { margin-top: 18px; } .ms-letra + .ms-letra, .ms-letra + .mas-lista, [data-nuevo] .mas-lista + .sencillo-sw { margin-top: 10px; }
+#menubtn.abierta { outline: 3px solid var(--coral); outline-offset: 2px; }
+.mc-cab { align-items: center; justify-content: space-between; } .mc-cab .sel button { padding: 0 2px; border-radius: 0; background: none; font-size: 1.5rem; }
+@media (max-width: 300px) { .sel { gap: 12px; flex-wrap: wrap; } .sel button, .mc-cab .sel button { font-size: 1.25rem; } .ev-fil label { flex-wrap: wrap; } }
+.lm > div { grid-template-columns: 1.35fr 1.15fr 1fr; } @media (max-width: 300px) { .lm > div { grid-template-columns: 1fr; } }
+[data-nuevo] nav#tabs button { font-size: .76rem; letter-spacing: 0; } [data-nuevo] nav#tabs button.on span { padding: 3px 18px; }
+.ms-g + .ajustes-g { margin-top: 12px; }
+@media (max-width: 300px) { .ev-fil .ev-cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+[data-nuevo] .volver-mas { min-height: 44px; }
+.lm + .lm-z { justify-content: center; } .lm-z + .lm-q { text-align: center; }
+.ct-cab button[data-agsel] { padding: 0 14px; }

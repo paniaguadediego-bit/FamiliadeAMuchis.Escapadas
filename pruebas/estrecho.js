@@ -11,6 +11,7 @@ const P = require('./comun');
       const r = await p.evaluate(() => { const f = [];
         document.querySelectorAll('header *, main *').forEach(e => { const b = e.getBoundingClientRect(); if (!b.width || (b.right <= innerWidth + 1 && b.left >= -1)) return;
           for (let q = e.parentElement; q; q = q.parentElement) if (/auto|scroll/.test(getComputedStyle(q).overflowX) && q !== document.body && q !== document.documentElement) return; // filas que se deslizan
+          if (e.closest('.fuente') && getComputedStyle(e.closest('.fuente')).textOverflow === 'ellipsis') return; // se corta con «…»
           if (e.closest('svg, #mapa, .mapa, [class*=rueda], .paginador')) return;
           f.push(e.tagName + '.' + String(e.className).slice(0, 24) + ' ' + Math.round(b.left) + '..' + Math.round(b.right)); });
         const t = document.getElementById('title'); return { fuera: f.length, ej: f.slice(0, 4), cab: Math.round(document.querySelector('header').offsetHeight), titulo: t.scrollWidth <= t.clientWidth + 1 }; });

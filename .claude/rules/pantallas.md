@@ -15,6 +15,12 @@ paths:
 ---
 # Pantallas: navegación, modos y pestañas
 ## Navegación y modos
+- **Diseño nuevo (v169): cuatro habitaciones y un solo modo.** Barra `TABS_NUEVO`: Planes · Explorar · Eventos · Grupo; `CASA_DE` dice cuál se marca. `sencillo()` siempre es falso.
+  Lo que estaba en ☰ Más sale de `secsMas()` y se pinta con `seccionesHTML(claves)`: `SECS_PLANES` (tiempo, festivos), `SECS_GRUPO` (pasaporte sin grupo, diario, resumen);
+  favoritos y `SECS_AJUSTES`, en «Lo tuyo» (`loTuyoHTML`, vista `mas`), que se abre con tu cara (`#menubtn`; ya no hay menú) y vuelve a donde estabas (`vueltaA`, `volverDeMas`, también con
+  «atrás»). Para abrir una sección, `abrirSec(k)`, no `ir('mas')`. Selector de caras `selHTML`: Todo · Teatro · Cine y Lista · Mapa.
+  Eventos: día a día (`eventosCartelera`) y, detrás de «Filtros» (`evFiltros`), categorías y fechas; `evLargo` = por semanas, en lista y con ¡Nuevo!. Desde portada o agenda, `evPorDia`.
+- Lo que sigue sobre modos y ☰ Más vale solo para el diseño de antes.
 - Vistas internas: `finde` (Planes), `sitios` (Explorar), `mapa`, `eventos`, `cultura` (Teatro o Cine según `culSec`),
   `tiempo`, `grupo`, `mas`. `ir(t)` (`'explorar'` → sitios; `'cine'|'teatro'` → cultura) y `pestañaDe(t)` marca la de abajo.
 - **Modo sencillo, el de por defecto** (`sencillo()` = `esc.sencillo !== false`, `data-sencillo` en <html>). Interruptor
@@ -32,18 +38,17 @@ paths:
 - `confirmar({…})` en vez de `confirm()`.
 
 ## Diseño nuevo (`nuevo()`, `nuevo.js`)
-- Planes = portada + `agendaHTML` en los dos modos: días de `agendaDias` (sin elegir, hoy y el finde; elegido = `calSel`, `[data-agsel]`), `agendaDiaHTML`, planes con
+- Planes = portada + `agendaHTML`: días de `agendaDias` (sin elegir, hoy y el finde; al tocar uno, `calSel`, `[data-agsel]`, SOLO ese día), `agendaDiaHTML`, planes con
   `planCartelHTML` y «¿Vamos?» (`data-carrusel="a"`: el formulario sale en ese día y con esa fecha). `ladoX` recuerda lo deslizado de lado.
 - Portada: `portadaNuevaHTML` (mosaico `.pn`: foto, `portadaBotones` y plan; misma foto y mismos datos que la de siempre).
-- Teatro (los dos modos): `teatroCarteles` y `teatroGrande`; color por día de la semana (`ct-d0`…`ct-d6`, `teatroDia`). Cine: `cineCabNuevoHTML` (`.cn-tira`, sin ruleta).
+- Teatro: `teatroCarteles` y `teatroGrande`; color por día de la semana (`ct-d0`…`ct-d6`, `teatroDia`). Cine: `cineCabNuevoHTML` (`.cn-tira`, sin ruleta).
 - Franjas (`.ev-sem`, ¡Nuevo!, sin fecha): color liso, y pegadas a la cabecera (`--cab-h` menos los 14 px de margen que añade `altoCab`).
 - Explorar: `explorarCab` + `explorarHTML` sin búsqueda ni filtros; si no, la lista de siempre. Senderos: `trazoSVG` con `TRAZOS`.
 - Grupo: `grupoNuevoHTML` (lo llama `viewNube` cuando hay grupo); `ganasNuevoHTML`, `pasaporteNuevoHTML` (`pasAbierto`; los números, de `datosPasaporte`).
-- Cabecera: `#yo` y `#favbtn` ocultos; `#menubtn` lleva tu cara (`pintarMenuBtn`). Favoritos: `loMioHTML` («Mis favoritos | Todo | Otra zona»). De entrada, lo tuyo si
+- Cabecera: `#yo` y `#favbtn` ocultos; `#menubtn` lleva tu cara (`pintarMenuBtn`). Favoritos: `loMioHTML` («Mis favoritos | Toda la isla | Otra zona»). De entrada, lo tuyo si
   hay zonas o municipios (`hayZonaFav`); lo demás va en `loMio` (sin guardar, caduca al cambiar de día, `lmVer`). Filtrar SIEMPRE con `pasaFav(s)`. En el nuevo no se usan `esc.evsolofav` ni `esc.evzonas`.
   `invitaHTML`: tarjeta sin favoritos (`esc.favaviso` = {n, hasta}). Zona de un municipio: `muniEnZona` (La Orotava: Norte y Teide).
-  `favFichaHTML` en la ficha y `[data-favir]` abre ☰ Más → Favoritos.
-- Más: `masNuevoHTML(secs)` con las mismas secciones de `viewMas`; las de `MS_LISTA` van en lista y el resto en bloques con su dato (`sub`).
+  `favFichaHTML` en la ficha y `[data-favir]` abre Lo tuyo → Favoritos.
 - Mapa: `mapaNuevoHTML`; el color de puntos y filtros sale de la clase `ct-t-<tipo>` de `nuevo.css`, la misma de Explorar.
 
 ## Pestañas
@@ -72,7 +77,7 @@ paths:
   días y que empieza dentro de ≥ 3 días, con pegatina del número; abierto, enmarcado y con el banner pegado.
   Cine: cartelera diaria de SensaCine con rueda de cines, VOSE, sinopsis y notas.
 - **Grupo** (`nube.js`): miembros, pasaporte 🛂, con ganas de ir, código para invitar, ajustes (icono del grupo, salir).
-- **Más**: interruptor de modo, Tiempo/Explorar/Teatro/Cine (según modo), favoritos (municipios, áreas, cines, teatros:
+- **Más** (diseño de antes): interruptor de modo, Tiempo/Explorar/Teatro/Cine (según modo), favoritos (municipios, áreas, cines, teatros:
   solo aquí se marcan; no reordenan nada), festivos, diario, resumen, fotos sin conexión, copia de marcas, borrar.
 - **Tiempo** (`viewTiempo`): Open-Meteo, 6 zonas (`ZONAS`: Oeste, Sur, Este, La Laguna, Norte, Teide; cada una con su
   `lugar`), 16 días; mapa del día y tabla del finde. Caché `esc.tiempo16h` (cada 3 h como mucho).

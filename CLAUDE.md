@@ -28,7 +28,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 
 ## Detalle por zonas (`.claude/rules/`, se cargan solas al abrir sus archivos; si no, leerlas ANTES de tocar esa zona)
 - `catalogo.md`: campos de `sitios.json`, municipios, tipos, fuentes y fotos.
-- `pantallas.md`: navegación, modo sencillo y completo, y qué hay en cada pestaña.
+- `pantallas.md`: navegación, las cuatro habitaciones, los modos del diseño de antes y qué hay en cada pestaña.
 - `grupo.md`: marcas, grupos, planes, Firestore y sus reglas.
 - `eventos.md`: agendas, avisos de ayuntamientos, cine, miniaturas, qué webs NO se leen y por qué.
 
@@ -36,7 +36,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `index.html` · `styles.css` · `sw.js` · `manifest.json` · `icons/` (archipiélago; `icons/cat/*.webp` = dibujos del usuario).
 - Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, finde, diario, favoritos, movimiento, nuevo, app.
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
-- `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, Más, menú ⋮, buscador, modo sencillo).
+- `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, secciones de Más (`secsMas`), menú ⋮, buscador, modo sencillo del diseño de antes).
 - `nube.js`: Firebase (Google, perfil, grupos, marcas compartidas, pestaña Grupo). `firebase-config.js`: `window.FIREBASE_CONFIG`.
 - `eventos.js`: reglas de fecha, agendas automáticas, pestañas Eventos/Teatro/Cine, ¡Nuevo!, avisos de ayuntamientos.
 - `planes.js`: planes del grupo, disponibilidad, calendario, rueda de findes. `finde.js`: Planes (portada), tiempo, ubicación (`pedirAqui`).
@@ -47,7 +47,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `movimiento.js`: carteles de Eventos (`postersHTML`), entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
 - `nuevo.js` + `nuevo.css`: 🎨 diseño nuevo, de serie desde la v168 (`nuevo()`, `esc.nuevo`; se puede apagar): colores, iconos dibujados (`icN`), cartelera
   de Eventos, agenda de Planes sin rueda (`agendaHTML`), Explorar (`explorarHTML`) sendero con su trazado (`senderoHTML`),
-  Grupo (`grupoNuevoHTML`), Más (`masNuevoHTML`), Mapa (`mapaNuevoHTML`), portada (`portadaNuevaHTML`), Teatro (`teatroCarteles`), Cine (`cineCabNuevoHTML`) y favoritos (`loMioHTML`, `favFichaHTML`).
+  Grupo (`grupoNuevoHTML`), secciones repartidas (`seccionesHTML`, `abrirSec`), tu cara (`loTuyoHTML`), Mapa (`mapaNuevoHTML`), portada (`portadaNuevaHTML`), Teatro (`teatroCarteles`), Cine (`cineCabNuevoHTML`) y favoritos (`loMioHTML`, `favFichaHTML`).
   Todo su CSS cuelga de `[data-nuevo]`; apagado no cambia nada. Letra Archivo en `fuentes/` (licencia OFL al lado). Maquetas en `IDEAS.md`.
 - `palabras.js`: 📖 palabra canaria de la semana (generado). `firebase/firestore.rules` (+ `firebase.json`).
 - `data/`: `sitios.json` (catálogo), `fotos.json`, `senderos.json`, `agenda*.json`, `revision.json`, `cine.json`, `miniaturas.json`.
@@ -56,7 +56,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `tareas/`, `logs/`, `ESTADO_AGENTES.md`, `pruebas/capturas/` no se suben (agentes de OpenCode, ver al final).
 
 ## Iconos (uno por significado)
-🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos (pestaña y tipo de sitio) · 🎭 Teatro · 🎬 Cine · 👥 Grupo · ☰ Más · 🌤️ tiempo.
+🏠 Planes · 🧭 Explorar · 🗺️ Mapa · 🎟️ Eventos (pestaña y tipo de sitio) · 🎭 Teatro · 🎬 Cine · 👥 Grupo · ☰ Más (solo diseño de antes) · 🌤️ tiempo.
 Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 finde de la rueda · 💡 idea ·
@@ -70,7 +70,7 @@ En el diseño nuevo, la barra y la cabecera llevan los mismos significados con i
 - `overflow-anchor: none` en las listas de eventos (con franjas pegadas, el navegador desplazaba la ficha abierta).
 - Foco visible (`:focus-visible` verde), botones táctiles ≥ 40 px y `aria-label` en todo campo con placeholder.
 - Enlaces que escribe el grupo o llegan de fuera: siempre por `webDe` (solo http/https).
-- Probar lo nuevo TAMBIÉN en modo sencillo (`eventosSencillo` va aparte): el 💛 salió sin filtrar ahí en la v143.
+- En el diseño nuevo hay UN solo modo (`sencillo()` es falso) y 4 pestañas; en el de antes, dos modos: probar lo que se toque en ambos (`eventosSencillo` va aparte): el 💛 salió sin filtrar ahí en la v143.
 - Un atributo `hidden` no oculta si el CSS le da `display`: comprobar con `isVisible`, no con `.hidden` (el 🤍 salía en todas).
 - `button` mide 100 % de ancho por defecto: en filas de botones, `width: auto` (los atajos salieron apilados en la v149). Capturar también tras el ÚLTIMO cambio de CSS.
 - Degradado con borde semitransparente: `background-origin: border-box` (si no, se repite bajo el borde y sale una raya). Revisar capturas AMPLIADAS.
@@ -86,11 +86,11 @@ En el diseño nuevo, la barra y la cabecera llevan los mismos significados con i
 ## Pruebas y agentes
 - TODAS antes de publicar: `pruebas/*.js` (menos `comun.js`), en partes en paralelo, y `python3 pruebas/lectores.py`. Un `❌` o un error es fallo.
 - `node pruebas/coherencia.js`: las 3 versiones iguales, los nombres que citan estos documentos existen y toda foto tiene autor y licencia.
-- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js`, `nuevo_planes.js`, `nuevo_grupo.js`, `nuevo_cabecera.js`, `nuevo_cartelera.js` y `nuevo_favoritos.js` (`favbtn.js` y `ojos_nuevos.js` son solo del de siempre).
+- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js`, `nuevo_planes.js`, `nuevo_grupo.js`, `nuevo_cabecera.js`, `nuevo_cartelera.js`, `nuevo_favoritos.js` y `nuevo_habitaciones.js` (`favbtn.js` y `ojos_nuevos.js` son solo del de siempre).
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y uno por función (el nombre lo dice). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; mirar antes con `opencode --version` si están instalados): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con
   `herramientas/lanzar_agente.sh <agente> <tema> [modelo]` tras escribir `tareas/<agente>_<tema>.md`; revisar su entrega.
-- Decisiones del usuario vigentes: diseño nuevo de serie; favoritos solo de zonas, teatros y cines (no de sitios o eventos sueltos); solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
+- Decisiones del usuario vigentes: diseño nuevo de serie, con «cuatro habitaciones» y un solo modo (v169); favoritos solo de zonas, teatros y cines (no de sitios o eventos sueltos); solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
   móvil descartados por ahora; Sorpréndeme y ¿Qué hay? quitados (v149; en git); Trivial descartado.

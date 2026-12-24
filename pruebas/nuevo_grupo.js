@@ -23,12 +23,9 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   await ancho('Grupo'); await p.click('.ajustes-g > summary'); await pausa(); di('ajustes: icono, otro grupo, salir', await p.locator('[data-nube="salirgrupo"]').isVisible() && await p.locator('.ajustes-g [data-grupoic]').first().isVisible() && await p.locator('.otro-grupo').isVisible()); await cap('ajustes');
   await p.click('.gr-p[data-nube="editar"]'); await pausa(); di('tocar tu cara edita tu perfil', await p.locator('#pf-nombre').isVisible()); await ev(() => { NUBE.editarPerfil = false; render(); });
   await p.click('.gr-nadie'); await pausa(); di('«no ha ido nadie» lleva a la lista', await ev(() => tab === 'sitios' && fGrupo === 'nadie')); await ev(() => { fGrupo = ''; });
-  // Más: todo lo que había sigue estando
-  await ev(() => ir('mas')); await pausa();
-  di('Más: no falta nada', await ev(() => { const n = [...document.querySelectorAll('.mas-btn')].map(b => b.dataset.massec || b.dataset.tab).sort().join(); save('esc.nuevo', false); const v = document.createElement('div'); v.innerHTML = viewMas(); save('esc.nuevo', true); return n === [...v.querySelectorAll('.mas-btn')].map(b => b.dataset.massec || b.dataset.tab).sort().join(); }));
-  di('sin huecos en los bloques', await ev(() => { const g = document.querySelector('.ms-g').getBoundingClientRect(); return [...document.querySelectorAll('.ms-t')].reduce((a, x) => { const r = x.getBoundingClientRect(); return a + r.width; }, 0) % g.width < 25 || document.querySelectorAll('.ms-t').length % 2 === 1; }));
-  for (const k of await ev(() => [...document.querySelectorAll('[data-massec]')].map(b => b.dataset.massec))) { await p.click(`[data-massec="${k}"]`); await pausa(200); di(`Más › ${k}: se abre, uno solo`, await p.locator('.mas-panel').count() === 1 && await p.locator('.mas-item.on .mas-panel').isVisible() && await ev(() => document.documentElement.scrollWidth <= innerWidth)); if (k === 'favoritos') { await pausa(500); await cap('favoritos'); } await p.click(`[data-massec="${k}"]`); await pausa(100); }
-  await p.click('[data-setletra="grande"]'); await pausa(); di('letra grande, marcada y sin salirse', await p.locator('.ms-letra .on').getAttribute('data-setletra') === 'grande' && await ev(() => document.documentElement.scrollWidth <= innerWidth)); await cap('grande');
+  // Diario y resumen, en Grupo (el resto de lo que había en Más, en nuevo_habitaciones.js)
+  await ev(() => ir('grupo')); await pausa(); for (const k of ['diario', 'resumen']) { await p.click(`[data-massec="${k}"]`); await pausa(200); di(`Grupo › ${k}: se abre, uno solo`, await p.locator('.mas-panel').count() === 1 && await ev(() => document.documentElement.scrollWidth <= innerWidth)); await p.click(`[data-massec="${k}"]`); await pausa(100); }
+  await ev(() => { save('esc.letra', 'grande'); applyLetra(); render(); });
   for (const v of ['grupo', 'mapa']) { await ev(v => ir(v), v); await pausa(); await ancho(v + ' con letra grande'); } await ev(() => { save('esc.letra', 'compacta'); applyLetra(); });
   // Mapa
   await ev(() => { ponerModo(''); mpTipos.clear(); MP.sel = null; ir('sitios'); ir('mapa'); }); await pausa(500);

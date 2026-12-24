@@ -17,7 +17,7 @@ const P = require('./comun');
     mezclarSitios(); render(); });
   await p.evaluate(() => { evRango = 'anio'; }); // (v140) ¡Nuevo! respeta el rango de fechas de arriba: aquí, el próximo año
   console.log('Punto en Eventos (la música está ahí):', await p.locator('#tabs [data-tab="eventos"] i.badge').count());
-  await P.tab(p, 'eventos'); if (!(await p.locator('[data-novcaja][open]').count())) await p.click('[data-novcaja] > summary'); await p.waitForTimeout(200);
+  await P.semanas(p); await P.tab(p, 'eventos'); if (!(await p.locator('[data-novcaja][open]').count())) await p.click('[data-novcaja] > summary'); await p.waitForTimeout(200);
   console.log('Resumen:', (await p.textContent('details.novedades summary')).replace(/\s+/g, ' ').trim());
   console.log('Lista:', await p.$$eval('.nov .hoja-tx b', x => x.map(e => e.textContent.trim()).join(' | ')));
   console.log('Grupos:', await p.$$eval('.hoja-grupo', x => x.map(e => e.textContent).join(', ')));
@@ -31,7 +31,7 @@ const P = require('./comun');
   await P.tab(p, 'teatro'); await p.waitForTimeout(200); const t = await lista();
   console.log('Teatro: solo teatro:', t.length > 0 && t.every(n => /Obra/.test(n)), JSON.stringify(t));
   await P.tab(p, 'cine'); await p.waitForTimeout(200); console.log('Cine sin ¡Nuevo!:', await p.locator('details.novedades').count() === 0);
-  await P.tab(p, 'eventos'); await p.waitForTimeout(200); console.log('Eventos sin la obra:', !(await p.$$eval('.nov .hoja-tx b', x => x.map(e => e.textContent))).some(n => /Obra/.test(n)));
+  await P.semanas(p); await P.tab(p, 'eventos'); await p.waitForTimeout(200); console.log('Eventos sin la obra:', !(await p.$$eval('.nov .hoja-tx b', x => x.map(e => e.textContent))).some(n => /Obra/.test(n)));
   console.log('Orden de pestañas:', await p.$$eval('#tabs button', x => x.map(b => b.dataset.tab).join(' · ')));
   console.log('Errores de página:', errores.length ? errores.join(' | ') : 'ninguno'); await cerrar(); process.exit(errores.length ? 1 : 0);
 })();

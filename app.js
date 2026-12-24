@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v168';
+const VERSION = 'v169';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -165,7 +165,7 @@ applyLetra();
 
 // ---------- 🌿 Modo sencillo (v112, pedido del usuario: para quien se satura con tanta información) ----------
 // Lo esencial a la vista; lo secundario, guardado. Se activa y desactiva en el menú ⋮ y en ☰ Más (esc.sencillo, solo en el móvil).
-const sencillo = () => load('esc.sencillo', true) !== false; // (v113) por defecto, sencillo; el completo se elige a mano
+const sencillo = () => !nuevo() && load('esc.sencillo', true) !== false; // (v169) en el diseño nuevo hay un solo modo; (v113) por defecto, sencillo; el completo se elige a mano
 function applySencillo() { if (sencillo()) document.documentElement.dataset.sencillo = '1'; else delete document.documentElement.dataset.sencillo; }
 applySencillo();
 function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo(); if (sencillo() && ['sitios', 'cultura'].includes(tab)) tab = 'mas'; render(); }
@@ -177,15 +177,19 @@ function alternarSencillo() { save('esc.sencillo', !sencillo()); applySencillo()
 // (v66) El Tiempo vuelve a ser pestaña, entre Cultura y Grupo (pedido del usuario).
 const TABS = [['finde', 'Planes', '🏠'], ['explorar', 'Explorar', '🧭'], ['mapa', 'Mapa', '🗺️'], ['eventos', 'Eventos', '🎟️'], ['teatro', 'Teatro', '🎭'], ['cine', 'Cine', '🎬'], ['grupo', 'Grupo', '👥'], ['mas', 'Más', '☰']];
 const TABS_SENCILLO = ['finde', 'explorar', 'eventos', 'grupo', 'mas']; // (v112) Teatro y Cine, desde ☰ Más; (v148) Explorar en la barra, con el Mapa dentro
-const tabsVisibles = () => sencillo() ? TABS.filter(t => TABS_SENCILLO.includes(t[0])) : TABS;
+const TABS_NUEVO = ['finde', 'explorar', 'eventos', 'grupo']; // (v169) cuatro habitaciones; lo tuyo y los ajustes, en tu cara (vista `mas`)
+const tabsVisibles = () => nuevo() ? TABS.filter(t => TABS_NUEVO.includes(t[0])) : sencillo() ? TABS.filter(t => TABS_SENCILLO.includes(t[0])) : TABS;
 const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', mas: 'Más' };
-const pestañaDe = t => sencillo() && t === 'mapa' ? 'explorar' : sencillo() && t === 'cultura' ? 'mas' : t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
+const CASA_DE = { sitios: 'explorar', mapa: 'explorar', cultura: 'eventos', tiempo: 'finde', mas: '' }; // (v169) qué botón de la barra se marca en cada vista
+const pestañaDe = t => nuevo() ? CASA_DE[t] ?? t : sencillo() && t === 'mapa' ? 'explorar' : sencillo() && t === 'cultura' ? 'mas' : t === 'sitios' ? 'explorar' : t === 'tiempo' ? 'mas' : t === 'cultura' ? ((culSec || load('esc.cultura', 'cine')) === 'teatro' ? 'teatro' : 'cine') : t; // (v81) Tiempo en Más; (v98) Cine y Teatro = vista «cultura»
 let tab = load('esc.tab', 'finde');
 if (!VISTAS[tab]) tab = 'finde';
+let vueltaA = null;
 function ir(t) {
   if (t === 'explorar') t = 'sitios';
   if (t === 'cine' || t === 'teatro') { culSec = t; save('esc.cultura', t); t = 'cultura'; } // (v98) dos pestañas, una vista
   if (!irFicha) evFoco = null; // (v145)
+  if (t === 'mas' && tab !== 'mas') vueltaA = { t: tab, y: scrollY }; // (v169) de dónde venías al abrir lo tuyo
   const antes = tab; if (typeof zonasAbierto !== 'undefined') zonasAbierto = false;
   tab = t; save('esc.tab', t); window.scrollTo(0, 0); render();
   // (v122) Botón «atrás» del móvil: desde cualquier pestaña vuelve a Planes (y desde Planes, sale de la app como siempre).
@@ -196,12 +200,13 @@ function ir(t) {
 addEventListener('popstate', () => {
   if (location.hash || tab === 'finde') return; // los enlaces #f= / #d= los atiende abrirEnlace
   cerrarMenu(); if (typeof cerrarBusca === 'function') cerrarBusca();
+  if (nuevo() && tab === 'mas' && vueltaA && vueltaA.t !== 'finde') { volverDeMas(); history.pushState({ escTab: 1 }, ''); return; } // atrás desde lo tuyo: a donde estabas
   tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render();
 });
 // (v148) En modo sencillo, Explorar tiene dos caras: 📋 Lista y 🗺️ Mapa.
 const listaMapaHTML = () => !sencillo() ? '' : `<div class="lista-mapa" role="group" aria-label="Ver los sitios en">${[['sitios', '📋', 'Lista'], ['mapa', '🗺️', 'Mapa']].map(([k, ic, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}" aria-pressed="${tab === k}">${ic} ${n}</button>`).join('')}</div>`;
 function pintarTabs() {
-  const nov = k => !sencillo() && (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
+  const nov = k => !nuevo() && !sencillo() && (k === 'eventos' || k === 'teatro') && typeof novNuevas === 'function' && k !== pestañaDe(tab) ? novNuevas(k) : 0; // (v100) cada pestaña, lo suyo (Cine no tiene «¡Nuevo!»)
   $('#tabs').innerHTML = tabsVisibles().map(([k, n, ic]) => { const c = nov(k); return `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${nuevo() ? icN(k) : ic}</span>${n}${c ? `<i class="badge punto-nov" aria-label="${c} novedades"></i>` : ''}</button>`; }).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ir(b.dataset.tab); });
@@ -212,7 +217,7 @@ const altoCab = () => { const h = document.querySelector('header'); if (h) docum
 addEventListener('resize', altoCab);
 function render() {
   pintarTabs(); altoCab(); if (typeof pintarFavBtn === 'function') pintarFavBtn();
-  $('#title').textContent = (tab === 'cultura' ? VISTAS[culSec || load('esc.cultura', 'cine')] : VISTAS[tab]) || 'Escapadas';
+  $('#title').textContent = nuevo() && tab === 'mas' ? 'Lo tuyo' : (tab === 'cultura' && !nuevo() ? VISTAS[culSec || load('esc.cultura', 'cine')] : VISTAS[nuevo() && tab === 'mapa' ? 'sitios' : tab === 'cultura' ? 'eventos' : tab]) || 'Escapadas';
   const v = $('#view');
   // (v90) Al cambiar de pestaña (no al repintar dentro de ella), la vista entra con un fundido corto y las tarjetas en cascada.
   if (v.dataset.vista !== tab) { v.dataset.dir = sentidoVista(v.dataset.vista, tab); v.dataset.vista = tab; v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); clearTimeout(v._entra); v._entra = setTimeout(() => v.classList.remove('entra'), 700); }
@@ -224,7 +229,7 @@ function render() {
   alAparecer(); if (tab === 'eventos') moverPosters(); if (nuevo()) trasNuevo();
   if ((tab === 'cultura' || tab === 'eventos') && typeof girarCines === 'function') girarCines();
   if (tab === 'finde' && typeof girarRuedas === 'function') { montarPaginador(); girarRuedas(); if (typeof moverPase === 'function') moverPase(); }
-  if ((tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
+  if (((tab === 'eventos' && (!nuevo() || evLargo)) || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
   if ((tab === 'sitios' || tab === 'eventos' || tab === 'cultura') && irFicha) {
     // Directo a la ficha (también si las fotos de encima tardan en cargar y la empujan).
     const id = irFicha; irFicha = null; let y = null;
@@ -534,7 +539,7 @@ function viewSitios() {
   return cab + `<div id="lista">${grupos.map(([m, ss]) => `<details class="muni" data-muni="${esc(m)}" ${filtro || muniAbiertos.has(m) ? 'open' : ''}>
       <summary class="banner" style="${varsMuni(m)}">${portadaDe(m) ? fotoImg(portadaDe(m), 'banner-foto') : ''}<span class="banner-tx"><span class="banner-ic">${muniTema(m).ic}</span>
         <span class="banner-n"><b>${esc(m)}</b><small>${esc(muniTema(m).lema)}</small></span>
-        <span class="n">${cuentaTicks(ss)}</span>${favMuni(m) ? '<span class="fav-ban" title="En tus favoritos (se cambian en ☰ Más)">💛</span>' : ''}</span></summary>
+        <span class="n">${cuentaTicks(ss)}</span>${favMuni(m) ? `<span class="fav-ban" title="En tus favoritos (se cambian en ${nuevo() ? 'tu botón de arriba' : '☰ Más'})">💛</span>` : ''}</span></summary>
       <div class="fichas">${ss.map(fichaHTML).join('')}</div></details>`).join('')}</div>`;
 }
 // (v116, pedido del usuario) El «N ✅ · total» de cada municipio no cuenta fiestas/eventos ni senderos (siguen en la lista).
@@ -740,7 +745,7 @@ addEventListener('resize', () => { if (tab === 'mapa') pintarMapa(); });
 
 // ---------- 👥 Grupo ----------
 // La pestaña la pinta nube.js (Firebase: entrada, perfil y grupo).
-function viewGrupo() { return viewNube(); }
+function viewGrupo() { return viewNube() + (nuevo() && !enGrupo() && !NUBE.editarPerfil ? seccionesHTML(SECS_GRUPO) : ''); } // (v169) diario y resumen, también sin grupo
 
 // ---------- ☰ Más ----------
 // (v56) Aviso propio «¿Seguro?»: confirmar({ ic, titulo, texto, si, peligro }) → Promise<true|false>.
@@ -757,8 +762,7 @@ function confirmar({ ic = '❓', titulo = '¿Seguro?', texto = '', si = 'Sí', n
 }
 // (v53) Cada utilidad en su botón (se abre debajo; una a la vez). La letra, siempre a la vista. El tema se cambia arriba (🌓).
 let masSec = '';
-function viewMas() {
-  const secs = [
+const secsMas = () => [ // (v169) aparte: en el diseño nuevo se reparten entre Planes, Grupo y lo tuyo (`SECS_*` en nuevo.js)
     ['tiempo', '🌤️', 'El tiempo', null], // (v81) ya no es pestaña: abre su página
     ...(sencillo() ? [['teatro', '🎭', 'Teatro', null], ['cine', '🎬', 'Cine', null]] : []), // (v112/v121) fuera de la barra
     !grupoEsperado() && ['pasaporte', '🛂', 'Pasaporte y con ganas de ir', () => pasaporteHTML() + ganasHTML()],
@@ -777,7 +781,9 @@ function viewMas() {
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
     ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas${grupoEsperado() ? ', también las que ve el grupo' : ' de este móvil'} (no se puede deshacer, salvo con una copia).</p><button class="danger" data-borrar>Borrar todas mis marcas</button></div>`],
   ].filter(Boolean);
-  if (nuevo()) return masNuevoHTML(secs); // (v164)
+function viewMas() {
+  if (nuevo()) return loTuyoHTML(); // (v169)
+  const secs = secsMas();
   return `${sencilloHTML()}${nuevoHTML()}<h2>🔠 Letra</h2>
     <div class="chips">${Object.entries(LETRAS).map(([k, n]) => `<button class="chip ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" style="font-size:${k === 'compacta' ? '.78rem' : k === 'normal' ? '.88rem' : '1rem'}">Aa ${n}</button>`).join('')}</div>
     ${[secs.filter(x => x[0] !== 'borrar'), secs.filter(x => x[0] === 'borrar')].map((l, j) => `<div class="mas-lista${j ? ' peligro' : ''}">${l.map(([k, ic, n, f]) => `<div class="mas-item ${masSec === k ? 'on' : ''}">${f ? `<button class="mas-btn" data-massec="${k}" aria-expanded="${masSec === k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>${masSec === k ? '▴' : '›'}</i></button>` : `<button class="mas-btn" data-tab="${k}"><span class="mas-ic">${ic}</span><span>${esc(n)}</span><i>›</i></button>`}
@@ -855,7 +861,6 @@ function menuHTML() {
   const yo = g && NUBE.perfil ? NUBE.perfil : null;
   return `<div class="menu-pop" role="menu">
     ${yo ? `<button class="menu-fila" data-menuir="grupo">${carita(yo)}<span><b>${esc(yo.nombre || 'Tú')}</b><small>Tu perfil</small></span><i>›</i></button>` : `<button class="menu-fila" data-menuir="grupo"><span class="menu-ic">👥</span><span><b>Entrar en un grupo</b><small>Para compartir marcas y planes</small></span><i>›</i></button>`}
-    ${nuevo() ? `<button class="menu-fila" data-favir><span class="menu-ic">💛</span><span><b>Mis favoritos</b><small>Zonas, teatros y cines</small></span><i>›</i></button>` : ''}
     ${l.length ? `<div class="menu-tit">Tus grupos</div>${l.map(x => `<button class="menu-fila ${NUBE.grupo && x.id === NUBE.grupo.id ? 'on' : ''}" data-cambiagrupo="${esc(x.id)}" data-menucierra><span class="menu-ic">${esc(grupoIc(x))}</span><span>${esc(x.nombre)}<small>${x.n || ''} ${x.n === 1 ? 'persona' : 'personas'}</small></span><i>${NUBE.grupo && x.id === NUBE.grupo.id ? '✓' : ''}</i></button>`).join('')}` : ''}
     <div class="menu-tit">Vista</div>${sencilloHTML()}${nuevoHTML()}
     <div class="menu-tit">Tema</div>
@@ -870,6 +875,7 @@ function cerrarMenu() { const m = document.querySelector('.menu-pop'); if (m) m.
 const yoBtn = document.getElementById('yo'); if (yoBtn) yoBtn.addEventListener('click', e => { e.stopPropagation(); $('#menubtn').click(); });
 $('#menubtn').addEventListener('click', e => {
   e.stopPropagation();
+  if (nuevo()) { if (tab === 'mas') volverDeMas(); else { masSec = ''; ir('mas'); } return; } // (v169) tu cara abre lo tuyo, y otro toque te devuelve
   if (document.querySelector('.menu-pop')) return cerrarMenu();
   document.body.insertAdjacentHTML('beforeend', menuHTML()); $('#menubtn').setAttribute('aria-expanded', 'true');
 });
@@ -951,7 +957,7 @@ document.addEventListener('click', e => {
   const d = e.target.closest('[data-buscaplan], [data-buscadia]');
   if (d) { cerrarBusca(); calSel = d.dataset.buscaplan || d.dataset.buscadia; calMes = calSel.slice(0, 7); ir('finde'); setTimeout(() => { const x = document.querySelector('.pl-agenda, .dia-sel') || document.querySelector('.cal') || document.querySelector('.pl-prox'); if (x) x.scrollIntoView({ block: 'center' }); }, 80); return; }
   const o = e.target.closest('[data-buscaop]');
-  if (o) { cerrarBusca(); const k = o.dataset.buscaop; if (['tiempo', 'grupo', 'mapa', 'cine', 'teatro'].includes(k) || (k === 'pasaporte' && grupoEsperado())) ir(k === 'pasaporte' ? 'grupo' : k); else { masSec = k; ir('mas'); } }
+  if (o) { cerrarBusca(); const k = o.dataset.buscaop; if (['tiempo', 'grupo', 'mapa', 'cine', 'teatro'].includes(k) || (k === 'pasaporte' && grupoEsperado())) ir(k === 'pasaporte' ? 'grupo' : k); else abrirSec(k); }
 });
 
 // (v90) Animación al abrir un desplegable: solo cuando lo abre la persona (no en cada repintado de la vista).

@@ -11,7 +11,7 @@ const P = require('./comun');
   console.log('Guachinches en 2 municipios:', await p.evaluate(() => puntos().length), '| zoom', await p.evaluate(() => MP.z));
   console.log('Mapa:', await P.captura(p, 'v36-mapa'));
   await p.evaluate(() => { mpMunis.clear(); mpTipos.clear(); ponerModo(""); });
-  await P.tab(p, 'eventos'); await p.evaluate(() => { ponerCats([]); render(); }); await p.waitForTimeout(150);
+  await P.semanas(p); await P.tab(p, 'eventos'); await p.evaluate(() => { ponerCats([]); render(); }); await p.waitForTimeout(150);
   console.log('Ninguna:', await p.locator('.ficha').count(), 'fichas');
   await p.click('[data-evcat="deporte"]'); await p.click('[data-evcat="fiestas"]'); await p.waitForTimeout(150);
   console.log('Deporte y fiestas:', await p.locator('.ficha').count(), '| semanas:', await p.locator('details.ev-sem').count());

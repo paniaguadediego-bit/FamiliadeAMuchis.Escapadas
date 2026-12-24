@@ -335,7 +335,9 @@ const rangoAct = area => { if (area === 'teatro') { if (!culRango || !RANGOS[cul
   if (!evRango || !RANGOS[evRango]) evRango = load('esc.evrango', 'dos'); return evRango; };
 function fechasDeRango(area) { const r = rangoAct(area), sab = proximoSabado(), hoy = hoyISO();
   return r === 'finde' ? [isoMas(sab, -1), isoMas(sab, 1)] : r === 'siguiente' ? [isoMas(sab, 6), isoMas(sab, 8)] : [hoy, isoMas(hoy, r === 'mes' ? 31 : r === 'dos' ? 62 : r === 'anio' ? 366 : 124)]; }
-const filtrosArribaHTML = area => `${nuevo() ? loMioHTML() : ''}<div class="filtros-barra filtros-top"><label class="orden-sel"><span class="vh">Cuándo</span><select id="${area === 'teatro' ? 'cul-rango' : 'ev-rango'}">${Object.entries(RANGOS).map(([k, n]) => `<option value="${k}" ${rangoAct(area) === k ? 'selected' : ''}>📅 ${n}</option>`).join('')}</select></label>${nuevo() ? '' : zonasSelHTML()}</div>`;
+const rangoOps = area => Object.entries(RANGOS).map(([k, n]) => `<option value="${k}" ${rangoAct(area) === k ? 'selected' : ''}>${nuevo() ? '' : '📅 '}${n}</option>`).join('');
+const catsHTML = () => `<div class="ev-cats ev-cats-g">${Object.entries(CAT_EV).filter(([k]) => !CULTURA.includes(k)).map(([k, [ic, n]]) => `<button class="fm ${evCats.has(k) ? 'on' : ''}" data-evcat="${k}" aria-pressed="${evCats.has(k)}">${CAT_IMG.has(k) ? `<img class="cat-img" src="icons/cat/${k}.webp" alt="" loading="lazy">` : `<span>${ic}</span>`}${esc(n.replace(' y espectáculos', '').replace(' y mercados', '').replace('Exposiciones', 'Expos'))}</button>`).join('')}</div>`;
+const filtrosArribaHTML = area => `${nuevo() ? loMioHTML() : ''}<div class="filtros-barra filtros-top"><label class="orden-sel"><span class="vh">Cuándo</span><select id="${area === 'teatro' ? 'cul-rango' : 'ev-rango'}">${rangoOps(area)}</select></label>${nuevo() ? '' : zonasSelHTML()}</div>`;
 // (v140) Las semanas plegadas no construyen sus fichas hasta que se abren (antes eran ~13.000 nodos de golpe).
 const SEMS = {};
 // (v148) Primero lo que pasa estos días, con el día por delante; lo que ya estaba abierto y dura más de 4 días (exposiciones, la
@@ -348,7 +350,7 @@ function porDiasHTML(lista, desde) {
   const hoy = hoyISO(); let dia = '';
   return ordenarEventos(lista.map(([s, f]) => [s, [f[0] < hoy && f[1] >= hoy ? hoy : f[0], f[1]]]), desde).map(([s, f]) => { const c = f[0] !== dia ? `<h3 class="ev-dia">${esc(diaTxt(f[0]))}</h3>` : ''; dia = f[0]; return c + fichaHTML(s); }).join('');
 }
-const semCuerpo = k => nuevo() && tab === 'cultura' ? teatroCarteles(SEMS[k]) : SEMS[k].sigue ? (l => nuevo() && sencillo() && tab === 'eventos' ? cartelesHTML(l) : l.map(([s]) => fichaHTML(s)).join(''))(SEMS[k].lista) : porDiasHTML(SEMS[k].lista, SEMS[k].desde);
+const semCuerpo = k => nuevo() && tab === 'cultura' ? teatroCarteles(SEMS[k]) : SEMS[k].sigue ? (l => nuevo() && tab === 'eventos' && !evLargo ? cartelesHTML(l) : l.map(([s]) => fichaHTML(s)).join(''))(SEMS[k].lista) : porDiasHTML(SEMS[k].lista, SEMS[k].desde);
 function sigueHTML(k, lista) {
   if (!lista.length) return '';
   return semHTML(k, 'sem-sigue', 'También sigue abierto', String(lista.length), lista.slice().sort((x, y) => x[1][1].localeCompare(y[1][1])), '', semAbierta(k, false), true);
@@ -372,7 +374,7 @@ function viewEventos() {
   const sab = proximoSabado(), hoy = hoyISO();
   const [a, b] = fechasDeRango('eventos'); for (const k in SEMS) delete SEMS[k];
   leerCats();
-  if (sencillo()) return eventosSencillo(sab);
+  if (nuevo() ? !evLargo : sencillo()) return eventosSencillo(sab); // (v169) en el nuevo, día a día; por semanas, desde «Filtros» o «Más adelante»
   const lista = eventosEntre(a, b).filter(([s]) => evCats.has(catDe(s)) && enZonas(s) && pasaFav(s));
   // Agrupados por semana (lunes a domingo), con el finde de cada una como título.
   const semanas = {}, siguen = lista.filter(([, f]) => sigueAbierto(f, a));
@@ -380,8 +382,7 @@ function viewEventos() {
   const titulo = sb => sb === sab ? 'Este finde y estos días' : sb === isoMas(sab, 7) ? 'La semana que viene' : `Semana del finde ${+isoMas(sb, 0).slice(8)}-${+isoMas(sb, 1).slice(8)} de ${new Date(sb + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`;
   const act = AGENDA_INFO && AGENDA_INFO.actualizado ? new Date(AGENDA_INFO.actualizado).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : '';
   // (v141) Orden: fechas y zonas, iconos de categoría, ¡Nuevo! y la lista; las categorías también filtran ¡Nuevo!
-  return filtrosArribaHTML('eventos') + focoHTML(lista) + `<div class="ev-cats ev-cats-g">${Object.entries(CAT_EV).filter(([k]) => !CULTURA.includes(k)).map(([k, [ic, n]]) => `<button class="fm ${evCats.has(k) ? 'on' : ''}" data-evcat="${k}" aria-pressed="${evCats.has(k)}">${CAT_IMG.has(k) ? `<img class="cat-img" src="icons/cat/${k}.webp" alt="" loading="lazy">` : `<span>${ic}</span>`}${esc(n.replace(' y espectáculos', '').replace(' y mercados', '').replace('Exposiciones', 'Expos'))}</button>`).join('')}
-</div>` + novedadesHTML('eventos') + `
+  return (nuevo() ? evCabHTML() : filtrosArribaHTML('eventos')) + focoHTML(lista) + (nuevo() ? '' : catsHTML()) + novedadesHTML('eventos') + `
     ${typeof propioBotonHTML === 'function' && enGrupo() ? propioBotonHTML('evento') : ''}
     ${evSoloCine() && !lista.length ? '' : `<p class="muted cuenta-lista">${lista.length} evento${lista.length === 1 ? '' : 's'}${act ? ` · agenda de Turismo de Tenerife del ${esc(act)}` : ''}</p>`}
     ${evSoloCine() ? carteleraHTML() + (lista.length ? '<h2>🎟️ Otros eventos de cine</h2>' : '') : CINE && false ? `<button class="card ev-enlace" data-evcats="cine">🎬 Cartelera ${cineHoy() ? 'de hoy' : 'del día'}: ${CINE.cines.filter(c => c.peliculas.length).length} cines${CINE.cines.some(c => c.peliculas.some(p => p.sesiones.some(s => s.v !== 'Doblada'))) ? ', con VOSE' : ''} · <span class="tr-ver">Ver ›</span></button>` : ''}
@@ -427,6 +428,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-pleg
   document.querySelectorAll('#view details.ev-sem').forEach(d => { const k = d.dataset.sem; d.open = !cerrar; llenarSem(d); if (cerrar) { evCerradas.add(k); evAbiertas.delete(k); } else { evCerradas.delete(k); evAbiertas.add(k); } }); });
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.sem) { const k = d.dataset.sem; if (d.open) { evCerradas.delete(k); evAbiertas.add(k); llenarSem(d); } else { evCerradas.add(k); evAbiertas.delete(k); } } }, true);
 document.addEventListener('change', e => {
+  if (e.target.id === 'ev-rango' && nuevo()) { evLargo = e.target.value !== 'dia'; evFoco = null; if (!evLargo) { render(); return; } }
   if (e.target.id === 'ev-rango') { evRango = e.target.value; save('esc.evrango', evRango); render(); }
   if (e.target.id === 'cul-rango') { culRango = e.target.value; save('esc.culrango', culRango); render(); }
 });
@@ -441,7 +443,7 @@ function viewCultura() {
   // (v98) Cine y Teatro son pestañas propias: sin conmutador (la vista interna sigue siendo «cultura» con culSec).
   const sw = '', swViejo = `<div class="conmutador cultura" role="tablist">${[['cine', '🎬', 'Cine'], ['teatro', '🎭', 'Teatro']].map(([k, ic, n]) =>
     `<button class="${culSec === k ? 'on' : ''}" data-cul="${k}" role="tab"><span>${ic}</span>${n}</button>`).join('')}</div>`;
-  const nov = culSec === 'teatro' ? filtrosArribaHTML('teatro') + novedadesHTML('teatro') : ''; // (v100) en Cine no hay «¡Nuevo!»; (v140) Teatro: filtros arriba del todo
+  const sel = nuevo() ? eventosSelHTML() : '', nov = sel + (culSec === 'teatro' ? filtrosArribaHTML('teatro') + novedadesHTML('teatro') : ''); // (v100) en Cine no hay «¡Nuevo!»; (v140) Teatro: filtros arriba del todo
   if (culSec === 'cine') return nov + sw + carteleraHTML();
   if (!SITIOS.length || !AGENDAS_LISTAS) return nov + sw + '<div class="vacio">⏳ Cargando…</div>';
   const hoy = hoyISO(), [ra, rb] = fechasDeRango('teatro'); for (const k in SEMS) delete SEMS[k];

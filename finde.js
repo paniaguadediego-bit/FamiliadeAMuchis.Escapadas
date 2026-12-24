@@ -161,7 +161,7 @@ function proximosDiasHTML() {
 }
 function viewTiempo() {
   pedirTiempo();
-  return `<button class="enlace volver-mas" data-tab="mas">‹ Más</button><div class="card tiempo-mapa"><h2>🗺️ Por zonas</h2>${mapaTiempoHTML()}</div>
+  return `<button class="enlace volver-mas" data-tab="${nuevo() ? 'finde' : 'mas'}">‹ ${nuevo() ? 'Planes' : 'Más'}</button><div class="card tiempo-mapa"><h2>🗺️ Por zonas</h2>${mapaTiempoHTML()}</div>
     <h2>🌤️ El fin de semana</h2>${tiempoHTML()}
     <h2>📆 Los próximos días</h2>${proximosDiasHTML() || '<div class="card muted">Sin previsión todavía.</div>'}
     <p class="muted">Previsión de Open-Meteo en seis puntos de la isla, uno por zona: ${Object.values(ZONAS).map(Z => `${esc(Z.lugar)} (${esc(Z.nom)})`).join(', ')}. En la montaña y en el norte el tiempo cambia rápido: miradlo otra vez antes de salir.</p>`;
@@ -243,7 +243,7 @@ function palabraHTML() {
 }
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-pverev]'); if (v) { // en completo no hay atajos: se abre Eventos por la semana de este finde, que empieza en hoy
-    if (sencillo()) evVer = v.dataset.pverev; else { evRango = 'dos'; evCerradas.clear(); }
+    if (nuevo()) evPorDia(v.dataset.pverev); else if (sencillo()) evVer = v.dataset.pverev; else { evRango = 'dos'; evCerradas.clear(); }
     evCerca = false; evFoco = null; ir('eventos'); return; }
   const b = e.target.closest('[data-palabra]'); if (!b) return; palabraAbierta = !palabraAbierta;
   const n = document.createElement('div'); n.innerHTML = palabraHTML(); b.closest('.palabra-c').replaceWith(n.firstElementChild); document.querySelector('[data-palabra]').focus({ preventScroll: true }); });

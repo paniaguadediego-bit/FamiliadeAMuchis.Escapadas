@@ -6,10 +6,10 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   di('sin sesión: 🔍 y ⋮', await botones() === 2 && !(await p.locator('.con-cara').count()));
   await conGrupo(p); await ev(() => { NUBE.misGrupos = [{ id: 'PRUEBA23', nombre: 'Familia', n: 3 }]; pintarYo(); }); di('con sesión: 🔍 y tu cara', await botones() === 2 && await p.locator('.con-cara').count() === 1 && !(await ev(() => title.dataset.g)));
   await ev(() => { NUBE.misGrupos = [{ id: 'PRUEBA23', nombre: 'Familia', n: 3 }, { id: 'X', nombre: 'Hermanos', n: 2 }]; pintarYo(); }); di('con dos grupos se lee en cuál estás', await ev(() => title.dataset.g === '👥 Familia'));
-  await p.click('#menubtn'); di('tu cara abre perfil, favoritos y grupos', await p.locator('.menu-pop [data-menuir="grupo"]').isVisible() && await p.locator('.menu-pop [data-favir]').isVisible() && await p.locator('.menu-pop [data-cambiagrupo]').count() === 2);
-  await p.click('.menu-pop [data-favir]'); await pausa(); di('«Mis favoritos» abre Más por ahí', await ev(() => tab === 'mas') && await p.locator('.ms-favoritos .fav').isVisible() && !(await p.locator('.menu-pop').count()));
+  await p.click('#menubtn'); di('tu cara abre perfil, favoritos y grupos', await p.locator('[data-miperfil]').isVisible() && await p.locator('#view [data-cambiagrupo]').count() === 2);
+  await p.click('[data-massec="favoritos"]'); await pausa(); di('favoritos, ahí mismo', await ev(() => tab === 'mas') && await p.locator('.ms-favoritos .fav').isVisible() && !(await p.locator('.menu-pop').count()));
   // Sin favoritos: elegir y, al acabar, ya filtra.
-  await ev(() => ir('eventos')); await pausa(); const n = () => ev(() => { const a = diaCartel(), s = proximoSabado(); return (sencillo() ? listaSencillo(a, s, false).corta.length : [...document.querySelectorAll('.ficha')].length); }), todos = await n();
+  await ev(() => ir('eventos')); await pausa(); const n = () => ev(() => { const a = diaCartel(), s = proximoSabado(); return listaSencillo(a, s, false).corta.length; }), todos = await n();
   await p.click('[data-lomio="1"]'); await pausa(); di('sin favoritos: deja elegirlos', await p.locator('.bv').isVisible());
   await p.click('.bv [data-fav="esc.favareas"][data-v="norte"]'); await p.click('[data-bienvenida="seguir"]'); await p.click('[data-bienvenida="seguir"]'); di('explica el sitio nuevo', /De entrada, lo tuyo/.test(await p.textContent('.bv')) && !/corazón de arriba/.test(await p.textContent('.bv'))); await p.click('[data-bienvenida="fin"]'); await pausa();
   di('al acabar ya filtra', await ev(() => evSoloFav()) && await p.locator('[data-lomio="1"].on').count() === 1);
@@ -17,7 +17,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   await p.click('.lm-c'); await pausa(); di('«Cambiar» va a favoritos', await p.locator('.ms-favoritos .fav').isVisible());
   for (const v of ['finde', 'eventos', 'teatro']) { await ev(v => ir(v), v); await pausa(); di(`${v}: el filtro a la vista, una vez`, await p.locator('.lm').count() === 1 && await p.locator('[data-lomio="1"].on').count() === 1); }
   for (const v of ['sitios', 'mapa', 'cine', 'grupo']) { await ev(v => ir(v), v); await pausa(150); di(`${v}: sin filtro`, await p.locator('.lm').count() === 0); }
-  await ev(() => ir('finde')); await p.click('[data-lomio=""]'); await pausa(); di('«Todo» lo quita', !(await ev(() => evSoloFav())));
+  await ev(() => ir('finde')); await p.click('[data-lomio=""]'); await pausa(); di('«Toda la isla» lo quita', !(await ev(() => evSoloFav())));
   // Marcar desde la ficha.
   const ficha = async id => { await ev(id => { const b = document.createElement('button'); b.dataset.irficha = id; document.body.append(b); b.click(); b.remove(); }, id); await p.waitForTimeout(900); return p.locator(`[id="f-${id}"]`); };
   let f = await ficha('playa-americas'), mu = await ev(() => sitio('playa-americas').municipio); const b = f.locator('.ff'); await b.scrollIntoViewIfNeeded(); const top = () => f.evaluate(x => x.getBoundingClientRect().top), y0 = await top(); await b.click(); await pausa(800);

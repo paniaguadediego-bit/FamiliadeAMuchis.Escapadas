@@ -23,7 +23,7 @@ const { abrir, conGrupo, ok } = require('./comun');
   // Otro día, votación y planes lejanos.
   const lejos = await ev(() => masDias(proximoSabado(), 14)); await ev(f => colPlanes().add({ destino: 'Comida', fecha: f, propone: 'u2', apuntados: ['u2'] }), lejos); await pausa();
   di('el plan lejano sale en «Más planes»', await p.locator('.pl-agenda > .ag-plan').count() === 1);
-  await p.click(`[data-agsel="${lejos}"]`); await pausa(); di('elegir un día enseña su finde y su plan', await p.locator(`[data-agdia="${lejos}"] .ag-plan`).count() === 1 && await p.locator('.ag-tira .on').getAttribute('data-agsel') === lejos);
+  await p.click(`[data-agsel="${lejos}"]`); await pausa(); di('elegir un día enseña solo ese día, con su plan', await p.locator('[data-agdia]').count() === 1 && !(await ev(() => [...document.querySelectorAll('.pl-agenda h2')].some(h => h.textContent === 'Más planes'))) && await p.locator(`[data-agdia="${lejos}"] .ag-plan`).count() === 1 && await p.locator('.ag-tira .on').getAttribute('data-agsel') === lejos);
   await p.locator(`[data-agdia="${lejos}"] .ag-prop`).click(); await pausa(); di('«+ Plan» propone para ese día', await p.inputValue('#pl-fecha') === lejos); await p.click('[data-plan="cerrar"]');
   await p.click('.ct-cab [data-agsel=""]'); await pausa(); di('volver a hoy y el finde', await ev(() => !calSel && document.querySelector('[data-agdia]').dataset.agdia === hoyISO()));
   await ev(s => { const f = document.querySelector(`[data-agdia="${s}"] .ag-fila`); f.scrollLeft = 300; }, sab); await pausa(); await ev(() => render()); di('la fila no vuelve al principio al repintar', await ev(s => document.querySelector(`[data-agdia="${s}"] .ag-fila`).scrollLeft > 250, sab));
