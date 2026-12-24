@@ -1,7 +1,7 @@
 // v29: 5 pestañas con Explorar (Lista ⇄ Mapa), 💫 mejor día, 🗳️ votar fechas y 📤 compartir. Uso: node pruebas/v29.js
 const P = require('./comun');
 (async () => {
-  const { p, errores, cerrar } = await P.abrir();
+  const { p, errores, cerrar } = await P.abrir({ diseno: false }) /* piezas del diseño de antes */;
   console.log('Pestañas:', await p.$$eval('#tabs button', x => x.map(e => e.textContent.trim()).join(' · ')));
   // (v57) Mapa es pestaña propia y el Tiempo va plegado en Planes: ver pruebas/tiempo_planes.js
   await P.conGrupo(p);

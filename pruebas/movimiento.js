@@ -1,7 +1,7 @@
 // v150: todo evento con foto (o la de su sitio, dicho), carteles que pasan solos, planes del grupo a la vista y movimiento.
 const { abrir, conGrupo, tab, ok } = require('./comun');
 (async () => {
-  const { p, errores, cerrar } = await abrir({ sencillo: true });
+  const { p, errores, cerrar } = await abrir({ sencillo: true, diseno: false }) /* piezas del diseño de antes */;
   await p.waitForFunction(() => AGENDAS_LISTAS && MINIS.size && Object.keys(FOTOS).length); await tab(p, 'eventos'); await p.waitForTimeout(600);
   const f = await p.evaluate(() => { const ev = SITIOS.filter(s => s.tipo === 'evento'), sin = ev.filter(s => !fotoSrc(s.id, true) || !fotoSrc(s.id)).map(s => s.id), de = ev.filter(s => !fotoPropia(s.id));
     return { n: ev.length, sin, prestadas: de.length, dicho: de.every(s => { const a = apoyoDe(s); return !a.de || fotoCredito(s.id).includes('Foto de'); }), grandes: ev.filter(s => fotoSrc(s.id, true) && !/^fotos\/ev|330px|^icons|wikimedia/.test(fotoSrc(s.id, true)) && !FOTOS[s.id]).length }; });

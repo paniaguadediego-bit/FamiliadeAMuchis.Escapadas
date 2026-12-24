@@ -26,3 +26,9 @@ Lienzo privado del usuario: https://claude.ai/artifact/8iYX2vcTBe2T8DMLdpuZcH (n
 - **A · El mapa manda** (como AllTrails): Explorar se abre en el mapa, con fichas que suben desde abajo; sendero con km, subida y trazado.
 - **B · El escaparate** (como GetYourGuide): fotos grandes, buscador a mano, filas de fotos por tema, botón «Proponer al grupo». Azul y amarillo.
 - **C · La cartelera** (como Fever): días arriba, eventos como carteles, «Nuestro finde» día a día con votos.
+
+## Juntar pestañas y menús: «Cuatro habitaciones» (propuesto el 24-12-2026, sin decidir)
+- Barra igual en los dos modos: Planes · Explorar · Eventos · Grupo. ☰ Más desaparece.
+- Planes: + Tiempo y Festivos (dentro de la agenda). Explorar: lista y Mapa. Eventos: Todo · Teatro · Cine arriba. Grupo: + diario, pasaporte y resumen del año.
+- Tu cara: perfil, favoritos, vista, tema, letra, copia, fotos sin conexión, instalar, datos y borrar (hoy repartidos entre el menú y ☰ Más).
+- Por decidir: si queda un solo modo en vez de sencillo y completo.

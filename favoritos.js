@@ -7,7 +7,7 @@
 const FAV_FOTO = { metro: 'auditorio', oeste: 'los-gigantes', sur: 'playa-americas', este: 'basilica-candelaria', laguna: 'concepcion-laguna', norte: 'garachico-caleton', teide: 'roques-garcia' };
 const FAV_FOTO_TEATRO = { leal: 'teatro-leal', guimera: 'teatro-guimera', auditorio: 'auditorio' };
 const FAV_CINES = [['E0627', 'Yelmo Meridiano', 'Santa Cruz'], ['E0284', 'Multicines La Laguna', 'La Laguna'], ['E0622', 'Yelmo La Villa', 'La Orotava'], ['E0700', 'X-Sur', 'Adeje'], ['E0541', 'Zentral Center', 'Arona']];
-const favAreas = () => [...Object.entries(AREAS_EXTRA).map(([k, [ic, n, ms]]) => [k, ic, n, ms]), ...Object.entries(ZONAS).map(([k, Z]) => [k, Z.ic, Z.nom, MUNICIPIOS.filter(m => zonaMuni(m) === k)])];
+const favAreas = () => [...Object.entries(AREAS_EXTRA).map(([k, [ic, n, ms]]) => [k, ic, n, ms]), ...Object.entries(ZONAS).map(([k, Z]) => [k, Z.ic, Z.nom, MUNICIPIOS.filter(m => muniEnZona(m, k))])];
 let favZonaAbierta = '';
 
 const favCorazon = (clave, v, on, nombre) => `<button class="fav-cor ${on ? 'on' : ''}" data-fav="${clave}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${on ? 'Quitar' : 'Añadir'} ${esc(nombre)} ${on ? 'de' : 'a'} favoritos">${on ? '💛' : '🤍'}</button>`;
@@ -42,7 +42,7 @@ function favoritosHTML() {
     <h3>🗺️ Zonas y municipios</h3><p class="muted mini-nota">🤍 marca la zona entera; toca la foto para elegir solo algunos municipios.</p>${favZonasHTML()}
     <h3>🎭 Teatros y salas</h3>${favTeatrosHTML()}
     <h3>🎬 Cines</h3>${favCinesHTML()}
-    <details class="fav-que"><summary>¿Para qué sirven?</summary><p class="muted">Tus 💛 llevan el corazón en Eventos y Teatro; en Explorar tus municipios salen primero y el tiempo de su zona va arriba. ${nuevo() ? 'Con «Mis favoritos», encima de las listas de Planes, Eventos y Teatro, ves solo lo tuyo.' : 'Con el botón 🤍 de la barra de arriba (en Planes, Eventos y Teatro) ves solo lo tuyo.'} Se guardan solo en este móvil.</p></details>
+    <details class="fav-que"><summary>¿Para qué sirven?</summary><p class="muted">Tus 💛 llevan el corazón en Eventos y Teatro; en Explorar tus municipios salen primero y el tiempo de su zona va arriba. ${nuevo() ? 'Planes, Eventos y Teatro se abren con lo tuyo; con «Otra zona» o «Todo», encima de las listas, miras el resto ese día.' : 'Con el botón 🤍 de la barra de arriba (en Planes, Eventos y Teatro) ves solo lo tuyo.'} Se guardan solo en este móvil.</p></details>
     <button class="sec" data-bienvenida="abrir">🪄 Elegir paso a paso</button></div>`;
 }
 
@@ -57,17 +57,17 @@ function abrirBienvenida() {
 }
 function cerrarBienvenida() {
   const f = bvCapa(); if (!f) return; f.remove(); document.documentElement.classList.remove('con-bv');
-  bvPaso = 0; favZonaAbierta = ''; save('esc.bienvenida', 'hecha'); if (loMioTras && hayFavFiltro()) save('esc.evsolofav', true); loMioTras = false; render();
+  bvPaso = 0; favZonaAbierta = ''; save('esc.bienvenida', 'hecha'); if (loMioTras && hayFavFiltro()) { save('esc.evsolofav', true); lmPon('fav'); } else if (nuevo() && !hayZonaFav() && !load('esc.favaviso', null)) posponerInvita(); loMioTras = false; render();
 }
 function pintarBienvenida(arriba) {
   const caja = document.querySelector('.bv'); if (!caja) return;
   const antes = caja.querySelector('.bv-cuerpo'), y = arriba || !antes ? 0 : antes.scrollTop, foco = document.activeElement && caja.contains(document.activeElement) ? { ...document.activeElement.dataset } : null;
   const filas = [...caja.querySelectorAll('.fav-fila')].map(x => x.scrollLeft), l = favElegidos();
-  const [t, sub, cuerpo] = bvPaso === 1 ? ['¿Qué zonas te gustan más?', 'Toca el 🤍 de una zona, o su foto para elegir municipios sueltos.', favZonasHTML()]
+  const [t, sub, cuerpo] = bvPaso === 1 ? [nuevo() ? '¿Por dónde te mueves?' : '¿Qué zonas te gustan más?', nuevo() ? 'Verás solo lo de tus zonas. Toca un 🤍, o la foto para ir por municipios.' : 'Toca el 🤍 de una zona, o su foto para elegir municipios sueltos.', favZonasHTML()]
     : bvPaso === 2 ? ['¿Y para salir?', 'Los teatros, salas y cines a los que sueles ir.', `<h3>🎭 Teatros y salas</h3>${favTeatrosHTML()}<h3>🎬 Cines</h3>${favCinesHTML()}`]
-    : [l.length ? '¡Listo! Estos son tus 💛' : 'Puedes elegirlos cuando quieras', l.length ? '' : 'Ahora no has marcado ninguno, y no pasa nada.', `${l.length ? favPastillas(l) : ''}
+    : [l.length ? '¡Listo! Estos son tus 💛' : 'Puedes elegirlos cuando quieras', l.length ? '' : nuevo() ? 'Sin favoritos te saldrá todo lo de la isla, que es mucho. Te lo recordaremos en unos días.' : 'Ahora no has marcado ninguno, y no pasa nada.', `${l.length ? favPastillas(l) : ''}
       <ul class="bv-donde"><li><span class="bv-ic">☰</span><div><b>Cambiarlos: Más → 💛 Favoritos</b><small>«☰ Más» es el último botón de la barra de abajo.</small></div></li>
-        <li><span class="bv-ic">💛</span><div>${nuevo() ? '<b>Ver solo lo tuyo: «Mis favoritos»</b><small>Está encima de las listas de Planes, Eventos y Teatro. Con «Todo» vuelves a verlo todo.</small>' : '<b>Ver solo lo tuyo: el corazón de arriba</b><small>Sale en Planes, Eventos y Teatro. En 💛 filtra; otro toque y vuelves a verlo todo.</small>'}</div></li>
+        <li><span class="bv-ic">💛</span><div>${nuevo() ? '<b>De entrada, lo tuyo</b><small>En Planes, Eventos y Teatro. ¿Un día te vas al sur? Toca «Otra zona» o «Todo»: vale para ese día y luego vuelves a lo tuyo.</small>' : '<b>Ver solo lo tuyo: el corazón de arriba</b><small>Sale en Planes, Eventos y Teatro. En 💛 filtra; otro toque y vuelves a verlo todo.</small>'}</div></li>
         <li><span class="bv-ic">👥</span><div><b>Planes con tu gente: Grupo</b><small>Entra con Google para ver qué quiere hacer cada persona y apuntarte a los planes.</small></div></li></ul>`];
   caja.innerHTML = `<div class="bv-cab"><div class="bv-puntos" aria-label="Paso ${bvPaso} de 3">${[1, 2, 3].map(i => `<i class="${i === bvPaso ? 'on' : ''}"></i>`).join('')}</div>${bvPaso < 3 ? '<button class="enlace" data-bienvenida="saltar">Saltar</button>' : ''}</div>
     ${bvPaso === 1 ? '<p class="bv-lema"><b>👋 Descubre Tenerife y organiza planes con tu gente</b>Sitios, eventos y rutas de toda la isla, aunque no tengas cobertura.</p>' : ''}<h2 id="bv-t">${t}</h2>${sub ? `<p class="muted">${sub}</p>` : ''}<div class="bv-cuerpo">${cuerpo}</div>

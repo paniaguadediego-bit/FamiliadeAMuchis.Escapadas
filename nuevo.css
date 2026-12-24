@@ -254,3 +254,13 @@
 /* Menú de tu cara, compacto: las explicaciones de los interruptores están en ☰ Más */
 [data-nuevo] .menu-pop { padding: 8px; } [data-nuevo] .menu-pop .sencillo-sw { min-height: 46px; margin: 0; padding: 4px 10px; } [data-nuevo] .menu-pop .sencillo-sw small { display: none; }
 [data-nuevo] .menu-pop .menu-fila { min-height: 46px; padding: 5px 10px; } [data-nuevo] .menu-pop .menu-tit { margin-top: 6px; }
+[data-nuevo] .ms-t .mas-btn small { white-space: normal; overflow: visible; } /* con letra grande se cortaban con «…» */
+
+/* (v168) Lo tuyo de entrada, otra zona por un día y la tarjeta que pide favoritos */
+.lm > div { grid-template-columns: 1.55fr .75fr 1.1fr; } .lm button { padding: 0 6px; white-space: nowrap; } .lm-q { margin: -4px 4px 12px; font-size: .9rem; color: var(--muted); }
+.lm-q .lm-c { display: inline-block; width: auto; min-height: 40px; margin: 0; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--pri); font: inherit; font-weight: 700; text-decoration: underline; }
+.lm-z { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; } .lm-z button { width: auto; min-height: 44px; margin: 0; padding: 0 15px; border: 0; border-radius: 999px; background: var(--bloque); color: var(--fg); font-weight: 700; font-size: .95rem; box-shadow: none; } .lm-z button.on { background: #ffd400; color: #1b1026; }
+.inv { margin: 4px 0 14px; padding: 18px 16px 12px; border-radius: 20px; background: #2fb08a; color: #1b1026; } [data-nuevo] #view .inv h2 { margin: 0 0 6px; color: inherit; font-size: 1.7rem; font-weight: 900; font-stretch: 75%; line-height: 1; } .inv p { margin: 0 0 12px; font-size: .98rem; line-height: 1.35; }
+.inv .lm-z button { background: #ffffff; color: #1b1026; } .inv .lm-z button.on { background: #1b1026; color: #ffffff; }
+.inv-b { display: flex; flex-wrap: wrap; gap: 8px; } .inv-b button { width: auto; min-height: 44px; margin: 0; padding: 0 12px; border: 0; background: none; box-shadow: none; color: #1b1026; font-weight: 700; text-decoration: underline; } .inv-b .inv-ok { border-radius: 14px; padding: 0 20px; background: #ffd400; text-decoration: none; }
+@media (max-width: 380px) { .lm button { font-size: .86rem; } .lm button[data-lomio="1"] .ic-n { display: none; } } @media (max-width: 300px) { .lm > div { grid-template-columns: 1fr; border-radius: 20px; } }

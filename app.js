@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v167';
+const VERSION = 'v168';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -416,9 +416,11 @@ function zonaMuni(m) {
 }
 // Áreas: las 6 zonas del tiempo y Santa Cruz – La Laguna juntas (pedido del usuario: «tienen que funcionar juntos»).
 const AREAS_EXTRA = { metro: ['🏙️', 'Santa Cruz, La Laguna y Tegueste', ['Santa Cruz de Tenerife', 'San Cristóbal de La Laguna', 'Tegueste']] };
+// (v168) La Orotava sale «Teide» por sus sitios de Las Cañadas, pero su casco (y sus eventos) son del Norte: cuenta en las dos.
+const muniEnZona = (m, k) => zonaMuni(m) === k || (k === 'norte' && m === 'La Orotava');
 function favs() {
   if (!FAV) { const munis = new Set(load('esc.favmunis', [])), cines = load('esc.favcines', []), areas = new Set(load('esc.favareas', []));
-    const enArea = new Set(MUNICIPIOS.filter(m => areas.has(zonaMuni(m)) || Object.entries(AREAS_EXTRA).some(([k, [, , ms]]) => areas.has(k) && ms.includes(m))));
+    const enArea = new Set(MUNICIPIOS.filter(m => [...areas].some(k => muniEnZona(m, k)) || Object.entries(AREAS_EXTRA).some(([k, [, , ms]]) => areas.has(k) && ms.includes(m))));
     FAV = { munis, cines, areas, enArea, zonas: new Set([...munis, ...enArea].map(zonaMuni).filter(Boolean)) }; }
   return FAV;
 }

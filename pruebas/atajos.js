@@ -1,7 +1,7 @@
 // v149: atajos de Eventos (Hoy, Este finde, Cerca de mí), compartir en la ficha sencilla y lo que se quitó.
 const { abrir, tab, ok } = require('./comun');
 (async () => {
-  const { p, errores, cerrar } = await abrir({ sencillo: true });
+  const { p, errores, cerrar } = await abrir({ sencillo: true, diseno: false }) /* piezas del diseño de antes */;
   const n = () => p.locator('.ev-sem .ficha').count(), pulsa = async k => { await p.click(`[data-evver="${k}"]`); await p.waitForTimeout(250); };
   await p.waitForFunction(() => AGENDAS_LISTAS); await tab(p, 'eventos'); await p.waitForTimeout(300);
   const todo = await n(); ok('salen los 3 atajos, apagados', await p.locator('.ev-atajos button').count() === 3 && !(await p.locator('.ev-atajos .on').count()));

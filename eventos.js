@@ -282,9 +282,11 @@ document.addEventListener('click', e => {
 });
 
 // ---------- 🎟️ pestaña Eventos ----------
-const evSoloFav = () => load('esc.evsolofav', false); // (v109) «💛 Solo mis favoritos» en Eventos y Teatro
+const evSoloFav = () => nuevo() ? lmVer() === 'fav' || (lmVer() === null && hayZonaFav()) : load('esc.evsolofav', false); // (v109) «💛 Solo mis favoritos» en Eventos y Teatro
 const esFav = s => typeof favIc === 'function' && favIc(s) !== '';
-const favBotonHTML = () => nuevo() ? loMioHTML() : ''; // (v143) el filtro vive en la barra de arriba (#favbtn)
+// (v168) Lo que se ve en Planes, Eventos y Teatro: tus favoritos, todo, o la zona que mires hoy (nuevo.js).
+const pasaFav = s => nuevo() && lmVer() instanceof Set ? [...lmVer()].some(k => muniEnQuick(s.municipio, k)) : !evSoloFav() || esFav(s);
+const favBotonHTML = () => ''; // (v143) el filtro vive en la barra de arriba (#favbtn)
 // (v143) 💛/🤍 en la cabecera: filtra Planes (rueda), Eventos y Teatro por tus favoritos. Se ve solo en esas vistas.
 function pintarFavBtn() {
   const b = document.getElementById('favbtn'); if (!b) return;
@@ -294,11 +296,11 @@ function pintarFavBtn() {
   b.dataset.tip = t; b.setAttribute('aria-label', t); b.title = t;
 }
 
-const sinFavHTML = () => evSoloFav() ? `<div class="card muted">${load('esc.favmunis', []).length || load('esc.favareas', []).length || load('esc.favteatros', []).length ? 'Nada de tus favoritos en estas fechas.' : 'Aún no tienes favoritos: márcalos en ☰ Más → 💛 Favoritos.'} <button class="enlace" data-evsolofav>Ver todo</button></div>` : '';
+const sinFavHTML = () => nuevo() ? (lmVer() instanceof Set || evSoloFav() ? `<div class="card muted">${evSoloFav() ? 'Nada de tus favoritos' : 'Nada en esa zona'} en estas fechas. <button class="enlace" data-lomio="">Ver toda la isla</button></div>` : '') : evSoloFav() ? `<div class="card muted">${load('esc.favmunis', []).length || load('esc.favareas', []).length || load('esc.favteatros', []).length ? 'Nada de tus favoritos en estas fechas.' : 'Aún no tienes favoritos: márcalos en ☰ Más → 💛 Favoritos.'} <button class="enlace" data-evsolofav>Ver todo</button></div>` : '';
 // (v136) Zonas: varias a la vez (desplegable con casillas); vacío = toda la isla. Se recuerdan en esc.evzonas.
 let evRango = null, zonasAbierto = false;
 const evZonas = () => { if (!evZonas.s) evZonas.s = new Set(load('esc.evzonas', []).filter(z => ZONAS[z])); return evZonas.s; };
-const enZonas = s => !evZonas().size || (typeof zonaDe === 'function' && evZonas().has(zonaDe(s)));
+const enZonas = s => nuevo() || !evZonas().size || (typeof zonaDe === 'function' && evZonas().has(zonaDe(s)));
 function zonasSelHTML(cls = '') {
   const z = evZonas(), txt = !z.size ? '🗺️ Toda la isla' : z.size === 1 ? `${ZONAS[[...z][0]].ic} ${ZONAS[[...z][0]].nom}` : `🗺️ ${z.size} zonas`;
   return `<details class="orden-sel zonas-sel ${cls} ${z.size ? 'act' : ''}" data-zonassel ${zonasAbierto ? 'open' : ''}><summary>${esc(txt)} <i>▾</i></summary>
@@ -333,7 +335,7 @@ const rangoAct = area => { if (area === 'teatro') { if (!culRango || !RANGOS[cul
   if (!evRango || !RANGOS[evRango]) evRango = load('esc.evrango', 'dos'); return evRango; };
 function fechasDeRango(area) { const r = rangoAct(area), sab = proximoSabado(), hoy = hoyISO();
   return r === 'finde' ? [isoMas(sab, -1), isoMas(sab, 1)] : r === 'siguiente' ? [isoMas(sab, 6), isoMas(sab, 8)] : [hoy, isoMas(hoy, r === 'mes' ? 31 : r === 'dos' ? 62 : r === 'anio' ? 366 : 124)]; }
-const filtrosArribaHTML = area => `<div class="filtros-barra filtros-top"><label class="orden-sel"><span class="vh">Cuándo</span><select id="${area === 'teatro' ? 'cul-rango' : 'ev-rango'}">${Object.entries(RANGOS).map(([k, n]) => `<option value="${k}" ${rangoAct(area) === k ? 'selected' : ''}>📅 ${n}</option>`).join('')}</select></label>${zonasSelHTML()}</div>`;
+const filtrosArribaHTML = area => `${nuevo() ? loMioHTML() : ''}<div class="filtros-barra filtros-top"><label class="orden-sel"><span class="vh">Cuándo</span><select id="${area === 'teatro' ? 'cul-rango' : 'ev-rango'}">${Object.entries(RANGOS).map(([k, n]) => `<option value="${k}" ${rangoAct(area) === k ? 'selected' : ''}>📅 ${n}</option>`).join('')}</select></label>${nuevo() ? '' : zonasSelHTML()}</div>`;
 // (v140) Las semanas plegadas no construyen sus fichas hasta que se abren (antes eran ~13.000 nodos de golpe).
 const SEMS = {};
 // (v148) Primero lo que pasa estos días, con el día por delante; lo que ya estaba abierto y dura más de 4 días (exposiciones, la
@@ -371,7 +373,7 @@ function viewEventos() {
   const [a, b] = fechasDeRango('eventos'); for (const k in SEMS) delete SEMS[k];
   leerCats();
   if (sencillo()) return eventosSencillo(sab);
-  const lista = eventosEntre(a, b).filter(([s]) => evCats.has(catDe(s)) && enZonas(s) && (!evSoloFav() || esFav(s)));
+  const lista = eventosEntre(a, b).filter(([s]) => evCats.has(catDe(s)) && enZonas(s) && pasaFav(s));
   // Agrupados por semana (lunes a domingo), con el finde de cada una como título.
   const semanas = {}, siguen = lista.filter(([, f]) => sigueAbierto(f, a));
   lista.filter(([, f]) => !sigueAbierto(f, a)).forEach(([s, f]) => { const ini = f[0] < a ? a : f[0], sb = typeof sabadoDe === 'function' ? sabadoDe(ini) : ini; (semanas[sb] = semanas[sb] || []).push([s, f]); });
@@ -404,7 +406,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-evve
 function listaSencillo(ver, sab = proximoSabado(), cerca = false) {
   const hoy = hoyISO(), vie = isoMas(sab, -1), [p0, pN] = rangoRueda(0), ini = p0 < vie ? p0 : vie; // con puente, el finde empieza antes
   const dia = /^\d{4}-/.test(ver), a = dia ? ver : ver === 'finde' ? (hoy > ini ? hoy : ini) : hoy < vie ? hoy : ver === 'hoy' ? hoy : vie, z = ver === 'hoy' || dia ? a : ver === 'finde' ? (pN > isoMas(sab, 1) ? pN : isoMas(sab, 1)) : isoMas(sab, 8);
-  const lista = eventosEntre(a, z).filter(([s]) => (!cerca || !casa() || (distCasa(s) ?? 1e9) <= KM_CERCA) && !CULTURA.includes(catDe(s)) && (!evSoloFav() || esFav(s))); // (v144) el 💛 también en sencillo
+  const lista = eventosEntre(a, z).filter(([s]) => (!cerca || !casa() || (distCasa(s) ?? 1e9) <= KM_CERCA) && !CULTURA.includes(catDe(s)) && pasaFav(s)); // (v144) el 💛 también en sencillo
   return { a, z, lista, siguen: lista.filter(([, f]) => sigueAbierto(f, a)), corta: lista.filter(([, f]) => !sigueAbierto(f, a)) };
 }
 function eventosSencillo(sab) {
@@ -443,7 +445,7 @@ function viewCultura() {
   if (culSec === 'cine') return nov + sw + carteleraHTML();
   if (!SITIOS.length || !AGENDAS_LISTAS) return nov + sw + '<div class="vacio">⏳ Cargando…</div>';
   const hoy = hoyISO(), [ra, rb] = fechasDeRango('teatro'); for (const k in SEMS) delete SEMS[k];
-  const lista = eventosEntre(ra, rb).filter(([s]) => catDe(s) === culSec && enZonas(s) && (!evSoloFav() || esFav(s)));
+  const lista = eventosEntre(ra, rb).filter(([s]) => catDe(s) === culSec && enZonas(s) && pasaFav(s));
   const sab = proximoSabado(), semanas = {}, siguen = lista.filter(([, f]) => sigueAbierto(f, ra));
   lista.filter(([, f]) => !sigueAbierto(f, ra)).forEach(([s, f]) => { const ini = f[0] < ra ? ra : f[0], sb = sabadoDe(ini); (semanas[sb] = semanas[sb] || []).push([s, f]); });
   if (nuevo()) teatroGrande(semanas[Object.keys(semanas).sort()[0]] || []);
@@ -477,10 +479,10 @@ function novedades(area) {
   });
   return l.filter(x => x.f && x.f[0] >= pronto).sort((a, b) => b.visto.localeCompare(a.visto) || a.f[0].localeCompare(b.f[0]));
 }
-const novNuevas = area => { const v = novVisto()[area] || ''; return novedades(area).filter(x => x.visto > v).length; };
+const novNuevas = area => { const v = novVisto()[area] || ''; return novedades(area).filter(x => x.visto > v && (!nuevo() || pasaFav(x.s || x.a || { municipio: x.municipio }))).length; };
 function novedadesHTML(area) {
   const [fa, fb] = fechasDeRango(area); // (v140) ¡Nuevo! también respeta la zona y las fechas elegidas arriba
-  const l = novedades(area).filter(x => x.f[0] <= fb && x.f[1] >= fa && enZonas(x.s || { municipio: x.municipio }) && (area !== 'eventos' || leerCats().has(catDe(x.s || x.a))) && (!evSoloFav() || esFav(x.s || x.a || { municipio: x.municipio }))); if (!l.length) return '';
+  const l = novedades(area).filter(x => x.f[0] <= fb && x.f[1] >= fa && enZonas(x.s || { municipio: x.municipio }) && (area !== 'eventos' || leerCats().has(catDe(x.s || x.a))) && pasaFav(x.s || x.a || { municipio: x.municipio })); if (!l.length) return '';
   if (!(area in novPrev)) novPrev[area] = novVisto()[area] || '';
   const nuevas = l.filter(x => x.visto > novPrev[area]).length, hoy = hoyISO();
   const dias = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
@@ -531,7 +533,7 @@ function sinFechaLista() {
     && SF_SI.test(a.titulo + ' ' + (a.extracto || '')) && !SF_NO.test(a.titulo) && !SF_PASADO.test(a.extracto || ''));
 }
 function sinFechaHTML() {
-  const l = sinFechaLista(); if (!l.length) return '';
+  const l = sinFechaLista().filter(a => !nuevo() || pasaFav({ municipio: a.municipio })); if (!l.length) return '';
   return `<details class="sinfecha" data-sinfecha ${load('esc.sfabierta', false) ? 'open' : ''}><summary>📰 Anunciados sin fecha <small>${l.length} aviso${l.length === 1 ? '' : 's'} de ayuntamientos</small></summary>
     <p class="muted">Lo anuncian, pero sin un día claro: mira la fecha en su web. ✖️ lo quita de aquí${typeof enGrupo === 'function' && enGrupo() ? ' para todo el grupo' : ''}.</p>
     ${l.map(a => `<div class="sf-item"><a href="${esc(a.url)}" target="_blank" rel="noopener"><small>${esc(a.municipio.replace('San Cristóbal de ', ''))}</small><b>${esc(a.titulo)}</b>${a.extracto && !/^Ayuntamiento de/.test(a.extracto) ? `<span>${esc(a.extracto.slice(0, 140))}${a.extracto.length > 140 ? '…' : ''}</span>` : ''}</a><button class="sf-no" data-sfno="${esc(a.id)}" aria-label="Quitar: ${esc(a.titulo)}">✖️</button></div>`).join('')}

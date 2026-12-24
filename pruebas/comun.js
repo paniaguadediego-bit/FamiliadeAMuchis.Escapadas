@@ -39,7 +39,7 @@ async function abrir({ dispositivo = 'Pixel 7', sencillo = false, nuevo = false,
   await p.route(u => /^https?:$/.test(u.protocol) && u.hostname !== '127.0.0.1', r => r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/png', body: PIXEL }) : r.abort()); // (v145) nada de internet: las fotos de las agendas retrasaban la carga
   await p.route(/wikimedia\.org|webtenerife\.com\/-\/media|tile\.openstreetmap\.org/, r => r.fulfill({ contentType: 'image/png', body: PIXEL }));
   await p.route('https://api.open-meteo.com/**', r => r.fulfill({ contentType: 'application/json', body: tiempoFalso() }));
-  await p.goto(url); await p.evaluate(([sen, nue, dis]) => { localStorage.clear(); if (nue) return; if (dis) localStorage.setItem('esc.nuevo', 'true'); localStorage.setItem('esc.bienvenida', '"hecha"'); if (!sen) localStorage.setItem('esc.sencillo', 'false'); }, [sencillo, nuevo, diseno]); // (v146) nuevo: con la ventana de bienvenida
+  await p.goto(url); await p.evaluate(([sen, nue, dis]) => { localStorage.clear(); if (nue) return; localStorage.setItem('esc.nuevo', String(dis)); localStorage.setItem('esc.bienvenida', '"hecha"'); if (!sen) localStorage.setItem('esc.sencillo', 'false'); }, [sencillo, nuevo, diseno]); // (v146) nuevo: con la ventana de bienvenida
   await p.reload();
   await p.waitForFunction(() => typeof SITIOS !== 'undefined' && SITIOS.length > 100, null, { timeout: 15000 });
   await p.waitForTimeout(500);

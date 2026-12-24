@@ -26,7 +26,7 @@ const { abrir, conGrupo, tab, ok } = require('./comun');
   // Un evento de otro día abierto por enlace o buscador sale arriba.
   const otro = await ev(() => { const h = new Set(eventosEntre(hoyISO(), hoyISO()).map(([s]) => s.id)), x = eventosEntre(isoMas(hoyISO(), 2), isoMas(hoyISO(), 40)).find(([s]) => !h.has(s.id) && !CULTURA.includes(catDe(s)))[0].id; evVer = ''; return x; });
   await ev(id => { evFoco = id; abiertas.add(id); ir('eventos'); evFoco = id; render(); }, otro); await pausa(); ok('el abierto por enlace, arriba', await p.locator(`.ev-foco [id="f-${otro}"]`).count() === 1);
-  await ev(() => { save('esc.evsolofav', true); ir('eventos'); }); await pausa(); ok('el 💛 también filtra', await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => esFav(sitio(f.dataset.ficha))))); await ev(() => { save('esc.evsolofav', false); render(); });
+  await ev(() => { save('esc.favareas', ['metro']); FAV = null; loMio = null; ir('eventos'); }); await pausa(); ok('el 💛 también filtra', await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => esFav(sitio(f.dataset.ficha))))); await ev(() => { save('esc.evsolofav', false); render(); });
   // Contraste de los carteles y de los textos, en claro y oscuro.
   for (const t of ['light', 'dark']) { const r = await ev(t => { save('esc.theme', t); applyTheme(); render(); const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
       const rgb = c => { cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); }, lum = c => rgb(c).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);

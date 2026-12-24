@@ -1,7 +1,7 @@
 // v46: rueda de eventos en Planes. Uso: node pruebas/rueda.js
 const P = require('./comun');
 (async () => {
-  const { p, errores, cerrar } = await P.abrir(); await P.tab(p, 'finde'); await p.waitForTimeout(400);
+  const { p, errores, cerrar } = await P.abrir({ diseno: false }) /* piezas del diseño de antes */; await P.tab(p, 'finde'); await p.waitForTimeout(400);
   const est = () => p.$$eval('[data-rueda="0"] .ev-tarjeta', x => x.slice(0, 5).map(e => (e.classList.contains('en-centro') ? '[C]' : '') + (+e.style.opacity).toFixed(2)).join(' '));
   console.log('Ruedas:', await p.locator('[data-rueda]').count(), '| tarjetas en la primera:', await p.locator('[data-rueda="0"] .ev-tarjeta').count());
   console.log('Al empezar (opacidad):', await est());

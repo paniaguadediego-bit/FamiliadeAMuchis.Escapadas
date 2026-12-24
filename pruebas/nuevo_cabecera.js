@@ -11,7 +11,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   // Sin favoritos: elegir y, al acabar, ya filtra.
   await ev(() => ir('eventos')); await pausa(); const n = () => ev(() => { const a = diaCartel(), s = proximoSabado(); return (sencillo() ? listaSencillo(a, s, false).corta.length : [...document.querySelectorAll('.ficha')].length); }), todos = await n();
   await p.click('[data-lomio="1"]'); await pausa(); di('sin favoritos: deja elegirlos', await p.locator('.bv').isVisible());
-  await p.click('.bv [data-fav="esc.favareas"][data-v="norte"]'); await p.click('[data-bienvenida="seguir"]'); await p.click('[data-bienvenida="seguir"]'); di('explica el sitio nuevo', /encima de las listas/.test(await p.textContent('.bv')) && !/corazón de arriba/.test(await p.textContent('.bv'))); await p.click('[data-bienvenida="fin"]'); await pausa();
+  await p.click('.bv [data-fav="esc.favareas"][data-v="norte"]'); await p.click('[data-bienvenida="seguir"]'); await p.click('[data-bienvenida="seguir"]'); di('explica el sitio nuevo', /De entrada, lo tuyo/.test(await p.textContent('.bv')) && !/corazón de arriba/.test(await p.textContent('.bv'))); await p.click('[data-bienvenida="fin"]'); await pausa();
   di('al acabar ya filtra', await ev(() => evSoloFav()) && await p.locator('[data-lomio="1"].on').count() === 1);
   const pocos = await n(); di('sale menos y solo lo tuyo', pocos < todos && await ev(() => [...document.querySelectorAll('.ficha')].every(f => esFav(sitio(f.dataset.ficha)))), [todos, pocos]);
   await p.click('.lm-c'); await pausa(); di('«Cambiar» va a favoritos', await p.locator('.ms-favoritos .fav').isVisible());

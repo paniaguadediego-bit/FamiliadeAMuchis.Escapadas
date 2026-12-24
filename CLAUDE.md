@@ -45,7 +45,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `favoritos.js`: 💛 menú de favoritos con fotos y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `movimiento.js`: carteles de Eventos (`postersHTML`), entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
-- `nuevo.js` + `nuevo.css`: 🎨 diseño nuevo a prueba (`nuevo()`, `esc.nuevo`, apagado de serie): colores, iconos dibujados (`icN`), cartelera
+- `nuevo.js` + `nuevo.css`: 🎨 diseño nuevo, de serie desde la v168 (`nuevo()`, `esc.nuevo`; se puede apagar): colores, iconos dibujados (`icN`), cartelera
   de Eventos, agenda de Planes sin rueda (`agendaHTML`), Explorar (`explorarHTML`) sendero con su trazado (`senderoHTML`),
   Grupo (`grupoNuevoHTML`), Más (`masNuevoHTML`), Mapa (`mapaNuevoHTML`), portada (`portadaNuevaHTML`), Teatro (`teatroCarteles`), Cine (`cineCabNuevoHTML`) y favoritos (`loMioHTML`, `favFichaHTML`).
   Todo su CSS cuelga de `[data-nuevo]`; apagado no cambia nada. Letra Archivo en `fuentes/` (licencia OFL al lado). Maquetas en `IDEAS.md`.
@@ -61,7 +61,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 finde de la rueda · 💡 idea ·
 🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche y su modo del mapa · 📍 dónde está o cerca de mí · 📅 fecha o día ·
-🌿 modo sencillo/completo · 🔗 web y entradas · 🕰️ sigue abierto · 📋 lista · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 🎨 probar el diseño nuevo.
+🌿 modo sencillo/completo · 🔗 web y entradas · 🕰️ sigue abierto · 📋 lista · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 🎨 diseño nuevo (interruptor).
 En el diseño nuevo, la barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_NUEVO`).
 
 ## Lecciones (no repetir)
@@ -86,11 +86,11 @@ En el diseño nuevo, la barra y la cabecera llevan los mismos significados con i
 ## Pruebas y agentes
 - TODAS antes de publicar: `pruebas/*.js` (menos `comun.js`), en partes en paralelo, y `python3 pruebas/lectores.py`. Un `❌` o un error es fallo.
 - `node pruebas/coherencia.js`: las 3 versiones iguales, los nombres que citan estos documentos existen y toda foto tiene autor y licencia.
-- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js`, `nuevo_planes.js`, `nuevo_grupo.js`, `nuevo_cabecera.js` y `nuevo_cartelera.js` (`favbtn.js` y `ojos_nuevos.js` son solo del de siempre).
+- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js`, `nuevo_planes.js`, `nuevo_grupo.js`, `nuevo_cabecera.js`, `nuevo_cartelera.js` y `nuevo_favoritos.js` (`favbtn.js` y `ojos_nuevos.js` son solo del de siempre).
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y uno por función (el nombre lo dice). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; mirar antes con `opencode --version` si están instalados): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con
   `herramientas/lanzar_agente.sh <agente> <tema> [modelo]` tras escribir `tareas/<agente>_<tema>.md`; revisar su entrega.
-- Decisiones del usuario vigentes: solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
+- Decisiones del usuario vigentes: diseño nuevo de serie; favoritos solo de zonas, teatros y cines (no de sitios o eventos sueltos); solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
   móvil descartados por ahora; Sorpréndeme y ¿Qué hay? quitados (v149; en git); Trivial descartado.

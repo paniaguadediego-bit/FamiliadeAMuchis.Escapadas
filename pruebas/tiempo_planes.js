@@ -1,7 +1,7 @@
 // v81: el Tiempo se abre desde ☰ Más (ya no es pestaña), con el mapita por zonas arriba. Uso: node pruebas/tiempo_planes.js
 const P = require('./comun');
 (async () => {
-  const { p, errores, cerrar } = await P.abrir();
+  const { p, errores, cerrar } = await P.abrir({ diseno: false }) /* piezas del diseño de antes */;
   console.log('Pestañas:', await p.$$eval('#tabs button', x => x.map(e => e.textContent.replace(/\d+\+?$/, '').trim()).join(' · ')));
   await p.click('#tabs [data-tab="mas"]'); await p.waitForTimeout(200); await p.click('.mas-lista [data-tab="tiempo"]'); await p.waitForTimeout(400);
   console.log('Pestaña marcada desde Tiempo:', await p.$eval('#tabs button.on', b => b.dataset.tab));

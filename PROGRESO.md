@@ -1,5 +1,18 @@
 # PROGRESO
 
+## v168 · 🎨 El diseño nuevo, de serie, y repaso con letra grande (2026-12-24)
+- El diseño nuevo sale encendido para todos (decisión del usuario). El de antes sigue en el interruptor «Diseño nuevo» (menú de tu cara o ☰ Más);
+  quien lo haya apagado a mano lo conserva apagado.
+- Repaso de todas las pestañas, ventanas y formularios con letra grande en 360×640: la segunda fecha de «Proponer un plan» y de «Añadir un evento» se
+  salía de la pantalla, los subtítulos de ☰ Más se cortaban y, en el diseño de antes, «＋ Plan este día» también se salía.
+- Prueba nueva: `pruebas/letra_grande.js`.
+- **Lo tuyo de entrada** (pedido del usuario: la cantidad de eventos de toda la isla abruma). Con zonas o municipios favoritos, Planes, Eventos y Teatro se abren
+  con ellos. «Todo» y «Otra zona» (una o varias) son una excepción: valen para ese día y al siguiente, o al volver a abrir la app, vuelves a lo tuyo.
+- Sin favoritos, una tarjeta pregunta «¿Por dónde te mueves?» y se eligen ahí mismo. «Ahora no» la aparta 3 días, luego 7 y luego 30. La bienvenida explica para qué sirven.
+- «Otra zona» sustituye al desplegable de zonas, que hacía lo mismo por otro lado. ¡Nuevo! y «Anunciados sin fecha» también respetan lo elegido.
+- Arreglado: La Orotava no estaba en «Norte» (solo en «Teide»): quien marcaba Norte se perdía sus eventos.
+- Prueba nueva: `pruebas/nuevo_favoritos.js`.
+
 ## v167 · El menú de la cabecera ya no se mete debajo de la barra (2026-12-24)
 Aviso del usuario: con la letra grande, el menú seguía por debajo de la barra inferior y en móviles bajos no se llegaba a la letra ni a la versión.
 - El menú acaba siempre encima de la barra; si no cabe, se desliza por dentro y una sombra avisa. En los dos diseños.

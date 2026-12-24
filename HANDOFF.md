@@ -1,10 +1,11 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v167**, en `main` y en la rama
-`claude/claude-md-s1-1yc1xi`. A medias: el diseño nuevo (las 3 partes hechas).
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v168**, en `main` y en la rama
+`claude/claude-md-s1-1yc1xi`. El diseño nuevo ya es el de serie; el de antes, en un interruptor.
 
 ## Últimas versiones (todas, con detalle, en `PROGRESO.md`)
+- **v168** 🎨 diseño nuevo de serie; lo tuyo de entrada, «Otra zona» por un día y tarjeta que pide favoritos; repaso con letra grande (`pruebas/letra_grande.js`).
 - **v167** el menú de la cabecera no pasa por debajo de la barra (letra grande, móviles bajos).
 - **v166** 🎨 portada en mosaico, Teatro en carteles, Cine sin ruleta y franjas lisas en el diseño nuevo.
 - **v165** 🎨 cabecera (🔍 y tu cara) y favoritos («Todo | Mis favoritos» y botón en la ficha) del diseño nuevo.
@@ -22,7 +23,7 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v153** canarias.events por portada y meses (60 eventos más; cubre El Sauzal).
 
 ## Siguiente paso
-Diseño nuevo completo: preguntar si pasa a ser el de serie (y si se quita el de siempre, con su rueda) y qué tal la agenda de Planes. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
+Propuesto al usuario (24-12-2026): juntar pestañas y menús («Cuatro habitaciones» en `IDEAS.md`); esperar su sí antes de tocar nada. Quitar el diseño de antes: sin decidir. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
 (¿la ve el grupo o se queda en el móvil?). Hay 29 sitios sin foto libre: solo con fotos del grupo.
 
 ## Por probar en el móvil del usuario
@@ -42,4 +43,4 @@ ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/t
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-En el móvil: ☰ Más debe poner v167.
+En el móvil: ☰ Más debe poner v168.

@@ -1,7 +1,7 @@
 'use strict';
-// (v162) 🎨 Diseño nuevo, a prueba: se enciende en el menú ⋮ o en ☰ Más (`esc.nuevo`, apagado de serie, solo en este móvil).
+// (v162) 🎨 Diseño nuevo: de serie desde la v168; se apaga en el menú de tu cara o en ☰ Más (`esc.nuevo`, solo en este móvil).
 // Apagado no cambia nada. Aspecto en nuevo.css; aquí, los iconos dibujados y la cartelera de Eventos (modo sencillo).
-const nuevo = () => load('esc.nuevo', false) === true;
+const nuevo = () => load('esc.nuevo', true) !== false;
 const IC_NUEVO = {
   finde: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', explorar: 'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z', mapa: 'M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20',
   eventos: 'M4 7h16v3.5a1.5 1.5 0 000 3V17H4v-3.5a1.5 1.5 0 000-3zM14 7v10', teatro: 'M5 4h14v8a7 7 0 01-14 0zM9 9h.01M15 9h.01M9 13.5c1.8 1.6 4.2 1.6 6 0', cine: 'M4 10h16v10H4zM4 10l-.7-3.5L18.8 3l.8 3.4zM9 5.5l2 3.3M14 4.3l2 3.3',
@@ -19,7 +19,7 @@ function applyNuevo() {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyNuevo);
 function nuevoHTML() {
   const on = nuevo();
-  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-alternanuevo role="switch" aria-checked="${on}"><span class="mas-ic">🎨</span><span><b>Probar el diseño nuevo</b><small>${on ? 'Activado. Apágalo para volver al de siempre.' : 'Otros colores y los eventos como una cartelera. Puedes volver cuando quieras.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-alternanuevo role="switch" aria-checked="${on}"><span class="mas-ic">🎨</span><span><b>Diseño nuevo</b><small>${on ? 'Apágalo para volver al de antes.' : 'Enciéndelo para ver la app como ahora. Puedes volver cuando quieras.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
 }
 document.addEventListener('click', e => { if (!e.target.closest('[data-alternanuevo]')) return;
   save('esc.nuevo', !nuevo()); evVer = ''; evFoco = null; calSel = null; applyNuevo(); cerrarMenu(); render(); });
@@ -89,7 +89,7 @@ function agendaHTML() {
 }
 function agendaDiaHTML(f, k, conForm) {
   const g = enGrupo(), fest = festivo(f), t = tiempoDe(zonaPortada(), f), hoy = hoyISO();
-  const lista = eventosEntre(f, f).filter(([s, v]) => !sigueAbierto(v, f) && (!evSoloFav() || esFav(s)));
+  const lista = eventosEntre(f, f).filter(([s, v]) => !sigueAbierto(v, f) && pasaFav(s));
   // Primero lo que empieza ese día, lo destacado, lo tuyo 💛 y lo que trae foto; así lo que dura toda la semana no sale repetido el primero.
   const peso = ([s, v]) => (v[0] === f ? 0 : 4) + (s.destacado ? -2 : 0) + (favIc(s) ? -1 : 0) + (fotoPropia(s.id) ? 0 : 1), evs = lista.slice().sort((a, b) => peso(a) - peso(b));
   const total = lista.length, ps = g ? planesDelDia(f) : [];
@@ -102,7 +102,7 @@ function agendaDiaHTML(f, k, conForm) {
     ${conForm ? formPlanHTML(planForm) : ''}
     ${evs.length ? `<div class="ag-fila" data-lado="d${f}">${evs.slice(0, AG_TOPE).map(([s]) => { const ya = ps.find(p => p.sitioId === s.id);
       return `<div class="ag-ev ct-${catDe(s)}"><button class="ag-cartel" data-irficha="${esc(s.id)}"><span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${esc(muniCorto(s.municipio))}</span>${miniFicha(s)}</span></button>${g ? ya ? `<button class="ag-va" data-verplan="${esc(ya.id)}" aria-haspopup="dialog">Ya es un plan</button>` : `<button class="ag-va" data-plan="abrir" data-sitio="${esc(s.id)}" data-sabado="${f}" data-carrusel="a" aria-label="Proponer ${esc(s.nombre)} al grupo">¿Vamos?</button>` : ''}</div>`; }).join('')}
-      ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada de tus favoritos este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
+      ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada de tus favoritos este día.' : lmVer() instanceof Set ? 'Nada en esa zona este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
 }
 function planCartelHTML(p) {
   const s = p.sitioId && sitio(p.sitioId), van = p.apuntados || [], voy = van.includes(NUBE.user.uid), nc = ((NUBE.coment || {})[p.id] || []).length, vot = enVotacion(p), foto = s ? fotoImg(s.id) : '';
@@ -237,9 +237,31 @@ function pintarMenuBtn(p) {
 }
 const hayFavFiltro = () => ['esc.favmunis', 'esc.favareas', 'esc.favteatros'].some(k => load(k, []).length);
 let loMioTras = false; // «Mis favoritos» sin tener ninguno: se eligen y, al acabar, ya filtra
+// (v168, pedido del usuario) De entrada, lo tuyo. «Todo» u «Otra zona» son una excepción: no se guardan, y al día siguiente (o al volver a abrir la app) vuelves a lo tuyo.
+let loMio = null, loMioDia = '', zonasMias = false; // null = de entrada · 'fav' · 'todo' · Set de zonas
+const lmVer = () => loMioDia === hoyISO() ? loMio : null;
+const hayZonaFav = () => ['esc.favmunis', 'esc.favareas'].some(k => load(k, []).length); // con solo teatros favoritos no se filtra de entrada: Eventos saldría casi vacío
+const lmPon = v => { loMio = v; loMioDia = hoyISO(); };
+const ZONAS_LM = [['metro', 'Santa Cruz y La Laguna'], ['norte', 'Norte'], ['sur', 'Sur'], ['este', 'Este'], ['oeste', 'Oeste']];
+const muniEnQuick = (m, k) => k === 'metro' ? AREAS_EXTRA.metro[2].includes(m) : muniEnZona(m, k);
+const juntos = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1];
 function loMioHTML() {
-  const on = evSoloFav();
-  return `<div class="lm"><div role="group" aria-label="Qué ver"><button data-lomio="" class="${on ? '' : 'on'}" aria-pressed="${!on}">Todo</button><button data-lomio="1" class="${on ? 'on' : ''}" aria-pressed="${on}">${icN('corazon', on)} Mis favoritos</button></div>${on ? '<button class="lm-c" data-favir>Cambiar</button>' : ''}</div>`;
+  const v = lmVer(), on = evSoloFav(), z = v instanceof Set ? v : null, abre = zonasMias || !!z;
+  const mios = [...favAreas().filter(([k]) => favs().areas.has(k)).map(([, , n]) => n), ...[...favs().munis].map(muniCorto), ...TEATROS.filter(([id]) => load('esc.favteatros', []).includes(id)).map(([, n]) => n)];
+  return invitaHTML() + `<div class="lm"><div role="group" aria-label="Qué ver"><button data-lomio="1" class="${on ? 'on' : ''}" aria-pressed="${on}">${icN('corazon', on)} Mis favoritos</button><button data-lomio="" class="${!on && !z ? 'on' : ''}" aria-pressed="${!on && !z}">Todo</button><button data-lmzonas class="${z ? 'on' : ''}" aria-expanded="${abre}">Otra zona</button></div></div>
+    ${abre ? `<div class="lm-z" role="group" aria-label="Zonas">${ZONAS_LM.map(([k, n]) => `<button data-lmzona="${k}" class="${z && z.has(k) ? 'on' : ''}" aria-pressed="${!!(z && z.has(k))}">${esc(n)}</button>`).join('')}</div>` : ''}
+    ${on && mios.length ? `<p class="lm-q">${esc(mios.length > 3 ? mios.slice(0, 3).join(', ') + ` y ${mios.length - 3} más` : juntos(mios))} <button class="lm-c" data-favir>Cambiar</button></p>` : hayZonaFav() && v !== null ? '<p class="lm-q">Solo por hoy: mañana vuelves a tus favoritos.</p>' : ''}`;
+}
+// Sin favoritos: una tarjeta que los pide. «Ahora no» la aparta 3 días, luego 7 y luego 30.
+let invSel = new Set();
+const invitaToca = () => { const a = load('esc.favaviso', null); return !hayZonaFav() && (!a || hoyISO() >= a.hasta); };
+function posponerInvita() { const n = (load('esc.favaviso', null) || { n: 0 }).n; save('esc.favaviso', { n: n + 1, hasta: masDias(hoyISO(), [3, 7, 30][Math.min(n, 2)]) }); }
+function invitaHTML() {
+  if (!invitaToca()) return '';
+  const n = AGENDAS_LISTAS ? eventosEntre(hoyISO(), masDias(hoyISO(), 7)).length : 0;
+  return `<section class="inv" aria-label="Elige tus zonas"><h2>¿Por dónde te mueves?</h2><p>${n > 20 ? `Hay ${n} eventos esta semana en toda la isla. ` : ''}Elige tus zonas y verás solo lo que te pilla cerca. Lo demás seguirá a un toque.</p>
+    <div class="lm-z" role="group" aria-label="Tus zonas">${ZONAS_LM.map(([k, t]) => `<button data-invz="${k}" class="${invSel.has(k) ? 'on' : ''}" aria-pressed="${invSel.has(k)}">${esc(t)}</button>`).join('')}</div>
+    <div class="inv-b">${invSel.size ? '<button class="inv-ok" data-inv="si">Ver lo mío</button>' : '<button data-inv="munis">Elegir municipios</button>'}<button data-inv="no">Ahora no</button></div></section>`;
 }
 function favFichaHTML(s) {
   const fila = (clave, v, n, on) => `<button class="ff ${on ? 'on' : ''}" data-fav="${clave}" data-v="${esc(v)}" aria-pressed="${on}">${icN('corazon', on)}${on ? `${esc(n)}, en tus favoritos` : `Añadir ${esc(n)} a favoritos`}</button>`;
@@ -248,7 +270,11 @@ function favFichaHTML(s) {
 }
 document.addEventListener('click', e => {
   const l = e.target.closest('[data-lomio]');
-  if (l) { if (l.dataset.lomio && !hayFavFiltro()) { loMioTras = true; abrirBienvenida(); return; } save('esc.evsolofav', !!l.dataset.lomio); render(); return; }
+  if (l) { zonasMias = false; if (l.dataset.lomio && !hayFavFiltro()) { loMioTras = true; abrirBienvenida(); return; } lmPon(l.dataset.lomio ? 'fav' : 'todo'); render(); return; }
+  if (e.target.closest('[data-lmzonas]')) { if (lmVer() instanceof Set) { lmPon(null); zonasMias = false; } else zonasMias = !zonasMias; render(); return; }
+  const lz = e.target.closest('[data-lmzona]'); if (lz) { const k = lz.dataset.lmzona, v = new Set(lmVer() instanceof Set ? lmVer() : []); if (v.has(k)) v.delete(k); else v.add(k); lmPon(v.size ? v : null); zonasMias = true; render(); return; }
+  const iz = e.target.closest('[data-invz]'); if (iz) { const k = iz.dataset.invz; if (invSel.has(k)) invSel.delete(k); else invSel.add(k); render(); return; }
+  const iv = e.target.closest('[data-inv]'); if (iv) { const q = iv.dataset.inv; if (q === 'munis') { loMioTras = true; abrirBienvenida(); return; } if (q === 'si') { save('esc.favareas', [...new Set([...load('esc.favareas', []), ...invSel])]); FAV = null; lmPon(null); } else posponerInvita(); invSel = new Set(); render(); return; }
   if (e.target.closest('[data-favir]')) { cerrarMenu(); masSec = 'favoritos'; ir('mas'); masSec = 'favoritos'; render(); setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x) scrollBy(0, x.getBoundingClientRect().top - document.getElementById('top').getBoundingClientRect().bottom - 8); }, 60); }
 });
 

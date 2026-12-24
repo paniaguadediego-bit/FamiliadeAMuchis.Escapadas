@@ -39,7 +39,9 @@ paths:
 - Franjas (`.ev-sem`, ¡Nuevo!, sin fecha): color liso, y pegadas a la cabecera (`--cab-h` menos los 14 px de margen que añade `altoCab`).
 - Explorar: `explorarCab` + `explorarHTML` sin búsqueda ni filtros; si no, la lista de siempre. Senderos: `trazoSVG` con `TRAZOS`.
 - Grupo: `grupoNuevoHTML` (lo llama `viewNube` cuando hay grupo); `ganasNuevoHTML`, `pasaporteNuevoHTML` (`pasAbierto`; los números, de `datosPasaporte`).
-- Cabecera: `#yo` y `#favbtn` ocultos; `#menubtn` lleva tu cara (`pintarMenuBtn`). Favoritos: `loMioHTML` («Todo | Mis favoritos», `esc.evsolofav`),
+- Cabecera: `#yo` y `#favbtn` ocultos; `#menubtn` lleva tu cara (`pintarMenuBtn`). Favoritos: `loMioHTML` («Mis favoritos | Todo | Otra zona»). De entrada, lo tuyo si
+  hay zonas o municipios (`hayZonaFav`); lo demás va en `loMio` (sin guardar, caduca al cambiar de día, `lmVer`). Filtrar SIEMPRE con `pasaFav(s)`. En el nuevo no se usan `esc.evsolofav` ni `esc.evzonas`.
+  `invitaHTML`: tarjeta sin favoritos (`esc.favaviso` = {n, hasta}). Zona de un municipio: `muniEnZona` (La Orotava: Norte y Teide).
   `favFichaHTML` en la ficha y `[data-favir]` abre ☰ Más → Favoritos.
 - Más: `masNuevoHTML(secs)` con las mismas secciones de `viewMas`; las de `MS_LISTA` van en lista y el resto en bloques con su dato (`sub`).
 - Mapa: `mapaNuevoHTML`; el color de puntos y filtros sale de la clase `ct-t-<tipo>` de `nuevo.css`, la misma de Explorar.
