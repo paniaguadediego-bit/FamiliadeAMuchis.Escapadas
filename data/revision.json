@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-23T06:39Z",
+"actualizado": "2026-12-24T06:45Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
@@ -40,22 +40,6 @@
 "visto": "2026-12-11"
 },
 {
-"id": "rv-lagn-la-laguna-invita-a-redescubrir-la-magia-de-su-navi",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "La Laguna invita a redescubrir la magia de su Navidad a través de las rutas guiadas de belenes",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/La-Laguna-invita-a-redescubrir-la-magia-de-su-Navidad-a-traves-de-las-rutas-guiadas-de-belenes/",
-"desde": "2026-12-14",
-"categoria": "teatro",
-"hasta": "2027-01-05",
-"lugar": "",
-"extracto": "El Ayuntamiento, a través de la concejalía de Turismo, ofrece desde este lunes y hasta el 5 de enero visitas guiadas por el centro histórico para...",
-"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/_SAN3491.jpg_1055712919.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-14"
-},
-{
 "id": "rv-lagn-la-laguna-invita-a-la-ciudadania-a-elegir-los-mejo",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "noticia",
@@ -70,55 +54,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-21"
-},
-{
-"id": "rv-aro-91838",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Espectáculo Arona",
-"url": "https://www.arona.org/Agenda?id=91838",
-"desde": "2026-12-23",
-"categoria": "teatro",
-"hasta": "2026-12-23",
-"lugar": "Auditorio Infanta Leonor",
-"extracto": "« Arona » es una pieza escénica que nace del latido profundo de Canarias, pero que hoy se proyecta como un lenguaje actual de raíz. No es solo un espectáculo inspirado en el folclore: es una relectura escénica del patrimonio cultural, una…",
-"foto": "https://www.arona.org/Portals/0/agenda/91838_00000.png",
-"lat": 28.052973,
-"lon": -16.713093,
-"visto": "2026-12-09"
-},
-{
-"id": "rv-aro-91703",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "Folk Fest Arona - 2026/2027",
-"url": "https://www.arona.org/Agenda?id=91703",
-"desde": "2026-12-23",
-"categoria": "feria",
-"hasta": "2026-12-23",
-"lugar": "Plaza La Pescadora",
-"extracto": "Y 11 fechas más en la agenda. Arona Folk Fest 2026-2027 , tradición, artesanía, gastronomía y folclore canario se unen en este evento único que se celebra en el Paseo Marítimo de Los Cristianos. Cada jueves de 16:00 a 21:30 horas , disfruta de un mercado con artesanía…",
-"foto": "https://www.arona.org/Portals/0/agenda/91689_00000.jpg",
-"lat": 28.050612,
-"lon": -16.71951,
-"visto": "2026-12-22",
-"otras": 11
-},
-{
-"id": "rv-oro-10a-edicion-de-naviteca",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "10.ª edición de NAVITECA",
-"url": "https://www.laorotava.es/es/agenda/10a-edicion-de-naviteca",
-"desde": "2026-12-23",
-"categoria": "otros",
-"hasta": "2026-12-23",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.laorotava.es/sites/default/files/agenda/f73c7f62-89e9-4467-9f2d-905db4390e20.jpeg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-10"
 },
 {
 "id": "rv-oron-la-orotava-celebra-diez-anos-de-naviteca-con-seis-",
@@ -151,22 +86,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
-},
-{
-"id": "rv-lag-ballets-de-tenerife-90-anos-de-danza-00001",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "agenda",
-"titulo": "Ballets de Tenerife – 90 años de danza",
-"url": "https://www.aytolalaguna.es/actualidad/eventos/Ballets-de-Tenerife-90-anos-de-danza-00001/",
-"desde": "2026-12-23",
-"categoria": "teatro",
-"hasta": "2026-12-23",
-"lugar": "Teatro Leal",
-"extracto": "",
-"foto": "http://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/11/ballet.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-21"
 },
 {
 "id": "rv-can-48016",
@@ -457,6 +376,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-11"
+},
+{
+"id": "rv-lag-canarios-en-las-dos-orillas",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "agenda",
+"titulo": "Canarios en las dos orillas",
+"url": "https://www.aytolalaguna.es/actualidad/eventos/Canarios-en-las-dos-orillas/",
+"desde": "2026-12-28",
+"categoria": "otros",
+"hasta": "2026-12-28",
+"lugar": "Teatro Leal",
+"extracto": "",
+"foto": "http://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/CARTEL-DOCUMENTAL-PREMIERE.jpeg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-24"
 },
 {
 "id": "rv-lagn-el-teatro-leal-acoge-familienqo-el-cante-de-las-fa",
@@ -908,6 +843,22 @@
 "visto": ""
 },
 {
+"id": "rv-oro-10a-edicion-de-naviteca",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "10.ª edición de NAVITECA",
+"url": "https://www.laorotava.es/es/agenda/10a-edicion-de-naviteca",
+"desde": "2027-01-05",
+"categoria": "otros",
+"hasta": "2027-01-05",
+"lugar": "",
+"extracto": "",
+"foto": "https://www.laorotava.es/sites/default/files/agenda/f73c7f62-89e9-4467-9f2d-905db4390e20.jpeg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-10"
+},
+{
 "id": "rv-oro-noche-de-reyes",
 "municipio": "La Orotava",
 "clase": "agenda",
@@ -1213,20 +1164,20 @@
 "visto": "2026-12-21"
 },
 {
-"id": "rv-lagn-asaga-canarias-y-el-ayuntamiento-de-la-laguna-pres",
+"id": "rv-lagn-danza-en-breve-cierra-el-ano-en-el-teatro-leal-con",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "noticia",
-"titulo": "ASAGA Canarias y el Ayuntamiento de La Laguna presentan un cortometraje que rinde homenaje a la labor del sector primari",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/ASAGA-Canarias-y-el-Ayuntamiento-de-La-Laguna-presentan-un-cortometraje-que-rinde-homenaje-a-la-labor-del-sector-primario-y-al-producto-local/",
+"titulo": "Danza en Breve cierra el año en el Teatro Leal con Fantastic Futures, de Aleksandar Georgiev",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/Danza-en-Breve-cierra-el-ano-en-el-Teatro-Leal-con-Fantastic-Futures-de-Aleksandar-Georgiev/",
 "desde": "",
-"categoria": "cine",
+"categoria": "teatro",
 "hasta": "",
 "lugar": "",
-"extracto": "La proyección, que busca visibilizar y sensibilizar sobre la problemática y retos de los agricultores, ganaderos y pescadores, tendrá lugar mañana,...",
-"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Asaga.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
+"extracto": "El trabajo que propone la lentitud y la ternura como nuevas formas de radicalidad, llega a la Sala Principal del recinto escénico lagunero este 27 de...",
+"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Danza-en-breve.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
 "lat": null,
 "lon": null,
-"visto": "2026-12-14"
+"visto": "2026-12-24"
 },
 {
 "id": "rv-lagn-el-nuevo-grupo-2-del-foro-economico-y-social-de-la",
@@ -1243,6 +1194,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-17"
+},
+{
+"id": "rv-lagn-la-laguna-facilita-las-compras-navidenas-con-un-se",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "noticia",
+"titulo": "La Laguna facilita las compras navideñas con un servicio gratuito de empaquetado de regalos en cuatro distritos del muni",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/La-Laguna-facilita-las-compras-navidenas-con-un-servicio-gratuito-de-empaquetado-de-regalos-en-cuatro-distritos-del-municipio/",
+"desde": "",
+"categoria": "otros",
+"hasta": "",
+"lugar": "",
+"extracto": "La iniciativa, promovida por el área de Comercio en colaboración con La Laguna Zona Comercial y FAUCA, se complementa con actividades de dinamización...",
+"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Foto-recurso-servicio-de-empaquetado-2.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
+"lat": null,
+"lon": null,
+"visto": "2026-12-24"
 },
 {
 "id": "rv-lagn-la-laguna-retrata-la-esencia-de-su-navidad-a-trave",
@@ -1275,22 +1242,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-21"
-},
-{
-"id": "rv-lagn-la-laguna-tine-de-rosa-la-navidad-con-la-plantacio",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "La Laguna tiñe de rosa la Navidad con la plantación de 10.000 flores de Pascua",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/La-Laguna-tine-de-rosa-la-Navidad-con-la-plantacion-de-10.000-flores-de-Pascua/",
-"desde": "",
-"categoria": "feria",
-"hasta": "",
-"lugar": "",
-"extracto": "La campaña de plantación de flor de temporada apuesta este año por una combinación de tonalidades rosas y fucsias que rompe con el tradicional rojo...",
-"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Flor-de-Parcua-2.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
-"lat": null,
-"lon": null,
-"visto": "2026-12-16"
 },
 {
 "id": "rv-lagn-la-laguna-traza-una-hoja-de-ruta-para-garantizar-e",
@@ -1341,20 +1292,20 @@
 "visto": "2026-12-21"
 },
 {
-"id": "rv-lagn-petite-lorena-regresa-al-teatro-leal-con-su-nuevo-",
+"id": "rv-lagn-papa-noel-y-su-gran-comitiva-regresan-a-la-laguna-",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "noticia",
-"titulo": "Petite Lorena regresa al Teatro Leal con su nuevo espectáculo",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/Petite-Lorena-regresa-al-Teatro-Leal-con-su-nuevo-espectaculo/",
+"titulo": "Papá Noel y su gran comitiva regresan a La Laguna para regalar magia e ilusión a todas las familias del municipio",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/Papa-Noel-y-su-gran-comitiva-regresan-a-La-Laguna-para-regalar-magia-e-ilusion-a-todas-las-familias-del-municipio/",
 "desde": "",
 "categoria": "teatro",
 "hasta": "",
 "lugar": "",
-"extracto": "La humorista palmera agota todas las localidades del espacio cultural lagunero",
-"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Petite-Lorena.jpg_1055712919.jpg",
+"extracto": "El recorrido se iniciará a las 19:00 horas y contará con un tramo sin ruidos y con una zona específica para personas con movilidad reducida",
+"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Cabalgata-2.jpg_1055712919.jpg",
 "lat": null,
 "lon": null,
-"visto": "2026-12-16"
+"visto": "2026-12-24"
 },
 {
 "id": "rv-tac-15909",
