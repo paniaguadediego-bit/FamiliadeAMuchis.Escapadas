@@ -1,6 +1,6 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-24T06:38Z",
+"actualizado": "2026-12-24T07:38Z",
 "eventos": [
 {
 "id": "tk-la-ultima-cena-25-de-diciembre",
@@ -337,6 +337,22 @@
 "lon": -16.31466,
 "aprox": true,
 "visto": ""
+},
+{
+"id": "tk-miles-gloriosus-dhoy-teatro-teatro-leal-de-la-laguna",
+"nombre": "Miles Gloriosus - D'Hoy Teatro - Teatro Leal de La Laguna",
+"desde": "2027-01-27",
+"hasta": "2027-01-27",
+"lugar": "Teatro Leal",
+"municipio": "San Cristóbal de La Laguna",
+"categoria": "teatro",
+"extracto": "Miles Gloriosus, o El Soldado Fanfarrón, como también se le conoce a esta historia, cuenta la llegada a la ciudad del soldado más arrogante y codiciado, y cómo este da rienda de las hazañas que no ha hecho durante la guerra, siendo burlado…",
+"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/qZprDlG9V34P.jpg",
+"url": "https://tickety.es/event/miles-gloriosus-dhoy-teatro-teatro-leal-de-la-laguna",
+"lat": 28.48749,
+"lon": -16.31466,
+"aprox": true,
+"visto": "2026-12-24"
 },
 {
 "id": "tk-jamming-session-teatro-leal-de-la-laguna",
