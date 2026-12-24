@@ -109,6 +109,10 @@ VISTO, base = [], 'https://canarias.events/es/tenerife/'
 def pags(u): VISTO.append(u); return {base: '<a href="/es/tenerife/march-2027/">Marzo</a><a href="/es/tenerife/event/a1-uno/">', base + 'march-2027/': '<a href="/es/tenerife/event/b2-dos/">'}.get(u, '')
 ot.get, ot.PAUSA = pags, 0
 ok('canarias.events: portada y meses, sin repetir', ot.de_portada([(base + 'event/a1-uno/', '2026-12-01T00:00:00')], '2026-12-22') == [(base + 'event/a1-uno/', '2026-12-01T00:00:00'), (base + 'event/b2-dos/', '2026-12')])
+# (v172) La guagua de un ayuntamiento a la fiesta de otro municipio lo dice en el nombre; la fiesta misma, no.
+def guagua(org, desc): return ot.a_evento({'name': 'Bajada de la Virgen', 'startDate': '2027-09-07', 'description': desc, 'location': {'name': 'Plaza', 'address': {'addressLocality': 'Güímar'}}, 'organizer': {'name': org}}, 'ce-', 'https://a.es/x', 'a.es')['nombre']
+ok('guagua desde otro municipio: se dice', guagua('Ilustre Ayuntamiento de El Sauzal', 'Salida en guagua hacia Güímar') == 'Bajada de la Virgen (en guagua desde El Sauzal)')
+ok('si es del mismo municipio o no hay guagua, el nombre tal cual', guagua('Ayuntamiento de Güímar', 'Salida en guagua') == guagua('Ayuntamiento de El Sauzal', 'Fiesta') == 'Bajada de la Virgen')
 # (v155) Las marcas de formato no llegan a la app.
 ok('sin asteriscos ni guiones de lista', ot.limpio('Obra basada en *Niebla*. - **Viernes 8:** 20:00 - 22:00. **Precio:** 5 €') == 'Obra basada en Niebla. · Viernes 8: 20:00 - 22:00. Precio: 5 €')
 ok('ni la que se queda a medias', ot.sin_marcas('Presenta *Usted no está…') == 'Presenta Usted no está…' and ot.sin_marcas('Hotel 5* y más') == 'Hotel 5* y más')

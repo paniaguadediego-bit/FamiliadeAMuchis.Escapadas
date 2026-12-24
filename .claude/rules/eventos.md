@@ -26,6 +26,7 @@ paths:
 - `agenda_otras.py` (también en `eventos.yml`): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
   del sitemap, schema.org «Event») → `data/agenda_tenerifemusic|hoytenerife|canariasevents.json`; caché `ignorar` por lastmod y
   `completo`; todo con VERIFICAR. canarias.events: sitemap + portada y páginas de mes (`de_portada`, v153: el sitemap no las trae todas). Tomaticket NO se lee.
+  Guagua de un ayuntamiento a la fiesta de otro municipio: lo dice el nombre (`salida_en_guagua`, v172); no es un duplicado de la fiesta (p. ej. la del Socorro).
 - `lagenda.yml` (0:17 UTC, de madrugada): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
   nuevas o 40 min por noche, caché `ignorar`/`completo`; ficha leída por su texto (no hay datos estándar).
 - `cine.yml` (0:11, 6:17 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).

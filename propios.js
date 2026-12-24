@@ -46,10 +46,10 @@ function ponerUbicacion(c, cambiarMuni = true) {
 
 // ---------- formulario ----------
 function propioFormHTML() {
-  const f = propioForm, hay = isFinite(f.lat) && f.lat !== null;
+  const f = propioForm, hay = isFinite(f.lat) && f.lat !== null, ev = f.tipo === 'evento', ej = ev ? 'Nombre (p. ej. Fiesta de San Roque)' : 'Nombre (p. ej. Guachinche El Lagar)', que = ev ? '¿De qué va? (hora, entradas, qué llevar…)' : '¿Qué tiene de bueno? (lo que pedir, cuándo abre…)'; // (v172) habla de lo que añades
   return `<div class="card propio-form" id="propio-form">
-    <h3>${f._id ? '✏️ Editar sitio' : '➕ Añadir un sitio al grupo'}</h3>
-    <input id="pf-n" maxlength="80" aria-label="Nombre (p. ej. Guachinche El Lagar)" placeholder="Nombre (p. ej. Guachinche El Lagar)" value="${esc(f.nombre || '')}">
+    <h3>${f._id ? '✏️ Editar' : '➕ Añadir'} ${ev ? 'un evento' : 'un sitio'}${f._id ? '' : ' al grupo'}</h3>
+    <input id="pf-n" maxlength="80" aria-label="${ej}" placeholder="${ej}" value="${esc(f.nombre || '')}">
     <div class="row">
       <label class="orden-sel"><span class="vh">Tipo</span><select id="pf-t">${Object.entries(TIPOS).map(([k, [ic, n]]) => `<option value="${k}" ${f.tipo === k ? 'selected' : ''}>${ic} ${n}</option>`).join('')}</select></label>
       <label class="orden-sel"><span class="vh">Municipio</span><select id="pf-m">${MUNICIPIOS.map(m => `<option ${f.municipio === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
@@ -58,7 +58,7 @@ function propioFormHTML() {
     <div class="acciones"><button class="sec mini" data-propio="gps">📍 Estoy aquí</button><button class="sec mini" data-propio="mapa">🗺️ Tocar en el mapa</button></div>
     <input id="pf-l" aria-label="Pega un enlace de Google Maps" placeholder="…o pega un enlace de Google Maps" autocomplete="off">
     ${f.tipo === 'evento' ? `<div class="row"><div style="flex:1"><label class="muted" for="pf-desde">Desde</label><input type="date" id="pf-desde" value="${esc(f.desde || '')}"></div><div style="flex:1"><label class="muted" for="pf-hasta">Hasta</label><input type="date" id="pf-hasta" value="${esc(f.hasta || '')}"></div></div>` : ''}
-    <textarea id="pf-d" maxlength="600" aria-label="¿Qué tiene de bueno? (lo que pedir, cuándo abre…)" placeholder="¿Qué tiene de bueno? (lo que pedir, cuándo abre…)">${esc(f.desc || '')}</textarea>
+    <textarea id="pf-d" maxlength="600" aria-label="${que}" placeholder="${que}">${esc(f.desc || '')}</textarea>
     <input id="pf-u" maxlength="300" aria-label="Web o enlace (opcional)" placeholder="Web o enlace (opcional)" value="${esc(f.url || '')}">
     <div class="row"><button data-propio="guardar">💾 Guardar</button><button class="sec" data-propio="cerrar">Cancelar</button></div>
   </div>`;

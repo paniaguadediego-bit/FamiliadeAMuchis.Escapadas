@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v172 · Dos retoques (2026-12-24)
+- «Añadir un evento» abría un formulario titulado «Añadir un sitio al grupo»: ahora el título, el ejemplo de nombre y la descripción hablan de lo que añades o editas.
+- «Bajada de la Virgen del Socorro» y «Romería del Socorro» NO son lo mismo: la primera es la guagua del Ayuntamiento de El Sauzal para ir a ella (7 de septiembre de 2027, 5:30,
+  visto en la ficha de canarias.events). Se quedan las dos y el nombre lo dice. El lector lo hará solo con otras parecidas.
+
 ## v171 · 📷 Tu foto en un sitio (2026-12-24)
 - En la ficha de un sitio sin foto sale el hueco «Pon tu foto»; en los que ya tienen, 📷 al pie. La tuya va delante, y se puede cambiar o quitar (vuelve la de antes).
 - Se queda solo en ese móvil: no se sube al grupo ni a ningún sitio. Se guarda reducida y sin datos ocultos (lugar, fecha, modelo del móvil).

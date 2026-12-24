@@ -85,6 +85,15 @@ def foto_de(img):
     return img if isinstance(img, str) and img.startswith('http') else ''
 
 
+def salida_en_guagua(x, muni, texto):
+    """(v172) Un ayuntamiento lleva a sus vecinos en guagua a la fiesta de OTRO municipio: se dice en el nombre, para no confundirlo con la fiesta."""
+    org = x.get('organizer') or {}
+    org = org[0] if isinstance(org, list) and org else org
+    m = re.search(r'Ayuntamiento de (.+)', str(org.get('name') or '')) if isinstance(org, dict) else None
+    de = municipio(m.group(1)) if m else None
+    return f' (en guagua desde {de})' if de and de != muni and re.search(r'salida en guagua', texto, re.I) else ''
+
+
 def a_evento(x, prefijo, url, web, musica=False):
     """Bloque schema.org «Event» → evento de la app, o None si no vale."""
     nombre = limpio(x.get('name'), 100)
@@ -107,6 +116,7 @@ def a_evento(x, prefijo, url, web, musica=False):
     if not muni or dias > MAX_DIAS or NO_EVENTO.search(nombre):
         return None
     ex = limpio(x.get('description'))
+    nombre += salida_en_guagua(x, muni, ex)
     geo = lug.get('geo') or {}
     try:
         lat, lon = float(geo['latitude']), float(geo['longitude'])
