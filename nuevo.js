@@ -145,12 +145,12 @@ function explorarCab(filtrando) {
   return `<div class="sel-f">${selHTML(CARAS_EX, 'sitios', 'Ver los sitios en')}${filtrando ? '<button class="sel-b" data-exvolver>‹ Todo Explorar</button>' : `<button data-exfiltros aria-expanded="${abierto}" class="sel-b ${abierto ? 'on' : ''}">Filtros y orden</button>`}</div>`;
 }
 function explorarHTML(lista) {
-  const base = SITIOS.filter(s => enIsla(s) && !s.agenda && s.tipo !== 'evento'), conFoto = base.filter(s => FOTOS[s.id] && marca(s.id).estado !== 'no');
+  const base = SITIOS.filter(s => enIsla(s) && !s.agenda && s.tipo !== 'evento'), conFoto = base.filter(s => tieneFoto(s.id) && marca(s.id).estado !== 'no');
   const g = barajaDia(conFoto.filter(s => marca(s.id).estado !== 'fuimos' && /sendero|playa|mirador|naturaleza/.test(s.tipo)), 'g')[0];
   const fila = (k, tit, l, filtro) => l.length < 3 ? '' : `<div class="ex-tit"><h2>${esc(tit)}</h2>${filtro ? `<button data-filtro="${filtro[0]}" data-v="${filtro[1]}">Ver todo</button>` : ''}</div>
     <div class="ex-fila" data-lado="x${k}">${l.slice(0, 8).map(s => `<button class="ex-s" data-irficha="${esc(s.id)}"><span class="ex-f ct-t-${s.tipo}">${fotoImg(s.id, '', true)}</span><b>${esc(s.nombre)}</b><small>${esc(exSub(s))}${distCasa(s) != null ? ` · a ${esc(fmtKm(distCasa(s)))}` : ''}</small></button>`).join('')}</div>`;
   const de = (k, f) => barajaDia(conFoto.filter(f), k);
-  const cerca = casa() ? conFoto.filter(s => distCasa(s) != null).sort((a, b) => distCasa(a) - distCasa(b)) : [], quieren = base.filter(s => ganas(s.id) > 0 && marca(s.id).estado !== 'fuimos' && FOTOS[s.id]).sort((a, b) => ganas(b.id) - ganas(a.id));
+  const cerca = casa() ? conFoto.filter(s => distCasa(s) != null).sort((a, b) => distCasa(a) - distCasa(b)) : [], quieren = base.filter(s => ganas(s.id) > 0 && marca(s.id).estado !== 'fuimos' && tieneFoto(s.id)).sort((a, b) => ganas(b.id) - ganas(a.id));
   return `${g ? `<button class="ex-g" data-irficha="${esc(g.id)}">${fotoImg(g.id)}<span class="ex-gt"><span class="ex-pill">${esc(tipoNom(g.tipo))}${g.km ? ` · ${esc(exSub(g))}` : ''}</span><b>${esc(g.nombre)}</b><small>${esc(g.municipio)}</small></span></button>` : ''}
     <div class="ex-tipos">${EX_TIPOS.map(([t, n]) => [t, n, base.filter(s => s.tipo === t).length]).filter(x => x[2]).map(([t, n, c]) => `<button class="ct-t-${t}" data-filtro="fTipo" data-v="${t}"><b>${n}</b><small>${c} sitios</small></button>`).join('')}</div>
     ${fila('ganas', enGrupo() ? 'Con ganas de ir' : 'Quieres ir', quieren)}${fila('cerca', 'Cerca de ti', cerca)}

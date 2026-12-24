@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v171 · 📷 Tu foto en un sitio (2026-12-24)
+- En la ficha de un sitio sin foto sale el hueco «Pon tu foto»; en los que ya tienen, 📷 al pie. La tuya va delante, y se puede cambiar o quitar (vuelve la de antes).
+- Se queda solo en ese móvil: no se sube al grupo ni a ningún sitio. Se guarda reducida y sin datos ocultos (lugar, fecha, modelo del móvil).
+- Sale también en la lista, el mapa y Explorar, y funciona sin conexión. «Borrar mis marcas» no la toca.
+- La copia de Lo tuyo lleva ahora marcas y fotos; al importarla no pisa las que ya tengas.
+- No vale para eventos. Prueba nueva: `pruebas/fotos_mias.js`.
+
 ## v170 · 🧹 Fuera el diseño de antes (2026-12-24)
 - Decisión del usuario. Se van el interruptor «Diseño nuevo», los modos sencillo y completo, ☰ Más, el menú ⋮, el corazón de la cabecera, la rueda y el calendario
   de Planes, la ruleta de cines y el pase de carteles. Están en git hasta la v169.

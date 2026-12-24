@@ -2,6 +2,7 @@
 paths:
   - "data/sitios.json"
   - "data/fotos.json"
+  - "misfotos.js"
   - "data/senderos.json"
   - "propios.js"
   - "islas.js"
@@ -31,5 +32,7 @@ cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea.
   categorías de Commons (`categorymembers` del municipio: el buscador se satura; autor y licencia obligatorios y mirarlas antes), sin banderas, escudos,
   logos ni mapas; miniatura = 330px. Un SITIO sin foto → icono o banner de color, nunca
   inventada (los EVENTOS sí llevan siempre foto: `eventos.md`). `autor` y `licencia` en TODAS: lo comprueba `pruebas/coherencia.js`.
+- Foto propia (v171, `misfotos.js`): cualquiera pone la suya en un sitio (no en eventos). `fotoPropia` da primero la de `MIS_FOTOS`, luego `FOTOS` y las agendas; para saber
+  si un sitio tiene foto, `tieneFoto(id)`. Se redibuja (1280 y 330 px, JPEG), así pierde el EXIF. Solo en ese móvil: que la vea el grupo está sin decidir.
 - Eventos con regla de fecha `cuando` (de la fuente, literal): `fija` {mes, dia, dias} · `pascua` {desde, hasta} · `semana`
   {mes, dow, n} · `fechas` {lista}. `destacado: true` = los grandes (Carnaval, Corpus de La Orotava, Romería del Socorro…).

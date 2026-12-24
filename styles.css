@@ -772,7 +772,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v170"; }
+:root { --css-ver: "v171"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1242,3 +1242,10 @@ button.portada-t { width: auto; min-height: 2.75rem; margin: -.55rem 0; padding:
 .pf-nom { align-self: flex-start; max-width: 100%; padding: 3px 9px; margin-left: -3px; border-radius: 12px; background: rgba(0,0,0,.6); }
 /* (v168) Dos fechas en una fila: con letra grande la segunda se salía de la pantalla; ahora pasa debajo */
 .row:has(> div > input[type="date"]) { flex-wrap: wrap; align-items: flex-end; } .row > div:has(> input[type="date"]) { flex: 1 1 9.5rem !important; min-width: 0; } .row > div > input[type="date"] { width: 100%; min-width: 0; max-width: 100%; }
+
+/* 📷 (v171) Tu foto en la ficha (misfotos.js) */
+.foto-hueco { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-height: 4.6rem; justify-content: center; margin: 6px 0 8px; border: 2px dashed color-mix(in srgb, var(--fg) 35%, transparent); border-radius: 14px; background: transparent; color: var(--fg); }
+.foto-hueco small { color: var(--muted); font-weight: 400; }
+.foto-mia { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 0 0 6px; }
+.foto-mia button { width: auto; min-height: 40px; }
+[data-fotomia][aria-busy] { opacity: .5; pointer-events: none; }

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v170';
+const VERSION = 'v171';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -89,7 +89,7 @@ const miniNombre = id => id.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 9
 fetch('data/miniaturas.json').then(r => r.json()).then(d => { MINIS = new Set(d || []); renderPronto(); }).catch(() => {});
 // (v150) Todo evento lleva foto: la suya; si su web no la da, la del sitio donde es o una de su municipio (Wikimedia Commons, y se dice
 // de dónde es: 📍 en la miniatura y su nombre al abrir); y si tampoco, el dibujo de su categoría. Nunca una inventada.
-const fotoPropia = id => FOTOS[id] || FOTOS_AG[id];
+const fotoPropia = id => MIS_FOTOS[id] || FOTOS[id] || FOTOS_AG[id]; // (v171) la tuya manda (misfotos.js)
 const mini330 = src => src.replace('/960px-', '/330px-');
 let apoyoN = 0, apoyoPor = null, APOYO = {};
 function apoyoDe(s) { // → { src, mini, de } (de = sitio de la foto; sin él, es el dibujo)
@@ -102,7 +102,8 @@ function apoyoDe(s) { // → { src, mini, de } (de = sitio de la foto; sin él, 
   if (!x) { const d = catDibujo(s) || 'icons/cat/otros.webp'; return { src: d, mini: d }; }
   return APOYO[s.id] = { src: FOTOS[x.id].src, mini: mini330(FOTOS[x.id].src), de: x.nombre, archivo: FOTOS[x.id].archivo, autor: autorDe(x.id) };
 }
-const fotoSrc = (id, mini) => { const f = fotoPropia(id);
+const fotoSrc = (id, mini) => { const f = fotoPropia(id), mia = MIS_FOTOS[id];
+  if (mia) return mini ? mia.mini : mia.src;
   if (f && !mini) return f.src;
   if (f && FOTOS[id]) return mini330(f.src);
   if (f && MINIS.has(f.mini || id)) return `fotos/ev/${miniNombre(f.mini || id)}.webp`; // en listas, nunca la enorme
@@ -110,7 +111,7 @@ const fotoSrc = (id, mini) => { const f = fotoPropia(id);
   const a = apoyoDe(sitio(id)); return a ? (mini ? a.mini : a.src) : ''; };
 const autorDe = id => FOTOS[id] && FOTOS[id].autor ? `${FOTOS[id].autor} · ${FOTOS[id].licencia} · ` : ''; // (v161) autor y licencia, también cuando la foto es prestada
 const creditoApoyo = a => a && a.de ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(a.archivo || '')}" target="_blank" rel="noopener">📍 Foto de ${esc(a.de)} · ${esc(a.autor || '')}Wikimedia Commons</a>` : '';
-const fotoCredito = id => !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 ${esc(autorDe(id))}Wikimedia Commons</a>` : creditoApoyo(apoyoDe(sitio(id)));
+const fotoCredito = id => MIS_FOTOS[id] ? '<span class="credito">📷 Tu foto · solo en este móvil</span>' : !FOTOS[id] && FOTOS_AG[id] ? `<a class="credito" href="${esc(FOTOS_AG[id].enlace)}" target="_blank" rel="noopener">📷 ${esc(FOTOS_AG[id].credito || 'Turismo de Tenerife')}</a>` : FOTOS[id] && FOTOS[id].archivo ? `<a class="credito" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(FOTOS[id].archivo)}" target="_blank" rel="noopener">📷 ${esc(autorDe(id))}Wikimedia Commons</a>` : creditoApoyo(apoyoDe(sitio(id)));
 // <img> perezosa. Si no carga, prueba las siguientes (data-f): la grande y, en eventos, la del sitio; si ninguna, desaparece.
 function fotoImg(id, cls = '', mini = false) {
   const peq = mini || (cls === 'banner-foto' && !fotoPropia(id)), src = fotoSrc(id, peq); if (!src) return '';
@@ -300,6 +301,7 @@ function fichaHTML(s) {
       ${s.tipo === 'evento' && typeof catSello === 'function' ? `<span class="cat-esquina">${catSello(s)}</span>` : ''}<span class="est">${est}</span></summary>`}
     <div class="cuerpo">
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}
+      ${fotoMiaHTML(s)}
       ${cuandoHTML(s)}
       <p>${esc(s.desc)}</p>
       ${s.tipo === 'sendero' ? senderoHTML(s) : ''}
@@ -318,7 +320,7 @@ function fichaHTML(s) {
       ${planesEnFicha(s.id)}
       <div class="ficha-pie">${s.propio ? `<span class="fuente propio-de">👥 ${esc(s.fuente)}${webDe(s.url) ? ` · <a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">enlace</a>` : ''}</span>`
         : `<span class="fuente">📚 ${webDe(s.url) ? `<a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</span>`}
-        <span class="pie-ic"><button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>
+        <span class="pie-ic">${fotoMiaPie(s)}<button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>
       ${accionesPropio(s) ? `<div class="acciones">${accionesPropio(s)}</div>` : ''}
     </div></details>`;
 }
@@ -728,11 +730,11 @@ function confirmar({ ic = '❓', titulo = '¿Seguro?', texto = '', si = 'Sí', n
   return new Promise(ok => {
     const f = document.createElement('div'); f.className = 'confirma-fondo';
     f.innerHTML = `<div class="confirma" role="alertdialog" aria-modal="true" aria-labelledby="cf-t"><div class="cf-ic">${ic}</div><h3 id="cf-t">${esc(titulo)}</h3>${texto ? `<p>${esc(texto)}</p>` : ''}
-      <div class="cf-bot"><button class="sec" data-cf="no">${esc(no)}</button><button class="${peligro ? 'danger' : ''}" data-cf="si">${esc(si)}</button></div></div>`;
+      <div class="cf-bot">${no ? `<button class="sec" data-cf="no">${esc(no)}</button>` : ''}<button class="${peligro ? 'danger' : ''}" data-cf="si">${esc(si)}</button></div></div>`;
     const fin = v => { f.remove(); document.removeEventListener('keydown', tecla); ok(v); };
     const tecla = e => { if (e.key === 'Escape') fin(false); };
     f.addEventListener('click', e => { const b = e.target.closest('[data-cf]'); if (b) fin(b.dataset.cf === 'si'); else if (e.target === f) fin(false); });
-    document.addEventListener('keydown', tecla); document.body.appendChild(f); f.querySelector('[data-cf="no"]').focus();
+    document.addEventListener('keydown', tecla); document.body.appendChild(f); f.querySelector('[data-cf]').focus();
   });
 }
 // (v53) Cada utilidad en su botón (se abre debajo; una a la vez). La letra, siempre a la vista. El tema se cambia arriba (🌓).
@@ -744,16 +746,17 @@ const secsMas = () => [ // (v169) se reparten entre Planes, Grupo y lo tuyo (`SE
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
     ['diario', '📔', 'Mi diario', () => diarioHTML()],
     ['resumen', '🖨️', 'Resumen del año', () => resumenBotonesHTML()],
-    ['fotos', '📷', 'Fotos sin conexión', () => `<div class="card"><p class="muted">Las fotos que ves se quedan en el móvil. Para tenerlas todas antes de ir a una zona sin cobertura (unos 45 MB, mejor con wifi):</p>
+    ['fotos', '📷', 'Fotos', () => `<div class="card"><p>${(n => n ? `Has puesto <b>${n}</b> ${n === 1 ? 'foto tuya' : 'fotos tuyas'}.` : 'Puedes poner tu foto en cualquier sitio: abre su ficha y toca 📷.')(Object.keys(MIS_FOTOS).length)} Las tuyas se quedan solo en este móvil y no las ve el grupo.</p>
+      <p class="muted">Las demás fotos que ves también se quedan en el móvil. Para tenerlas todas antes de ir a una zona sin cobertura (unos 45 MB, mejor con wifi):</p>
       <button class="sec" data-fotosdl>⬇️ Descargar todas las fotos</button></div>`],
-    ['copia', '💾', 'Copia de mis marcas', () => `<div class="card"><p class="muted">Tus marcas viven en este móvil. Guarda una copia por si cambias de móvil o borras datos del navegador.</p>
+    ['copia', '💾', 'Copia de mis marcas y fotos', () => `<div class="card"><p class="muted">Tus marcas y tus fotos viven en este móvil. Guarda una copia (lleva las dos cosas) por si cambias de móvil o borras datos del navegador.</p>
       <div class="row"><button class="sec" data-exportar>⬇️ Exportar</button><button class="sec" data-importar>⬆️ Importar</button></div></div>`],
     ['instalar', '📲', 'Instalar en el móvil', () => `<div class="card"><ol class="pasos"><li><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».</li>
       <li><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</li>
       <li>Ábrela una vez con conexión: desde entonces funciona sin ella (las calles del mapa, solo las zonas que hayas visto).</li></ol></div>`],
     ['datos', '📚', 'Sobre los datos', () => `<div class="card"><p>Cada sitio lleva su fuente. Lo marcado con <span class="ver">⚠️ VERIFICAR</span> está pendiente de comprobar (coordenadas, horarios, precios o accesos): confírmalo antes de ir.</p>
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
-    ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas${grupoEsperado() ? ', también las que ve el grupo' : ' de este móvil'} (no se puede deshacer, salvo con una copia).</p><button class="danger" data-borrar>Borrar todas mis marcas</button></div>`],
+    ['borrar', '🧹', 'Borrar mis marcas', () => `<div class="card"><p class="muted">Borra todas tus marcas${grupoEsperado() ? ', también las que ve el grupo' : ' de este móvil'} (no se puede deshacer, salvo con una copia). Tus fotos no se borran.</p><button class="danger" data-borrar>Borrar todas mis marcas</button></div>`],
   ].filter(Boolean);
 function viewMas() {
   return loTuyoHTML();
@@ -763,7 +766,8 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-mass
 document.addEventListener('click', async e => {
   const lt = e.target.closest('[data-setletra]'); if (lt) { save('esc.letra', lt.dataset.setletra); applyLetra(); render(); if (tab === 'mapa') pintarMapa(); return; }
   if (e.target.closest('[data-exportar]')) {
-    const txt = JSON.stringify({ app: 'escapadas', version: VERSION, exportado: new Date().toISOString(), marcas }, null, 1);
+    const fotos = await fotosParaCopia(); if (!fotos) alert('No se han podido leer tus fotos: la copia lleva solo las marcas.');
+    const txt = JSON.stringify({ app: 'escapadas', version: VERSION, exportado: new Date().toISOString(), marcas, ...(fotos && Object.keys(fotos).length ? { fotos } : {}) }, null, 1);
     const nombre = `escapadas-marcas-${hoyISO()}.json`, f = new File([txt], nombre, { type: 'application/json' });
     try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: nombre }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -798,13 +802,13 @@ $('#file').addEventListener('change', async e => {
       if (quitadas[id]) { v.actualizado = Date.now(); delete quitadas[id]; } // la habías quitado y ahora la recuperas: manda la copia
     }
     save('esc.borradas', quitadas);
-    save(K_MARCAS, marcas); nuevas.forEach(subirMarca); alert(`Importadas ${nuevas.length} marcas.`); render(); // (v145) y al grupo, si lo hay
+    save(K_MARCAS, marcas); nuevas.forEach(subirMarca); const nf = await importarFotos(d.fotos); alert(`Importadas ${nuevas.length} marcas${nf ? ` y ${nf} ${nf === 1 ? 'foto' : 'fotos'}` : ''}.`); render(); // (v145) y al grupo, si lo hay
   } catch { alert('Ese archivo no es una copia de marcas de Escapadas.'); }
 });
 
 // ---------- arranque ----------
 // (v77) La versión ya no va en la cabecera: solo al pie de «Lo tuyo».
-render();
+render(); cargarMisFotos();
 if (tab !== 'finde' && !(history.state && history.state.escTab)) history.pushState({ escTab: 1 }, ''); // (v122) atrás → Planes
 iniciarNube();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -824,7 +828,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') cerrarBusca(); });
 // ---------- 🔍 Buscar en todo (v84): sitios, eventos, películas, planes, festivos, municipios y opciones ----------
 const OPCIONES_BUSCA = [['tiempo', '🌤️', 'El tiempo', 'previsión lluvia sol calor viento'], ['favoritos', '💛', 'Favoritos', 'municipios áreas cines'],
   ['festivos', '🎉', 'Festivos', 'calendario local'], ['diario', '📔', 'Mi diario', 'visitados'], ['resumen', '🖨️', 'Resumen del año', 'pdf imprimir'],
-  ['fotos', '📷', 'Fotos sin conexión', 'descargar'], ['copia', '💾', 'Copia de mis marcas', 'exportar importar'], ['instalar', '📲', 'Instalar en el móvil', 'android iphone'],
+  ['fotos', '📷', 'Fotos', 'sin conexión descargar mis fotos'], ['copia', '💾', 'Copia de mis marcas y fotos', 'exportar importar'], ['instalar', '📲', 'Instalar en el móvil', 'android iphone'],
   ['datos', '📚', 'Sobre los datos', 'fuentes wikipedia'], ['borrar', '🧹', 'Borrar mis marcas', ''], ['pasaporte', '🛂', 'Pasaporte', 'sellos municipios'],
   ['grupo', '👥', 'Grupo', 'perfil código invitar unirme salir cerrar sesión'], ['mapa', '🗺️', 'Mapa', ''], ['cine', '🎬', 'Cine', 'cartelera películas sesiones'], ['teatro', '🎭', 'Teatro', 'obras espectáculos cultura cartelera']];
 let buscaQ = '';
