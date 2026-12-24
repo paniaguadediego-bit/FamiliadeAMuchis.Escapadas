@@ -27,10 +27,10 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-alternanu
 // ---------- cartelera ----------
 // Cada evento sigue siendo su ficha de siempre (fichaHTML): solo cambia la tapa. Al tocarla se abre a todo el ancho.
 let cartelGrande = '';
-const enCartel = s => nuevo() && sencillo() && tab === 'eventos' && s.tipo === 'evento';
-const cartelCls = s => ` ct ct-${catDe(s)}${cartelGrande === s.id ? ' ct-grande' : ''}${s.nombre.length > 44 ? ' ct-largo' : ''}`;
+const enCartel = s => nuevo() && (tab === 'cultura' || (sencillo() && tab === 'eventos')) && s.tipo === 'evento'; // Teatro, en los dos modos
+const cartelCls = s => ` ct ct-${tab === 'cultura' ? 'd' + new Date(teatroDia(s) + 'T12:00').getDay() : catDe(s)}${cartelGrande === s.id ? ' ct-grande' : ''}${s.nombre.length > 44 ? ' ct-largo' : ''}`;
 function cartelHTML(s, est) {
-  const d = diaCartel(), f = proximaVez(s, d === 'finde' ? undefined : d), hasta = f && f[1] > (d === 'finde' ? f[0] : d) ? hastaTxt(f) : '', km = distCasa(s), g = cartelGrande === s.id;
+  const d = diaCartel(), f = proximaVez(s, d === 'finde' ? undefined : d), hasta = tab === 'cultura' ? (f ? f[0] < hoyISO() ? hastaTxt(f) : `${f[0] === f[1] ? new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '') + ' ' : ''}${fechaCorta(f)}` : '') : f && f[1] > (d === 'finde' ? f[0] : d) ? hastaTxt(f) : '', km = distCasa(s), g = cartelGrande === s.id;
   const mini = `<span class="ct-foto"${g && fotoSrc(s.id, true) ? ` style="background-image:url('${esc(fotoSrc(s.id, true))}')"` : ''}>${g ? fotoImg(s.id) : miniFicha(s)}</span>`;
   return `<summary>${g ? mini : ''}<span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${hasta ? `<b>${esc(hasta)}</b>` : ''}<span>${esc(muniCorto(s.municipio))}</span>${km != null ? `<span>a ${esc(fmtKm(km))}</span>` : ''}<span class="est">${est}</span></span>${g ? '' : mini}</span></summary>`;
 }
@@ -59,7 +59,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-evdi
 const ladoX = {};
 function trasNuevo() {
   document.querySelectorAll('#view [data-lado]').forEach(t => { const k = t.dataset.lado; t.scrollLeft = ladoX[k] || 0; t.addEventListener('scroll', () => { ladoX[k] = t.scrollLeft; }, { passive: true });
-    const b = t.classList.contains('tira-dias') && t.querySelector('.on'); if (b && (b.offsetLeft < t.scrollLeft || b.offsetLeft + b.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; });
+    const b = t.matches('.tira-dias, .cn-tira') && t.querySelector('.on'); if (b && (b.offsetLeft < t.scrollLeft || b.offsetLeft + b.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; });
 }
 const mayus = s => s.replace(/^./, c => c.toUpperCase());
 
@@ -251,3 +251,26 @@ document.addEventListener('click', e => {
   if (l) { if (l.dataset.lomio && !hayFavFiltro()) { loMioTras = true; abrirBienvenida(); return; } save('esc.evsolofav', !!l.dataset.lomio); render(); return; }
   if (e.target.closest('[data-favir]')) { cerrarMenu(); masSec = 'favoritos'; ir('mas'); masSec = 'favoritos'; render(); setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x) scrollBy(0, x.getBoundingClientRect().top - document.getElementById('top').getBoundingClientRect().bottom - 8); }, 60); }
 });
+
+// ---------- (v166) Portada, Teatro y Cine ----------
+// Portada en mosaico: la foto limpia (solo el nombre del sitio) y los tres datos en bloques de color al lado y debajo.
+function portadaNuevaHTML({ saludo, fecha, z, t, s0, fotos }) {
+  return `<div class="pn-cab"><h2 class="portada-hola">${esc(saludo)}</h2><div class="portada-l"><span>${esc(fecha)}</span>${t ? `<button class="portada-t" data-tab="tiempo" aria-label="Tiempo de hoy en ${esc(ZONAS[z].lugar)}: ${esc(cielo(t.c)[1])}, máxima ${Math.round(t.max)} grados">${cielo(t.c)[0]} ${Math.round(t.max)}° ${esc(ZONAS[z].lugar)}</button>` : ''}</div></div>
+    <div class="pn"><div class="portada-h" data-pase>${fotos}${s0 ? `<button class="pf-ir" data-irficha="${esc(s0.id)}" aria-label="Ver ${esc(s0.nombre)}"></button><div class="portada-tx"><div class="pf-nom" aria-hidden="true"><b data-pfnom>${esc(s0.nombre)}</b><span class="pf-cred">Foto: Wikimedia Commons</span></div></div>` : ''}</div>${portadaBotones()}</div>`;
+}
+// Teatro: carteles por semana, cada día de la semana con su color; el primero de la semana más cercana, a lo ancho y con su foto.
+const teatroDia = s => { const f = proximaVez(s), h = hoyISO(); return !f || f[0] < h ? h : f[0]; };
+function teatroGrande(l) {
+  const pts = ([s]) => (s.destacado ? 2 : 0) + (favIc(s) ? 1 : 0), g = l.filter(([s]) => fotoPropia(s.id)).sort((x, y) => pts(y) - pts(x) || x[1][0].localeCompare(y[1][0]))[0];
+  cartelGrande = g ? g[0].id : '';
+}
+function teatroCarteles({ lista, sigue }) {
+  const l = sigue ? lista : lista.slice().sort((x, y) => (y[0].id === cartelGrande) - (x[0].id === cartelGrande) || teatroDia(x[0]).localeCompare(teatroDia(y[0])));
+  return cartelesHTML(l);
+}
+// Cine: los cines en una fila de botones (se tocan, no giran) y el día en grande.
+function cineCabNuevoHTML(cines, c, fc) {
+  const d = new Date(CINE.fecha + 'T12:00'), tx = mayus(d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
+  return `<div class="cn-cab"><h2>${cineHoy() ? 'Hoy en el cine' : 'En el cine'}<small>${esc(tx)}${cineHoy() ? '' : ' · aún no ha llegado la cartelera de hoy'}</small></h2></div>
+    <div class="cn-tira" data-lado="cines" role="tablist" aria-label="Cines">${cines.map(x => `<button class="pantalla-n ${x.id === c.id ? 'on' : ''}" data-cine="${x.id}" role="tab" aria-selected="${x.id === c.id}"><b>${fc.includes(x.id) ? icN('corazon', true) + ' ' : ''}${esc(CINE_CORTO[x.id] || x.nombre)}</b><small>${esc(x.municipio.replace('San Cristóbal de ', '').replace(' de Tenerife', ''))}</small></button>`).join('')}</div>`;
+}

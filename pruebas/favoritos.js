@@ -17,7 +17,7 @@ const P = require('./comun');
   console.log('Teatro Leal favorito:', await p.evaluate(() => load('esc.favteatros', [])), '| un evento del Leal lleva 💛:', await p.evaluate(() => { const s = SITIOS.find(x => teatroDe(x) === 'leal'); return !!s && favIc(s) !== ''; }));
   console.log('Zona primera en el Tiempo:', await p.evaluate(() => zonasOrden()[0][0]));
   await P.tab(p, 'cultura'); await p.waitForTimeout(300);
-  console.log('Primer cine en la cartelera:', await p.$eval('.cine-rueda .pantalla', b => b.textContent.trim()));
+  console.log('Primer cine en la cartelera:', await p.$eval('.cine-rueda .pantalla, .cn-tira button', b => b.textContent.trim()));
   await P.tab(p, 'finde'); await p.waitForTimeout(300);
   const orden = await p.evaluate(() => [...document.querySelector('.planes').children].map(x => x.className || x.tagName).join(' > '));
   console.log('Sin «¿Algo más?» en Planes (v127):', !/rapidos|pl-mas/.test(orden));

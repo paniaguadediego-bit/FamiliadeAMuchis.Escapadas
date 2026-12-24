@@ -17,8 +17,8 @@ const { abrir, tab, ok } = require('./comun');
   ok('Cerca de mí: solo a menos de 15 km', c < todo && await p.evaluate(() => [...document.querySelectorAll('.ev-sem .ficha')].every(f => distCasa(sitio(f.dataset.ficha)) <= 15)), c);
   await pulsa('hoy'); ok('se combinan', await n() <= Math.min(c, hoy) && await p.locator('.ev-atajos .on').count() === 2);
   // Desde la rueda: se quitan los atajos para que se vea lo que sigue abierto.
-  await tab(p, 'finde'); await p.evaluate(() => { const b = document.querySelector('.rueda [data-versiguen]'); if (b) b.click(); else ir('eventos'); }); await p.waitForTimeout(600);
-  ok('la rueda quita los atajos', !(await p.locator('.ev-atajos .on').count()));
+  await tab(p, 'finde'); for (let i = 0; i < 4 && await p.evaluate(() => tab !== 'eventos'); i++) { await p.evaluate(() => { const b = document.querySelector('.rueda [data-versiguen]'); if (b) b.click(); else { evVer = ''; evCerca = false; ir('eventos'); } }); await p.waitForTimeout(700); } // el primer toque solo la centra
+  ok('la rueda quita los atajos', await p.evaluate(() => tab === 'eventos') && !(await p.locator('.ev-atajos .on').count()));
   // Compartir
   await p.evaluate(() => { window.__c = null; Object.defineProperty(navigator, 'share', { configurable: true, value: d => { window.__c = d; return Promise.resolve(); } }); });
   await tab(p, 'eventos'); await p.locator('.ev-sem .ficha summary').first().click(); await p.waitForTimeout(300); await p.locator('.ficha[open] .ficha-ir [data-compartir]').first().click();

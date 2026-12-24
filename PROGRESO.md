@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v166 · 🎨 Diseño nuevo: portada, Teatro, Cine y franjas (2026-12-24)
+Solo en el diseño nuevo (apagado de serie); el de siempre no cambia.
+- **Portada** en mosaico: la foto limpia, solo con el nombre del sitio; al lado, lo de hoy y lo del finde en bloques de color; debajo, el próximo plan, a lo ancho.
+- **Teatro**: carteles como en Eventos, en los dos modos. Cada día de la semana tiene su color y cada cartel dice su fecha; el primero, a lo ancho y con foto.
+- **Cine**: los cines en botones que se tocan (sin ruleta), el día en grande, carteles de película mayores y las sesiones VOSE en amarillo.
+- **Franjas** de las semanas, «También sigue abierto», ¡Nuevo! y «Anunciados sin fecha»: color liso, y pegadas a la cabecera (por el hueco asomaban trozos de cartel).
+- Prueba nueva: `pruebas/nuevo_cartelera.js`.
+
 ## v165 · 🎨 Diseño nuevo: cabecera y favoritos (2026-12-23)
 Queja del usuario: la barra de arriba (grupo + persona) y la forma de marcar favoritos no funcionaban. Solo en el diseño nuevo.
 - **Cabecera**: 🔍 y tu cara, nada más. Antes el círculo doble y ⋮ abrían el mismo menú. Tu cara lo abre: perfil, 💛 Mis favoritos, grupos, tema y letra.

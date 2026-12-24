@@ -228,6 +228,7 @@ function portadaHTML() {
   // (v60) Pase de fotos de la isla en fundido (Wikimedia Commons, las de sus fichas). (v159) Solo se enseña la que ya ha cargado.
   if (portadaId !== PF_BASE && !PF_OK.has(portadaId)) portadaId = PF_BASE;
   const s0 = sitio(portadaId), fotos = pfImg(portadaId, true);
+  if (nuevo()) return portadaNuevaHTML({ saludo: saludo + nombre, fecha: mayus(fecha), z, t, s0, fotos }) + palabraHTML();
   return `<div class="portada-h" data-pase>${fotos}${s0 ? `<button class="pf-ir" data-irficha="${esc(s0.id)}" aria-label="Ver ${esc(s0.nombre)}"></button>` : ''}<div class="portada-tx">
       <div class="portada-hola">${esc(saludo + nombre)} 👋</div>
       <div class="portada-l"><span>${esc(fecha[0].toUpperCase() + fecha.slice(1))}</span>${t ? ` <button class="portada-t" data-tab="tiempo" aria-label="Tiempo de hoy en ${esc(ZONAS[z].lugar)}: ${esc(cielo(t.c)[1])}, máxima ${Math.round(t.max)} grados">${cielo(t.c)[0]} ${Math.round(t.max)}° ${esc(ZONAS[z].lugar)}</button>` : ''}</div>

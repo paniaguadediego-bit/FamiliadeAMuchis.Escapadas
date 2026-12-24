@@ -8,7 +8,7 @@ const { abrir, conGrupo, tab, ok } = require('./comun');
     const g = await p.evaluate(() => { const a = document.querySelector('.rueda-asa'); return a ? a.closest('.findes-pager').getBoundingClientRect().bottom - a.getBoundingClientRect().bottom : 0; });
     ok(m + '«gira aquí» entero', g >= 0, g);
     await tab(p, 'eventos'); await p.waitForTimeout(400);
-    if (!(await p.evaluate(() => nuevo() && sencillo()))) { // la cartelera no tiene franjas de semana
+    if (!(await p.evaluate(() => nuevo()))) { // las franjas del diseño nuevo, en nuevo_cartelera.js
     const f = await p.evaluate(() => { const c = document.querySelector('details.ev-sem[open] > summary, section.ev-sem > .sem-cab'), s = getComputedStyle(c), b = getComputedStyle(c, '::before');
       return { abajo: s.borderBottomLeftRadius, origen: s.backgroundOrigin.split(',')[0], tapa: b.backgroundImage.includes('radial'), n: (x => x ? getComputedStyle(x).borderTopLeftRadius : '14px')(document.querySelector('.nuevo-ban')) }; });
     ok(m + 'la línea de la semana sale de su franja y no asoma por las esquinas', f.abajo === '0px' && f.tapa, f); ok(m + 'sin raya en el borde derecho', f.origen === 'border-box', f); ok(m + '«¡Nuevo!» con esquinas redondas', f.n === '14px', f); }

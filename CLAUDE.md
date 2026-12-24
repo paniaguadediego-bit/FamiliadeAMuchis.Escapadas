@@ -47,7 +47,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `movimiento.js`: carteles de Eventos (`postersHTML`), entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
 - `nuevo.js` + `nuevo.css`: 🎨 diseño nuevo a prueba (`nuevo()`, `esc.nuevo`, apagado de serie): colores, iconos dibujados (`icN`), cartelera
   de Eventos, agenda de Planes sin rueda (`agendaHTML`), Explorar (`explorarHTML`) sendero con su trazado (`senderoHTML`),
-  Grupo (`grupoNuevoHTML`), Más (`masNuevoHTML`), Mapa (`mapaNuevoHTML`) y favoritos (`loMioHTML`, `favFichaHTML`).
+  Grupo (`grupoNuevoHTML`), Más (`masNuevoHTML`), Mapa (`mapaNuevoHTML`), portada (`portadaNuevaHTML`), Teatro (`teatroCarteles`), Cine (`cineCabNuevoHTML`) y favoritos (`loMioHTML`, `favFichaHTML`).
   Todo su CSS cuelga de `[data-nuevo]`; apagado no cambia nada. Letra Archivo en `fuentes/` (licencia OFL al lado). Maquetas en `IDEAS.md`.
 - `palabras.js`: 📖 palabra canaria de la semana (generado). `firebase/firestore.rules` (+ `firebase.json`).
 - `data/`: `sitios.json` (catálogo), `fotos.json`, `senderos.json`, `agenda*.json`, `revision.json`, `cine.json`, `miniaturas.json`.
@@ -85,7 +85,7 @@ En el diseño nuevo, la barra y la cabecera llevan los mismos significados con i
 ## Pruebas y agentes
 - TODAS antes de publicar: `pruebas/*.js` (menos `comun.js`), en partes en paralelo, y `python3 pruebas/lectores.py`. Un `❌` o un error es fallo.
 - `node pruebas/coherencia.js`: las 3 versiones iguales, los nombres que citan estos documentos existen y toda foto tiene autor y licencia.
-- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js`, `nuevo_planes.js`, `nuevo_grupo.js` y `nuevo_cabecera.js` (`favbtn.js` y `ojos_nuevos.js` son solo del de siempre).
+- Mientras convivan los dos diseños, probar ambos: `DISENO=nuevo node pruebas/<prueba>.js` (humo, tapados, estrecho…) además de `pruebas/nuevo.js`, `nuevo_planes.js`, `nuevo_grupo.js`, `nuevo_cabecera.js` y `nuevo_cartelera.js` (`favbtn.js` y `ojos_nuevos.js` son solo del de siempre).
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y uno por función (el nombre lo dice). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
   `conGrupo` (Firestore falso), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; mirar antes con `opencode --version` si están instalados): `AGENTS.md` (sus reglas) y `.opencode/agents/`

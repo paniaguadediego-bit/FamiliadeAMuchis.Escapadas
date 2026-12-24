@@ -250,10 +250,10 @@ function carteleraHTML() {
   // (v96) El título en una sola fila (fecha corta) y debajo la nota de cuándo se actualiza.
   const fCorta = new Date(CINE.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
   const dia = new Date(CINE.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'short' }).replace(/\./g, '');
-  return `<div class="cine-cab"><b>🎬 Sesiones ${cineHoy() ? 'de hoy · ' : 'del '}${esc(cineHoy() ? fCorta : dia)}</b>
+  return (nuevo() ? cineCabNuevoHTML(cines, c, fc) : `<div class="cine-cab"><b>🎬 Sesiones ${cineHoy() ? 'de hoy · ' : 'del '}${esc(cineHoy() ? fCorta : dia)}</b>
       <span class="muted">${cineHoy() ? 'Se leen cada mañana de SensaCine (con repesca a mediodía)' : 'Aún no ha llegado la de hoy: se lee cada mañana, con repesca a mediodía'}</span></div>
     <div class="cine-rueda" data-cinerueda role="tablist" aria-label="Cines (desliza)">${cines.map(x => `<button class="pantalla ${x.id === c.id ? 'on' : ''}" data-cine="${x.id}" role="tab" aria-selected="${x.id === c.id}">
-      <b>${fc.includes(x.id) ? '💛 ' : ''}${esc(CINE_CORTO[x.id] || x.nombre)}</b><small>${esc(x.municipio.replace('San Cristóbal de ', '').replace(' de Tenerife', ''))}${nVO(x) ? ' · VOSE' : ''}</small></button>`).join('')}</div>
+      <b>${fc.includes(x.id) ? '💛 ' : ''}${esc(CINE_CORTO[x.id] || x.nombre)}</b><small>${esc(x.municipio.replace('San Cristóbal de ', '').replace(' de Tenerife', ''))}${nVO(x) ? ' · VOSE' : ''}</small></button>`).join('')}</div>`) + `
     <div data-cinecuerpo><div class="chips"><button class="chip ${cineVO ? 'on' : ''}" data-cinevo>🗣️ Solo versión original (VOSE)</button>
       <label class="orden-sel"><span class="vh">Ordenar películas</span><select id="cine-orden">${Object.entries(ORDEN_CINE).map(([k, n]) => `<option value="${k}" ${cineOrden === k ? 'selected' : ''}>↕️ ${n}</option>`).join('')}</select></label></div>
     <p class="muted cuenta-lista">${esc(c.nombre)} · ${esc(c.municipio)} · ${pelis.length} película${pelis.length === 1 ? '' : 's'}${c.aviso ? ' · ⚠️ ' + esc(c.aviso) : ''}
@@ -346,7 +346,7 @@ function porDiasHTML(lista, desde) {
   const hoy = hoyISO(); let dia = '';
   return ordenarEventos(lista.map(([s, f]) => [s, [f[0] < hoy && f[1] >= hoy ? hoy : f[0], f[1]]]), desde).map(([s, f]) => { const c = f[0] !== dia ? `<h3 class="ev-dia">${esc(diaTxt(f[0]))}</h3>` : ''; dia = f[0]; return c + fichaHTML(s); }).join('');
 }
-const semCuerpo = k => SEMS[k].sigue ? (l => nuevo() && sencillo() && tab === 'eventos' ? cartelesHTML(l) : l.map(([s]) => fichaHTML(s)).join(''))(SEMS[k].lista) : porDiasHTML(SEMS[k].lista, SEMS[k].desde);
+const semCuerpo = k => nuevo() && tab === 'cultura' ? teatroCarteles(SEMS[k]) : SEMS[k].sigue ? (l => nuevo() && sencillo() && tab === 'eventos' ? cartelesHTML(l) : l.map(([s]) => fichaHTML(s)).join(''))(SEMS[k].lista) : porDiasHTML(SEMS[k].lista, SEMS[k].desde);
 function sigueHTML(k, lista) {
   if (!lista.length) return '';
   return semHTML(k, 'sem-sigue', 'También sigue abierto', String(lista.length), lista.slice().sort((x, y) => x[1][1].localeCompare(y[1][1])), '', semAbierta(k, false), true);
@@ -446,6 +446,7 @@ function viewCultura() {
   const lista = eventosEntre(ra, rb).filter(([s]) => catDe(s) === culSec && enZonas(s) && (!evSoloFav() || esFav(s)));
   const sab = proximoSabado(), semanas = {}, siguen = lista.filter(([, f]) => sigueAbierto(f, ra));
   lista.filter(([, f]) => !sigueAbierto(f, ra)).forEach(([s, f]) => { const ini = f[0] < ra ? ra : f[0], sb = sabadoDe(ini); (semanas[sb] = semanas[sb] || []).push([s, f]); });
+  if (nuevo()) teatroGrande(semanas[Object.keys(semanas).sort()[0]] || []);
   const titulo = sb => sb === sab ? 'Este finde y estos días' : sb === isoMas(sab, 7) ? 'La semana que viene' : `Semana del finde ${+sb.slice(8)}-${+isoMas(sb, 1).slice(8)} de ${new Date(sb + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`;
   const que = culSec === 'teatro' ? ['obra', 'obras', 'teatro y espectáculos'] : ['concierto', 'conciertos', 'música'];
   return nov + sw + focoHTML(lista) + `<p class="muted cuenta-lista">${lista.length} ${lista.length === 1 ? que[0] : que[1]} · ${esc(RANGOS[rangoAct('teatro')].toLowerCase())}</p>

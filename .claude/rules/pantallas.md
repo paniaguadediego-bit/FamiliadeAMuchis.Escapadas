@@ -34,6 +34,9 @@ paths:
 ## Diseño nuevo (`nuevo()`, `nuevo.js`)
 - Planes = portada + `agendaHTML` en los dos modos: días de `agendaDias` (sin elegir, hoy y el finde; elegido = `calSel`, `[data-agsel]`), `agendaDiaHTML`, planes con
   `planCartelHTML` y «¿Vamos?» (`data-carrusel="a"`: el formulario sale en ese día y con esa fecha). `ladoX` recuerda lo deslizado de lado.
+- Portada: `portadaNuevaHTML` (mosaico `.pn`: foto, `portadaBotones` y plan; misma foto y mismos datos que la de siempre).
+- Teatro (los dos modos): `teatroCarteles` y `teatroGrande`; color por día de la semana (`ct-d0`…`ct-d6`, `teatroDia`). Cine: `cineCabNuevoHTML` (`.cn-tira`, sin ruleta).
+- Franjas (`.ev-sem`, ¡Nuevo!, sin fecha): color liso, y pegadas a la cabecera (`--cab-h` menos los 14 px de margen que añade `altoCab`).
 - Explorar: `explorarCab` + `explorarHTML` sin búsqueda ni filtros; si no, la lista de siempre. Senderos: `trazoSVG` con `TRAZOS`.
 - Grupo: `grupoNuevoHTML` (lo llama `viewNube` cuando hay grupo); `ganasNuevoHTML`, `pasaporteNuevoHTML` (`pasAbierto`; los números, de `datosPasaporte`).
 - Cabecera: `#yo` y `#favbtn` ocultos; `#menubtn` lleva tu cara (`pintarMenuBtn`). Favoritos: `loMioHTML` («Todo | Mis favoritos», `esc.evsolofav`),
