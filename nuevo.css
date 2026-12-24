@@ -1,4 +1,4 @@
-/* (v162) Diseño nuevo, a prueba: todo cuelga de [data-nuevo] (nuevo.js). Apagado, este archivo no pinta nada. */
+/* (v162) Aspecto de las pantallas (nuevo.js). Cuelga de [data-nuevo], fijo en <html>, para ganar a styles.css. */
 @font-face { font-family: Archivo; src: url("fuentes/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root[data-nuevo] {
   --ink: #1b1026; --coral: #ff7a59; --bg: #ffffff; --papel: #ffffff; --fg: #1b1026; --muted: #5a4a69; --card: #f6f0fb; --line: #e2d6ee; --nav: #ffffff;
@@ -20,7 +20,6 @@
 [data-nuevo] header h1 { font-size: clamp(1.25rem, 6vw, 1.75rem); font-weight: 900; font-stretch: 75%; line-height: 1.1; }
 [data-nuevo] header button { background: var(--bloque); border: 0; border-radius: 50%; }
 [data-nuevo] header #yo { border-radius: 999px; }
-[data-nuevo] #favbtn { color: var(--fg); } [data-nuevo] #favbtn.on { background: var(--coral); color: var(--ink); }
 [data-nuevo] nav#tabs { box-shadow: none; }
 [data-nuevo] nav#tabs button.on { color: var(--fg); }
 [data-nuevo] nav#tabs button.on span { background: var(--pastilla); color: var(--fg); }
@@ -158,7 +157,6 @@
 [data-nuevo] .ms-t.on .mas-btn { height: auto; min-height: 0; } .ms-t .mas-btn > i { display: none; } .ms-t .mas-ic { width: auto; font-size: 1.5rem; line-height: 1; }
 [data-nuevo] .ms-t .mas-btn span:nth-child(2) { flex: none; width: 100%; font-size: 1.4rem; font-weight: 900; font-stretch: 75%; line-height: 1.02; } .ms-t .mas-btn small { display: block; margin-top: 4px; font-size: .84rem; font-weight: 600; font-stretch: 100%; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ms-t .mas-panel { padding: 8px 0 0; }
-[data-nuevo] .sencillo-sw { border: 0; border-radius: 18px; box-shadow: none; }
 .ms-letra { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-radius: 18px; background: var(--card); font-weight: 700; } .ms-letra div { display: flex; gap: 4px; }
 .ms-letra button { width: auto; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--fg); font-weight: 700; } .ms-letra button.on { background: var(--pastilla); }
 [data-nuevo] .mas-lista { border-radius: 18px; box-shadow: none; } [data-nuevo] .mas-lista .mas-btn { min-height: 50px; } [data-nuevo] .mas-lista.peligro .mas-btn { color: color-mix(in srgb, #d92b46 65%, var(--fg)); }
@@ -186,7 +184,6 @@
 /* Cabecera y favoritos */
 [data-nuevo] header h1[data-g]::after { content: attr(data-g); display: block; font-size: .8rem; font-weight: 600; font-stretch: 100%; line-height: 1.2; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
 [data-nuevo] #menubtn.con-cara { background: #ffffff; box-shadow: inset 0 0 0 3px var(--cc); } #menubtn.con-cara span { font-size: 1.35rem; line-height: 1; display: block; }
-[data-nuevo] .menu-pop { border: 0; border-radius: 20px; padding: 10px; } [data-nuevo] .menu-pop .menu-fila { border-radius: 14px; }
 .lm { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; } .lm > div { flex: 1; display: grid; grid-template-columns: 1fr 1.6fr; padding: 4px; border-radius: 999px; background: var(--bloque); }
 .lm button { width: auto; min-height: 42px; margin: 0; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--fg); font-weight: 700; font-size: .95rem; box-shadow: none; } .lm button.on { background: var(--pastilla); } .lm button[data-lomio="1"].on { background: #ffd400; color: #1b1026; } .lm .lm-c { color: var(--pri); text-decoration: underline; padding: 0 6px; }
 [data-nuevo] .fila-lista:has(.lm) { display: block; }
@@ -215,11 +212,11 @@
 /* Franjas de las semanas, ¡Nuevo! y avisos: un color liso, sin textura, sombra ni línea al lado */
 [data-nuevo] .ev-sem[class] { --sem: #cdb0f2; --st: #1b1026; padding-left: 0; border-left: 0; border-radius: 0; margin: 10px 0; }
 [data-nuevo] .ev-sem.sem-hoy { --sem: #ff7a59; } [data-nuevo] .ev-sem.sem-1 { --sem: #2fb08a; } [data-nuevo] .ev-sem.sem-2 { --sem: #ffd400; } [data-nuevo] .ev-sem.sem-3 { --sem: #ff9ec0; } [data-nuevo] .ev-sem.sem-4 { --sem: #a9d65c; } [data-nuevo] .ev-sem.sem-sigue { --sem: var(--bloque); --st: var(--fg); }
-[data-nuevo] .ev-sem[class] > :is(summary, .sem-cab) { display: flex; align-items: center; min-height: 52px; margin: 0 0 10px; padding: 8px 16px; border: 0; border-radius: 16px; background: var(--sem); color: var(--st); box-shadow: none; text-shadow: none; font-size: 1.3rem; font-weight: 900; font-stretch: 75%; line-height: 1.05; }
+[data-nuevo] .ev-sem[class][data-sem] > summary { display: flex; align-items: center; min-height: 52px; margin: 0 0 10px; padding: 8px 16px; border: 0; border-radius: 16px; background: var(--sem); color: var(--st); box-shadow: none; text-shadow: none; font-size: 1.3rem; font-weight: 900; font-stretch: 75%; line-height: 1.05; }
 [data-nuevo] details.ev-sem[class]:not([open]) > summary { margin-bottom: 0; }
-[data-nuevo] .ev-sem[class] > :is(summary, .sem-cab) small { flex: none; padding: 0 0 0 10px; background: none; color: inherit; font-size: .95rem; font-weight: 700; font-stretch: 100%; }
+[data-nuevo] .ev-sem[class][data-sem] > summary small { flex: none; padding: 0 0 0 10px; background: none; color: inherit; font-size: .95rem; font-weight: 700; font-stretch: 100%; }
 [data-nuevo] .ev-sem .sem-ic { display: none; } [data-nuevo] details.ev-sem[class] > summary::after { color: inherit; font-size: 1rem; }
-[data-nuevo] .ev-sem[class] > :is(summary, .sem-cab)::before { height: 16px; inset: 0 0 auto; background: radial-gradient(circle at 100% 100%, transparent 15.5px, var(--papel) 16px) left / 16px 16px no-repeat, radial-gradient(circle at 0 100%, transparent 15.5px, var(--papel) 16px) right / 16px 16px no-repeat; }
+[data-nuevo] .ev-sem[class][data-sem] > summary::before { height: 16px; inset: 0 0 auto; background: radial-gradient(circle at 100% 100%, transparent 15.5px, var(--papel) 16px) left / 16px 16px no-repeat, radial-gradient(circle at 0 100%, transparent 15.5px, var(--papel) 16px) right / 16px 16px no-repeat; }
 [data-nuevo] .ev-sem h3.ev-dia { margin: 16px 2px 8px; font-size: 1.1rem; font-weight: 800; }
 [data-nuevo] details.novedades[class] { margin: 10px 0; border: 0; border-radius: 16px; background: var(--bloque); box-shadow: none; } [data-nuevo] details.novedades[open] .hoja-grupo { color: var(--fg); }
 [data-nuevo] details.novedades > summary.nuevo-ban { justify-content: flex-start; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 16px; background: #ffd400; color: #1b1026; text-shadow: none; font-size: 1.3rem; font-weight: 900; font-stretch: 75%; letter-spacing: 0; }
@@ -228,7 +225,7 @@
 [data-nuevo] details.novedades > summary.nuevo-ban::after { content: "▸"; font-size: 1rem; } [data-nuevo] details.novedades[open] > summary.nuevo-ban::after { content: "▾"; }
 [data-nuevo] details.sinfecha { border: 0; border-radius: 16px; background: var(--bloque); box-shadow: none; padding: 0 16px; } [data-nuevo] details.sinfecha > summary { align-items: center; min-height: 52px; font-size: 1.2rem; font-weight: 900; font-stretch: 75%; } [data-nuevo] details.sinfecha > summary small { font-size: .88rem; font-stretch: 100%; }
 [data-nuevo] details.sinfecha[open] { padding-bottom: 10px; }
-[data-nuevo] .orden-sel select, [data-nuevo] details.zonas-sel > summary { min-height: 46px; border: 0; border-radius: 14px; background-color: var(--bloque); color: var(--fg); font-weight: 700; } [data-nuevo] details.zonas-sel.act > summary { background: #ffd400; color: #1b1026; } [data-nuevo] details.zonas-sel.act > summary i { color: inherit; }
+[data-nuevo] .orden-sel select { min-height: 46px; border: 0; border-radius: 14px; background-color: var(--bloque); color: var(--fg); font-weight: 700; }
 
 /* Teatro: cada día de la semana, su color */
 .ct.ct-d1 { --c: #2fb08a; } .ct.ct-d2 { --c: #ff9ec0; } .ct.ct-d3 { --c: #1a63c4; --t: #ffffff; } .ct.ct-d4 { --c: #a9d65c; } .ct.ct-d5 { --c: #ff7a59; } .ct.ct-d6 { --c: #ffd400; } .ct.ct-d0 { --c: #cdb0f2; }
@@ -246,14 +243,12 @@
 [data-nuevo] .peli-tx > b { font-size: 1.4rem; font-weight: 900; font-stretch: 75%; line-height: 1.02; } [data-nuevo] .peli-m { font-size: .86rem; } [data-nuevo] .peli-est { padding: 2px 8px; background: #ff7a59; color: #1b1026; font-size: .76rem; font-weight: 800; }
 [data-nuevo] .ses { padding: 5px 9px; border: 0; border-radius: 10px; background: var(--bg); color: var(--fg); font-size: .92rem; font-weight: 700; } [data-nuevo] .ses.vo { background: #ffd400; color: #1b1026; } [data-nuevo] .ses small { color: inherit; }
 [data-nuevo] .peli-pista { font-size: .9rem; } [data-nuevo] .peli-sin { margin: 0 14px 10px; font-size: .95rem; } [data-nuevo] .peli-d .peli-mas { padding: 0 14px 8px; border: 0; font-size: .86rem; } [data-nuevo] .peli-mas a { display: inline-flex; align-items: center; min-height: 40px; }
-[data-nuevo] .ev-sem[class] > :is(summary, .sem-cab), [data-nuevo] details.novedades > summary.nuevo-ban { top: calc(var(--cab-h, 56px) - 14px); } /* pegadas a la cabecera: por el hueco asomaban trozos de cartel */
+[data-nuevo] .ev-sem[class][data-sem] > summary, [data-nuevo] details.novedades > summary.nuevo-ban { top: calc(var(--cab-h, 56px) - 14px); } /* pegadas a la cabecera: por el hueco asomaban trozos de cartel */
 @media (max-width: 300px) { .pn .portada-bot button:nth-child(-n+2) small { white-space: normal; } [data-nuevo] [data-cinecuerpo] .chips .chip { white-space: normal; max-width: 100%; } [data-nuevo] details.novedades .hoja-foto { display: none; }
   [data-nuevo] details.novedades > summary.nuevo-ban { padding: 8px 10px; gap: 4px; } [data-nuevo] .peli-d .peli { gap: 8px; padding: 10px; } [data-nuevo] .peli-cartel { width: 3rem; height: 4.3rem; } [data-nuevo] .peli-tx > b { font-size: 1.1rem; overflow-wrap: anywhere; } }
 [data-nuevo] .peli-notas { flex-wrap: wrap; }
 
-/* Menú de tu cara, compacto: las explicaciones de los interruptores están en ☰ Más */
-[data-nuevo] .menu-pop { padding: 8px; } [data-nuevo] .menu-pop .sencillo-sw { min-height: 46px; margin: 0; padding: 4px 10px; } [data-nuevo] .menu-pop .sencillo-sw small { display: none; }
-[data-nuevo] .menu-pop .menu-fila { min-height: 46px; padding: 5px 10px; } [data-nuevo] .menu-pop .menu-tit { margin-top: 6px; }
+
 [data-nuevo] .ms-t .mas-btn small { white-space: normal; overflow: visible; } /* con letra grande se cortaban con «…» */
 
 /* (v168) Lo tuyo de entrada, otra zona por un día y la tarjeta que pide favoritos */
@@ -278,7 +273,7 @@
 .ag-f .ag-t { width: auto; min-width: 44px; min-height: 40px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font-size: .8rem; font-weight: 600; white-space: nowrap; }
 .lt-yo { display: flex; align-items: center; gap: 14px; width: 100%; margin: 4px 0 10px; padding: 14px; border: 0; border-radius: 22px; background: var(--coral); color: var(--ink); box-shadow: none; text-align: left; } .lt-yo > span:nth-of-type(2) { flex: 1; min-width: 0; } .lt-yo b { display: block; font-size: 1.6rem; font-weight: 900; font-stretch: 75%; line-height: 1.05; } .lt-yo small { font-size: .88rem; font-weight: 600; } .lt-yo i { font-style: normal; font-size: 1.4rem; font-weight: 700; }
 .lt-yo .carita, .lt-ic { flex: none; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #ffffff; display: grid; place-items: center; font-size: 1.7rem; }
-.pl-agenda + .ms-g { margin-top: 18px; } .ms-letra + .ms-letra, .ms-letra + .mas-lista, [data-nuevo] .mas-lista + .sencillo-sw { margin-top: 10px; }
+.pl-agenda + .ms-g { margin-top: 18px; } .ms-letra + .ms-letra, .ms-letra + .mas-lista { margin-top: 10px; }
 #menubtn.abierta { outline: 3px solid var(--coral); outline-offset: 2px; }
 .mc-cab { align-items: center; justify-content: space-between; } .mc-cab .sel button { padding: 0 2px; border-radius: 0; background: none; font-size: 1.5rem; }
 @media (max-width: 300px) { .sel { gap: 12px; flex-wrap: wrap; } .sel button, .mc-cab .sel button { font-size: 1.25rem; } .ev-fil label { flex-wrap: wrap; } }

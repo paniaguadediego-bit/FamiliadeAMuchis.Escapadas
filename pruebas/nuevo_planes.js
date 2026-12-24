@@ -1,12 +1,12 @@
-// v163: diseño nuevo, parte 2: agenda de Planes (sin rueda), Explorar y ficha de sendero.
+// v163: agenda de Planes (sin nada que atrape el dedo), Explorar y ficha de sendero.
 const { abrir, conGrupo, ok } = require('./comun');
-(async () => { await Promise.all([true, false].map(async sencillo => {
-  const m = sencillo ? 'sencillo' : 'completo', { p, errores, cerrar } = await abrir({ sencillo, diseno: true }); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS && Object.keys(TRAZOS).length && Object.keys(FOTOS).length);
-  const ev = (f, x) => p.evaluate(f, x), pausa = () => p.waitForTimeout(300), di = (n, c, d) => ok(`${m} · ${n}`, c, d);
+(async () => {
+  const { p, errores, cerrar } = await abrir(); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS && Object.keys(TRAZOS).length && Object.keys(FOTOS).length);
+  const ev = (f, x) => p.evaluate(f, x), pausa = () => p.waitForTimeout(300), di = ok;
   // Sin grupo: días y eventos, nada de proponer.
   await ev(() => ir('finde')); await pausa(); di('sin grupo: agenda sin «¿Puedes?» ni proponer', await p.locator('.ag-dia').count() >= 2 && !(await p.locator('.ag-puede, .ag-va').count()));
   await conGrupo(p); await pausa();
-  di('sin rueda ni calendario', !(await p.locator('.rueda, .cal-g, [data-pager]').count()));
+  di('sin la rueda ni el calendario de antes', !(await p.locator('.rueda, .cal-g').count()));
   di('nada atrapa el dedo al bajar', await ev(() => ![...document.querySelectorAll('#view *')].some(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2 && !/TEXTAREA|SELECT/.test(e.tagName))));
   di('sale hoy y todo el finde', await ev(() => { const d = [...document.querySelectorAll('[data-agdia]')].map(x => x.dataset.agdia); return d[0] === hoyISO() && bloqueDe(proximoSabado()).dias.every(k => d.includes(k.slice(0, 10))) && new Set(d).size === d.length; }));
   di('cada día, eventos de ese día', await ev(() => [...document.querySelectorAll('[data-agdia]')].every(x => { const t = eventosEntre(x.dataset.agdia, x.dataset.agdia).map(([s]) => s.id); return [...x.querySelectorAll('.ag-cartel')].every(b => t.includes(b.dataset.irficha)); })));
@@ -27,7 +27,7 @@ const { abrir, conGrupo, ok } = require('./comun');
   await p.locator(`[data-agdia="${lejos}"] .ag-prop`).click(); await pausa(); di('«+ Plan» propone para ese día', await p.inputValue('#pl-fecha') === lejos); await p.click('[data-plan="cerrar"]');
   await p.click('.ct-cab [data-agsel=""]'); await pausa(); di('volver a hoy y el finde', await ev(() => !calSel && document.querySelector('[data-agdia]').dataset.agdia === hoyISO()));
   await ev(s => { const f = document.querySelector(`[data-agdia="${s}"] .ag-fila`); f.scrollLeft = 300; }, sab); await pausa(); await ev(() => render()); di('la fila no vuelve al principio al repintar', await ev(s => document.querySelector(`[data-agdia="${s}"] .ag-fila`).scrollLeft > 250, sab));
-  const todo = p.locator(`${dia} .ag-todo`); if (await todo.count()) { await todo.click(); await pausa(); di('«Ver todo» lleva a Eventos', await ev(([s, sen]) => tab === 'eventos' && (!sen || diaCartel() === s), [sab, sencillo])); }
+  const todo = p.locator(`${dia} .ag-todo`); if (await todo.count()) { await todo.click(); await pausa(); di('«Ver todo» lleva a Eventos', await ev(s => tab === 'eventos' && diaCartel() === s, sab)); }
   await ev(() => ir('finde')); await pausa(); await p.locator(`${dia} .ag-cartel`).first().click(); await p.waitForTimeout(700); di('tocar un cartel abre su ficha', await ev(() => ['eventos', 'cultura'].includes(tab) && !!document.querySelector('.ficha[open]')));
   // Explorar
   await ev(() => ir('sitios')); await pausa();
@@ -45,4 +45,4 @@ const { abrir, conGrupo, ok } = require('./comun');
   di('la escala cuadra con los km', await ev(() => { const s = SITIOS.find(x => x.id === 'sen-pr-tf-02'), t = trazoSVG(s.id, 340, 230, true), L = +t.match(/V0H([\d.]+)/)[1], k = parseFloat(t.match(/>([\d.]+) km</)[1]), n = t.match(/tz-l" d="M([^"]+)/)[1].split('L').map(x => x.split(' ').map(Number)); let d = 0; for (let i = 1; i < n.length; i++) d += Math.hypot(n[i][0] - n[i - 1][0], n[i][1] - n[i - 1][1]); return Math.abs(d / L * k / s.km - 1) < .25; }));
   await f.locator('[data-vermapa]').first().click(); await p.waitForTimeout(500); di('«Ampliar» lo abre en el mapa', await ev(() => tab === 'mapa' && MP.sel === 'sen-pr-tf-02'));
   for (const v of ['finde', 'sitios']) { await ev(v => ir(v), v); await pausa(); di(v + ': no se sale de ancho', await ev(() => document.documentElement.scrollWidth <= innerWidth)); }
-  di('sin errores: ' + errores, !errores.length); await cerrar(); })); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });
+  di('sin errores: ' + errores, !errores.length); await cerrar(); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });

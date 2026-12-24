@@ -22,7 +22,7 @@ async function primera() {
   ok('Sin errores', !errores.length, errores); await cerrar();
 }
 async function otros() {
-  const { p, errores, cerrar } = await P.abrir({ sencillo: true }), u = p.url();
+  const { p, errores, cerrar } = await P.abrir(), u = p.url();
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('esc.tab', '"finde"'); }); await p.reload(); await p.waitForTimeout(900); ok('Quien ya usaba la app: no sale', await p.locator('.bv').count() === 0);
   await p.evaluate(() => localStorage.clear()); await p.goto('about:blank'); await p.goto(u + '#f=teide'); await p.waitForTimeout(1500);
   ok('Nuevo por un enlace: ve la ficha, sin tapar', await p.locator('.bv').count() === 0 && await p.locator('#f-teide').count() === 1);

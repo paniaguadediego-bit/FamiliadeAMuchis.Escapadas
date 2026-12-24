@@ -4,7 +4,7 @@ const P = require('./comun');
   const { p, errores, cerrar } = await P.abrir();
   await P.conGrupo(p);
   await p.evaluate(() => { NUBE.marcasGrupo['masca'] = { u2: { uid: 'u2', sitioId: 'masca', estado: 'fuimos', ninos: true } }; });
-  await P.tab(p, 'sitios'); if (await p.evaluate(() => nuevo())) await p.click('[data-exfiltros]'); await p.click('.fm-mas > summary'); await p.click('button.fm[data-filtro="fNinos"]'); await p.waitForTimeout(300);
+  await P.tab(p, 'sitios'); await p.click('[data-exfiltros]'); await p.click('.fm-mas > summary'); await p.click('button.fm[data-filtro="fNinos"]'); await p.waitForTimeout(300);
   console.log('Filtro con niños:', await p.evaluate(() => filtrados().length), 'sitios · incluye Masca (marcado por Ana):', await p.evaluate(() => filtrados().some(s => s.id === 'masca')));
   await p.evaluate(() => { abiertas.add('loro-parque'); render(); });
   console.log('Ficha Loro Parque:', (await p.textContent('#f-loro-parque .datos').catch(() => '')).trim().slice(0, 80));

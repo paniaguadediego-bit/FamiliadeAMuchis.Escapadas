@@ -167,7 +167,6 @@ ol.pasos { padding-left: 1.3em; } ol.pasos li { margin: 6px 0; }
 /* 👥 Grupo */
 .carita { flex: none; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   font-size: 22px; background: color-mix(in srgb, var(--cc, #475569) 22%, var(--bg)); border: 2px solid var(--cc, #475569); }
-.miembro { padding: 4px 0; }
 .yo b { font-size: 1.05rem; }
 .codigo { font-size: 1.8rem; font-weight: 800; letter-spacing: .12em; text-align: center; margin: 6px 0; font-family: ui-monospace, monospace; }
 .elige { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
@@ -186,7 +185,6 @@ button[disabled] { opacity: .5; }
 .gnota { color: var(--muted); font-style: italic; margin-top: 4px; }
 .cmini { font-size: .85rem; margin-right: 4px; letter-spacing: -2px; }
 .cmini small { letter-spacing: 0; color: var(--muted); }
-.cifra { font-size: .9em; min-width: 46px; text-align: right; }
 button.reciente { display: flex; align-items: center; gap: 8px; text-align: left; background: none; color: var(--fg); padding: 6px 0; margin: 0;
   min-height: 44px; border-radius: 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
 button.reciente:last-child { border-bottom: 0; }
@@ -283,10 +281,6 @@ body.con-resumen { overflow: hidden; }
 .portada .banner-tx { align-items: flex-end; padding: 16px 14px; }
 .portada .banner-n b { font-size: 1.35rem; }
 
-/* Islas: Tenerife activa, el resto «pronto» */
-.islas .chip.pronto { opacity: .55; border-style: dashed; }
-.islas .chip small { font-size: .7rem; }
-
 /* Planes con foto y calendario de findes */
 .plan { background: var(--card); border-radius: 12px; margin: 6px 0; overflow: hidden; border: 1px solid var(--line); }
 .plan-cab { position: relative; min-height: 70px; display: flex; align-items: flex-end; color: #fff;
@@ -302,15 +296,8 @@ body.con-resumen { overflow: hidden; }
 .plan-f.solo { padding: 8px 12px 0; font-weight: 700; color: var(--quiero); }
 .plan-cuerpo { padding: 8px 12px 10px; }
 .ficha .plan { background: var(--bg); }
-.calendario { border-left: 3px solid var(--line); margin-left: 6px; padding-left: 10px; }
 .finde { position: relative; margin: 4px 0 12px; }
 .finde::before { content: ""; position: absolute; left: -17px; top: 10px; width: 11px; height: 11px; border-radius: 50%; background: var(--line); border: 2px solid var(--bg); }
-
-.finde-cab { display: flex; align-items: center; gap: 8px; min-height: 40px; }
-.finde-f { flex: 1; }
-.finde-f small { color: var(--muted); }
-
-.finde-cab button { width: 38px; min-height: 36px; padding: 0; font-size: 1.2rem; }
 
 .plan-form select { margin: 4px 0 8px; }
 .plan-form label { display: block; margin-top: 4px; }
@@ -381,9 +368,6 @@ nav#tabs button span { font-size: 1.15rem; }
 .plan-cab-tx { padding: 6px 10px; }
 .plan-cuerpo { padding: 6px 10px 8px; font-size: .92rem; }
 .finde { margin: 2px 0 6px; }
-.finde-cab { min-height: 2.2rem; gap: 6px; }
-.finde-f { font-size: .92rem; }
-.finde-cab button { width: 2rem; min-height: 1.9rem; font-size: 1rem; }
 
 .finde::before { top: 7px; }
 
@@ -391,11 +375,6 @@ nav#tabs button span { font-size: 1.15rem; }
 .mapa { height: 58vh; min-height: 280px; }
 .mp-bot button { width: 2.4rem; height: 2.4rem; }
 .leyenda { font-size: .74rem; }
-
-.finde-cab button.nopuedo { width: auto; min-width: 2rem; padding: 2px 6px; font-size: .78rem; }
-.finde-cab button.nopuedo:not(.on) { opacity: .7; }
-.finde-f { white-space: nowrap; }
-.finde-cab button.nopuedo.on { background: hsl(0 70% 50% / .14); border-color: hsl(0 60% 50% / .55); color: var(--red); }
 
 /* ===== v12: estilo de viaje-corea (papel cálido, franja de colores, tarjetas con sombra, rejillas) ===== */
 :root { --papel: #f4eee3; --card: #fffdf8; --line: #e7dece; --nav: #fffdf8; --sombra: 0 1px 2px rgba(70,50,20,.08), 0 2px 8px rgba(70,50,20,.06);
@@ -438,14 +417,6 @@ nav#tabs button.on span { background: var(--pri); padding: 3px 16px; border-radi
 @keyframes abrir { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* Rejilla de botones con el icono arriba (como Planes en Corea) */
-.rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.celda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin: 0; min-height: 3.6rem; padding: 5px 3px;
-  background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; font-size: .72rem; line-height: 1.15; text-align: center; }
-.celda span { font-size: 1.35rem; line-height: 1; }
-.celda.on { background: linear-gradient(135deg, var(--pri), color-mix(in srgb, var(--pri) 70%, #1f5fbf)); color: #fff; border-color: transparent; font-weight: 600; }
-.celda.off { opacity: .45; border-style: dashed; }
-.activos { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 4px; }
-.activos .chip { font-size: .76rem; min-height: 1.8rem; }
 .cuenta-lista { margin: 2px 2px 6px; font-size: .8rem; }
 .lista-plana .ficha { margin: 5px 0; }
 
@@ -464,11 +435,6 @@ button.plan-b-s { background: none; color: var(--fg); padding: 0; margin: 0; min
 /* Tiempo de los próximos findes (v14) */
 .t-findes { margin: -2px 0 4px; }
 .t-findes .chip { font-size: .78rem; min-height: 1.8rem; }
-.t-mini { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: .74rem; color: var(--muted); margin: -2px 0 4px; }
-.t-z { white-space: nowrap; }
-.t-z small { margin-right: 2px; opacity: .85; }
-.t-z b { font-weight: 600; color: var(--fg); margin-left: 1px; }
-.t-z i { font-style: normal; opacity: .5; margin: 0 1px; }
 
 /* 👥 Sitios del grupo (v16) */
 .anadir-propio { margin: 6px 0 2px; border-style: dashed; }
@@ -496,11 +462,6 @@ button.ev-ban:first-child { min-height: 9.5rem; }
 .ev-ban .banner-tx { padding: 10px 12px; }
 .ev-ban .banner-n b { font-size: 1.2rem; }
 .ev-cuenta { align-self: flex-start; background: #fff; color: hsl(330 70% 42%); font-weight: 800; font-size: .78rem; border-radius: 999px; padding: 2px 9px; margin-bottom: 4px; text-shadow: none; }
-.ev-ban.ya .ev-cuenta { background: #ffd400; color: #1a1a1a; }
-
-.tiempo-res { cursor: pointer; }
-.tr-l { font-size: .9rem; margin: 2px 0; }
-.tr-pie { font-size: .78rem; color: var(--muted); margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
 .tr-ver { margin-left: auto; color: var(--pri); font-weight: 700; }
 .tiempo th small { font-weight: 400; color: var(--muted); }
 .tiempo.semana table { table-layout: fixed; }
@@ -512,9 +473,6 @@ button.ev-ban:first-child { min-height: 9.5rem; }
 nav#tabs button { font-size: .56rem; letter-spacing: -.02em; }
 nav#tabs button span { font-size: 1.05rem; }
 nav#tabs button.on span { padding: 3px 11px; }
-button.t-lluvia { display: block; width: 100%; text-align: left; background: hsl(210 80% 50% / .1); color: var(--fg); border: 1px solid hsl(210 70% 50% / .35);
-  border-radius: 6px; min-height: 0; padding: 3px 8px; margin: 0 0 4px; font-size: .76rem; }
-button.t-lluvia small { color: var(--muted); }
 
 button.ev-enlace { display: block; width: 100%; text-align: left; color: var(--fg); background: var(--card); font-size: .9rem; margin: 4px 0 8px; }
 
@@ -523,7 +481,7 @@ button.ev-enlace { display: block; width: 100%; text-align: left; color: var(--f
 /* ===== v21: Planes, carrusel de eventos, disponibilidad por día, filtros a la vista, mapa por tipos ===== */
 /* Menús centrados donde tiene sentido */
 .chips { flex-wrap: wrap; justify-content: center; overflow: visible; }
-.acciones, .dispo-atajos, .mp-tipos, .fm-ops, .fm-pie, .rejilla, .marcas { justify-content: center; }
+.acciones, .fm-ops, .fm-pie, .marcas { justify-content: center; }
 .estrellas { justify-content: center; }
 .centro { text-align: center; }
 
@@ -533,34 +491,11 @@ button.ev-enlace { display: block; width: 100%; text-align: left; color: var(--f
 .ev-tarjeta { flex: 0 0 86%; scroll-snap-align: center; display: flex; flex-direction: column; gap: 4px; }
 .ev-carrusel .ev-tarjeta:only-child { flex-basis: 100%; }
 .ev-carrusel button.ev-ban, .ev-carrusel button.ev-ban:first-child { min-height: 9rem; }
-.ev-acc { display: flex; justify-content: center; }
-.ev-acc button { margin: 0; }
-.ev-pista { text-align: center; font-size: .72rem; color: var(--muted); margin: 0 0 4px; }
 /* Próximos findes y festivos: cada bloque, su tarjeta */
-.calendario { border-left: 0; margin-left: 0; padding-left: 0; }
-.finde, .finde.libre { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sombra); padding: 6px 10px 8px; margin: 0 0 12px; }
+.finde { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sombra); padding: 6px 10px 8px; margin: 0 0 12px; }
 .finde::before { display: none; }
-
-.finde.festivo { border-top: 4px solid var(--amarillo-ic); }
-
-.finde-cab { border-bottom: 1px dashed var(--line); padding-bottom: 4px; margin-bottom: 4px; }
-.finde-cab button { width: auto; padding: 0 10px; font-size: .8rem; }
-.fest-l { font-size: .8rem; text-align: center; margin: 2px 0 4px; }
 .mini-nota { font-size: .75rem; text-align: center; margin: -2px 0 6px; }
-.dispo { margin: 4px 0 6px; }
 .dias { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-.dia { flex: 1 1 0; max-width: 6.2rem; min-width: 4.4rem; margin: 0; padding: 4px 2px; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 0;
-  background: var(--bg); color: var(--fg); border: 1.5px solid var(--line); border-radius: 10px; line-height: 1.2; }
-.dia-n { font-size: .74rem; font-weight: 600; }
-.dia-yo { font-size: 1.15rem; }
-.dia small { font-size: .66rem; color: var(--muted); }
-.dia.d-si { border-color: #1d7a3a; background: color-mix(in srgb, #1d7a3a 12%, var(--card)); }
-.dia.d-no { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--card)); }
-.dia.d-no .dia-n { text-decoration: line-through; }
-.dispo-atajos { display: flex; gap: 6px; margin-top: 5px; }
-.dispo-atajos button { margin: 0; font-size: .74rem; }
-.dispo-quien { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 10px; font-size: .74rem; color: var(--muted); margin-top: 5px; }
-.dispo-quien .carita { width: 1.35rem; height: 1.35rem; font-size: .75rem; }
 /* Filtros de Sitios: siempre a la vista, pequeños */
 .filtros-mini { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sombra); padding: 6px 6px 4px; margin: 6px 0; }
 .fm-ops { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
@@ -571,63 +506,26 @@ button.fm.quitar { color: var(--red); }
 .fm-pie { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; border-top: 1px dashed var(--line); padding-top: 4px; }
 .fm-pie .orden-sel select { font-size: .78rem; padding-top: 4px; padding-bottom: 4px; min-height: 0; }
 /* Mapa: tipos (ninguno = todos; uno o varios) */
-.mp-tipos { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
 button.mp-tipo { margin: 0; min-height: 0; padding: 3px 8px; font-size: .72rem; border-radius: 999px; background: var(--card); color: var(--fg); border: 1px solid var(--line); display: inline-flex; gap: 3px; align-items: center; }
 button.mp-tipo span { font-size: .95rem; }
 button.mp-tipo.on { background: var(--pri); color: var(--pri-fg); border-color: transparent; }
-button.mp-tipo.todos { color: var(--red); }
 .mp-pt.peq { width: 6px; height: 6px; }
 .mp-marcas { margin-top: 6px; }
 .mp-marcas button { min-height: 2.2rem; font-size: .78rem; }
 /* Saltar a una ficha: que no quede debajo de la cabecera */
 .ficha { scroll-margin-top: 4.2rem; }
-button.fm, button.mp-tipo, .dispo-atajos button, .ev-acc button, .finde-cab button { width: auto; flex: none; }
+button.fm, button.mp-tipo { width: auto; flex: none; }
 .mp-f-foto { max-height: 6.5rem; overflow: hidden; }
 .mp-f-foto img { width: 100%; height: 6.5rem; object-fit: cover; }
 
 .mp-zoom { position: absolute; left: 8px; top: 8px; z-index: 6; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; font-size: .72rem; box-shadow: var(--sombra); pointer-events: none; }
 
 /* ===== v22: calendario mensual, carruseles de Planes ===== */
-.car-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.car-cab h2 { margin-bottom: 2px; }
-.car-cab .muted { font-size: .76rem; }
-.ev-cuenta.c-plan { background: var(--quiero); color: #fff; }
 .ev-cuenta.c-idea { background: rgba(255,255,255,.9); color: #1a1a1a; }
-.t-plan .ev-ban { outline: 3px solid var(--quiero); outline-offset: -3px; }
-.ev-acc { align-items: center; gap: 8px; }
-.t-caras { display: inline-flex; }
-.t-caras .carita { width: 1.5rem; height: 1.5rem; font-size: .8rem; margin-left: -5px; border: 2px solid var(--card); }
-.t-caras .carita:first-child { margin-left: 0; }
-
-.cal { padding: 8px 8px 6px; }
-.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.cal-nav button { width: 2.4rem; flex: none; }
-.cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-.cal-h { text-align: center; font-size: .66rem; font-weight: 700; color: var(--muted); }
-.cal-d { margin: 0; padding: 2px 0; min-height: 2.9rem; width: auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0;
-  background: var(--bg); color: var(--fg); border: 1.5px solid transparent; border-radius: 9px; line-height: 1.1; }
-.cal-d.finde { background: color-mix(in srgb, var(--pri) 9%, var(--card)); }
-.cal-d.fest { background: color-mix(in srgb, var(--amarillo-ic) 38%, var(--card)); }
-.cal-d.hoy .cal-n { background: var(--fg); color: var(--bg); border-radius: 999px; padding: 0 5px; }
-.cal-d.sel { border-color: var(--pri); box-shadow: 0 0 0 2px color-mix(in srgb, var(--pri) 35%, transparent); }
-.cal-d.fuera { opacity: .35; }
-.cal-d.m-no .cal-n { text-decoration: line-through; color: var(--red); }
-.cal-n { font-size: .82rem; font-weight: 600; }
-.cal-m { display: flex; align-items: center; gap: 1px; font-size: .7rem; min-height: 1rem; }
-.cal-m small { font-size: .58rem; color: var(--muted); }
-i.cal-p { display: inline-block; min-width: .55rem; height: .55rem; border-radius: 999px; background: var(--quiero); color: #fff; font-style: normal; font-size: .5rem; line-height: .55rem; padding: 0 1px; }
-.cal-ley { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: .66rem; color: var(--muted); margin-top: 6px; }
-.cal-ley .l-fest { background: color-mix(in srgb, var(--amarillo-ic) 38%, var(--card)); border-radius: 6px; padding: 0 4px; }
-.dia-sel { border-top: 4px solid var(--pri); }
-.dia-sel .finde-cab button { background: var(--pri); color: var(--pri-fg); }
-.cal-v { font-size: .62rem; }
-.dispo .dias .dia:only-child { max-width: 8rem; }
 /* v26: sin resultados y ventajas del grupo */
 .sin-res p { margin: 0 0 6px; }
 .ventajas { margin: 6px 0 0; padding-left: 0; list-style: none; display: grid; gap: 4px; font-size: .88rem; }
 /* v27: cartelera de cine */
-.cine-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 6px 2px 2px; }
-.cine-cab .muted { font-size: .76rem; }
 .peli { display: flex; gap: 10px; padding: 8px; margin: 6px 0; }
 .peli-cartel { width: 3.6rem; height: 4.8rem; object-fit: cover; border-radius: 6px; flex: none; background: var(--line); }
 .peli-tx { flex: 1; min-width: 0; }
@@ -641,13 +539,7 @@ i.cal-p { display: inline-block; min-width: .55rem; height: .55rem; border-radiu
 /* v29: 5 pestañas, Explorar con Lista ⇄ Mapa */
 nav#tabs button { font-size: .7rem; }
 nav#tabs button span { font-size: 1.25rem; }
-.conmutador { display: flex; gap: 0; margin: 2px auto 8px; max-width: 18rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; box-shadow: var(--sombra); }
-.conmutador button { flex: 1; margin: 0; min-height: 2.1rem; border-radius: 999px; background: none; color: var(--muted); border: 0; font-weight: 600; font-size: .85rem; }
-.conmutador button.on { background: var(--pri); color: var(--pri-fg); }
 button.enlace { display: inline; width: auto; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: var(--pri); font-weight: 600; font-size: inherit; }
-.volver { width: auto; margin: 0 0 4px; }
-
-.cal-d.mejor { box-shadow: inset 0 0 0 2px #a855f7; }
 .pl-votar { margin: 4px 0; font-size: .82rem; } .pl-votar summary { cursor: pointer; color: var(--pri); font-weight: 600; }
 .votacion { background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 6px 8px; margin: 6px 0; }
 .voto { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
@@ -666,11 +558,6 @@ button.enlace { display: inline; width: auto; min-height: 0; margin: 0; padding:
 .portada-hola { font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
 
 .portada-l { font-size: .86rem; margin: 2px 0; }
-button.enlace.claro { color: #fff; text-decoration: underline; text-underline-offset: 2px; text-shadow: inherit; text-align: left; }
-.car-cab { align-items: center; }
-.car-cab h2 { margin: 14px 2px 2px; }
-
-.cal-n small { font-size: .55rem; font-weight: 500; color: var(--muted); }
 .ganas .ev-tarjeta { flex-basis: 62%; }
 .ganas button.ev-ban, .ganas button.ev-ban:first-child { min-height: 6.5rem; }
 .peli-notas { display: flex; gap: 8px; align-items: baseline; font-size: .8rem; font-weight: 700; margin: 0 0 4px; }
@@ -702,9 +589,6 @@ button.enlace.borrar { color: var(--muted); font-size: .75rem; }
 .coment-n { display: flex; gap: 6px; margin-top: 6px; } .coment-n input { flex: 1; margin: 0; } .coment-n button { width: auto; margin: 0; }
 /* v36: Explorar (conmutador grande, colecciones compactas, municipios en el mapa), 6 pestañas */
 nav#tabs button { font-size: .62rem; } nav#tabs button span { font-size: 1.15rem; }
-.conmutador { max-width: none; margin: 0 0 10px; padding: 4px; border-radius: 16px; border: 2px solid var(--pri); }
-.conmutador button { min-height: 3.1rem; border-radius: 12px; font-size: 1rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.conmutador button span { font-size: 1.4rem; }
 
 .mp-munis { margin: 0 0 4px; text-align: center; }
 button.mp-mu-btn { width: auto; margin: 0 auto; min-height: 0; padding: 5px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--card); color: var(--fg); border: 1px solid var(--line); }
@@ -720,25 +604,17 @@ details.ev-sem { margin: 8px 0; } details.ev-sem > summary { display: flex; just
 details.ev-sem > summary::-webkit-details-marker { display: none; }
 details.ev-sem > summary::after { content: "▾"; color: var(--muted); margin-left: 6px; } details.ev-sem:not([open]) > summary::after { content: "▸"; }
 details.ev-sem > summary small { margin-left: auto; color: var(--muted); font-weight: 500; }
-.conmutador.cultura button { font-size: .9rem; gap: 5px; }
 nav#tabs button { font-size: .58rem; } nav#tabs button span { font-size: 1.1rem; }
 .mp-traza { position: absolute; left: 0; top: 0; pointer-events: none; }
 .mp-traza polyline { fill: none; stroke: #c2410c; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; opacity: .75; }
 .mp-traza.sel polyline { stroke-width: 5; opacity: .95; filter: drop-shadow(0 0 2px #fff); }
-.t-zona { display: block; font-size: .62rem; font-weight: 500; color: var(--muted); }
 /* v42: novedades */
 nav#tabs button { position: relative; }
-nav#tabs i.badge { position: absolute; top: 2px; left: 55%; background: #dc2626; color: #fff; font-style: normal; font-size: .58rem; font-weight: 800; min-width: 1rem; height: 1rem; line-height: 1rem; border-radius: 999px; padding: 0 3px; }
 details.novedades { background: var(--card); border: 1px solid var(--line); border-left: 4px solid #dc2626; border-radius: 14px; box-shadow: var(--sombra); padding: 6px 10px; margin: 0 0 10px; }
 details.novedades > summary { cursor: pointer; font-weight: 800; font-size: .92rem; } details.novedades > summary small { font-weight: 500; color: var(--muted); }
 .nov { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
 
  .nov .btn { flex: none; margin: 0; font-size: .7rem; }
-/* v43: Planes en lista vertical */
-.ev-lista { display: flex; flex-direction: column; gap: 8px; }
-.ev-lista .ev-tarjeta { flex: none; }
-.ev-lista button.ev-ban, .ev-lista button.ev-ban:first-child { min-height: 6.2rem; }
-.ev-lista .ev-acc { justify-content: flex-end; margin-top: -2px; }
 
 /* v45: bandera de Canarias (blanco · azul #0768A9 · amarillo #FFCC00) */
 header::after { bottom: -15px; height: 16px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%2216%22%20viewBox%3D%220%200%20160%2016%22%3E%3Cpath%20d%3D%22M0%202.5%20C40%200.8999999999999999%20120%204.1%20160%202.5%20L160%207%20C120%208.6%2040%205.4%200%207%20Z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M0%207%20C40%205.4%20120%208.6%20160%207%20L160%2011.5%20C120%2013.1%2040%209.9%200%2011.5%20Z%22%20fill%3D%22%230768A9%22/%3E%3Cpath%20d%3D%22M0%2011.5%20C40%209.9%20120%2013.1%20160%2011.5%20L160%2016%20C120%2017.6%2040%2014.4%200%2016%20Z%22%20fill%3D%22%23FFCC00%22/%3E%3Cpath%20d%3D%22M0%202.5%20C40%200.9%20120%204.1%20160%202.5%22%20fill%3D%22none%22%20stroke%3D%22rgba%280%2C0%2C0%2C.10%29%22%20stroke-width%3D%22.8%22/%3E%3C/svg%3E") repeat-x 0 0 / 160px 16px; box-shadow: none;
@@ -749,34 +625,6 @@ header { margin-bottom: 18px; }
 .bandera { flex: none; width: 1.9rem; height: 1.45rem; margin-right: 2px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
 .bandera svg { width: 100%; height: 100%; display: block; }
 /* v46: rueda de eventos en Planes */
-.rueda { position: relative; height: 21rem; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior-y: contain;
-  padding: 6.4rem 0; display: flex; flex-direction: column; gap: 6px;
-  -webkit-mask-image: linear-gradient(transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(transparent 0%, #000 30%, #000 70%, transparent 100%); }
-.rueda::-webkit-scrollbar { display: none; }
-.rueda .ev-tarjeta { flex: none; scroll-snap-align: center; transform-origin: center; transition: transform .08s linear, opacity .08s linear; will-change: transform, opacity; }
-.rueda .ev-tarjeta:not(.en-centro) .ev-acc { visibility: hidden; }
-.rueda button.ev-ban, .rueda button.ev-ban:first-child { min-height: 6.2rem; }
-@media (prefers-reduced-motion: reduce) { .rueda .ev-tarjeta { transition: none; } }
-/* v47: findes en páginas que se deslizan */
-.findes-pager { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -12px; overscroll-behavior-x: contain; }
-.findes-pager::-webkit-scrollbar { display: none; }
-.finde-pag { flex: 0 0 100%; scroll-snap-align: start; padding: 0 12px; box-sizing: border-box; min-width: 0; }
-.pager-puntos { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 2px 0 6px; font-size: .7rem; }
-button.punto { width: 9px; height: 9px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; border: 0; background: var(--line); }
-button.punto.on { background: var(--pri); width: 22px; border-radius: 999px; }
-.rueda { height: 18rem; padding: 5.4rem 0; }
-/* v48: rueda más chata y fluida (sin transición: la mueve el propio desplazamiento) */
-.rueda { height: 14rem; padding: 4.6rem 0; gap: 5px; }
-.rueda .ev-tarjeta { transition: none; }
-.rueda button.ev-ban, .rueda button.ev-ban:first-child { min-height: 4.6rem; }
-/* v49: las tarjetas de arriba y abajo se ven más */
-.rueda { height: 16.5rem; padding: 5.8rem 0; -webkit-mask-image: linear-gradient(transparent 0%, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(transparent 0%, #000 14%, #000 86%, transparent 100%); }
-
-/* v49: marco de la rueda (dentro gira la rueda; fuera se desplaza Planes) */
-.rueda-marco { position: relative; margin: 6px 14px 4px; padding: 0 8px; border: 2px solid color-mix(in srgb, var(--pri) 35%, transparent);
-  border-radius: 20px; background: color-mix(in srgb, var(--pri) 6%, transparent); box-shadow: inset 0 2px 10px rgba(0,0,0,.08); }
-.rueda-asa { position: absolute; right: 10px; bottom: -0.7rem; font-size: .68rem; padding: 1px 8px; border-radius: 999px;
-  background: var(--card, #fff); border: 1px solid color-mix(in srgb, var(--pri) 35%, transparent); color: var(--pri); pointer-events: none; }
 /* v50: película entera = botón de la sinopsis */
 .peli-d { padding: 0; margin: 6px 0; overflow: hidden; }
 .peli-d .peli { margin: 0; padding: 8px; box-shadow: none; background: none; }
@@ -788,7 +636,6 @@ details[open] .peli-pista i { transform: rotate(180deg); }
 .peli-sin { margin: 0 10px 4px; font-size: .84rem; line-height: 1.4; }
 .peli-d .peli-mas { margin: 0; padding: 6px 10px 9px; border-top: 1px solid var(--line); }
 /* v50: 💛 favoritos */
-.fav-zona { margin: 6px 0; } .fav-zona small { font-weight: 700; color: var(--muted, #666); }
 .fav-ban { margin-left: 6px; font-size: 1.05rem; padding: 2px 4px; cursor: pointer; }
 
 .fav-ic { margin-right: 4px; }
@@ -803,7 +650,6 @@ details[open] .peli-pista i { transform: rotate(180deg); }
 .mas-panel { padding: 4px 2px 2px; }
 .grupos-sel { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 8px; }
 .grupos-sel .chip { flex: none; }
-.grupos-ayuda { font-size: .78rem; margin-top: -2px; }
 .otro-grupo summary { cursor: pointer; font-weight: 600; } .otro-grupo input, .otro-grupo button { margin-top: 6px; }
 /* v56: pasaporte (tapa granate, páginas con fondo de seguridad suave, municipios como sellos) */
 .pasaporte { padding: 0; overflow: hidden; border: 1px solid color-mix(in srgb, #7a1f2b 25%, var(--line)); }
@@ -833,8 +679,6 @@ details[open] .peli-pista i { transform: rotate(180deg); }
 .confirma .cf-bot { display: flex; gap: 8px; } .confirma .cf-bot button { flex: 1; margin: 0; }
 @keyframes cf-in { from { opacity: 0; } to { opacity: 1; } }
 /* v57: 🌤️ previsión plegada al final de Planes, con mapita */
-.tiempo-caja { margin-top: 14px; } .tiempo-caja summary { cursor: pointer; font-weight: 700; font-size: 1rem; }
-.tiempo-caja h3 { font-size: .9rem; margin: 12px 0 4px; } .mt-nota { font-size: .74rem; }
 .mt-dias { margin: 8px 0 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
 .mt-dias .chip { flex: none; }
 .mapa-t { width: 100%; height: auto; display: block; margin: 4px 0; }
@@ -862,39 +706,17 @@ details[open] .peli-pista i { transform: rotate(180deg); }
 
 @media (prefers-reduced-motion: reduce) { .portada-foto.pf { transition: none; } .portada-foto.pf.on { animation: none; } }
 /* v62: ruleta de cines como pantallas (se desliza de lado; la del centro es la elegida) y fondo de foto atenuada */
-.cine-rueda { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 30% 10px; margin: 2px -12px 4px; }
-.cine-rueda::-webkit-scrollbar { display: none; }
-button.pantalla { flex: 0 0 9.5rem; scroll-snap-align: center; margin: 0; min-height: 3.6rem; padding: 8px 8px 7px; border: 0; border-radius: 10px 10px 4px 4px / 14px 14px 4px 4px;
-  background: radial-gradient(ellipse at 50% 0%, #4b5563 0%, #111827 75%); color: #e5e7eb; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  box-shadow: 0 6px 10px -6px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(255,255,255,.08); transform-origin: center; will-change: transform, opacity; }
-button.pantalla b { font-size: .86rem; line-height: 1.1; } button.pantalla small { font-size: .66rem; opacity: .75; margin-top: 2px; }
-button.pantalla.on { background: radial-gradient(ellipse at 50% 0%, #fff7d6 0%, #fde68a 35%, #b45309 120%); color: #1f1300; box-shadow: 0 6px 10px -6px rgba(0,0,0,.6); }
 .cine-lista { position: relative; isolation: isolate; border-radius: 16px; padding: 2px 0; }
 .cine-lista::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 16px; background-image: var(--fondo, none); background-size: cover; background-position: center;
   opacity: .16; filter: saturate(.7) blur(1px); }
 .cine-lista .card { background: color-mix(in srgb, var(--card, #fff) 88%, transparent); }
-/* v64: ruleta de cines más fluida (perspectiva en el contenedor, sin transiciones; el color cambia al instante) */
-.cine-rueda { perspective: 700px; -webkit-overflow-scrolling: touch; }
-button.pantalla { transition: background .15s, color .15s, box-shadow .15s; }
 /* v65: secciones de Planes en paneles con franja de color; rueda algo más grande; ⤢ Ver todos / ⤡ Rueda */
 .pl-sec { position: relative; margin: 16px 0; padding: 14px 10px 12px; border-radius: 20px; background: color-mix(in srgb, var(--pri) 4%, var(--card, #fff));
   border: 1px solid var(--line); box-shadow: var(--sombra); overflow: hidden; }
 .pl-sec::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--franja, var(--pri)); }
-.pl-sec > h2:first-child, .pl-sec .car-cab h2 { margin-top: 2px; }
-.pl-findes { --franja: linear-gradient(90deg, #f59e0b, #ef4444); }
-.pl-prox { --franja: linear-gradient(90deg, #0768A9, #38bdf8); }
+.pl-sec > h2:first-child { margin-top: 2px; }
 .ev-foco { margin: 8px 0 14px; }
-.pl-cal { --franja: linear-gradient(90deg, #0768A9, #38bdf8); }
 .pl-ganas { --franja: linear-gradient(90deg, #8c2a3a, #d9776b); }
-.pl-mas { --franja: linear-gradient(90deg, #16a34a, #84cc16); }
-.pl-sec .findes-pager { margin: 0 -10px; } .pl-sec .finde-pag { padding: 0 10px; }
-.planes > .tiempo-caja { margin-top: 16px; border-top: 5px solid #0ea5e9; }
-.rueda { height: 19.5rem; padding: 7rem 0; }
-.rueda button.ev-ban, .rueda button.ev-ban:first-child { min-height: 5.3rem; }
-.rueda-btn { position: absolute; top: -0.75rem; left: 10px; z-index: 2; margin: 0; min-height: 0; width: auto; padding: 3px 10px; font-size: .74rem; font-weight: 700;
-  border-radius: 999px; background: var(--card, #fff); color: var(--pri); border: 1.5px solid color-mix(in srgb, var(--pri) 45%, transparent); box-shadow: var(--sombra); }
-.rueda-marco.exp { padding: 18px 8px 8px; }
-.rueda-marco.exp .ev-lista button.ev-ban { min-height: 5.3rem; }
 /* v66: fondos de foto que sí se ven (tarjetas algo transparentes) */
 .cine-lista::before { opacity: .34; filter: saturate(.8) blur(1.5px); background-attachment: scroll; }
 .cine-lista .card, .cine-lista .ficha, .cine-lista .ev-sem > summary { background: color-mix(in srgb, var(--card, #fff) 72%, transparent); backdrop-filter: blur(2px); }
@@ -928,7 +750,6 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
   radial-gradient(120% 80% at 20% 100%, rgba(0,0,0,.35), transparent 70%); }
 .portada-foto.pf.on { opacity: .72; }
 .portada-tx { text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.55); }
-.portada-tx .enlace.claro { color: #fde68a; text-shadow: 0 1px 2px rgba(0,0,0,.9); }
 
 /* v69: el telón de las películas, algo más visible (seguía siendo muy suave) */
 .peli-d::before { opacity: .14; }
@@ -951,7 +772,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v169"; }
+:root { --css-ver: "v170"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -961,21 +782,11 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .fm-mas > summary { list-style: none; cursor: pointer; text-align: center; font-size: .8rem; font-weight: 600; color: var(--muted, #777); padding: 4px; }
 .fm-mas > summary::-webkit-details-marker { display: none; }
 .fm-mas[open] > summary { color: inherit; }
-
-.cal-cab { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.cal-ayuda { width: 1.7rem; height: 1.7rem; min-height: 0; padding: 0; border-radius: 50%; font-size: .85rem; font-weight: 700; background: transparent; color: var(--muted, #777); border: 1px solid var(--line); }
-.dispo-uno { display: flex; align-items: center; gap: .6rem; justify-content: center; margin: .4rem 0; }
-nav#tabs i.badge.punto-nov { min-width: 0; width: .5rem; height: .5rem; padding: 0; top: 5px; left: 60%; box-shadow: 0 0 0 2px var(--tarjeta, #fff); }
 .ag-fuentes { margin: .8rem 0; }
 .ag-fuentes > summary { list-style: none; cursor: pointer; text-align: center; font-size: .8rem; color: var(--muted, #777); padding: .4rem; }
 .ag-fuentes > summary::-webkit-details-marker { display: none; }
-.cal-ley[hidden] { display: none !important; }
 
 /* v78 · Auditoría 2: ficha, mapa, Más y Grupo */
-.ver-mini { display: inline-block; margin: 4px 0; font-size: .74rem; }
-.ver-mini > summary, .ver-mini.sola { display: inline-block; list-style: none; cursor: pointer; background: var(--ver-bg); color: #000; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
-.ver-mini > summary::-webkit-details-marker { display: none; }
-.ver-mini[open] { display: block; } .ver-mini[open] > span { display: block; margin-top: 4px; color: var(--muted, #777); }
 .ficha-extra { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
 .ficha-extra:empty { display: none; }
 .ficha-pie { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: .76rem; }
@@ -983,9 +794,6 @@ nav#tabs i.badge.punto-nov { min-width: 0; width: .5rem; height: .5rem; padding:
 .pie-ic { display: flex; gap: 4px; flex: none; }
 .ic-b { width: 2.1rem; height: 2.1rem; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; background: transparent; border: 1px solid var(--line); text-decoration: none; }
 nav#tabs button.on span { color: #fff; }
-.mp-tipos { flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-.mp-tipos::-webkit-scrollbar { display: none; }
-.mp-tipos > * { flex: 0 0 auto; }
 /* Más como los ajustes del móvil: una tarjeta con filas finas; «Borrar» aparte */
 .mas-lista { gap: 0; background: var(--card, #fff); border-radius: 14px; box-shadow: var(--sombra); overflow: hidden; }
 .mas-lista .mas-btn { border: 0 !important; border-radius: 0; box-shadow: none; background: transparent; padding: 10px 14px; }
@@ -1006,25 +814,10 @@ nav#tabs button.on span { color: #fff; }
 .portada-hola { font-size: 1.12rem; }
 
 .portada-l { font-size: .78rem; margin: 3px 0 0; line-height: 1.35; }
-.rueda { height: 23rem; padding: 8.75rem 0; }
 .volver-mas { display: inline-block; margin: 2px 0 6px; font-weight: 600; }
 
 /* v84 · Menú ⋮ de la cabecera y buscador de todo */
 #menubtn { font-size: 1.35rem; font-weight: 800; line-height: 1; }
-.menu-pop { position: fixed; z-index: 60; top: calc(52px + env(safe-area-inset-top)); right: 10px; width: min(18rem, calc(100vw - 20px));
-  background: var(--card, #fff); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.22); padding: 6px; }
-.menu-fila { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin: 0; background: transparent; border: 0; box-shadow: none; text-align: left; border-radius: 10px; min-height: 0; color: inherit; }
-.menu-fila:active, .menu-fila.on { background: color-mix(in srgb, var(--pri) 12%, transparent); }
-.menu-fila > span:nth-of-type(2), .menu-fila > span:last-of-type:not(.menu-ic) { flex: 1; min-width: 0; }
-.menu-fila small { display: block; font-size: .72rem; color: var(--muted, #777); }
-.menu-fila i { font-style: normal; color: var(--pri); font-weight: 700; }
-.menu-ic { width: 1.7rem; text-align: center; font-size: 1.1rem; }
-.menu-tit { font-size: .76rem; font-weight: 700; color: var(--muted, #777); margin: 8px 10px 2px; }
-.menu-temas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 2px 6px 6px; }
-.menu-temas button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; min-height: 0; border-radius: 12px; font-size: 1.1rem; }
-.menu-temas button small { font-size: .68rem; }
-.menu-temas button.on { border-color: var(--pri); background: color-mix(in srgb, var(--pri) 12%, transparent); }
-.menu-pie { text-align: center; font-size: .72rem; color: var(--muted, #777); padding: 6px 0 2px; border-top: 1px solid var(--line); margin-top: 4px; }
 .busca-capa { position: fixed; inset: 0; z-index: 70; background: var(--papel, var(--bg)); display: flex; flex-direction: column; }
 body.con-capa { overflow: hidden; }
 .busca-cab { display: flex; gap: 8px; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; border-bottom: 1px solid var(--line); }
@@ -1036,25 +829,16 @@ body.con-capa { overflow: hidden; }
 .busca-fila small { display: block; font-size: .74rem; color: var(--muted, #777); margin-top: 1px; }
 .busca-ic { font-size: 1.2rem; width: 1.8rem; text-align: center; flex: none; }
 .busca-fila .carita { flex: none; }
-.menu-temas button.sec { background: transparent; color: var(--fg); border: 1px solid var(--line); }
-.menu-temas button.sec.on { background: color-mix(in srgb, var(--pri) 14%, transparent); border: 2px solid var(--pri); color: var(--fg); font-weight: 700; }
 
 /* v86 · Categorías de Eventos dentro de un recuadro como el de Cultura, dibujos algo más pequeños */
 .ev-cats.ev-cats-g { border: 2px solid var(--pri); border-radius: 16px; padding: 8px 12px; gap: 9px; background: var(--card, #fff); }
 .ev-cats-g button.fm:has(.cat-img) { font-size: .54rem; }
-.menu-letras button span { line-height: 1.2; font-weight: 700; }
 
 /* v87 · Cabecera: icono del grupo y tu emoji juntos; rueda algo más grande */
 header #yo { padding: 0 8px; gap: 0; max-width: none; }
-header #yo .yo-g { font-size: 1.15rem; }
-header #yo .yo-u { font-size: .95rem; width: 1.55rem; height: 1.55rem; display: grid; place-items: center; margin-left: -5px; border-radius: 50%;
-  background: var(--card, #fff); box-shadow: 0 0 0 2px var(--cc, #475569); transform: translateY(5px); }
-.rueda { height: 25rem; padding: 9.75rem 0; }
 
 /* v88 · Categorías de Eventos sin el círculo con ✓ (ya se apagan al quitarlas); «⤢ Expandir» más visible, en la esquina */
 .ev-cats-g button.fm.on::after, .ev-cats-g button.fm.on:has(.cat-img)::after { content: none; display: none; }
-.rueda-btn { top: 8px; left: 8px; padding: 5px 12px; font-size: .8rem; background: var(--pri); color: var(--pri-fg, #fff); border: 0;
-  border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.22); }
 
 /* v89 · Filas «hoja de calendario» (Nuevo en la agenda, Por revisar, Sin fecha) */
 .hoja-fila { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-top: 1px solid var(--line); }
@@ -1101,19 +885,16 @@ header #yo .yo-u { font-size: .95rem; width: 1.55rem; height: 1.55rem; display: 
   @keyframes abrir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
   /* Marcas (Quiero ir, Visitado, No) y estrellas: un pequeño «pop» al marcarlas */
-  .marcas button.on, .estrellas button.on, .menu-temas button.on { animation: pop .3s cubic-bezier(.3,1.6,.5,1); }
+  .marcas button.on, .estrellas button.on { animation: pop .3s cubic-bezier(.3,1.6,.5,1); }
   @keyframes pop { 40% { transform: scale(1.08); } }
 
   /* Menú ⋮: se despliega desde su esquina; buscador: entra desde arriba */
-  .menu-pop { transform-origin: top right; animation: menu-in .18s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes menu-in { from { opacity: 0; transform: scale(.92) translateY(-6px); } to { opacity: 1; transform: none; } }
   .busca-capa { animation: busca-in .22s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes busca-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
   .busca-fila { animation: tarjeta-in .25s ease-out both; }
 
   /* Avisos: el punto rojo de novedades late suave unas veces; el aviso «¿Seguro?» aparece con un pequeño zoom */
-  nav#tabs i.badge.punto-nov { animation: latido 1.6s ease-in-out 3; }
-  @keyframes latido { 50% { transform: scale(1.45); opacity: .7; } }
   .confirma { animation: menu-in .2s cubic-bezier(.2,.8,.2,1) both; transform-origin: center; }
 }
 
@@ -1132,7 +913,6 @@ header #yo .yo-u { font-size: .95rem; width: 1.55rem; height: 1.55rem; display: 
 .ev-cats-g button.fm:not(:has(.cat-img)):not(.on) { color: rgba(255,255,255,.7); }
 .ev-cats-g button.fm:not(:has(.cat-img)):not(.on) > span { filter: grayscale(.85) brightness(.75); opacity: .75; }
 .ev-cats-g button.fm.on:not(:has(.cat-img)) { border-color: #34d399; box-shadow: 0 0 0 1px rgba(52,211,153,.35), 0 2px 8px rgba(0,0,0,.25); }
-.rueda-btn { left: auto; right: 8px; }
 
 /* v94 · «¡Nuevo!» como banner rojo centrado */
 details.novedades { border-left: 1px solid var(--line); padding: 0; overflow: hidden; }
@@ -1161,11 +941,6 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 .ficha.e-no:not([open]) > summary .nom { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent); }
 .ficha.e-no:not([open]) .mini-foto, .ficha.e-no:not([open]) > summary > .hoja { transform: scale(.85); }
 
-/* v96 · Cabecera de la cartelera: título en una fila y la nota debajo */
-.cine-cab { display: block; margin: 6px 2px 4px; }
-.cine-cab b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; }
-.cine-cab .muted { display: block; font-size: .72rem; margin-top: 1px; }
-
 /* v101 · Hojitas de varios días, miniaturas con la categoría, plegar todo y aire bajo la franja */
 .hojas { position: relative; display: inline-flex; flex: none; align-items: center; }
 
@@ -1188,7 +963,6 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 
 /* Taco de 2-3 días: una hoja con los días seguidos y 1-2 hojas asomando detrás */
 .hoja.taco { width: 2.7rem; box-shadow: 3px 3px 0 -1px var(--card, #fff), 3px 3px 0 0 var(--line), 0 1px 2px rgba(0,0,0,.08); margin-right: 3px; }
-.hoja.taco.n3 { box-shadow: 3px 3px 0 -1px var(--card, #fff), 3px 3px 0 0 var(--line), 6px 6px 0 -1px var(--card, #fff), 6px 6px 0 0 var(--line); margin-right: 6px; }
 .hoja.taco b { font-size: .9rem; letter-spacing: -.02em; line-height: 1.55; }
 .ficha > summary > .hoja.taco { width: 2.75rem; margin-right: calc(3.6rem - 2.75rem - 2px); }
 .ficha > summary > .hoja.taco b { font-size: .82rem; }
@@ -1217,22 +991,11 @@ details.novedades > :not(summary) { margin-left: 10px; margin-right: 10px; }
 
 /* v104 · Cabecera: icono del grupo y tu emoji uno al lado del otro (sin superponer) */
 header #yo { padding: 0 5px; gap: 4px; border-width: 1.5px; }
-header #yo .yo-g, header #yo .yo-u { width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; margin: 0; transform: none;
-  font-size: 1rem; line-height: 1; }
-header #yo .yo-g { background: color-mix(in srgb, var(--pri) 14%, var(--card, #fff)); box-shadow: none; }
-header #yo .yo-u { background: var(--card, #fff); box-shadow: 0 0 0 2px var(--cc, #475569); }
 
 /* v105 · Rendimiento: el navegador se salta la maquetación y el pintado de las fichas y semanas que no están en pantalla */
 
-/* v106 · Rueda con fondo limpio (sin el tinte verde ni la sombra interior) */
-.rueda-marco { background: var(--card, #fff); border: 1.5px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,.06); }
-.rueda-asa { border-color: var(--line); }
-
 /* v107 · Favoritos: municipio que entra por un área marcada (sin corazón propio) */
 .chip.por-area { border-style: dashed; border-color: #e0a100; }
-
-.fm.fav-filtro { font-size: .8rem; padding: 5px 12px; border-radius: 999px; }
-.fm.fav-filtro.on { background: color-mix(in srgb, #e0a100 18%, var(--card, #fff)); border-color: #e0a100; color: var(--fg); }
 
 /* v110 · Categoría del evento en la esquina inferior derecha de su recuadro (no sobre la foto); favoritos y plegar en una fila */
 details.ficha, .hoja-fila { position: relative; }
@@ -1248,26 +1011,10 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 
 /* v111 · Sin content-visibility en las semanas: en algunos móviles la semana se quedaba con el alto estimado y cortaba la lista */
 /* v114 · Tampoco en las fichas: al desplazar rápido el móvil dejaba trozos en negro hasta pintarlas. Sin content-visibility en ningún sitio. */
-
-/* (v112) 🌿 Modo sencillo: interruptor en Más y en el menú ⋮ */
-.sencillo-sw { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .85rem; margin: 0 0 1rem; box-shadow: var(--sombra); font: inherit; cursor: pointer; }
-.sencillo-sw > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
-.sencillo-sw small { color: var(--muted); font-size: .78rem; }
-.sencillo-sw .sw { flex: none; width: 2.6rem; height: 1.5rem; border-radius: 99px; background: var(--line); position: relative; }
-.sencillo-sw .sw::after { content: ''; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
-.sencillo-sw.on .sw { background: var(--pri); }
-.sencillo-sw.on .sw::after { left: 1.25rem; }
-.menu-pop .sencillo-sw { margin: 0 0 .4rem; box-shadow: none; padding: .5rem .6rem; }
-/* En modo sencillo, la barra de 5 pestañas respira más */
-[data-sencillo] nav#tabs button { font-size: .7rem; }
 /* v114 · Menos trabajo al desplazar: la foto de la sala y de los cines, sin filtro (cada filtro es una capa más para el móvil) */
 .ficha.con-sala > summary::before, .peli-d.con-foto::before { filter: none; }
-/* v115 · Modo sencillo: la rueda ocupa el hueco que deja el resto de Planes (alto de la pantalla menos cabecera, portada y pestañas) */
-[data-sencillo] .rueda { --rh: max(25rem, calc(100svh - 24.5rem)); height: var(--rh); padding: calc((var(--rh) - 5.5rem) / 2) 0; }
 /* v117 · Portada: saludo y 📖 palabra canaria de la semana (se toca para ver la definición) */
 .portada-h[data-palabra] { cursor: pointer; }
-.portada-l.palabra { font-size: .88rem; }
-.portada-l.palabra b { font-size: 1.05rem; letter-spacing: .01em; color: #fde68a; }
 .palabra-fl { opacity: .85; font-size: .8rem; }
 .palabra-def { margin-top: .45rem; padding: .55rem .7rem; border-radius: 12px; background: rgba(0,0,0,.42); font-size: .86rem; line-height: 1.4; text-shadow: none; }
 .palabra-def p { margin: 0 0 .35rem; }
@@ -1275,14 +1022,7 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 .palabra-pie { display: block; font-size: .68rem; opacity: .85; }
 .palabra-pie a { color: #fde68a; }
 .pf-cred { white-space: nowrap; }
-/* v119 · Mapa: los tipos en 3 filas fijas (sin deslizar de lado), 4 por fila; el ✕ ocupa su hueco al final */
-.mp-tipos { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; padding-bottom: 0; }
-.mp-tipos > .mp-tipo { min-width: 0; justify-content: center; padding: 4px 2px; font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mp-tipos > .mp-tipo span { margin-right: 2px; }
 /* v120 · Mapa: filtros de arriba centrados (sin senderos ni guachinches) y, debajo del mapa, los dos modos, uno bajo otro */
-.mp-tipos { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px; overflow: visible; }
-.mp-tipos > .mp-tipo { flex: 0 0 calc(25% - 3px); }
-.mp-tipos.apagados .mp-tipo { opacity: .45; }
 .mp-modos { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px 0 4px; }
 button.mp-modo { width: min(100%, 17rem); margin: 0; justify-content: center; display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; padding: 8px 14px;
   border-radius: 999px; background: var(--card); color: var(--fg); border: 1.5px solid var(--line); box-shadow: var(--sombra); }
@@ -1291,13 +1031,13 @@ button.mp-modo.on { background: var(--pri); color: var(--pri-fg); border-color: 
    bajas por sus eventos (la empuja la siguiente). Este finde en rojo canario; las demás alternan azul y amarillo oscuro. */
 .ev-sem { --sem: #0768A9; margin: 14px 0 6px; }
 .ev-sem.sem-hoy { --sem: #c2410c; } .ev-sem.sem-0 { --sem: #0768A9; } .ev-sem.sem-1 { --sem: #a16207; }
-details.ev-sem > summary, .ev-sem > .sem-cab { position: sticky; top: var(--cab-h, 56px); z-index: 3; margin: 0 0 8px; padding: 9px 12px;
+details.ev-sem > summary { position: sticky; top: var(--cab-h, 56px); z-index: 3; margin: 0 0 8px; padding: 9px 12px;
   border: 0; border-radius: 12px; background: var(--sem); color: #fff; font-size: 1rem; font-weight: 800; box-shadow: 0 3px 10px rgba(0,0,0,.18);
   display: flex; align-items: center; gap: 8px; }
-.ev-sem > .sem-cab small, details.ev-sem > summary small { margin-left: auto; color: rgba(255,255,255,.88); font-weight: 600; font-size: .78rem; }
+details.ev-sem > summary small { margin-left: auto; color: rgba(255,255,255,.88); font-weight: 600; font-size: .78rem; }
 details.ev-sem > summary::after { color: #fff; }
 details.ev-sem[open], section.ev-sem { padding-left: 8px; border-left: 4px solid color-mix(in srgb, var(--sem) 55%, transparent); border-radius: 0 0 0 10px; }
-details.ev-sem[open] > summary, section.ev-sem > .sem-cab { margin-left: -12px; }
+details.ev-sem[open] > summary { margin-left: -12px; }
 .cine-lista details.ev-sem > summary { background: var(--sem); backdrop-filter: none; }
 /* v125 · El dibujo de la categoría, bien grande en la esquina de cada evento (se distingue de un vistazo) y el texto no se le mete debajo */
 .cat-esquina { right: 8px; bottom: 8px; }
@@ -1306,9 +1046,7 @@ details.ev-sem[open] > summary, section.ev-sem > .sem-cab { margin-left: -12px; 
 details.ficha > summary:has(.cat-esquina), .hoja-fila:has(.cat-esquina) { padding-right: 3rem; }
 .hoja-fila .cat-esquina { right: 4px; bottom: 6px; }
 /* v126 · En tema oscuro, la regla general de los h2 (gris) ganaba a la franja de la semana en modo sencillo: siempre en blanco */
-.ev-sem > h2.sem-cab, :root[data-theme="dark"] .ev-sem > h2.sem-cab { color: #fff; text-transform: none; letter-spacing: 0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ev-sem > h2.sem-cab { color: #fff; } }
-.ev-sem > .sem-cab small, details.ev-sem > summary small { color: #fff; opacity: .92; }
+details.ev-sem > summary small { color: #fff; opacity: .92; }
 /* v132 · En las listas de eventos, el navegador no reajusta el scroll solo al abrir una ficha (con la franja de la semana pegada
    arriba, a veces elegía otra tarjeta de referencia y desplazaba la que acababas de abrir) */
 .ev-sem, #view .lista-plana, #lista { overflow-anchor: none; }
@@ -1321,14 +1059,14 @@ details.ficha > summary:has(.cat-esquina), .hoja-fila:has(.cat-esquina) { paddin
 .ev-sem.sem-2 { --sem: #92400e; --sem-bg: linear-gradient(115deg, #292524, #78350f 50%, #d97706); }
 .ev-sem.sem-3 { --sem: #8c2a3a; --sem-bg: linear-gradient(115deg, #4a1420, #8c2a3a 55%, #c2584a); }
 .ev-sem.sem-4 { --sem: #1d4ed8; --sem-bg: linear-gradient(115deg, #1e3a8a, #2563eb 55%, #60a5fa); }
-details.ev-sem > summary, .ev-sem > .sem-cab {
+details.ev-sem > summary {
   background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0 / 22px 20px,
     radial-gradient(circle at 75% 70%, rgba(255,255,255,.16) 0 1px, transparent 2px) 0 0 / 17px 15px, var(--sem-bg);
   border: 1px solid rgba(255,255,255,.18); text-shadow: 0 1px 2px rgba(0,0,0,.35); letter-spacing: .01em;
   box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--sem) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
 .sem-ic { font-style: normal; display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: 4px; border-radius: 9px;
   background: rgba(255,255,255,.92); box-shadow: 0 1px 3px rgba(0,0,0,.25); text-shadow: none; font-size: 1rem; vertical-align: middle; }
-.ev-sem > .sem-cab small, details.ev-sem > summary small { background: rgba(255,255,255,.92); color: var(--sem); opacity: 1; font-weight: 800;
+details.ev-sem > summary small { background: rgba(255,255,255,.92); color: var(--sem); opacity: 1; font-weight: 800;
   padding: 2px 9px; border-radius: 999px; text-shadow: none; }
 details.ev-sem[open], section.ev-sem { border-left-color: color-mix(in srgb, var(--sem) 70%, transparent); }
 
@@ -1347,23 +1085,6 @@ details.novedades[open] .hoja-grupo { color: #dc2626; font-weight: 800; }
 .cine-lista details.ev-sem > summary {
   background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 1.5px, transparent 2.5px) 0 0 / 22px 20px,
     radial-gradient(circle at 75% 70%, rgba(255,255,255,.16) 0 1px, transparent 2px) 0 0 / 17px 15px, var(--sem-bg); }
-/* v136 · Zonas de Eventos y Teatro: desplegable con casillas (varias a la vez), con el mismo aspecto que los selectores */
-details.zonas-sel::after { content: none; }
-details.zonas-sel > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 2.6rem; padding: 0 12px;
-  border-radius: 10px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); cursor: pointer; font-size: .95rem; }
-details.zonas-sel > summary::-webkit-details-marker { display: none; }
-details.zonas-sel > summary i { font-style: normal; color: var(--muted); font-size: .8em; }
-details.zonas-sel.act > summary { border-color: var(--pri); font-weight: 700; }
-details.zonas-sel[open] > summary i { transform: rotate(180deg); }
-.zonas-ops { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); display: grid; gap: 4px; padding: 8px; border-radius: 12px;
-  background: var(--card); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
-.orden-sel.ancho .zonas-ops { grid-template-columns: 1fr 1fr; }
-button.zona-op { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; min-height: 0; border-radius: 9px; text-align: left;
-  background: transparent; color: var(--fg); border: 1px solid var(--line); font-size: .9rem; font-weight: 500; }
-button.zona-op .caja { flex: none; display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 5px; border: 2px solid var(--line); font-size: .75rem; font-weight: 900; color: #fff; }
-button.zona-op.on { border-color: var(--pri); background: color-mix(in srgb, var(--pri) 10%, transparent); font-weight: 700; }
-button.zona-op.on .caja { background: var(--pri); border-color: var(--pri); }
-.zonas-ops .enlace { grid-column: 1 / -1; justify-self: center; margin-top: 2px; }
 /* (v138) 📰 Anunciados sin fecha, al final de Eventos */
 details.sinfecha { background: var(--card); border: 1px solid var(--line); border-left: 4px solid #2563eb; border-radius: 14px; box-shadow: var(--sombra); padding: 8px 10px; margin: 12px 0; }
 details.sinfecha > summary { cursor: pointer; font-weight: 800; font-size: .95rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
@@ -1388,18 +1109,10 @@ header::before { content: ""; position: absolute; left: 0; right: 0; bottom: -8p
 :focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; border-radius: 8px; }
 nav#tabs button:focus-visible { outline-offset: -3px; }
 button.sec, button.mini, .btn.mini { min-height: 44px; min-width: 44px; }
-.rueda-btn { min-height: 40px; padding: 8px 16px; }
-button.punto { position: relative; overflow: visible; }
-button.punto::after { content: ""; position: absolute; inset: -14px; }
 nav#tabs { padding-inline: max(0px, calc((100% - 720px) / 2)); }
 .plan-b button.mini { min-height: 44px; }
 
 /* v143 · 💛 filtro de favoritos en la cabecera (Planes, Eventos, Teatro) */
-#favbtn { position: relative; font-size: 1.2rem; line-height: 1; }
-#favbtn.on { background: color-mix(in srgb, #f5b301 28%, var(--card)); border-color: #d99a00; }
-#favbtn::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); right: 0; width: max-content; max-width: min(240px, 70vw); padding: 6px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font: 600 .78rem/1.25 inherit; text-align: left; white-space: normal; opacity: 0; pointer-events: none; z-index: 60; }
-#favbtn:hover::after, #favbtn:focus-visible::after, #favbtn:active::after, #favbtn.tip::after { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) { #favbtn::after { transition: opacity .15s; } }
 
 /* v144 · pantallas muy estrechas (móvil con zoom al 200 %, ~188 px): nada cortado */
 .marcas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4rem), 1fr)); }
@@ -1407,7 +1120,6 @@ nav#tabs { padding-inline: max(0px, calc((100% - 720px) / 2)); }
   header { gap: 4px; }
   header h1 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
   header button.sec:not(#yo) { flex: 1 1 0; min-width: 32px; width: auto; }
-  .rueda-btn { position: static; display: block; margin: 6px auto; }
   .pas-tapa { flex-wrap: wrap; gap: 8px; }
   .pas-g { grid-template-columns: repeat(2, 1fr); }
   .pas-zona { grid-template-columns: 1fr 2.4rem; }
@@ -1462,57 +1174,35 @@ nav#tabs { padding-inline: max(0px, calc((100% - 720px) / 2)); }
 @media (prefers-reduced-motion: no-preference) { .bv-fondo { animation: cf-in .2s ease-out; } .fav-card:active, .fav-mini:active { transform: scale(.98); } }
 
 /* v148 · Prueba con ojos nuevos: qué hacer en la ficha, días en Eventos, lista/mapa en Explorar */
-#favbtn[hidden], .mp-zoom[hidden] { display: none; }
+.mp-zoom[hidden] { display: none; }
 .ficha-ir { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
 .ficha-ir .btn { flex: 1 1 9rem; min-height: 44px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 8px 10px; font-size: .92rem; text-align: center; text-decoration: none; }
 .ver-txt { margin: 8px 0 4px; padding: 6px 10px; border-left: 4px solid var(--ver-bg); border-radius: 6px; background: color-mix(in srgb, var(--ver-bg) 14%, var(--card)); font-size: .84rem; }
 .ev-sem h3.ev-dia { margin: 14px 0 6px; padding: 0; font-size: .92rem; color: var(--fg); text-transform: none; letter-spacing: 0; }
 .ev-sem.sem-sigue { --sem: #6b5a45; --sem-bg: linear-gradient(115deg, #4a3d2e, #6b5a45 55%, #9a8468); }
-.lista-mapa, .ev-atajos { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
-.lista-mapa button, .ev-atajos button { flex: 1; min-height: 40px; margin: 0; padding: 6px; border: 0; border-radius: 999px; background: transparent; color: var(--fg); font-weight: 600; }
-.lista-mapa button.on, .ev-atajos button.on { background: var(--pri); color: var(--pri-fg, #fff); }
 .bv-lema { margin: 0 0 12px; font-size: .9rem; color: var(--muted); } .bv-lema b { display: block; font-size: 1.05rem; color: var(--pri); }
-.rueda { scroll-padding-bottom: 30%; padding: calc(25rem * .35 - 2.75rem) 0 calc(25rem * .65 - 2.75rem); }
-[data-sencillo] .rueda { padding: calc(var(--rh) * .35 - 2.75rem) 0 calc(var(--rh) * .65 - 2.75rem); }
 .fav-grid .fz-teide { grid-column: 1 / -1; }
 
 /* v149 · Atajos de Eventos y compartir en la ficha sencilla */
-.ev-atajos { flex-wrap: wrap; border-radius: 26px; }
-.ev-atajos button { width: auto; white-space: nowrap; font-size: .88rem; flex: 1 1 auto; }
 .ficha-ir button { flex: 1 1 9rem; min-height: 44px; margin: 0; padding: 8px 10px; font-size: .92rem; }
 
 /* v150 · Siempre con foto y más movimiento (movimiento.js) */
 .mini-foto.de-sitio::after { content: "📍"; position: absolute; left: 1px; bottom: 0; font-size: .72rem; line-height: 1.2; filter: drop-shadow(0 0 2px #fff); }
-.posters { margin: 0 0 14px; }
-.posters-tira { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; overscroll-behavior-x: contain; }
-.posters-tira::-webkit-scrollbar { display: none; }
-button.poster { position: relative; flex: 0 0 100%; width: auto; height: 12.5rem; margin: 0; padding: 0; border: 0; border-radius: 18px; overflow: hidden; scroll-snap-align: start; text-align: left; color: #fff;
-  background: linear-gradient(120deg, hsl(var(--h, 200) 45% 22%), hsl(var(--h, 200) 50% 40%)); }
-.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.poster-tx { position: absolute; inset: auto 0 0; padding: 46px 14px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
-.poster-tx b { font-size: 1.18rem; line-height: 1.2; text-shadow: 0 1px 3px rgba(0,0,0,.6); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.poster-tx small { font-size: .82rem; }
-.posters-ptos { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
-.posters-ptos i { width: 7px; height: 7px; border-radius: 9px; background: var(--line); }
-.posters-ptos i.on { background: var(--pri); transform: scale(1.35); }
 .salta { position: fixed; z-index: 2000; pointer-events: none; font-size: 1.35rem; }
 @media (prefers-reduced-motion: no-preference) {
   main { overflow-x: clip; }
   #view.entra[data-dir="d"] { animation: vista-d .34s cubic-bezier(.2,.7,.2,1) both; } #view.entra[data-dir="i"] { animation: vista-i .34s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes vista-d { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
   @keyframes vista-i { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
-  .poster img { animation: poster-zoom 14s ease-in-out infinite alternate; }
-  @keyframes poster-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
 }
 
 /* v151 · Remates (captura del usuario): la línea de cada semana asomaba por las esquinas redondas de su franja. Ahora sale del borde de
    abajo de la franja y las dos esquinas de arriba se tapan con el color del papel, también cuando la franja va pegada arriba. */
-details.ev-sem > summary, .ev-sem > .sem-cab, .cine-lista details.ev-sem > summary { background-origin: border-box; } /* sin la raya oscura del borde derecho */
-details.ev-sem[open] > summary, section.ev-sem > .sem-cab { border-bottom-left-radius: 0; }
-details.ev-sem[open] > summary::before, section.ev-sem > .sem-cab::before { content: ""; position: absolute; inset: -1px -1px auto; height: 12px; pointer-events: none;
+details.ev-sem > summary, .cine-lista details.ev-sem > summary { background-origin: border-box; } /* sin la raya oscura del borde derecho */
+details.ev-sem[open] > summary { border-bottom-left-radius: 0; }
+details.ev-sem[open] > summary::before { content: ""; position: absolute; inset: -1px -1px auto; height: 12px; pointer-events: none;
   background: radial-gradient(circle at 100% 100%, transparent 11.5px, var(--papel) 12px) left / 12px 12px no-repeat, radial-gradient(circle at 0 100%, transparent 11.5px, var(--papel) 12px) right / 12px 12px no-repeat; }
-details.novedades > summary.nuevo-ban { border-radius: 14px; background-origin: border-box; }
-.pl-sec .finde-pag { padding-bottom: 12px; } /* «gira aquí» salía cortado */
+details.novedades > summary.nuevo-ban { border-radius: 14px; background-origin: border-box; } /* «gira aquí» salía cortado */
 .muni > summary.banner::after { top: 50%; right: 10px; transform: translateY(-50%); text-shadow: 0 0 3px rgba(0,0,0,.6); } .muni > summary.banner .n { margin-right: 16px; }
 .ficha > summary > .hojas.rango .hoja { width: 1.48rem; }
 .ses.vo { border-color: color-mix(in srgb, var(--azul-ic) 55%, var(--fg)); color: color-mix(in srgb, var(--azul-ic) 55%, var(--fg)); } /* legible también en oscuro */
@@ -1523,7 +1213,6 @@ details.novedades > summary.nuevo-ban { border-radius: 14px; background-origin: 
   background: var(--papel); color: var(--fg); border-radius: 20px 20px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.3); }
 .plan-hoja .plan { margin: 0; }
 button.plan-x { position: sticky; top: 0; z-index: 2; display: block; width: 2.75rem; height: 2.75rem; min-height: 0; margin: 0 0 8px auto; padding: 0; border-radius: 50%; }
-.ev-acc { flex-wrap: wrap; }
 @media (prefers-reduced-motion: no-preference) { .plan-capa .plan-hoja { animation: hoja-sube .26s cubic-bezier(.2,.7,.2,1); } @keyframes hoja-sube { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } } }
 
 /* v154 · Portada «de un vistazo»: foto que se toca, fecha y tiempo, y tres botones; la palabra canaria, debajo */
@@ -1548,22 +1237,8 @@ button.portada-t { width: auto; min-height: 2.75rem; margin: -.55rem 0; padding:
 .palabra-c > button { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 2.8rem; margin: 0; padding: 6px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--fg); font-size: .88rem; font-weight: 500; text-align: left; }
 .palabra-c > button b { font-size: 1.02rem; color: var(--pri); }
 .palabra-c .palabra-def { margin: 0; padding: 0 12px 10px; background: none; border-radius: 0; } .palabra-c .palabra-pie { color: var(--pri); font-size: .78rem; opacity: 1; }
-[data-sencillo] .rueda { --rh: max(23.5rem, calc(100svh - 34.5rem)); }
-/* v155 · «Contraer», por encima del texto de la primera tarjeta (que se llevaba el toque) y en su propio hueco */
-.rueda-btn { z-index: 4; }
-.rueda-marco.exp { padding-top: calc(40px + 16px); }
-/* Puntitos de los findes: cada uno con su hueco de 40 px (antes se pisaban y respondía el de al lado) */
-.pager-puntos { gap: 0; }
-button.punto, button.punto.on { width: 40px; height: 40px; margin: -10px 0; background: none; box-shadow: none; border-radius: 12px; display: grid; place-items: center; }
-button.punto::after { position: static; inset: auto; width: 9px; height: 9px; border-radius: 999px; background: var(--line); }
-button.punto.on::after { width: 22px; background: var(--pri); }
 /* v156 · Portada: el texto se lee aunque la foto sea muy clara (medido con una foto blanca: contraste de 4,5 o más) */
 .portada-h::after { background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.58) 34%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.5) 100%); }
 .pf-nom { align-self: flex-start; max-width: 100%; padding: 3px 9px; margin-left: -3px; border-radius: 12px; background: rgba(0,0,0,.6); }
-
-/* (v167) El menú de la cabecera nunca pasa por debajo de la barra: si no cabe (letra grande, móvil bajo) se desliza por dentro, y una sombra avisa de que hay más */
-.menu-pop { max-height: calc(100vh - 60px - env(safe-area-inset-top) - var(--nav-h, 62px)); max-height: calc(100dvh - 60px - env(safe-area-inset-top) - var(--nav-h, 62px)); overflow-y: auto; overscroll-behavior: contain;
-  background: linear-gradient(var(--card, #fff), var(--card, #fff)) bottom / 100% 18px no-repeat local, linear-gradient(transparent, color-mix(in srgb, var(--fg) 28%, transparent)) bottom / 100% 14px no-repeat scroll, var(--card, #fff); }
 /* (v168) Dos fechas en una fila: con letra grande la segunda se salía de la pantalla; ahora pasa debajo */
 .row:has(> div > input[type="date"]) { flex-wrap: wrap; align-items: flex-end; } .row > div:has(> input[type="date"]) { flex: 1 1 9.5rem !important; min-width: 0; } .row > div > input[type="date"] { width: 100%; min-width: 0; max-width: 100%; }
-.dia-sel .finde-cab { flex-wrap: wrap; }

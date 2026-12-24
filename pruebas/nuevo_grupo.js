@@ -1,8 +1,8 @@
 // v164: diseño nuevo, parte 3: Grupo, Más y Mapa. Uso: node pruebas/nuevo_grupo.js
 const { abrir, conGrupo, ok, captura } = require('./comun');
-(async () => { await Promise.all([true, false].map(async sencillo => {
-  const m = sencillo ? 'sencillo' : 'completo', { p, errores, cerrar } = await abrir({ sencillo, diseno: true }); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS && Object.keys(TRAZOS).length && Object.keys(FOTOS).length && FESTIVOS);
-  const ev = (f, x) => p.evaluate(f, x), pausa = (t = 300) => p.waitForTimeout(t), di = (n, c, d) => ok(`${m} · ${n}`, c, d), cap = n => captura(p, `nuevo3_${m[0]}_${n}`);
+(async () => {
+  const { p, errores, cerrar } = await abrir(); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS && Object.keys(TRAZOS).length && Object.keys(FOTOS).length && FESTIVOS);
+  const ev = (f, x) => p.evaluate(f, x), pausa = (t = 300) => p.waitForTimeout(t), di = ok, cap = n => captura(p, `nuevo3_${n}`);
   const ancho = n => ev(() => document.documentElement.scrollWidth <= innerWidth).then(v => di(n + ': no se sale de ancho', v));
   await conGrupo(p);
   // Sin sesión y sin grupo: se puede entrar, unirse y crear.
@@ -37,4 +37,4 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   await p.click('.mp-mu-btn'); await pausa(); await p.click('[data-mpmuni="Garachico"]'); await pausa(); di('municipios', await ev(() => [...document.querySelectorAll('.mp-pt')].every(b => sitio(b.dataset.mpp).municipio === 'Garachico'))); await ancho('panel de municipios'); await cap('munis'); await p.click('[data-mpmuni=""]'); await p.click('.mp-mu-btn');
   await ev(() => { const b = document.createElement('button'); b.dataset.vermapa = 'teide'; document.body.append(b); b.click(); b.remove(); }); await pausa(500); di('la ficha del mapa cabe dentro', await ev(() => { const a = document.querySelector('.mp-f').getBoundingClientRect(), r = document.querySelector('#mapa').getBoundingClientRect(); return a.top >= r.top && a.bottom <= r.bottom; })); await cap('mapaficha');
   await p.click('.mc-cab [data-tab="sitios"]'); await pausa(); di('«Lista» vuelve a Explorar', await ev(() => tab === 'sitios'));
-  di('sin errores: ' + errores, !errores.length); await cerrar(); })); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });
+  di('sin errores: ' + errores, !errores.length); await cerrar(); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });

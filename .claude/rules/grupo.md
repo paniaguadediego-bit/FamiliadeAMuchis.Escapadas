@@ -20,6 +20,6 @@ paths:
 - Entrada con Google por `signInWithPopup` (el redirect falla en la PWA instalada). `grupoEsperado()` evita parpadeos.
 - Reglas en `firebase/firestore.rules`: las publica GitHub Actions al cambiar en `main` (secreto `FIREBASE_REGLAS_KEY`, que
   NUNCA va al repo ni al chat). Tras cambiarlas, comprobar que la ejecución acaba en verde.
-- Tocar un plan en la rueda abre su ventana (`planVisto`, `pintarPlanVisto`, `[data-verplan]`): votar, comentar, plan B, cancelar. Va la primera de `<body>`.
+- Tocar un plan en la agenda abre su ventana (`planVisto`, `pintarPlanVisto`, `[data-verplan]`): votar, comentar, plan B, cancelar. Va la primera de `<body>`.
 - Planes: proponer (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
   vísperas 🌆 y puentes; aviso «🌧️ El tiempo pinta mal» con plan B o ideas.

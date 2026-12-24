@@ -17,16 +17,10 @@ function cargarScript(src) {
   return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
 }
 const repintarNube = () => { pintarYo(); if (typeof tab !== 'undefined' && tab === 'grupo') render(); };
-// Arriba, junto a la versión: el emoji y el nombre de quien usa la app (toca → 👥 Grupo).
+// Arriba a la derecha: tu cara (v165).
 function pintarYo() {
-  const b = document.getElementById('yo'); if (!b) return;
   const p = NUBE.user && NUBE.perfil && !NUBE.editarPerfil ? NUBE.perfil : null;
-  if (nuevo()) { b.hidden = true; pintarMenuBtn(p); return; } // (v165) un solo botón: tu cara
-  b.hidden = !p; if (!p) return;
-  b.innerHTML = `${NUBE.grupo ? `<span class="yo-g">${esc(grupoIc(NUBE.grupo))}</span>` : ''}<span class="yo-u">${esc(p.emoji || '👤')}</span>`;
-  b.setAttribute('aria-label', (NUBE.grupo ? 'Grupo ' + NUBE.grupo.nombre + ' · ' : '') + (p.nombre || '') + ': cambiar de grupo y opciones');
-  b.title = 'Estás usando la app como ' + (p.nombre || '') + (NUBE.grupo ? ' · ' + NUBE.grupo.nombre : '');
-  b.style.setProperty('--cc', p.color || '#475569');
+  pintarMenuBtn(p);
 }
 function avisoNube(m) { NUBE.msg = m; repintarNube(); }
 
@@ -314,10 +308,6 @@ function caritasMini(id) {
 // Pestaña Grupo: quién lleva más, últimas marcas y lo que nadie ha hecho.
 // (v54) Sin «Quién lleva más» ni «Últimas marcas» (pedido del usuario): queda el aviso de planes y «Nadie ha ido todavía».
 document.addEventListener('toggle', e => { if (e.target.dataset && 'ajustesg' in e.target.dataset) NUBE.ajustesAbiertos = e.target.open; }, true);
-function resumenGrupoHTML() {
-  const total = typeof SITIOS !== 'undefined' ? SITIOS.length : 0, nadie = total ? SITIOS.filter(x => nadieFue(x.id)).length : 0;
-  return `${nadie === total ? '' : `<h2>🌱 Nadie ha ido todavía</h2><div class="card"><p><b>${nadie}</b> de ${total} sitios sin estrenar por nadie del grupo.</p><button class="sec" data-nadie>Ver cuáles</button></div>`}`; // (v78) solo cuando el grupo ya ha estrenado alguno
-}
 document.addEventListener('click', e => { if (e.target.closest('[data-nadie]')) { fTipo = fEst = fZona = ''; q = ''; fGrupo = 'nadie'; ir('sitios'); } });
 
 // ---------- pestaña 👥 Grupo ----------
@@ -364,21 +354,7 @@ function viewNube() {
   // (v150) Los planes, antes del pasaporte; y si aún no hay nadie más en el grupo, el código para invitar también.
   const invitar = `<div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
       <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>`;
-  if (nuevo()) return grupoNuevoHTML({ yo, aviso, g, ms, mis, otros }); // (v164)
-  return `${yo}${aviso}
-    ${mis.length > 1 ? `<h2>👥 Tus grupos</h2>${selectorGruposHTML('en-grupo')}<p class="muted grupos-ayuda">Toca uno para cambiar: Planes, calendario y marcas del grupo pasan a ser los de ese.</p>` : ''}
-    <h2>${esc(grupoIc(g))} ${esc(g.nombre)}</h2>
-    <div class="card">${ms.map(([id, m]) => `<div class="row miembro">${carita(m)}<span>${esc((m && m.nombre) || '…')}${id === NUBE.user.uid ? ' <span class="muted">(tú)</span>' : ''}</span></div>`).join('')}</div>
-    ${avisoPlanesHTML()}
-    ${ms.length < 2 ? invitar : ''}
-    ${typeof pasaporteHTML === 'function' ? pasaporteHTML() : ''}
-    ${typeof ganasHTML === 'function' ? ganasHTML() : ''}
-    ${resumenGrupoHTML()}
-    ${ms.length < 2 ? '' : invitar}
-    <details class="card ajustes-g" data-ajustesg ${NUBE.ajustesAbiertos ? 'open' : ''}><summary>⚙️ Ajustes del grupo</summary>
-    <p class="muted">Icono de «${esc(g.nombre)}» (lo ve todo el grupo)</p><div class="elige">${ICONOS_GRUPO.map(e => `<button class="${grupoIc(g) === e ? 'on' : ''}" data-grupoic="${e}">${e}</button>`).join('')}</div>
-    ${otros}
-    <div class="row"><button class="sec" data-nube="salirgrupo">Salir de «${esc(g.nombre)}»</button><button class="sec" data-nube="salir">Cerrar sesión</button></div></details>`;
+  return grupoNuevoHTML({ yo, aviso, g, ms, mis, otros });
 }
 document.addEventListener('click', e => {
   const em = e.target.closest('[data-pfemoji]'), co = e.target.closest('[data-pfcolor]');

@@ -1,10 +1,11 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v169**, en `main` y en la rama
-`claude/claude-md-s1-1yc1xi`. El diseño nuevo ya es el de serie; el de antes, en un interruptor.
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v170**, en `main` y en la rama
+`claude/claude-md-s1-1yc1xi`. Un solo diseño y un solo modo.
 
 ## Últimas versiones (todas, con detalle, en `PROGRESO.md`)
+- **v170** 🧹 quitado del todo el diseño de antes (sigue en git, v169); lo que se ve no cambia.
 - **v169** 🎨 «cuatro habitaciones» y un solo modo en el diseño nuevo; al tocar un día en Planes, solo ese (`pruebas/nuevo_habitaciones.js`).
 - **v168** 🎨 diseño nuevo de serie; lo tuyo de entrada, «Otra zona» por un día y tarjeta que pide favoritos; repaso con letra grande (`pruebas/letra_grande.js`).
 - **v167** el menú de la cabecera no pasa por debajo de la barra (letra grande, móviles bajos).
@@ -24,7 +25,7 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v153** canarias.events por portada y meses (60 eventos más; cubre El Sauzal).
 
 ## Siguiente paso
-Esperar su opinión de las cuatro habitaciones en el móvil. Quitar el diseño de antes: sin decidir. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
+Esperar su opinión de las cuatro habitaciones en el móvil. Propuesto y sin respuesta: que se pueda añadir una foto propia a un sitio desde la app
 (¿la ve el grupo o se queda en el móvil?). Hay 29 sitios sin foto libre: solo con fotos del grupo.
 
 ## Por probar en el móvil del usuario
@@ -44,4 +45,4 @@ ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/t
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v169.
+En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v170.

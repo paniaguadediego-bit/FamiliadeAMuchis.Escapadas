@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v170 · 🧹 Fuera el diseño de antes (2026-12-24)
+- Decisión del usuario. Se van el interruptor «Diseño nuevo», los modos sencillo y completo, ☰ Más, el menú ⋮, el corazón de la cabecera, la rueda y el calendario
+  de Planes, la ruleta de cines y el pase de carteles. Están en git hasta la v169.
+- Lo que se ve no cambia: 216 capturas (54 pantallas; claro, oscuro, letra grande y muy estrecho) comparadas antes y después. Solo falta el interruptor en «Lo tuyo».
+- Los móviles que guardaban el diseño o el modo de antes pasan solos al único que hay.
+- Pruebas: seis retiradas (solo miraban piezas quitadas) y el resto, en una pasada. `menu_busca.js` → `buscador.js`, `v29.js` → `votar_compartir.js`, `tiempo_planes.js` → `tiempo.js`.
+
 ## v169 · 🎨 Cuatro habitaciones y un solo modo (2026-12-24)
 - Decisión del usuario. En el diseño nuevo la barra queda en Planes · Explorar · Eventos · Grupo; ☰ Más desaparece y no se pierde nada.
 - Eventos: Todo · Teatro · Cine arriba. Explorar: Lista · Mapa. Planes: + el tiempo y los festivos (tocar el tiempo de un día lo abre). Grupo: + diario y resumen del año, también sin grupo.

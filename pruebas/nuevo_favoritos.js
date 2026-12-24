@@ -1,8 +1,8 @@
 // v168: lo tuyo de entrada, otra zona solo por hoy y la tarjeta que pide favoritos. Uso: node pruebas/nuevo_favoritos.js
 const { abrir, conGrupo, ok } = require('./comun');
-(async () => { await Promise.all([true, false].map(async sencillo => {
-  const m = sencillo ? 'sencillo' : 'completo', { p, errores, cerrar } = await abrir({ sencillo, diseno: true }); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS); await conGrupo(p);
-  const ev = (f, x) => p.evaluate(f, x), di = (n, c, d) => ok(`${m} · ${n}`, c, d), ve = async t => { await ev(t => ir(t), t); await p.waitForTimeout(300); }, toca = async q => { await p.locator(q).first().click(); await p.waitForTimeout(300); };
+(async () => {
+  const { p, errores, cerrar } = await abrir(); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS); await conGrupo(p);
+  const ev = (f, x) => p.evaluate(f, x), di = ok, ve = async t => { await ev(t => ir(t), t); await p.waitForTimeout(300); }, toca = async q => { await p.locator(q).first().click(); await p.waitForTimeout(300); };
   const munis = () => ev(() => [...document.querySelectorAll('#view .ficha')].map(f => sitio(f.dataset.ficha).municipio)), hoy = () => ev(() => +document.querySelector('[data-pverev="finde"] b').textContent);
   di('La Orotava cuenta como Norte', await ev(() => { save('esc.favareas', ['norte']); FAV = null; const r = favMuni('La Orotava'); save('esc.favareas', []); FAV = null; return r; }));
   for (const t of ['finde', 'eventos', 'teatro']) { await ve(t); di(t + ': sin favoritos, los pide', await p.locator('.inv').count() === 1); } await ve('cine'); di('en Cine no', await p.locator('.inv').count() === 0);
@@ -15,4 +15,4 @@ const { abrir, conGrupo, ok } = require('./comun');
   await ev(() => { loMioDia = masDias(hoyISO(), -1); render(); }); di('al día siguiente, lo tuyo', await p.locator('[data-lomio="1"].on').count() === 1);
   await toca('[data-lomio=""]'); di('«Toda la isla» enseña la isla entera', await ev(() => !evSoloFav() && pasaFav({ municipio: 'Arona' }))); await p.reload(); await p.waitForFunction(() => typeof AGENDAS_LISTAS !== 'undefined' && AGENDAS_LISTAS); di('al volver a abrir la app, lo tuyo', await ev(() => evSoloFav()));
   await ev(() => { save('esc.favareas', []); save('esc.favteatros', ['leal']); FAV = null; loMio = null; ir('eventos'); }); di('con solo un teatro no se vacía Eventos', await ev(() => !evSoloFav()));
-  di('ancho', await ev(() => document.documentElement.scrollWidth <= innerWidth)); di('sin errores: ' + errores, !errores.length); await cerrar(); })); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });
+  di('ancho', await ev(() => document.documentElement.scrollWidth <= innerWidth)); di('sin errores: ' + errores, !errores.length); await cerrar(); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });

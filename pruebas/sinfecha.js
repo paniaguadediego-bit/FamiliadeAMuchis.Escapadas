@@ -1,4 +1,4 @@
-// v138: 📰 Anunciados sin fecha al final de Eventos (completo y sencillo); filtra noticias y crónicas; ✖️ lo quita.
+// v138: 📰 Anunciados sin fecha al final de Eventos; filtra noticias y crónicas; ✖️ lo quita.
 // Uso: node pruebas/sinfecha.js
 const P = require('./comun');
 (async () => {
@@ -15,7 +15,7 @@ const P = require('./comun');
   await p.$eval('details.sinfecha', d => d.scrollIntoView({ block: 'center' })); console.log('Captura:', await P.captura(p, 'sinfecha'));
   await p.locator('[data-sfno="rv-sf-plan"]').click(); await p.waitForTimeout(200);
   console.log('✖️ lo quita:', await p.locator('details.sinfecha').count() === 0);
-  await p.evaluate(() => { const r = load('esc.revision', {}); delete r['rv-sf-plan']; save('esc.revision', r); save('esc.sencillo', true); location.reload(); });
+  await p.evaluate(() => { const r = load('esc.revision', {}); delete r['rv-sf-plan']; save('esc.revision', r); location.reload(); });
   await p.waitForTimeout(1500);
   await p.evaluate(d => { cargarRevision(d); mezclarSitios(); }, doc);
   await P.tab(p, 'eventos'); await p.waitForTimeout(300);

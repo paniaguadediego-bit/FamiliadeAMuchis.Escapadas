@@ -1,13 +1,12 @@
 // v169: diseño nuevo, «cuatro habitaciones» y un solo modo. Uso: node pruebas/nuevo_habitaciones.js
 const { abrir, conGrupo, ok, captura } = require('./comun');
 (async () => { await Promise.all([false, true].map(async grupo => {
-  const { p, errores, cerrar } = await abrir({ sencillo: !grupo, diseno: true }); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS && CINE && FESTIVOS); if (grupo) await conGrupo(p);
+  const { p, errores, cerrar } = await abrir(); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS && CINE && FESTIVOS); if (grupo) await conGrupo(p);
   const ev = (f, x) => p.evaluate(f, x), pausa = (t = 300) => p.waitForTimeout(t), di = (n, c, d) => ok(`${grupo ? 'con' : 'sin'} grupo · ${n}`, c, d);
   const barra = () => ev(() => [...document.querySelectorAll('#tabs .on')].map(b => b.dataset.tab).join()), bien = () => ev(() => document.documentElement.scrollWidth <= innerWidth);
   di('cuatro botones en la barra', await ev(() => [...document.querySelectorAll('#tabs button')].map(b => b.dataset.tab).join()) === 'finde,explorar,eventos,grupo');
   for (const [v, b] of [['tiempo', 'finde'], ['sitios', 'explorar'], ['mapa', 'explorar'], ['eventos', 'eventos'], ['teatro', 'eventos'], ['cine', 'eventos'], ['grupo', 'grupo'], ['mas', '']]) { await ev(v => ir(v), v); await pausa(120); di(`${v}: se marca «${b}» y cabe`, await barra() === b && await bien(), await barra()); }
   // Un solo modo
-  await ev(() => ir('mas')); di('sin interruptor de modo', !(await p.locator('[data-alternasencillo]').count()) && await ev(() => !sencillo() && !document.documentElement.dataset.sencillo));
   // Todo lo que había en Más sigue en algún sitio
   const vistos = new Set(); for (const v of ['finde', 'grupo', 'mas']) { await ev(v => ir(v), v); await pausa(150); (await ev(() => [...document.querySelectorAll('.mas-btn')].map(b => b.dataset.massec || b.dataset.tab))).forEach(k => vistos.add(k)); }
   const secs = await ev(() => secsMas().map(s => s[0])); di('no se ha perdido ninguna sección', secs.length >= 9 && secs.every(k => vistos.has(k)), [secs, [...vistos]]);
@@ -33,7 +32,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   // Explorar: Lista y Mapa
   await ev(() => ir('explorar')); await p.click('.sel [data-tab="mapa"]'); await pausa(); di('Mapa desde Explorar', await p.locator('#mapa').isVisible()); await p.click('.sel [data-tab="sitios"]'); await pausa(); di('y Lista', await p.locator('#q').isVisible());
   // Lo tuyo: se abre con tu botón y te devuelve a donde estabas
-  await ev(() => { ir('teatro'); scrollTo(0, 500); }); await pausa(); const y = await ev(() => scrollY); await p.click('#menubtn'); await pausa(); di('tu botón abre lo tuyo, sin menú encima', await ev(() => tab === 'mas' && scrollY === 0) && !(await p.locator('.menu-pop').count())); await captura(p, 'nuevo_lotuyo_' + (grupo ? 'g' : 's'));
+  await ev(() => { ir('teatro'); scrollTo(0, 500); }); await pausa(); const y = await ev(() => scrollY); await p.click('#menubtn'); await pausa(); di('tu botón abre lo tuyo', await ev(() => tab === 'mas' && scrollY === 0)); await captura(p, 'nuevo_lotuyo_' + (grupo ? 'g' : 's'));
   await p.click('[data-volver]'); await pausa(); di('volver: misma pantalla y altura', await ev(() => tab === 'cultura' && culSec === 'teatro') && Math.abs(await ev(() => scrollY) - y) < 40, [y, await ev(() => scrollY)]);
   await p.click('#menubtn'); await pausa(); await p.click('#menubtn'); await pausa(); di('otro toque también vuelve', await ev(() => tab === 'cultura'));
   await p.click('#menubtn'); await pausa(); await p.goBack(); await pausa(); di('atrás del móvil: a donde estabas', await ev(() => tab === 'cultura')); await p.goBack(); await pausa(); di('y otra vez atrás: Planes', await ev(() => tab === 'finde'));
@@ -41,5 +40,4 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   await p.click('[data-setletra="grande"]'); await pausa(); di('letra grande', await ev(() => document.documentElement.dataset.letra === 'grande') && await bien()); await p.click('[data-setletra="compacta"]'); await pausa();
   if (grupo) { await p.click('[data-miperfil]'); await pausa(); di('tu nombre abre tu perfil', await p.locator('#pf-nombre').isVisible()); await ev(() => { NUBE.editarPerfil = false; NUBE.misGrupos = [{ id: 'PRUEBA23', nombre: 'Familia', n: 3 }, { id: 'X', nombre: 'Hermanos', n: 2 }]; ir('mas'); }); di('con dos grupos, se cambia aquí', await p.locator('[data-cambiagrupo]').count() === 2); }
   else { await p.click('.lt-yo'); await pausa(); di('sin sesión, lleva a Grupo', await ev(() => tab === 'grupo')); }
-  await ev(() => ir('mas')); await p.click('[data-alternanuevo]'); await pausa(); di('apagar el diseño nuevo devuelve la barra de antes', (await p.locator('#tabs button').count()) === (grupo ? 8 : 5) && await p.locator('[data-alternasencillo]').isVisible());
   di('sin errores: ' + errores, !errores.length); await cerrar(); })); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });

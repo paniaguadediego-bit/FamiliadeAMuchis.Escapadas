@@ -1,6 +1,6 @@
 'use strict';
 // 🎉 Festivos (data/festivos.json): nacionales y de Canarias (BOE), el de la isla (2 de febrero, Candelaria) y los dos
-// locales de cada municipio (BOC). Los locales que se ven son los del municipio elegido en ☰ Más (solo en este móvil).
+// locales de cada municipio (BOC). Los locales que se ven son los del municipio elegido en Festivos (solo en este móvil).
 // Se carga antes que app.js: nada de load/save al cargar, solo dentro de funciones.
 let FESTIVOS = null;
 const miMuni = () => load('esc.mimuni', '');

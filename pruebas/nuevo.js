@@ -1,12 +1,10 @@
-// v162: diseño nuevo a prueba (🎨, apagado de serie) y cartelera de Eventos.
+// v162: cartelera de Eventos (días, abrir, marcar, cerca de mí), contraste en claro y oscuro, y un solo diseño (v170).
 const { abrir, conGrupo, tab, ok } = require('./comun');
 (async () => {
-  const { p, errores, cerrar } = await abrir({ sencillo: true, diseno: false }); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS);
+  const { p, errores, cerrar } = await abrir(); p.setDefaultTimeout(8000); await p.waitForFunction(() => AGENDAS_LISTAS);
   const ev = (f, x) => p.evaluate(f, x), pausa = () => p.waitForTimeout(350);
-  ok('de serie, apagado', await ev(() => !nuevo() && !document.documentElement.dataset.nuevo && /🏠/.test(document.querySelector('#tabs').textContent)));
-  await tab(p, 'eventos'); const antes = await ev(() => document.querySelector('#view').innerHTML.length); ok('apagado, Eventos es el de siempre', await p.locator('.ev-atajos').count() === 1 && !(await p.locator('.cartelera').count()));
-  await p.click('#menubtn'); await p.click('.menu-pop [data-alternanuevo]'); await pausa();
-  ok('se enciende desde ⋮', await ev(() => nuevo() && document.documentElement.dataset.nuevo === '1' && !document.querySelector('.menu-pop')));
+  ok('un solo diseño y un solo modo: sin interruptores, aunque el móvil guardara los de antes', await ev(() => { ['nuevo', 'sencillo'].forEach(k => localStorage.setItem('esc.' + k, 'false')); return true; }) && (await p.reload(), await p.waitForFunction(() => typeof AGENDAS_LISTAS !== 'undefined' && AGENDAS_LISTAS), await ev(() => { ir('mas'); return document.documentElement.dataset.nuevo === '1' && localStorage.getItem('esc.nuevo') === null && localStorage.getItem('esc.sencillo') === null && !document.querySelector('[role="switch"]'); })));
+  await tab(p, 'eventos');
   ok('iconos dibujados en la barra, con su nombre', await ev(() => [...document.querySelectorAll('#tabs button')].every(b => b.querySelector('svg.ic-n') && b.textContent.trim())));
   ok('sale la cartelera de hoy', await p.locator('.cartelera .ficha.ct').count() > 0 && await ev(() => document.querySelector('.tira-dias .on').dataset.evdia === hoyISO()));
   // Cada día enseña justo lo suyo, lo mismo que daría la lista de siempre.
@@ -26,7 +24,7 @@ const { abrir, conGrupo, tab, ok } = require('./comun');
   // Un evento de otro día abierto por enlace o buscador sale arriba.
   const otro = await ev(() => { const h = new Set(eventosEntre(hoyISO(), hoyISO()).map(([s]) => s.id)), x = eventosEntre(isoMas(hoyISO(), 2), isoMas(hoyISO(), 40)).find(([s]) => !h.has(s.id) && !CULTURA.includes(catDe(s)))[0].id; evVer = ''; return x; });
   await ev(id => { evFoco = id; abiertas.add(id); ir('eventos'); evFoco = id; render(); }, otro); await pausa(); ok('el abierto por enlace, arriba', await p.locator(`.ev-foco [id="f-${otro}"]`).count() === 1);
-  await ev(() => { save('esc.favareas', ['metro']); FAV = null; loMio = null; ir('eventos'); }); await pausa(); ok('el 💛 también filtra', await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => esFav(sitio(f.dataset.ficha))))); await ev(() => { save('esc.evsolofav', false); render(); });
+  await ev(() => { save('esc.favareas', ['metro']); FAV = null; loMio = null; ir('eventos'); }); await pausa(); ok('el 💛 también filtra', await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => esFav(sitio(f.dataset.ficha))))); await ev(() => { save('esc.favareas', []); FAV = null; render(); });
   // Contraste de los carteles y de los textos, en claro y oscuro.
   for (const t of ['light', 'dark']) { const r = await ev(t => { save('esc.theme', t); applyTheme(); render(); const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
       const rgb = c => { cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); }, lum = c => rgb(c).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
@@ -35,7 +33,10 @@ const { abrir, conGrupo, tab, ok } = require('./comun');
       for (const [a, b] of [['--fg', '--bg'], ['--muted', '--bg'], ['--muted', '--card'], ['--pri', '--bg'], ['--pri', '--card'], ['--pri-fg', '--pri'], ['--fg', '--pastilla'], ['--quiero', '--card'], ['--fuimos', '--card']]) if (con(v(a), v(b)) < 4.5) mal.push(a + ' en ' + b);
       return mal; }, t); ok('contraste en ' + (t === 'light' ? 'claro' : 'oscuro'), !r.length, r); }
   await conGrupo(p); for (const v of ['finde', 'sitios', 'mapa', 'eventos', 'grupo', 'mas', 'teatro', 'cine', 'tiempo']) { await ev(v => ir(v), v); await p.waitForTimeout(150); ok(v + ': no se sale de ancho', await ev(() => document.documentElement.scrollWidth <= innerWidth)); }
-  await ev(() => ir('mas')); await p.click('#view [data-alternanuevo]'); await tab(p, 'eventos');
-  ok('al apagarlo, todo como antes', await ev(() => !document.documentElement.dataset.nuevo && /🎟️/.test(document.querySelector('#tabs').textContent) && document.querySelector('#menubtn').textContent === '⋮' && !document.querySelector('.ct')) && antes > 0);
+  // 📍 Cerca de mí: sin permiso se apaga sola; con él, solo lo que está a menos de 15 km.
+  await ev(() => { NUBE.grupo = null; save('esc.favareas', []); FAV = null; ponerCats(catsEventos()); evVer = 'finde'; ir('eventos'); }); await pausa(); const n = () => p.locator('.cartelera .ficha').count(), todo = await n();
+  await p.click('[data-evcerca]'); await p.waitForTimeout(600); ok('sin ubicación se apaga sola', await ev(() => !evCerca) && await n() === todo);
+  await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 28.366, longitude: -16.723 }); // Icod
+  await p.click('[data-evcerca]'); await p.waitForFunction(() => casa()); await pausa(); ok('Cerca de mí: solo a menos de 15 km', await n() < todo && await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => distCasa(sitio(f.dataset.ficha)) <= 15)), [await n(), todo]);
   ok('sin errores: ' + errores, !errores.length); await cerrar();
 })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });

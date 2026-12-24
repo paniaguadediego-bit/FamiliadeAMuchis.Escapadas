@@ -28,4 +28,4 @@ Lienzo privado del usuario: https://claude.ai/artifact/8iYX2vcTBe2T8DMLdpuZcH (n
 - **C · La cartelera** (como Fever): días arriba, eventos como carteles, «Nuestro finde» día a día con votos.
 
 ## «Cuatro habitaciones» y un solo modo: hecho en la v169
-- El reparto está en `.claude/rules/pantallas.md`. El diseño de antes conserva ☰ Más y sus dos modos.
+- El reparto está en `.claude/rules/pantallas.md`. El diseño de antes se quitó en la v170 (sigue en git, v169).

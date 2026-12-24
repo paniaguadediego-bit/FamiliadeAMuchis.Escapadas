@@ -1,5 +1,5 @@
 'use strict';
-// 💛 Favoritos (v146): el menú con fotos de ☰ Más → Favoritos y la ventana de bienvenida en 3 pasos (solo la primera vez).
+// 💛 Favoritos (v146): el menú con fotos de «Lo tuyo» y la ventana de bienvenida en 3 pasos (solo la primera vez).
 // Lo elegido se guarda en el móvil: esc.favareas, esc.favmunis, esc.favteatros y esc.favcines (la lógica, favs(), en app.js).
 // esc.bienvenida: 'pendiente' (móvil nuevo, aún no la ha cerrado) o 'hecha'.
 
@@ -42,7 +42,7 @@ function favoritosHTML() {
     <h3>🗺️ Zonas y municipios</h3><p class="muted mini-nota">🤍 marca la zona entera; toca la foto para elegir solo algunos municipios.</p>${favZonasHTML()}
     <h3>🎭 Teatros y salas</h3>${favTeatrosHTML()}
     <h3>🎬 Cines</h3>${favCinesHTML()}
-    <details class="fav-que"><summary>¿Para qué sirven?</summary><p class="muted">Tus 💛 llevan el corazón en Eventos y Teatro; en Explorar tus municipios salen primero y el tiempo de su zona va arriba. ${nuevo() ? 'Planes, Eventos y Teatro se abren con lo tuyo; con «Otra zona» o «Toda la isla», encima de las listas, miras el resto ese día.' : 'Con el botón 🤍 de la barra de arriba (en Planes, Eventos y Teatro) ves solo lo tuyo.'} Se guardan solo en este móvil.</p></details>
+    <details class="fav-que"><summary>¿Para qué sirven?</summary><p class="muted">Tus 💛 llevan el corazón en Eventos y Teatro; en Explorar tus municipios salen primero y el tiempo de su zona va arriba. Planes, Eventos y Teatro se abren con lo tuyo; con «Otra zona» o «Toda la isla», encima de las listas, miras el resto ese día. Se guardan solo en este móvil.</p></details>
     <button class="sec" data-bienvenida="abrir">🪄 Elegir paso a paso</button></div>`;
 }
 
@@ -57,17 +57,17 @@ function abrirBienvenida() {
 }
 function cerrarBienvenida() {
   const f = bvCapa(); if (!f) return; f.remove(); document.documentElement.classList.remove('con-bv');
-  bvPaso = 0; favZonaAbierta = ''; save('esc.bienvenida', 'hecha'); if (loMioTras && hayFavFiltro()) { save('esc.evsolofav', true); lmPon('fav'); } else if (nuevo() && !hayZonaFav() && !load('esc.favaviso', null)) posponerInvita(); loMioTras = false; render();
+  bvPaso = 0; favZonaAbierta = ''; save('esc.bienvenida', 'hecha'); if (loMioTras && hayFavFiltro()) lmPon('fav'); else if (!hayZonaFav() && !load('esc.favaviso', null)) posponerInvita(); loMioTras = false; render();
 }
 function pintarBienvenida(arriba) {
   const caja = document.querySelector('.bv'); if (!caja) return;
   const antes = caja.querySelector('.bv-cuerpo'), y = arriba || !antes ? 0 : antes.scrollTop, foco = document.activeElement && caja.contains(document.activeElement) ? { ...document.activeElement.dataset } : null;
   const filas = [...caja.querySelectorAll('.fav-fila')].map(x => x.scrollLeft), l = favElegidos();
-  const [t, sub, cuerpo] = bvPaso === 1 ? [nuevo() ? '¿Por dónde te mueves?' : '¿Qué zonas te gustan más?', nuevo() ? 'Verás solo lo de tus zonas. Toca un 🤍, o la foto para ir por municipios.' : 'Toca el 🤍 de una zona, o su foto para elegir municipios sueltos.', favZonasHTML()]
+  const [t, sub, cuerpo] = bvPaso === 1 ? ['¿Por dónde te mueves?', 'Verás solo lo de tus zonas. Toca un 🤍, o la foto para ir por municipios.', favZonasHTML()]
     : bvPaso === 2 ? ['¿Y para salir?', 'Los teatros, salas y cines a los que sueles ir.', `<h3>🎭 Teatros y salas</h3>${favTeatrosHTML()}<h3>🎬 Cines</h3>${favCinesHTML()}`]
-    : [l.length ? '¡Listo! Estos son tus 💛' : 'Puedes elegirlos cuando quieras', l.length ? '' : nuevo() ? 'Sin favoritos te saldrá todo lo de la isla, que es mucho. Te lo recordaremos en unos días.' : 'Ahora no has marcado ninguno, y no pasa nada.', `${l.length ? favPastillas(l) : ''}
-      <ul class="bv-donde">${nuevo() ? '<li><span class="bv-ic">👤</span><div><b>Cambiarlos: tu botón de arriba</b><small>Arriba a la derecha. Ahí están tus favoritos y todos los ajustes.</small></div></li>' : '<li><span class="bv-ic">☰</span><div><b>Cambiarlos: Más → 💛 Favoritos</b><small>«☰ Más» es el último botón de la barra de abajo.</small></div></li>'}
-        <li><span class="bv-ic">💛</span><div>${nuevo() ? '<b>De entrada, lo tuyo</b><small>En Planes, Eventos y Teatro. ¿Un día te vas al sur? Toca «Otra zona» o «Toda la isla»: vale para ese día y luego vuelves a lo tuyo.</small>' : '<b>Ver solo lo tuyo: el corazón de arriba</b><small>Sale en Planes, Eventos y Teatro. En 💛 filtra; otro toque y vuelves a verlo todo.</small>'}</div></li>
+    : [l.length ? '¡Listo! Estos son tus 💛' : 'Puedes elegirlos cuando quieras', l.length ? '' : 'Sin favoritos te saldrá todo lo de la isla, que es mucho. Te lo recordaremos en unos días.', `${l.length ? favPastillas(l) : ''}
+      <ul class="bv-donde"><li><span class="bv-ic">👤</span><div><b>Cambiarlos: tu botón de arriba</b><small>Arriba a la derecha. Ahí están tus favoritos y todos los ajustes.</small></div></li>
+        <li><span class="bv-ic">💛</span><div><b>De entrada, lo tuyo</b><small>En Planes, Eventos y Teatro. ¿Un día te vas al sur? Toca «Otra zona» o «Toda la isla»: vale para ese día y luego vuelves a lo tuyo.</small></div></li>
         <li><span class="bv-ic">👥</span><div><b>Planes con tu gente: Grupo</b><small>Entra con Google para ver qué quiere hacer cada persona y apuntarte a los planes.</small></div></li></ul>`];
   caja.innerHTML = `<div class="bv-cab"><div class="bv-puntos" aria-label="Paso ${bvPaso} de 3">${[1, 2, 3].map(i => `<i class="${i === bvPaso ? 'on' : ''}"></i>`).join('')}</div>${bvPaso < 3 ? '<button class="enlace" data-bienvenida="saltar">Saltar</button>' : ''}</div>
     ${bvPaso === 1 ? '<p class="bv-lema"><b>👋 Descubre Tenerife y organiza planes con tu gente</b>Sitios, eventos y rutas de toda la isla, aunque no tengas cobertura.</p>' : ''}<h2 id="bv-t">${t}</h2>${sub ? `<p class="muted">${sub}</p>` : ''}<div class="bv-cuerpo">${cuerpo}</div>

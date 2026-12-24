@@ -3,7 +3,7 @@ const { abrir, tab, ok } = require('./comun');
 const fs = require('fs'), path = require('path'), vm = require('vm');
 (async () => {
   for (const falla of [true, false]) {
-    const { p, errores, cerrar } = await abrir({ sencillo: true }); p.setDefaultTimeout(6000);
+    const { p, errores, cerrar } = await abrir(); p.setDefaultTimeout(6000);
     if (falla) await p.route(/wikimedia\.org/, r => r.fulfill({ status: 429, body: 'espera' }));
     await p.reload(); await p.waitForFunction(() => AGENDAS_LISTAS && Object.keys(FOTOS).length); await p.waitForTimeout(4500);
     const v = await p.evaluate(() => { const x = document.querySelector('.pf.on'); return { id: x && x.dataset.pf, w: x && x.naturalWidth, nom: document.querySelector('[data-pfnom]').textContent, de: x && sitio(x.dataset.pf).nombre, n: document.querySelectorAll('.pf').length }; });

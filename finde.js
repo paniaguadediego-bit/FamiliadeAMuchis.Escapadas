@@ -137,17 +137,6 @@ function tiempoHTML() {
     <div class="muted t-pie">${lejos ? '⚠️ Previsión a más de una semana: puede cambiar · ' : ''}Open-Meteo · ${hace < 1 ? 'actualizado hace poco' : `de hace ${hace} h`}</div></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-findetiempo]'); if (b) { findeTiempo = +b.dataset.findetiempo; render(); } });
-// Una línea con el tiempo del sábado (y domingo) en cada zona, para el calendario de findes.
-// En el calendario de findes: solo si se prevé lluvia (da igual la temperatura). Viernes tarde, sábado y domingo.
-function tiempoFindeMini(sab) {
-  if (!leerTiempo()) return '';
-  const iso = (n) => { const d = new Date(sab + 'T12:00'); d.setDate(d.getDate() + n); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-  const dias = [[iso(-1) + 'T', 'vie tarde'], [sab, 'sáb'], [iso(1), 'dom']].filter(([f]) => (f.endsWith('T') ? f.slice(0, 10) >= hoyISO() : f >= hoyISO()) && tiempoDe('norte', f));
-  const llueve = x => x && (x.p >= 50 || (x.c >= 51 && x.c <= 99 && x.c !== 45 && x.c !== 48));
-  const zonas = Object.entries(ZONAS).map(([z, Z]) => [Z, dias.filter(([f]) => llueve(tiempoDe(z, f))).map(([, n]) => n)]).filter(([, ds]) => ds.length);
-  if (!zonas.length) return '';
-  return `<button class="t-lluvia" data-tab="tiempo">🌧️ Lluvia: ${zonas.map(([Z, ds]) => `${esc(Z.lugar)} <small>(${ds.join(', ')})</small>`).join(' · ')}</button>`;
-}
 
 // ---------- 🌤️ pestaña Tiempo ----------
 function proximosDiasHTML() {
@@ -161,7 +150,7 @@ function proximosDiasHTML() {
 }
 function viewTiempo() {
   pedirTiempo();
-  return `<button class="enlace volver-mas" data-tab="${nuevo() ? 'finde' : 'mas'}">‹ ${nuevo() ? 'Planes' : 'Más'}</button><div class="card tiempo-mapa"><h2>🗺️ Por zonas</h2>${mapaTiempoHTML()}</div>
+  return `<button class="enlace volver-mas" data-tab="finde">‹ Planes</button><div class="card tiempo-mapa"><h2>🗺️ Por zonas</h2>${mapaTiempoHTML()}</div>
     <h2>🌤️ El fin de semana</h2>${tiempoHTML()}
     <h2>📆 Los próximos días</h2>${proximosDiasHTML() || '<div class="card muted">Sin previsión todavía.</div>'}
     <p class="muted">Previsión de Open-Meteo en seis puntos de la isla, uno por zona: ${Object.values(ZONAS).map(Z => `${esc(Z.lugar)} (${esc(Z.nom)})`).join(', ')}. En la montaña y en el norte el tiempo cambia rápido: miradlo otra vez antes de salir.</p>`;
@@ -210,7 +199,7 @@ function palabraSemana() {
 const zonaPortada = () => { const f = favs(), m = [...f.munis][0], a = !m && [...f.areas].find(k => ZONAS[k]), n = m || [...f.enArea][0];
   return a || (n ? (Object.entries(ZONA_MUNI).find(([, ms]) => ms.includes(n)) || ['norte'])[0] : 'este'); };
 function portadaBotones() {
-  const n = v => listaSencillo(v).corta.length, bot = (at, ic, b, tx, et) => `<button ${at} aria-label="${esc(et || `${b} ${tx}`)}"><i aria-hidden="true">${ic}</i><b>${esc(b)}</b><small>${esc(tx)}</small></button>`;
+  const n = v => listaEventos(v).corta.length, bot = (at, ic, b, tx, et) => `<button ${at} aria-label="${esc(et || `${b} ${tx}`)}"><i aria-hidden="true">${ic}</i><b>${esc(b)}</b><small>${esc(tx)}</small></button>`;
   const h = n('hoy'), f = n('finde'), g = typeof enGrupo === 'function' && enGrupo();
   const p = g && proximosPlanes().sort((a, b) => diaPlan(a).localeCompare(diaPlan(b)))[0];
   let plan = bot('data-tab="grupo"', '👥', 'Grupo', 'crear o entrar');
@@ -228,12 +217,7 @@ function portadaHTML() {
   // (v60) Pase de fotos de la isla en fundido (Wikimedia Commons, las de sus fichas). (v159) Solo se enseña la que ya ha cargado.
   if (portadaId !== PF_BASE && !PF_OK.has(portadaId)) portadaId = PF_BASE;
   const s0 = sitio(portadaId), fotos = pfImg(portadaId, true);
-  if (nuevo()) return portadaNuevaHTML({ saludo: saludo + nombre, fecha: mayus(fecha), z, t, s0, fotos }) + palabraHTML();
-  return `<div class="portada-h" data-pase>${fotos}${s0 ? `<button class="pf-ir" data-irficha="${esc(s0.id)}" aria-label="Ver ${esc(s0.nombre)}"></button>` : ''}<div class="portada-tx">
-      <div class="portada-hola">${esc(saludo + nombre)} 👋</div>
-      <div class="portada-l"><span>${esc(fecha[0].toUpperCase() + fecha.slice(1))}</span>${t ? ` <button class="portada-t" data-tab="tiempo" aria-label="Tiempo de hoy en ${esc(ZONAS[z].lugar)}: ${esc(cielo(t.c)[1])}, máxima ${Math.round(t.max)} grados">${cielo(t.c)[0]} ${Math.round(t.max)}° ${esc(ZONAS[z].lugar)}</button>` : ''}</div>
-      ${s0 ? `<div class="pf-nom" aria-hidden="true">📍 <b data-pfnom>${esc(s0.nombre)}</b> › <span class="pf-cred">📷 Wikimedia Commons</span></div>` : ''}
-      ${portadaBotones()}</div></div>${palabraHTML()}`;
+  return portadaNuevaHTML({ saludo: saludo + nombre, fecha: mayus(fecha), z, t, s0, fotos }) + palabraHTML();
 }
 function palabraHTML() {
   const w = palabraSemana(); if (!w) return '';
@@ -242,8 +226,8 @@ function palabraHTML() {
       <a class="palabra-pie" href="${esc(w.url)}" target="_blank" rel="noopener">📚 Academia Canaria de la Lengua</a></div>` : ''}</div>`;
 }
 document.addEventListener('click', e => {
-  const v = e.target.closest('[data-pverev]'); if (v) { // en completo no hay atajos: se abre Eventos por la semana de este finde, que empieza en hoy
-    if (nuevo()) evPorDia(v.dataset.pverev); else if (sencillo()) evVer = v.dataset.pverev; else { evRango = 'dos'; evCerradas.clear(); }
+  const v = e.target.closest('[data-pverev]'); if (v) {
+    evPorDia(v.dataset.pverev);
     evCerca = false; evFoco = null; ir('eventos'); return; }
   const b = e.target.closest('[data-palabra]'); if (!b) return; palabraAbierta = !palabraAbierta;
   const n = document.createElement('div'); n.innerHTML = palabraHTML(); b.closest('.palabra-c').replaceWith(n.firstElementChild); document.querySelector('[data-palabra]').focus({ preventScroll: true }); });
@@ -303,15 +287,9 @@ function ganasHTML() {
 }
 function viewFindeS5() {
   if (!SITIOS.length) return '<div class="vacio"><div class="grande">⏳</div>Cargando sitios…</div>';
-  pedirTiempo(); // para el resumen del tiempo y el aviso de lluvia del calendario
+  pedirTiempo(); // para el resumen del tiempo y la agenda
   // (v65) Cada sección en su panel, con una franja de color arriba: se nota al pasar de una a otra.
   const sec = (k, html) => html && html.trim() ? `<section class="pl-sec pl-${k}">${html}</section>` : '';
-  if (nuevo()) return `<div class="planes">${portadaHTML()}${agendaHTML()}</div>`; // (v163) sin rueda ni calendario
-  if (sencillo()) return `<div class="planes">${portadaHTML()}${sec('findes', paginadorFindes())}${sec('prox', proximosPlanesHTML())}</div>`; // (v145) + los planes que no caen en esos 3 findes
-  // (v112) sin calendario ni «¿Algo más?»; (v123) con los 3 findes (deslizando)
-  return `<div class="planes">${portadaHTML()}
-    ${sec('findes', paginadorFindes())}
-    ${sec('cal', typeof enGrupo === 'function' && enGrupo() ? calendarioHTML() : '')}
-    </div>`;
+  return `<div class="planes">${portadaHTML()}${agendaHTML()}</div>`;
 }
 addEventListener('online', () => { if (typeof tab !== 'undefined' && (tab === 'finde')) { if (leerTiempo()) tiempo.t = 0; pedirTiempo(); } });

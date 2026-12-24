@@ -1,7 +1,6 @@
 'use strict';
-// (v162) 🎨 Diseño nuevo: de serie desde la v168; se apaga en el menú de tu cara o en ☰ Más (`esc.nuevo`, solo en este móvil).
-// Apagado no cambia nada. Aspecto en nuevo.css; aquí, los iconos dibujados y la cartelera de Eventos (modo sencillo).
-const nuevo = () => load('esc.nuevo', true) !== false;
+// (v162) 🎨 Las pantallas de la app: iconos dibujados, cartelera de Eventos, agenda de Planes, Explorar, Grupo, lo tuyo, Mapa y portada.
+// Nació como un diseño aparte que se podía apagar; desde la v170 es el único. Aspecto en nuevo.css.
 const IC_NUEVO = {
   finde: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', explorar: 'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z', mapa: 'M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20',
   eventos: 'M4 7h16v3.5a1.5 1.5 0 000 3V17H4v-3.5a1.5 1.5 0 000-3zM14 7v10', teatro: 'M5 4h14v8a7 7 0 01-14 0zM9 9h.01M15 9h.01M9 13.5c1.8 1.6 4.2 1.6 6 0', cine: 'M4 10h16v10H4zM4 10l-.7-3.5L18.8 3l.8 3.4zM9 5.5l2 3.3M14 4.3l2 3.3',
@@ -10,24 +9,18 @@ const IC_NUEVO = {
   corazon: 'M12 20S4 15 4 9.3A4.3 4.3 0 0112 7a4.3 4.3 0 018 2.3C20 15 12 20 12 20z' };
 const icN = (k, lleno) => `<svg class="ic-n" aria-hidden="true" viewBox="0 0 24 24" fill="${lleno ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${k === 'opciones' ? 3.4 : 2}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC_NUEVO[k]}"/></svg>`;
 
+// Cabecera con sus iconos y la barra del móvil del color del tema.
 function applyNuevo() {
-  const on = nuevo(), h = document.documentElement; if (on) h.dataset.nuevo = '1'; else delete h.dataset.nuevo;
-  const b = document.getElementById('buscabtn'), m = document.getElementById('menubtn'); if (b) b.innerHTML = on ? icN('buscar') : '🔍'; if (m && !on) { m.innerHTML = '⋮'; m.className = 'sec'; m.setAttribute('aria-label', 'Opciones'); } pintarYo();
+  document.getElementById('buscabtn').innerHTML = icN('buscar'); pintarYo();
   const t = load('esc.theme', 'auto'), osc = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches), c = document.querySelector('meta[name="theme-color"]');
-  if (c) c.content = !on ? '#0b6e4f' : osc ? '#1b1026' : '#ffffff';
+  if (c) c.content = osc ? '#1b1026' : '#ffffff';
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyNuevo);
-function nuevoHTML() {
-  const on = nuevo();
-  return `<button class="sencillo-sw ${on ? 'on' : ''}" data-alternanuevo role="switch" aria-checked="${on}"><span class="mas-ic">🎨</span><span><b>Diseño nuevo</b><small>${on ? 'Apágalo para volver al de antes.' : 'Enciéndelo para ver la app como ahora. Puedes volver cuando quieras.'}</small></span><i class="sw" aria-hidden="true"></i></button>`;
-}
-document.addEventListener('click', e => { if (!e.target.closest('[data-alternanuevo]')) return;
-  save('esc.nuevo', !nuevo()); evVer = ''; evFoco = null; calSel = null; evLargo = false; applyNuevo(); applySencillo(); cerrarMenu(); render(); });
 
 // ---------- cartelera ----------
 // Cada evento sigue siendo su ficha de siempre (fichaHTML): solo cambia la tapa. Al tocarla se abre a todo el ancho.
 let cartelGrande = '';
-const enCartel = s => nuevo() && (tab === 'cultura' || (tab === 'eventos' && !evLargo)) && s.tipo === 'evento'; // por semanas (evLargo), en lista
+const enCartel = s => tab === 'cultura' || tab === 'eventos' && !evLargo && s.tipo === 'evento'; // por semanas (evLargo), en lista
 const cartelCls = s => ` ct ct-${tab === 'cultura' ? 'd' + new Date(teatroDia(s) + 'T12:00').getDay() : catDe(s)}${cartelGrande === s.id ? ' ct-grande' : ''}${s.nombre.length > 44 ? ' ct-largo' : ''}`;
 function cartelHTML(s, est) {
   const d = diaCartel(), f = proximaVez(s, d === 'finde' ? undefined : d), hasta = tab === 'cultura' ? (f ? f[0] < hoyISO() ? hastaTxt(f) : `${f[0] === f[1] ? new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '') + ' ' : ''}${fechaCorta(f)}` : '') : f && f[1] > (d === 'finde' ? f[0] : d) ? hastaTxt(f) : '', km = distCasa(s), g = cartelGrande === s.id;
@@ -59,7 +52,7 @@ document.addEventListener('click', e => {
 });
 function eventosCartelera(sab) {
   const cs = leerCats(), pasa = l => l.filter(([s]) => cs.has(catDe(s))), todo = catsEventos().every(k => cs.has(k));
-  const hoy = hoyISO(), d = diaCartel(), { a, ...ls } = listaSencillo(d, sab, evCerca), [lista, siguen, corta] = [ls.lista, ls.siguen, ls.corta].map(pasa), corto = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('es-ES', o).replace('.', '');
+  const hoy = hoyISO(), d = diaCartel(), { a, ...ls } = listaEventos(d, sab, evCerca), [lista, siguen, corta] = [ls.lista, ls.siguen, ls.corta].map(pasa), corto = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('es-ES', o).replace('.', '');
   const dias = []; for (let x = hoy; x <= isoMas(sab, 8); x = isoMas(x, 1)) dias.push(x);
   // El cartel grande: con foto suya, primero los destacados y los 💛.
   const g = corta.filter(([s]) => fotoPropia(s.id)).sort((x, y) => (y[0].destacado ? 2 : 0) + (favIc(y[0]) ? 1 : 0) - (x[0].destacado ? 2 : 0) - (favIc(x[0]) ? 1 : 0))[0];
@@ -69,7 +62,7 @@ function eventosCartelera(sab) {
   const tit = d === 'finde' ? 'Este finde' : d === hoy ? 'Hoy' : d === isoMas(hoy, 1) ? 'Mañana' : corto(d, { weekday: 'long', day: 'numeric' }).replace(',', '').replace(/^./, c => c.toUpperCase());
   const cuerpo = d !== 'finde' ? cartelesHTML([...(g ? [g] : []), ...resto])
     : cartelesHTML(g ? [g] : []) + [...new Set(resto.map(x => dia(x[1])))].sort().map(x => `<h3 class="ct-dia">${esc(diaTxt(x))}</h3>${cartelesHTML(resto.filter(y => dia(y[1]) === x))}`).join('');
-  return evCabHTML() + tira + `<div class="ct-cab"><h2>${esc(tit)}<small>${n} evento${n === 1 ? '' : 's'}</small></h2><button class="${d === 'finde' ? 'on' : ''}" data-evdia="finde" aria-pressed="${d === 'finde'}">Todo el finde</button><button class="${evCerca ? 'on' : ''}" data-evver="cerca" aria-pressed="${evCerca}" aria-label="Cerca de mí" title="Cerca de mí">${icN('cerca')}</button></div>`
+  return evCabHTML() + tira + `<div class="ct-cab"><h2>${esc(tit)}<small>${n} evento${n === 1 ? '' : 's'}</small></h2><button class="${d === 'finde' ? 'on' : ''}" data-evdia="finde" aria-pressed="${d === 'finde'}">Todo el finde</button><button class="${evCerca ? 'on' : ''}" data-evcerca aria-pressed="${evCerca}" aria-label="Cerca de mí" title="Cerca de mí">${icN('cerca')}</button></div>`
     + (evCerca ? `<p class="muted ct-nota">${casa() ? `A menos de ${KM_CERCA} km. Si no se sabe el sitio exacto, cuenta el centro del municipio.` : 'Buscando dónde estás…'}</p>` : '')
     + focoHTML(lista) + cuerpo + (n ? '' : !todo ? '<div class="card muted">Nada con los filtros que has puesto. <button class="enlace" data-evcats="todas">Ver todo tipo de eventos</button></div>' : sinFavHTML() || `<div class="card muted">Nada ${evCerca ? 'cerca de ti ' : ''}${d === hoy ? 'hoy' : 'ese día'}${siguen.length ? ', salvo lo que sigue abierto' : ''}. Prueba con otro día.</div>`)
     + sigueHTML('sigue', siguen) + (evCerca ? '' : sinFechaHTML()) + '<div class="ev-luego"><button data-evluego>Ver lo que viene más adelante</button></div>' + (enGrupo() ? propioBotonHTML('evento') : '');
@@ -132,7 +125,7 @@ function planCartelHTML(p) {
     <div class="ag-plan-p"><span class="ag-caras">${van.slice(0, 6).map(u => carita(perfilDe(u))).join('')}</span><button class="ag-com" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${vot ? '🗳️ Votar' : `💬 ${nc || 'Comentar'}`}</button><button class="${voy ? 'voy' : 'ir'}" data-plan="${voy ? 'no' : 'si'}" data-id="${esc(p.id)}" aria-pressed="${voy}">${voy ? '✓ Voy' : 'Me apunto'}</button></div></div>`;
 }
 document.addEventListener('click', e => {
-  const s = e.target.closest('[data-agsel]'); if (s) { calSel = s.dataset.agsel === calSel ? null : s.dataset.agsel || null; if (calSel) calMes = calSel.slice(0, 7); planForm = null; ladoX.agenda = calSel ? ladoX.agenda : 0; render(); return; }
+  const s = e.target.closest('[data-agsel]'); if (s) { calSel = s.dataset.agsel === calSel ? null : s.dataset.agsel || null; planForm = null; ladoX.agenda = calSel ? ladoX.agenda : 0; render(); return; }
   const v = e.target.closest('[data-agver]'); if (v) { evPorDia(v.dataset.agver); evCerca = false; evFoco = null; ir('eventos'); }
 });
 // Al abrir un evento desde un día de la agenda, Eventos sale por ese día.
@@ -236,8 +229,8 @@ function seccionesHTML(ks) {
 }
 // Abre una sección esté donde esté (buscador, «Cambiar» de favoritos…) y la deja a la vista.
 function abrirSec(k) {
-  const v = !nuevo() ? 'mas' : SECS_PLANES.includes(k) ? 'finde' : SECS_GRUPO.includes(k) ? 'grupo' : 'mas';
-  cerrarMenu(); masSec = k; ir(v); if (!nuevo()) return;
+  const v = SECS_PLANES.includes(k) ? 'finde' : SECS_GRUPO.includes(k) ? 'grupo' : 'mas';
+  masSec = k; ir(v);
   setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x) scrollBy(0, x.getBoundingClientRect().top - document.getElementById('top').getBoundingClientRect().bottom - 8); }, 60);
 }
 function volverDeMas() { const v = vueltaA || { t: 'finde', y: 0 }; masSec = ''; ir(v.t); scrollTo(0, v.y); }
@@ -249,7 +242,7 @@ function loTuyoHTML() {
     ${g ? selectorGruposHTML('en-tuyo') : ''}
     ${seccionesHTML(['favoritos'])}
     <div class="ex-tit"><h2>Ajustes</h2></div>${elige('Tema', Object.entries(TEMAS).map(([k, x]) => [k, x[1]]), T, 'data-tema')}${elige('Letra', Object.entries(LETRAS), L, 'data-setletra')}
-    <div class="mas-lista">${de(SECS_AJUSTES).map(s => secItem(s)).join('')}</div>${nuevoHTML()}
+    <div class="mas-lista">${de(SECS_AJUSTES).map(s => secItem(s)).join('')}</div>
     <div class="mas-lista peligro">${de(['borrar']).map(s => secItem(s)).join('')}</div>
     <p class="muted" style="text-align:center">Escapadas · Familia de A Muchis · ${VERSION}</p>`;
 }
@@ -272,7 +265,7 @@ function mapaNuevoHTML(tiposHay, munis) {
 }
 
 // ---------- cabecera y favoritos (v165) ----------
-// Arriba solo quedan 🔍 y tu cara (abre el menú: perfil, favoritos, grupos, tema). Antes, el círculo doble y ⋮ abrían lo mismo y el corazón,
+// Arriba solo quedan 🔍 y tu cara (abre «Lo tuyo»: perfil, favoritos, grupos, ajustes). Antes, el círculo doble y ⋮ abrían lo mismo y el corazón,
 // que parecía «guardar», era un filtro. Ahora el filtro se lee y está encima de la lista, y se marca desde la ficha.
 function pintarMenuBtn(p) {
   const m = document.getElementById('menubtn'), h = document.getElementById('title'), gs = NUBE.misGrupos || []; if (!m) return;

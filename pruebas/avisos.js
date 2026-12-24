@@ -18,7 +18,7 @@ const P = require('./comun');
   // Pasaporte
   await p.evaluate(() => { const s = SITIOS.filter(x => !x.agenda && x.tipo !== 'evento'); ['Garachico', 'La Orotava', 'Adeje', 'San Cristóbal de La Laguna', 'Santa Cruz de Tenerife'].forEach(m => { const x = s.find(y => y.municipio === m); if (x) setMarca(x.id, { estado: 'fuimos' }); }); });
   await P.tab(p, 'grupo'); await p.waitForTimeout(300);
-  if (await p.evaluate(() => nuevo())) await p.click('[data-pasabre]');
+  await p.click('[data-pasabre]');
   await p.$eval('.pasaporte', x => x.scrollIntoView({ block: 'start' })); await p.evaluate(() => scrollBy(0, -70));
   console.log('Pasaporte: sellos', await p.locator('.pasaporte .pas-m.si').count(), '| captura:', await P.captura(p, 'pasaporte'));
   console.log('Errores de página:', errores.length ? errores.join(' | ') : 'ninguno');
