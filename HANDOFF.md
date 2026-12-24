@@ -1,10 +1,11 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v166**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v167**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. A medias: el diseño nuevo (las 3 partes hechas).
 
 ## Últimas versiones (todas, con detalle, en `PROGRESO.md`)
+- **v167** el menú de la cabecera no pasa por debajo de la barra (letra grande, móviles bajos).
 - **v166** 🎨 portada en mosaico, Teatro en carteles, Cine sin ruleta y franjas lisas en el diseño nuevo.
 - **v165** 🎨 cabecera (🔍 y tu cara) y favoritos («Todo | Mis favoritos» y botón en la ficha) del diseño nuevo.
 - **v164** 🎨 diseño nuevo, parte 3: Grupo, Más y Mapa.
@@ -41,4 +42,4 @@ ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/t
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
-En el móvil: ☰ Más debe poner v166.
+En el móvil: ☰ Más debe poner v167.

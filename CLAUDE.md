@@ -80,6 +80,7 @@ En el diseño nuevo, la barra y la cabecera llevan los mismos significados con i
 - Nada que se desplace en vertical dentro de la página: atrapa el dedo al bajar (la rueda de Planes, queja del usuario). Lo que se desliza, de lado (`data-lado`).
 - Service worker: una respuesta `opaque` puede ser un error; de Wikimedia y OSM se pide con CORS y solo se guarda si `r.ok` (`guardarSiVale`).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
+- Ventanas y menús fijos: probarlos con letra grande y en móvil bajo (360×640); deben acabar encima de la barra (`--nav-h`) y llegar a su última opción.
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo).
 
 ## Pruebas y agentes

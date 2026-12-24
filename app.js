@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v166';
+const VERSION = 'v167';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -208,7 +208,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-tab]
 $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en todo, no solo sitios
 
 // (v124) Alto de la cabecera (con la franja), para que el título de cada semana se quede pegado justo debajo al desplazar.
-const altoCab = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--cab-h', (h.offsetHeight + 14) + 'px'); };
+const altoCab = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--cab-h', (h.offsetHeight + 14) + 'px'); const n = $('#tabs'); if (n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px'); }; // (v167) y el de la barra, para el menú
 addEventListener('resize', altoCab);
 function render() {
   pintarTabs(); altoCab(); if (typeof pintarFavBtn === 'function') pintarFavBtn();
@@ -862,6 +862,8 @@ function menuHTML() {
     <div class="menu-temas menu-letras">${Object.entries(LETRAS).map(([k, n]) => `<button class="sec ${load('esc.letra', 'compacta') === k ? 'on' : ''}" data-setletra="${k}" aria-pressed="${load('esc.letra', 'compacta') === k}"><span style="font-size:${k === 'compacta' ? '.85rem' : k === 'normal' ? '1.05rem' : '1.3rem'}">Aa</span><small>${n}</small></button>`).join('')}</div>
     <div class="menu-pie">Escapadas · ${VERSION}</div></div>`;
 }
+// Al cambiar tema o letra se repinta sin perder por dónde ibas.
+function repintarMenu() { const m = document.querySelector('.menu-pop'); if (!m) return; const y = m.scrollTop; m.outerHTML = menuHTML(); document.querySelector('.menu-pop').scrollTop = y; }
 function cerrarMenu() { const m = document.querySelector('.menu-pop'); if (m) m.remove(); $('#menubtn').setAttribute('aria-expanded', 'false'); }
 const yoBtn = document.getElementById('yo'); if (yoBtn) yoBtn.addEventListener('click', e => { e.stopPropagation(); $('#menubtn').click(); });
 $('#menubtn').addEventListener('click', e => {
@@ -872,8 +874,8 @@ $('#menubtn').addEventListener('click', e => {
 document.addEventListener('click', e => {
   const m = document.querySelector('.menu-pop'); if (!m) return;
   const t = e.target.closest('[data-tema]');
-  if (t && m.contains(t)) { save(K_THEME, t.dataset.tema); applyTheme(); m.outerHTML = menuHTML(); return; }
-  if (e.target.closest('[data-setletra]') && m.contains(e.target)) { setTimeout(() => { const x = document.querySelector('.menu-pop'); if (x) x.outerHTML = menuHTML(); }); return; }
+  if (t && m.contains(t)) { save(K_THEME, t.dataset.tema); applyTheme(); repintarMenu(); return; }
+  if (e.target.closest('[data-setletra]') && m.contains(e.target)) { setTimeout(repintarMenu); return; }
   const r = e.target.closest('[data-menuir]');
   if (r && m.contains(r)) { cerrarMenu(); ir(r.dataset.menuir); return; }
   if (!m.contains(e.target) || e.target.closest('[data-menucierra]')) cerrarMenu();

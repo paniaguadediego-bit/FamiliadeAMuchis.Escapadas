@@ -951,7 +951,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v166"; }
+:root { --css-ver: "v167"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1560,3 +1560,7 @@ button.punto.on::after { width: 22px; background: var(--pri); }
 /* v156 · Portada: el texto se lee aunque la foto sea muy clara (medido con una foto blanca: contraste de 4,5 o más) */
 .portada-h::after { background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.58) 34%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.5) 100%); }
 .pf-nom { align-self: flex-start; max-width: 100%; padding: 3px 9px; margin-left: -3px; border-radius: 12px; background: rgba(0,0,0,.6); }
+
+/* (v167) El menú de la cabecera nunca pasa por debajo de la barra: si no cabe (letra grande, móvil bajo) se desliza por dentro, y una sombra avisa de que hay más */
+.menu-pop { max-height: calc(100vh - 60px - env(safe-area-inset-top) - var(--nav-h, 62px)); max-height: calc(100dvh - 60px - env(safe-area-inset-top) - var(--nav-h, 62px)); overflow-y: auto; overscroll-behavior: contain;
+  background: linear-gradient(var(--card, #fff), var(--card, #fff)) bottom / 100% 18px no-repeat local, linear-gradient(transparent, color-mix(in srgb, var(--fg) 28%, transparent)) bottom / 100% 14px no-repeat scroll, var(--card, #fff); }

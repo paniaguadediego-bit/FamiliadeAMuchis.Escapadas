@@ -250,3 +250,7 @@
 @media (max-width: 300px) { .pn .portada-bot button:nth-child(-n+2) small { white-space: normal; } [data-nuevo] [data-cinecuerpo] .chips .chip { white-space: normal; max-width: 100%; } [data-nuevo] details.novedades .hoja-foto { display: none; }
   [data-nuevo] details.novedades > summary.nuevo-ban { padding: 8px 10px; gap: 4px; } [data-nuevo] .peli-d .peli { gap: 8px; padding: 10px; } [data-nuevo] .peli-cartel { width: 3rem; height: 4.3rem; } [data-nuevo] .peli-tx > b { font-size: 1.1rem; overflow-wrap: anywhere; } }
 [data-nuevo] .peli-notas { flex-wrap: wrap; }
+
+/* Menú de tu cara, compacto: las explicaciones de los interruptores están en ☰ Más */
+[data-nuevo] .menu-pop { padding: 8px; } [data-nuevo] .menu-pop .sencillo-sw { min-height: 46px; margin: 0; padding: 4px 10px; } [data-nuevo] .menu-pop .sencillo-sw small { display: none; }
+[data-nuevo] .menu-pop .menu-fila { min-height: 46px; padding: 5px 10px; } [data-nuevo] .menu-pop .menu-tit { margin-top: 6px; }

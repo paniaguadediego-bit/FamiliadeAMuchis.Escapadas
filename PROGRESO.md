@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v167 · El menú de la cabecera ya no se mete debajo de la barra (2026-12-24)
+Aviso del usuario: con la letra grande, el menú seguía por debajo de la barra inferior y en móviles bajos no se llegaba a la letra ni a la versión.
+- El menú acaba siempre encima de la barra; si no cabe, se desliza por dentro y una sombra avisa. En los dos diseños.
+- En el diseño nuevo va más compacto: en un móvil normal cabe entero también con letra grande.
+- Cambiar el tema o la letra no devuelve el menú arriba. Prueba nueva: `pruebas/menu_letra.js`.
+
 ## v166 · 🎨 Diseño nuevo: portada, Teatro, Cine y franjas (2026-12-24)
 Solo en el diseño nuevo (apagado de serie); el de siempre no cambia.
 - **Portada** en mosaico: la foto limpia, solo con el nombre del sitio; al lado, lo de hoy y lo del finde en bloques de color; debajo, el próximo plan, a lo ancho.
