@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-24",
-"actualizado": "2026-12-24T05:55Z",
+"actualizado": "2026-12-24T13:48Z",
 "cines": [
 {
 "id": "E0627",
@@ -603,6 +603,10 @@
 ],
 "sesiones": [
 {
+"h": "10:30",
+"v": "Doblada"
+},
+{
 "h": "10:45",
 "v": "Doblada"
 },
@@ -623,6 +627,32 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 3.8
+}
+},
+{
+"titulo": "Jumanji: Mundo abierto",
+"generos": [
+"Acción",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "10:30",
+"v": "Doblada"
+},
+{
+"h": "10:30",
+"v": "VOSE"
+}
+],
+"original": "Jumanji: Open World",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/a6/1b/a61bf65e01d2b6fa13ee87d7c3979501.jpg",
+"estreno": true,
+"sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
+"notas": {
+"usuarios": 3.3
 }
 },
 {
@@ -736,6 +766,10 @@
 ],
 "sesiones": [
 {
+"h": "10:30",
+"v": "Doblada"
+},
+{
 "h": "10:45",
 "v": "Doblada"
 },
@@ -778,6 +812,10 @@
 "Drama"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "12:05",
 "v": "Doblada"
@@ -875,6 +913,10 @@
 {
 "h": "10:30",
 "v": "VOSE"
+},
+{
+"h": "10:45",
+"v": "Doblada"
 },
 {
 "h": "13:00",
