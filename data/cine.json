@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-23",
-"actualizado": "2026-12-23T17:54Z",
+"fecha": "2026-12-24",
+"actualizado": "2026-12-24T05:55Z",
 "cines": [
 {
 "id": "E0627",
@@ -19,10 +19,6 @@
 ],
 "sesiones": [
 {
-"h": "14:50",
-"v": "Doblada"
-},
-{
 "h": "15:00",
 "v": "Doblada"
 },
@@ -32,42 +28,6 @@
 },
 {
 "h": "15:50",
-"v": "Doblada"
-},
-{
-"h": "15:55",
-"v": "Doblada"
-},
-{
-"h": "16:45",
-"v": "VOSE"
-},
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "19:00",
-"v": "Doblada"
-},
-{
-"h": "19:45",
-"v": "Doblada"
-},
-{
-"h": "20:15",
-"v": "VOSE"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-},
-{
-"h": "21:10",
-"v": "Doblada"
-},
-{
-"h": "22:05",
 "v": "Doblada"
 }
 ],
@@ -79,100 +39,6 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 3.8
-}
-},
-{
-"titulo": "Vengadores: Doomsday",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "15:10",
-"v": "Doblada"
-},
-{
-"h": "15:15",
-"v": "VOSE"
-},
-{
-"h": "15:45",
-"v": "Doblada"
-},
-{
-"h": "15:50",
-"v": "VOSE"
-},
-{
-"h": "15:55",
-"v": "Doblada"
-},
-{
-"h": "16:10",
-"v": "Doblada"
-},
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "17:15",
-"v": "VOSE"
-},
-{
-"h": "17:30",
-"v": "Doblada"
-},
-{
-"h": "17:50",
-"v": "Doblada"
-},
-{
-"h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "19:00",
-"v": "VOSE"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "20:50",
-"v": "Doblada"
-},
-{
-"h": "21:00",
-"v": "Doblada"
-},
-{
-"h": "21:45",
-"v": "Doblada"
-},
-{
-"h": "22:05",
-"v": "VOSE"
-}
-],
-"original": "Avengers: Doomsday",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
-"estreno": true,
-"sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 3.6
 }
 },
 {
@@ -222,10 +88,6 @@
 ],
 "sesiones": [
 {
-"h": "15:05",
-"v": "Doblada"
-},
-{
 "h": "16:50",
 "v": "Doblada"
 }
@@ -249,10 +111,6 @@
 "sesiones": [
 {
 "h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "16:30",
 "v": "Doblada"
 }
 ],
@@ -286,6 +144,39 @@
 "prensa": 3.0,
 "usuarios": 3.5
 }
+},
+{
+"titulo": "Vengadores: Doomsday",
+"generos": [
+"Acción",
+"Aventura"
+],
+"sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+},
+{
+"h": "15:15",
+"v": "VOSE"
+},
+{
+"h": "15:45",
+"v": "Doblada"
+},
+{
+"h": "15:55",
+"v": "Doblada"
+}
+],
+"original": "Avengers: Doomsday",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
+"sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
+"notas": {
+"prensa": 2.5,
+"usuarios": 3.6
+}
 }
 ]
 },
@@ -305,15 +196,7 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
 "h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "17:25",
 "v": "Doblada"
 }
 ],
@@ -340,35 +223,7 @@
 "v": "Doblada"
 },
 {
-"h": "16:00",
-"v": "Doblada"
-},
-{
 "h": "16:15",
-"v": "Doblada"
-},
-{
-"h": "17:30",
-"v": "Doblada"
-},
-{
-"h": "18:15",
-"v": "Doblada"
-},
-{
-"h": "19:00",
-"v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-},
-{
-"h": "21:15",
 "v": "Doblada"
 }
 ],
@@ -392,14 +247,6 @@
 {
 "h": "16:00",
 "v": "Doblada"
-},
-{
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
 }
 ],
 "original": "A Talent For Murder",
@@ -409,123 +256,6 @@
 "sinopsis": "Retirada en los Alpes suizos, la escritora Patricia Highsmith acepta idear una nueva historia sobre Ripley junto a un joven agente literario bajo la condición de que él la ayude a diseñar el asesinato perfecto. Sin embargo, a medida que colaboran, la oscura personalidad del visitante sale a la luz y las fronteras entre la realidad y la ficción ...",
 "notas": {
 "prensa": 3.1
-}
-},
-{
-"titulo": "Vengadores: Doomsday",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "16:15",
-"v": "Doblada"
-},
-{
-"h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "17:45",
-"v": "Doblada"
-},
-{
-"h": "18:45",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "20:15",
-"v": "Doblada"
-},
-{
-"h": "21:00",
-"v": "Doblada"
-}
-],
-"original": "Avengers: Doomsday",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
-"estreno": true,
-"sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 3.6
-}
-},
-{
-"titulo": "Ahora los suegros son ellos",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "21:35",
-"v": "Doblada"
-}
-],
-"original": "Focker In-Law",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 2.8
-}
-},
-{
-"titulo": "Cartas de estado",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "18:30",
-"v": "Doblada"
-}
-],
-"original": "Sarı Zarflar",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/38/43/3843c67f67794365edb51109ce74810f.jpg",
-"sinopsis": "El matrimonio de Derya y Aziz se ve sacudido tras perder sus trabajos y mudarse a Estambul para vivir con los padres de él. La convivencia forzada y la inestabilidad obligan a la familia a redefinir su identidad y su manera de amar y crecer.",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.1
-}
-},
-{
-"titulo": "Club Kid",
-"generos": [
-"Comedia dramática"
-],
-"sesiones": [
-{
-"h": "19:45",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/7c/d0/7cd09c6c67c0767105f9404b0c34343b.jpg",
-"sinopsis": "La vida de un veterano promotor nocturno cambia por completo cuando descubre que tiene un hijo de diez años. Obligado a madurar, deberá decidir entre asumir su nueva realidad o seguir perdido en una eterna fiesta.",
-"notas": {
-"prensa": 3.6,
-"usuarios": 3.5
 }
 },
 {
@@ -551,25 +281,6 @@
 }
 },
 {
-"titulo": "Fatherland",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "18:00",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/cd/0f/cd0fdd945834176171e7423cb8aa5f02.jpg",
-"sinopsis": "En 1949, Thomas Mann regresa a Alemania tras la guerra junto a su hija Erika. Viajan en coche por un país devastado del que huyeron al ascenso nazi. Su recorrido atraviesa una Alemania dividida por la Guerra Fría.",
-"notas": {
-"prensa": 3.8,
-"usuarios": 3.4
-}
-},
-{
 "titulo": "Hechizo: Bienvenidos a Hexe",
 "generos": [
 "Animación",
@@ -578,15 +289,7 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
-"v": "Doblada"
-},
-{
 "h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "17:45",
 "v": "Doblada"
 }
 ],
@@ -609,10 +312,6 @@
 "sesiones": [
 {
 "h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "20:10",
 "v": "Doblada"
 }
 ],
@@ -668,6 +367,31 @@
 "prensa": 3.0,
 "usuarios": 3.5
 }
+},
+{
+"titulo": "Vengadores: Doomsday",
+"generos": [
+"Acción",
+"Aventura"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "16:15",
+"v": "Doblada"
+}
+],
+"original": "Avengers: Doomsday",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
+"sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
+"notas": {
+"prensa": 2.5,
+"usuarios": 3.6
+}
 }
 ]
 },
@@ -688,50 +412,10 @@
 "sesiones": [
 {
 "h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "14:45",
 "v": "VOSE"
 },
 {
 "h": "15:00",
-"v": "Doblada"
-},
-{
-"h": "15:45",
-"v": "Doblada"
-},
-{
-"h": "16:45",
-"v": "VOSE"
-},
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "18:50",
-"v": "Doblada"
-},
-{
-"h": "19:45",
-"v": "Doblada"
-},
-{
-"h": "20:15",
-"v": "VOSE"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-},
-{
-"h": "21:15",
-"v": "Doblada"
-},
-{
-"h": "21:55",
 "v": "Doblada"
 }
 ],
@@ -743,6 +427,129 @@
 "notas": {
 "prensa": 3.5,
 "usuarios": 3.8
+}
+},
+{
+"titulo": "Ahora los suegros son ellos",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:20",
+"v": "Doblada"
+}
+],
+"original": "Focker In-Law",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
+"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 2.8
+}
+},
+{
+"titulo": "Charlie, el Superperro",
+"generos": [
+"Animación",
+"Comedia",
+"Familia"
+],
+"sesiones": [
+{
+"h": "16:00",
+"v": "Doblada"
+}
+],
+"original": "Charlie the Wonderdog",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
+"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
+},
+{
+"titulo": "Desposados",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:50",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
+"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
+"notas": {
+"prensa": 2.5,
+"usuarios": 2.7
+}
+},
+{
+"titulo": "Hechizo: Bienvenidos a Hexe",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:40",
+"v": "Doblada"
+}
+],
+"original": "Disney's Hexed",
+"edad": "Película no recomendada a menores de 7",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
+"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 2.8
+}
+},
+{
+"titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
+"generos": [
+"Acción",
+"Aventura",
+"Ciencia ficción"
+],
+"sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+}
+],
+"original": "The Hunger Games: Sunrise On The Reaping",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/52/3f/523f751fb2907e78a48b2c0c02a04938.jpg",
+"sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 3.9
+}
+},
+{
+"titulo": "Scrooge y los fantasmas de la Navidad",
+"generos": [
+"Aventura",
+"Drama",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "15:30",
+"v": "Doblada"
+}
+],
+"original": "Ebenezer",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
+"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.5
 }
 },
 {
@@ -767,250 +574,15 @@
 {
 "h": "15:00",
 "v": "VOSE"
-},
-{
-"h": "15:15",
-"v": "Doblada"
-},
-{
-"h": "15:45",
-"v": "Doblada"
-},
-{
-"h": "16:00",
-"v": "VOSE"
-},
-{
-"h": "16:15",
-"v": "Doblada"
-},
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "17:15",
-"v": "VOSE"
-},
-{
-"h": "17:30",
-"v": "Doblada"
-},
-{
-"h": "18:30",
-"v": "Doblada"
-},
-{
-"h": "18:50",
-"v": "Doblada"
-},
-{
-"h": "19:00",
-"v": "VOSE"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "20:00",
-"v": "Doblada"
-},
-{
-"h": "20:45",
-"v": "Doblada"
-},
-{
-"h": "21:45",
-"v": "Doblada"
-},
-{
-"h": "22:00",
-"v": "VOSE"
 }
 ],
 "original": "Avengers: Doomsday",
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
-"estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
 "usuarios": 3.6
-}
-},
-{
-"titulo": "Ahora los suegros son ellos",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "15:20",
-"v": "Doblada"
-}
-],
-"original": "Focker In-Law",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 2.8
-}
-},
-{
-"titulo": "Charlie, el Superperro",
-"generos": [
-"Animación",
-"Comedia",
-"Familia"
-],
-"sesiones": [
-{
-"h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "16:00",
-"v": "Doblada"
-}
-],
-"original": "Charlie the Wonderdog",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
-"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
-},
-{
-"titulo": "Desposados",
-"generos": [
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:00",
-"v": "Doblada"
-},
-{
-"h": "15:50",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/41/7f/417f41ddf7301fa91581ea491e4480d6.jpg",
-"sinopsis": "Cuatro matrimonios descubren que sus bodas han quedado anuladas tras saberse que el sacerdote que los casó era en realidad un impostor. Ante esta insólita situación, cada pareja deberá decidir si renueva sus votos o aprovecha la oportunidad para tomar caminos separados.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 2.7
-}
-},
-{
-"titulo": "Hechizo: Bienvenidos a Hexe",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:10",
-"v": "Doblada"
-},
-{
-"h": "15:40",
-"v": "Doblada"
-},
-{
-"h": "16:55",
-"v": "Doblada"
-}
-],
-"original": "Disney's Hexed",
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
-"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 2.8
-}
-},
-{
-"titulo": "La Bola Negra",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "19:20",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
-"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
-"notas": {
-"prensa": 3.7,
-"usuarios": 4.0
-}
-},
-{
-"titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
-"generos": [
-"Acción",
-"Aventura",
-"Ciencia ficción"
-],
-"sesiones": [
-{
-"h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "16:30",
-"v": "Doblada"
-}
-],
-"original": "The Hunger Games: Sunrise On The Reaping",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/52/3f/523f751fb2907e78a48b2c0c02a04938.jpg",
-"sinopsis": "La historia regresa a Panem 24 años antes de Katniss, durante el brutal Segundo Vasallaje de los Veinticinco, donde se duplica el número de tributos. En medio del miedo y la opresión, se revelan las tensiones y orígenes de la resistencia contra el Capitolio.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 3.9
-}
-},
-{
-"titulo": "Scrooge y los fantasmas de la Navidad",
-"generos": [
-"Aventura",
-"Drama",
-"Fantasía"
-],
-"sesiones": [
-{
-"h": "14:50",
-"v": "Doblada"
-},
-{
-"h": "15:30",
-"v": "Doblada"
-},
-{
-"h": "22:05",
-"v": "Doblada"
-}
-],
-"original": "Ebenezer",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
-"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 3.5
 }
 }
 ]
@@ -1031,10 +603,6 @@
 ],
 "sesiones": [
 {
-"h": "10:30",
-"v": "Doblada"
-},
-{
 "h": "10:45",
 "v": "Doblada"
 },
@@ -1044,18 +612,6 @@
 },
 {
 "h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "15:20",
-"v": "Doblada"
-},
-{
-"h": "18:00",
-"v": "Doblada"
-},
-{
-"h": "20:40",
 "v": "Doblada"
 }
 ],
@@ -1070,112 +626,6 @@
 }
 },
 {
-"titulo": "Vengadores: Doomsday",
-"generos": [
-"Acción",
-"Aventura"
-],
-"sesiones": [
-{
-"h": "10:20",
-"v": "Doblada"
-},
-{
-"h": "10:30",
-"v": "Doblada"
-},
-{
-"h": "10:30",
-"v": "VOSE"
-},
-{
-"h": "10:45",
-"v": "VOSE"
-},
-{
-"h": "11:40",
-"v": "Doblada"
-},
-{
-"h": "12:40",
-"v": "Doblada"
-},
-{
-"h": "13:00",
-"v": "Doblada"
-},
-{
-"h": "14:15",
-"v": "Doblada"
-},
-{
-"h": "14:30",
-"v": "VOSE"
-},
-{
-"h": "14:50",
-"v": "VOSE"
-},
-{
-"h": "15:00",
-"v": "Doblada"
-},
-{
-"h": "15:20",
-"v": "Doblada"
-},
-{
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "17:00",
-"v": "Doblada"
-},
-{
-"h": "17:30",
-"v": "VOSE"
-},
-{
-"h": "18:10",
-"v": "Doblada"
-},
-{
-"h": "18:50",
-"v": "Doblada"
-},
-{
-"h": "19:20",
-"v": "Doblada"
-},
-{
-"h": "19:50",
-"v": "Doblada"
-},
-{
-"h": "20:20",
-"v": "VOSE"
-},
-{
-"h": "21:00",
-"v": "Doblada"
-}
-],
-"original": "Avengers: Doomsday",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
-"estreno": true,
-"sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 3.6
-}
-},
-{
 "titulo": "Ahora los suegros son ellos",
 "generos": [
 "Comedia"
@@ -1183,10 +633,6 @@
 "sesiones": [
 {
 "h": "15:45",
-"v": "Doblada"
-},
-{
-"h": "21:40",
 "v": "Doblada"
 }
 ],
@@ -1210,10 +656,6 @@
 {
 "h": "10:25",
 "v": "Doblada"
-},
-{
-"h": "12:30",
-"v": "Doblada"
 }
 ],
 "original": "Charlie the Wonderdog",
@@ -1230,14 +672,6 @@
 "sesiones": [
 {
 "h": "13:30",
-"v": "Doblada"
-},
-{
-"h": "18:45",
-"v": "Doblada"
-},
-{
-"h": "22:05",
 "v": "Doblada"
 }
 ],
@@ -1261,10 +695,6 @@
 {
 "h": "12:15",
 "v": "Doblada"
-},
-{
-"h": "14:30",
-"v": "Doblada"
 }
 ],
 "original": "The Cat In The Hat",
@@ -1286,10 +716,6 @@
 {
 "h": "12:40",
 "v": "Doblada"
-},
-{
-"h": "13:10",
-"v": "Doblada"
 }
 ],
 "original": "Heart Of The Beast",
@@ -1310,19 +736,11 @@
 ],
 "sesiones": [
 {
-"h": "10:30",
-"v": "Doblada"
-},
-{
 "h": "10:45",
 "v": "Doblada"
 },
 {
 "h": "12:45",
-"v": "Doblada"
-},
-{
-"h": "16:50",
 "v": "Doblada"
 }
 ],
@@ -1361,10 +779,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "12:05",
 "v": "Doblada"
 }
@@ -1386,15 +800,7 @@
 ],
 "sesiones": [
 {
-"h": "14:00",
-"v": "Doblada"
-},
-{
 "h": "14:50",
-"v": "Doblada"
-},
-{
-"h": "20:15",
 "v": "Doblada"
 }
 ],
@@ -1417,10 +823,6 @@
 "sesiones": [
 {
 "h": "10:45",
-"v": "Doblada"
-},
-{
-"h": "13:20",
 "v": "Doblada"
 },
 {
@@ -1458,69 +860,6 @@
 "prensa": 3.0,
 "usuarios": 3.5
 }
-}
-]
-},
-{
-"id": "E0541",
-"nombre": "Multicines Zentral Center",
-"municipio": "Arona",
-"zona": "sur",
-"url": "https://www.sensacine.com/cines/cine/E0541/",
-"peliculas": [
-{
-"titulo": "Desmadre en la granja",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "18:10",
-"v": "Doblada"
-}
-],
-"original": "Animal Farm",
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/b7/3d/b73d3a2f79447e3ce4eb8d4b92507dc3.jpg",
-"estreno": true,
-"sinopsis": "Cuando los animales de una granja deciden rebelarse contra las normas y empezar a hacer lo que les venga en gana, la tranquilidad del lugar desaparece por completo. Lo que comienza como una divertida revolución se convierte rápidamente en una aventura llena de planes disparatados, situaciones inesperadas y nuevas amistades.",
-"notas": {
-"prensa": 2.5,
-"usuarios": 3.0
-}
-},
-{
-"titulo": "Dune: Parte tres",
-"generos": [
-"Acción",
-"Aventura",
-"Ciencia ficción"
-],
-"sesiones": [
-{
-"h": "16:15",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
-}
-],
-"original": "Dune: Part Three",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
-"estreno": true,
-"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.8
-}
 },
 {
 "titulo": "Vengadores: Doomsday",
@@ -1530,55 +869,44 @@
 ],
 "sesiones": [
 {
-"h": "15:30",
+"h": "10:20",
 "v": "Doblada"
 },
 {
-"h": "17:15",
+"h": "10:30",
+"v": "VOSE"
+},
+{
+"h": "13:00",
 "v": "Doblada"
 },
 {
-"h": "19:00",
-"v": "Doblada"
+"h": "14:30",
+"v": "VOSE"
 },
 {
-"h": "20:15",
+"h": "15:00",
 "v": "Doblada"
 }
 ],
 "original": "Avengers: Doomsday",
 "edad": "Película no recomendada a menores de 12",
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/9a/ae/9aae381e751e0e8505a63b951294e87b.jpg",
-"estreno": true,
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
 "usuarios": 3.6
 }
-},
-{
-"titulo": "Hechizo: Bienvenidos a Hexe",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "15:45",
-"v": "Doblada"
-}
-],
-"original": "Disney's Hexed",
-"edad": "Película no recomendada a menores de 7",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/25/ea/25eacd4cd3c339c005e709c5fa4d92c3.jpg",
-"sinopsis": "Tras descubrir sus poderes mágicos, la adolescente Billie Doe es catapultada al peligroso reino de Hexe junto a un peculiar gato de tres ojos. Obligada a aliarse con su cautelosa madre Alice, ambas deberán desentrañar ocultos misterios familiares para salvar el mundo de las brujas.",
-"notas": {
-"prensa": 3.0,
-"usuarios": 2.8
-}
 }
 ]
+},
+{
+"id": "E0541",
+"nombre": "Multicines Zentral Center",
+"municipio": "Arona",
+"zona": "sur",
+"url": "https://www.sensacine.com/cines/cine/E0541/",
+"peliculas": []
 }
 ]
 }
