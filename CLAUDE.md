@@ -93,3 +93,9 @@ La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_N
   `herramientas/lanzar_agente.sh <agente> <tema> [modelo]` tras escribir `tareas/<agente>_<tema>.md`; revisar su entrega.
 - Decisiones del usuario vigentes: un solo diseño, con «cuatro habitaciones» y un solo modo (v169; el de antes, quitado en la v170); favoritos solo de zonas, teatros y cines (no de sitios o eventos sueltos); solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
   móvil descartados por ahora; Sorpréndeme y ¿Qué hay? quitados (v149; en git); Trivial descartado.
+
+## Forma de las respuestas
+
+@.claude/skills/respuestas-accionables/SKILL.md
+
+Si choca con otra regla del proyecto, manda la del proyecto. Se apaga en la sesión con «modo normal».
