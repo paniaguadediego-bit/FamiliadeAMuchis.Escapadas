@@ -319,7 +319,7 @@ function viewNube() {
   if (!nubeConfigurada()) return `<div class="vacio"><div class="grande">👥</div><p class="big">El grupo aún no está conectado</p>
     <p class="muted">Falta enlazar la app con Firebase (la nube de Google donde se compartirán las marcas). Mientras tanto, tus marcas se guardan solo en este móvil.</p></div>`;
   if (NUBE.estado === 'error') return aviso;
-  if (NUBE.estado !== 'lista') return '<div class="vacio"><div class="grande">⏳</div>Conectando…</div>';
+  if (NUBE.estado !== 'lista') return '<div class="vacio"><div class="grande">⏳</div>Conectando…<p class="muted">Mientras tanto, lo demás ya funciona. Si tarda, mira si tienes conexión.</p></div>';
   if (!NUBE.user) return `<div class="vacio"><div class="grande">👥</div><p class="big">Escapadas en grupo</p>
     <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para crear tu grupo o unirte al de tu gente con su código.</p></div>
     <div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>

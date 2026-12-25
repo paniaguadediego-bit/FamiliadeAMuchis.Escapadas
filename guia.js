@@ -64,7 +64,7 @@ function viewGuia() {
     <h2>Resolver una duda</h2>${GUIA_DUDAS.map(([g, l], i) => `<h3 class="gu-g">${esc(g)}</h3>${l.map(([p, r, f], j) => `<details class="gu-d"><summary>${esc(p)}</summary><p>${esc(r)}</p>${f ? `<button data-gulleva="${i}.${j}">Llévame</button>` : ''}</details>`).join('')}`).join('')}`;
 }
 // Invitación en Planes, una vez: también para quien ya tenía la app y nadie se la explicó.
-const guInvita = () => { const d = guDatos(); return d.no || d.h.length || gu ? '' : `<div class="gu-inv"><button data-guia="vuelta"><b>👣 ¿Primera vez aquí?</b><small>Te enseño la app en un minuto</small></button><button data-guno aria-label="No volver a mostrar">✕</button></div>`; };
+const guInvita = () => { const d = guDatos(); return d.no || d.h.length || gu ? '' : `<div class="gu-inv"><button data-guia="vuelta"><b>👣 ${enGrupo() ? '¿Te enseño la app?' : '¿Primera vez aquí?'}</b><small>${enGrupo() ? 'Un paseo de un minuto' : 'Te enseño la app en un minuto'}</small></button><button data-guno aria-label="No volver a mostrar">✕</button></div>`; };
 
 // ---------- el recorrido ----------
 let gu = null; // { r: recorrido, i: paso, si: tocado en el ejemplo }

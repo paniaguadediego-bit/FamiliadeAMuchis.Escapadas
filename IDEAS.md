@@ -17,6 +17,10 @@ Pedidas por el usuario (2026-11-20). Se van tachando al hacerlas; cada una se an
 - [ ] Otras islas: activar su catálogo (el esqueleto ya está en islas.js). APLAZADO por el usuario:
       primero afinar Tenerife.
 
+## Guía con móvil en miniatura (2026-12-25)
+- [ ] Al usuario le gusta cómo enseña MIO-Check: una ficha por pantalla con un móvil dibujado, una zona iluminada y numerada (el resto apagado),
+      título y dos frases, «Siguiente · 1 de 4» y «Llévame» a la pantalla de verdad. Muestra hecha con el estilo de Escapadas; falta que diga si sustituye a los recorridos o convive.
+
 ## Rediseño: maquetas guardadas (2026-12-23)
 Lienzo privado del usuario: https://claude.ai/artifact/8iYX2vcTBe2T8DMLdpuZcH (no borrar ninguna; puede cambiar de idea).
 - [ ] **Mezcla elegida para probar**: la interfaz de la C en toda la app, la ficha de sendero de la A y las ideas de fotos de la B.

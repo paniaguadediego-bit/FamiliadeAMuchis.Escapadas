@@ -43,6 +43,13 @@ function ponerBorrador() {
   if (BORRADOR['pl-op2'] || BORRADOR['pl-op3']) { const d = document.querySelector('.pl-votar'); if (d) d.open = true; }
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (t.id && ES_BORRADOR.test(t.id)) BORRADOR[t.id] = t.value; }));
+// (v180) Sin destino: se dice junto al campo y se lleva allí (antes, un aviso del navegador… y salían emojis de fiesta).
+function faltaDestino() {
+  const c = document.getElementById('pl-destino'); if (!c) return;
+  if (!document.getElementById('pl-falta')) c.insertAdjacentHTML('afterend', '<p class="pl-falta" id="pl-falta" role="alert">Escribe a dónde vamos: un sitio o lo que queráis.</p>');
+  c.setAttribute('aria-describedby', 'pl-falta'); c.setAttribute('aria-invalid', 'true'); c.focus();
+  c.addEventListener('input', () => { const x = document.getElementById('pl-falta'); if (x) x.remove(); c.removeAttribute('aria-invalid'); }, { once: true });
+}
 async function proponerPlan(d) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha || '')) return alert('Elige un día.');
   if (d.fecha < hoyISO()) return alert('Ese día ya ha pasado.');
@@ -52,7 +59,7 @@ async function proponerPlan(d) {
   if (!sitioId && destino && isla === 'tenerife') { const s = SITIOS.find(x => sinTildes(x.nombre) === sinTildes(destino)); if (s) { sitioId = s.id; destino = ''; } }
   if (sitioId && sitioId.startsWith('ag-')) destino = ((sitio(sitioId) || {}).nombre || destino).slice(0, 80);
   if (!sitioId && !destino) destino = isla !== 'tenerife' ? `Finde en ${ISLAS[isla].nombre}` : '';
-  if (!sitioId && !destino) return alert('¿A dónde? Escribe un sitio o un destino.');
+  if (!sitioId && !destino) return faltaDestino();
   if ((d.opciones || []).some(f => f && f < hoyISO())) return alert('Una de las otras fechas ya ha pasado.');
   const formAntes = planForm, escrito = Object.fromEntries(Object.entries(BORRADOR).filter(([k]) => k.startsWith('pl-'))); // por si no se puede enviar
   planForm = null; borrarBorrador(/^pl-/);

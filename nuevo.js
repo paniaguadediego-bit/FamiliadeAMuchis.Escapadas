@@ -51,7 +51,7 @@ function eventosSelHTML(filtros = '') {
 function evCabHTML() {
   const cs = leerCats(), quitadas = catsEventos().filter(k => !cs.has(k)).length;
   return eventosSelHTML(`<button class="sel-b ${evFiltros || quitadas ? 'on' : ''}" data-evfiltros aria-expanded="${evFiltros}">Filtros${quitadas ? ` (${cs.size})` : ''}</button>`)
-    + (evFiltros ? `<section class="ev-fil" aria-label="Filtros"><h3>¿Qué te apetece?</h3>${catsHTML()}</section>` : '')
+    + (evFiltros ? `<section class="ev-fil" aria-label="Filtros"><h3>¿Qué te apetece?</h3>${catsHTML()}<button class="ev-ninos" data-buscaya="niños">🔍 Buscar planes para ir con niños</button></section>` : '')
     + evSecHTML('eventos') + loMioLinea();
 }
 document.addEventListener('click', e => {
@@ -65,6 +65,7 @@ function eventosCartelera(sab) {
   // El cartel grande: con foto suya, primero los destacados y los 💛.
   const g = corta.filter(([s]) => fotoPropia(s.id)).sort((x, y) => (y[0].destacado ? 2 : 0) + (favIc(y[0]) ? 1 : 0) - (x[0].destacado ? 2 : 0) - (favIc(x[0]) ? 1 : 0))[0];
   cartelGrande = g ? g[0].id : '';
+  const obras = evCerca ? 0 : eventosEntre(a, z).filter(([s, f]) => catDe(s) === 'teatro' && pasaFav(s) && !sigueAbierto(f, a)).length; // (v180) «Todo» no las lista: se dice y se enlaza
   const resto = corta.filter(x => x !== g), dia = f => f[0] < a ? a : f[0], n = corta.length;
   const tira = `<div class="tira-dias" data-lado="eventos" role="group" aria-label="Elige el día">${dias.map(x => `<button class="${x === d ? 'on' : ''}" data-evdia="${x}" aria-pressed="${x === d}" aria-label="${esc(diaTxt(x))}"><small>${x === hoy ? 'Hoy' : corto(x, { weekday: 'short' }).replace(/^./, c => c.toUpperCase())}</small><b>${+x.slice(8)}</b></button>`).join('')}</div>`;
   const tit = d === 'finde' ? 'Este finde' : d === hoy ? 'Hoy' : d === isoMas(hoy, 1) ? 'Mañana' : corto(d, { weekday: 'long', day: 'numeric' }).replace(',', '').replace(/^./, c => c.toUpperCase());
@@ -73,6 +74,7 @@ function eventosCartelera(sab) {
   return evCabHTML() + tira + `<div class="ct-cab"><h2>${esc(tit)}<small>${n} evento${n === 1 ? '' : 's'}</small></h2><button class="${d === 'finde' ? 'on' : ''}" data-evdia="finde" aria-pressed="${d === 'finde'}">Todo el finde</button><button class="${evCerca ? 'on' : ''}" data-evcerca aria-pressed="${evCerca}" aria-label="Cerca de mí" title="Cerca de mí">${icN('cerca')}</button></div>`
     + (evCerca ? `<p class="muted ct-nota">${casa() ? `A menos de ${KM_CERCA} km. Si no se sabe el sitio exacto, cuenta el centro del municipio.` : 'Buscando dónde estás…'}</p>` : '')
     + focoHTML(lista) + cuerpo + (n ? '' : !todo ? '<div class="card muted">Nada con los filtros que has puesto. <button class="enlace" data-evcats="todas">Ver todo tipo de eventos</button></div>' : sinFavHTML() || `<div class="card muted">Nada ${evCerca ? 'cerca de ti ' : ''}${d === hoy ? 'hoy' : 'ese día'}${siguen.length ? ', salvo lo que sigue abierto' : ''}. Prueba con otro día.</div>`)
+    + (obras ? `<button class="ct-obras" data-tab="teatro"><span aria-hidden="true">🎭</span><span>Y ${obras} ${obras === 1 ? 'obra o concierto de teatro' : 'obras y conciertos de teatro'}</span><b>Ver ›</b></button>` : '')
     + sigueHTML('sigue', siguen, !n) + (n ? '' : vecinosHTML(a, z, cs)) + (evCerca ? '' : sinFechaHTML()) + irLuegoHTML() + (enGrupo() ? propioBotonHTML('evento') : '');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-evdia]'); if (!b) return; const k = b.dataset.evdia;
@@ -125,7 +127,7 @@ function agendaDiaHTML(f, k, conForm) {
     ${conForm ? formPlanHTML(planForm) : ''}
     ${evs.length ? `<div class="ag-fila" data-lado="d${f}">${evs.slice(0, AG_TOPE).map(([s]) => { const ya = ps.find(p => p.sitioId === s.id);
       return `<div class="ag-ev ct-${catDe(s)}"><button class="ag-cartel" data-irficha="${esc(s.id)}"><span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${esc(muniCorto(s.municipio))}</span>${miniFicha(s)}</span></button>${g ? ya ? `<button class="ag-va" data-verplan="${esc(ya.id)}" aria-haspopup="dialog">Ya es un plan</button>` : `<button class="ag-va" data-plan="abrir" data-sitio="${esc(s.id)}" data-sabado="${f}" data-carrusel="a" aria-label="Proponer ${esc(s.nombre)} al grupo">¿Vamos?</button>` : ''}</div>`; }).join('')}
-      ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada de tus favoritos este día.' : lmVer() instanceof Set ? 'Nada en esa zona este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
+      ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${lista.filter(([s]) => !CULTURA.includes(catDe(s))).length || total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada de tus favoritos este día.' : lmVer() instanceof Set ? 'Nada en esa zona este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
 }
 function planCartelHTML(p) {
   const s = p.sitioId && sitio(p.sitioId), van = p.apuntados || [], voy = van.includes(NUBE.user.uid), nc = ((NUBE.coment || {})[p.id] || []).length, vot = enVotacion(p), foto = s ? fotoImg(s.id) : '';
@@ -240,7 +242,9 @@ function abrirSec(k) {
   if (k === 'guia') { ir(k); return; } // tiene página propia
   const v = SECS_PLANES.includes(k) ? 'finde' : SECS_GRUPO.includes(k) ? 'grupo' : 'mas';
   masSec = k; ir(v);
-  setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x && k !== 'festivos') scrollBy(0, x.getBoundingClientRect().top - document.getElementById('top').getBoundingClientRect().bottom - 8); }, 60);
+  let y = null; // (v180) se repite por si lo de encima cambia de alto (el grupo al conectar), salvo que ya te hayas movido
+  [60, 300, 900].forEach(ms => setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (!x || masSec !== k || k === 'festivos' || (y !== null && Math.abs(scrollY - y) > 30)) return;
+    scrollBy(0, x.getBoundingClientRect().top - document.getElementById('top').getBoundingClientRect().bottom - 8); y = scrollY; }, ms));
 }
 function volverDeMas() { const v = vueltaA || { t: 'finde', y: 0 }; masSec = ''; ir(v.t); scrollTo(0, v.y); }
 function loTuyoHTML() {
@@ -298,14 +302,15 @@ function loMioLinea() {
   if (loMio !== null && loMioDia !== hoyISO()) { loMio = null; zonasMias = lmAbre = false; }
   if (lmAbre) return loMioHTML() + '<div class="lm-1 abre"><button class="lm-c" data-lmabre>Listo</button></div>';
   const v = lmVer(), z = v instanceof Set, on = evSoloFav(), n = z ? juntos(ZONAS_LM.filter(([k]) => v.has(k)).map(x => x[1])) : on ? 'Mis favoritos' : 'Toda la isla';
-  return invitaHTML() + `<div class="lm-1"><button class="lm-v${on || z ? ' fav' : ''}" data-lmabre>${on && !z ? icN('corazon', true) : ''}<span>${esc(n)}</span></button><button class="lm-c" data-lmabre aria-expanded="false">Cambiar zona</button></div>`;
+  return `<div class="lm-1"><button class="lm-v${on || z ? ' fav' : ''}" data-lmabre>${on && !z ? icN('corazon', true) : ''}<span>${esc(n)}</span></button><button class="lm-c" data-lmabre aria-expanded="false">Cambiar zona</button></div>`;
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-lmabre]')) { lmAbre = !lmAbre; if (!lmAbre) zonasMias = false; render(); } });
 function loMioHTML() {
   if (loMio !== null && loMioDia !== hoyISO()) { loMio = null; zonasMias = false; } // otro día: lo tuyo, y las zonas recogidas
   const v = lmVer(), on = evSoloFav(), z = v instanceof Set ? v : null, abre = zonasMias || !!z;
   const mios = [...favAreas().filter(([k]) => favs().areas.has(k)).map(([, , n]) => n), ...[...favs().munis].map(muniCorto), ...TEATROS.filter(([id]) => load('esc.favteatros', []).includes(id)).map(([, n]) => n)];
-  return invitaHTML() + `<div class="lm"><div role="group" aria-label="Qué ver"><button data-lomio="1" class="${on && !abre ? 'on' : ''}" aria-pressed="${on && !abre}">${icN('corazon', on && !abre)} Mis favoritos</button><button data-lomio="" class="${!on && !abre ? 'on' : ''}" aria-pressed="${!on && !abre}">Toda la isla</button><button data-lmzonas class="${abre ? 'on' : ''}" aria-expanded="${abre}">Otra zona</button></div></div>
+  // (v180) La invitación, solo en Planes, de una en una (primero la de la guía) y si no estás ya eligiendo zona: en Eventos y Teatro tapaba lo que se iba a ver.
+  return (tab === 'finde' && !abre && !guInvita() ? invitaHTML() : '') + `<div class="lm"><div role="group" aria-label="Qué ver"><button data-lomio="1" class="${on && !abre ? 'on' : ''}" aria-pressed="${on && !abre}">${icN('corazon', on && !abre)} Mis favoritos</button><button data-lomio="" class="${!on && !abre ? 'on' : ''}" aria-pressed="${!on && !abre}">Toda la isla</button><button data-lmzonas class="${abre ? 'on' : ''}" aria-expanded="${abre}">Otra zona</button></div></div>
     ${abre ? `<div class="lm-z" role="group" aria-label="Zonas">${ZONAS_LM.map(([k, n]) => `<button data-lmzona="${k}" class="${z && z.has(k) ? 'on' : ''}" aria-pressed="${!!(z && z.has(k))}">${esc(n)}</button>`).join('')}</div>` : ''}
     ${abre && !z ? `<p class="lm-q lm-qz">Elige una o varias. Mientras tanto, abajo sigue ${on ? 'lo de tus favoritos' : 'toda la isla'}.</p>` : on && mios.length ? `<p class="lm-q">${esc(mios.length > 3 ? mios.slice(0, 3).join(', ') + ` y ${mios.length - 3} más` : juntos(mios))} <button class="lm-c" data-favir>Cambiar</button></p>` : hayZonaFav() && v !== null ? '<p class="lm-q">Solo por hoy: mañana vuelves a tus favoritos.</p>' : ''}`;
 }

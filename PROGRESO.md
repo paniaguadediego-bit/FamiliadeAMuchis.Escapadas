@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v180 · Corregido lo que se atascaba al usarla como diez personas distintas (2026-12-25)
+- Pedido del usuario: usar la app con distintos perfiles (madre, senderista, turista, mayor con letra grande, desconfiado, quien organiza, joven, cine y teatro, coleccionista y escritorio) y arreglar lo que saliera. Personas simuladas. Prueba: `pruebas/personas.js`.
+- **Buscador**: entiende erratas («tiede» → ¿Querías decir teide?), «Ver los que faltan» en vez de «afina la búsqueda», «qué hacer hoy» lleva a los eventos de hoy, y sin resultados da salidas (Google Maps, eventos de hoy, sitios por tipo). «niños» pone primero lo que va bien con ellos.
+- **Zonas**: la tarjeta «¿Por dónde te mueves?» ya no tapa Eventos ni Teatro; en Planes, una invitación cada vez (antes la guía) y nunca con «Otra zona» abierta.
+- **Explorar**: los senderos dicen km y subida en la lista, orden «Senderos más cortos», y con un tipo filtrado el Mapa enseña lo mismo. Con filtro, cada municipio dice cuántos hay. Las notas internas de revisión («texto de fuente vacío») se dicen de forma que se entienda.
+- **Eventos**: aviso con enlace a las obras de teatro de ese día y atajo «Buscar planes para ir con niños» (la categoría se quitó en la v93 y sigue quitada). **Cine**: si aquí no hay VOSE, dice en cuáles sí; las sesiones ya empezadas, apagadas.
+- **Plan** sin destino: se avisa junto al campo, sin emojis de fiesta. Al abrir una sección, queda a la vista aunque el grupo conecte después.
+
 ## v179 · 👣 Guía para quien no conoce la app (2026-12-25)
 - Pedido del usuario: una guía como la de MIO-Check, pensada poniéndose en la piel de varias personas (tabla en `.claude/rules/guia.md`). Cuatro recorridos sobre la app de verdad y doce dudas con «Llévame».
 - Se llega desde la bienvenida, una invitación en Planes (una vez, también para quien ya tenía la app), «Lo tuyo» y el enlace `#guia`.

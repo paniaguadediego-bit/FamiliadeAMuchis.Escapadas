@@ -220,6 +220,8 @@ const ORDEN_CINE = { estrenos: 'Estrenos primero', publico: '⭐ Público', pren
 const cineHoy = () => CINE && CINE.fecha === hoyISO();
 const VERS = { VOSE: 'VOSE', VO: 'VO', Doblada: '' };
 const CINE_CORTO = { E0627: 'Meridiano', E0284: 'Multicines La Laguna', E0622: 'La Villa', E0700: 'X-Sur', E0541: 'Zentral Center' };
+// (v180) Las sesiones que ya han empezado, apagadas; las de madrugada son del final del día.
+const sesPasada = h => { const x = new Date(), t = String(h).padStart(5, '0'); return CINE.fecha === hoyISO() && t > '05:00' && t < `${String(x.getHours()).padStart(2, '0')}:${String(x.getMinutes()).padStart(2, '0')}`; };
 function carteleraHTML() {
   if (!CINE) return `<div class="card muted centro">🎬 ${navigator.onLine ? 'Cargando la cartelera…' : 'La cartelera se verá cuando haya conexión.'}</div>`;
   const fc = typeof favs === 'function' ? favs().cines : [];
@@ -239,7 +241,7 @@ function carteleraHTML() {
   return cineCabNuevoHTML(cines, c, fc) + `
     <div data-cinecuerpo><div class="chips"><button class="chip ${cineVO ? 'on' : ''}" data-cinevo>🗣️ Solo versión original (VOSE)</button>
       <label class="orden-sel"><span class="vh">Ordenar películas</span><select id="cine-orden">${Object.entries(ORDEN_CINE).map(([k, n]) => `<option value="${k}" ${cineOrden === k ? 'selected' : ''}>↕️ ${n}</option>`).join('')}</select></label></div>
-    <p class="muted cuenta-lista">${esc(c.nombre)} · ${esc(c.municipio)} · ${pelis.length} película${pelis.length === 1 ? '' : 's'}${c.aviso ? ' · ⚠️ ' + esc(c.aviso) : ''}
+    <p class="muted cuenta-lista">${esc(CINE_CORTO[c.id] || c.nombre)}${CINE_CORTO[c.id] && !c.nombre.includes(CINE_CORTO[c.id]) ? ` (${esc(c.nombre)})` : ''} · ${esc(muniCorto(c.municipio))} · ${pelis.length} película${pelis.length === 1 ? '' : 's'}${c.aviso ? ' · ⚠️ ' + esc(c.aviso) : ''}
 ${fc.includes(c.id) ? ' · 💛 tu cine' : ''}</p>
     <div class="cine-lista">
     ${pelis.length ? pelis.map(([p, ss]) => { // (v50) tocar la película despliega la sinopsis; debajo, FilmAffinity e IMDb
@@ -248,14 +250,14 @@ ${fc.includes(c.id) ? ' · 💛 tu cine' : ''}</p>
       <div class="peli-tx"><b>${esc(p.titulo)}</b>${p.estreno ? ' <span class="peli-est">Estreno</span>' : ''}
         <div class="muted peli-m">${esc([p.generos.join(', '), p.edad && p.edad.replace(/^Película no recomendada a menores de /, '+').replace(/^Película /, '')].filter(Boolean).join(' · '))}${p.original ? `<br><i>${esc(p.original)}</i>` : ''}</div>
         ${p.notas ? `<div class="peli-notas">${p.notas.usuarios ? `<span>⭐ ${String(p.notas.usuarios).replace('.', ',')} <small>público</small></span>` : ''}${p.notas.prensa ? `<span>⭐ ${String(p.notas.prensa).replace('.', ',')} <small>prensa</small></span>` : ''}<small class="muted">/5 SensaCine</small></div>` : ''}
-        <div class="peli-ses">${ss.map(s => `<span class="ses ${s.v !== 'Doblada' ? 'vo' : ''}">${esc(s.h)}${VERS[s.v] ? ` <small>${VERS[s.v]}</small>` : ''}${s.f ? ` <small>${esc(s.f)}</small>` : ''}</span>`).join('')}</div>
+        <div class="peli-ses">${ss.map(s => `<span class="ses ${s.v !== 'Doblada' ? 'vo' : ''}${sesPasada(s.h) ? ' ya" title="Ya ha empezado' : ''}">${esc(s.h)}${VERS[s.v] ? ` <small>${VERS[s.v]}</small>` : ''}${s.f ? ` <small>${esc(s.f)}</small>` : ''}</span>`).join('')}</div>
         ${sin ? '<span class="peli-pista">Sinopsis <i>▾</i></span>' : ''}</div>`;
       const pie = `<div class="peli-mas"><a href="https://www.filmaffinity.com/es/search.php?stext=${q}" target="_blank" rel="noopener">Ver en FilmAffinity ›</a>
         <a href="https://www.imdb.com/find/?q=${q}&s=tt" target="_blank" rel="noopener">Ver en IMDb ›</a></div>`;
       const fc2 = FOTOS_CINE[c.id] ? ' con-foto' : '', st = cineSala(c.id);
       return sin ? `<div class="card peli-d${fc2}" ${st}><details data-peli="${esc(p.titulo)}" ${abierta ? 'open' : ''}><summary class="peli">${cab}</summary><p class="peli-sin">${esc(p.sinopsis)}</p></details>${pie}</div>`
         : `<div class="card peli-d${fc2}" ${st}><div class="peli">${cab}</div>${pie}</div>`; }).join('')
-      : `<div class="card muted">${cineVO ? 'Hoy no hay sesiones en versión original en este cine.' : 'Sin sesiones.'}</div>`}</div>
+      : `<div class="card muted">${cineVO ? `Hoy no hay sesiones en versión original en este cine.${cines.some(nVO) ? '</div><div class="cine-vo">' + cines.filter(nVO).map(x => `<button data-cine="${x.id}">${esc(CINE_CORTO[x.id] || x.nombre)} <small>${nVO(x)} en VOSE</small></button>`).join('') : ' Ni en los demás.'}` : 'Sin sesiones.'}</div>`}</div>
     <p class="muted ag-nota">📚 <a href="${esc(c.url)}" target="_blank" rel="noopener">Cartelera en SensaCine</a>. La app guarda solo las sesiones del día (se actualiza cada mañana); compra y horarios de otros días, en la web del cine.${FOTOS_CINE[c.id] ? ` Foto del cine: ${esc(FOTOS_CINE[c.id].autor)}.` : ''}</p></div>`;
 }
 document.addEventListener('click', e => {
