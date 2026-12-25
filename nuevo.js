@@ -337,9 +337,8 @@ document.addEventListener('click', e => {
 // ---------- (v166) Portada, Teatro y Cine ----------
 // (v177, elegido por el usuario) El tiempo de hoy y el próximo festivo, en dos botones bajo la fecha (antes, dos bloques al final de Planes).
 function portadaChips(z, t) {
-  const hoy = hoyISO(), pf = festivosEntre(masDias(hoy, 1), masDias(hoy, 120))[0], on = masSec === 'festivos';
-  const f = pf ? `${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '')}: ${pf[1]}` : 'Festivos';
-  return `<div class="pch"><button class="portada-t" data-tab="tiempo" aria-label="${t ? `Tiempo de hoy en ${esc(ZONAS[z].lugar)}: ${esc(cielo(t.c)[1])}, máxima ${Math.round(t.max)} grados` : 'El tiempo'}">${t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° ${esc(ZONAS[z].lugar)}` : '🌤️ El tiempo'}</button><button data-massec="festivos" aria-expanded="${on}" class="${on ? 'on' : ''}" aria-label="Festivos${pf ? `. El próximo, ${esc(f)}` : ''}"><span>🎉 ${esc(f)}</span></button></div>${on ? `<div class="mas-item on"><div class="mas-panel">${festivosHTML()}</div></div>` : ''}`;
+  const hoy = hoyISO(), pf = festivosEntre(masDias(hoy, 1), masDias(hoy, 200))[0], on = masSec === 'festivos', f = pf && fiestaCorta(pf[0]), zl = ZONAS[z].lugar;
+  return `<div class="pch"><button class="portada-t" data-tab="tiempo" aria-label="${t ? `Tiempo de hoy en ${esc(zl)}: ${esc(cielo(t.c)[1])}, máxima ${Math.round(t.max)} grados` : 'El tiempo'}"><small>${t ? `Hoy en ${esc(zl)}` : 'El tiempo'}</small><b>${t ? `${cielo(t.c)[0]} ${Math.round(t.max)}°` : '🌤️ Ver'}</b></button><button data-massec="festivos" aria-expanded="${on}" class="${on ? 'on' : ''}" aria-label="${pf ? `Próximo festivo: ${esc(f)}, ${esc(pf[1])}` : 'Festivos'}"><small>Próximo festivo</small><b>🎉 ${pf ? esc(f) : 'Ver'}</b></button></div>${on ? `<div class="mas-item on"><div class="mas-panel">${festivosHTML()}</div></div>` : ''}`;
 }
 // Portada en mosaico: la foto limpia (solo el nombre del sitio) y los tres datos en bloques de color al lado y debajo.
 function portadaNuevaHTML({ saludo, fecha, z, t, s0, fotos }) {

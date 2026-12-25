@@ -19,8 +19,10 @@ paths:
   (sitemap), `agenda_tickety.py`, `agenda_fever.py` → `data/agenda*.json`; luego `miniaturas_eventos.py`.
 - `noticias.yml` (cada mañana): `noticias_aytos.py` → `data/revision.json` y miniaturas. Lee: Arona (RSS), Adeje (agenda),
   La Orotava (agenda y noticias), Puerto de la Cruz (WordPress), La Laguna (eventos y la LISTA de noticias, porque cada
-  noticia carga el texto con JavaScript), Candelaria (API «The Events Calendar»), Tacoronte (WordPress), Güímar (v176, lista de noticias de `www.guimar.es`; muchos programas solo en PDF: no se leen).
-  NO se leen: Santa Cruz (no responde a programas), Santa Úrsula y El Sauzal (robots.txt lo prohíbe; El Sauzal, fuera en la v152: sus eventos llegan por canarias.events, tenerife.music y Tickety), Los Realejos (certificado no
+  noticia carga el texto con JavaScript), Candelaria (API «The Events Calendar»), Tacoronte (WordPress), Güímar (v176, lista de noticias de `www.guimar.es`; muchos programas solo en PDF: no se leen),
+  Arafo (v178, `arafo`: últimas páginas del sitemap; casi todo trámites y carteles en imagen) y las fiestas de Arafo y Fasnia en festivalesdeespana.com (`festivales`, `FESTIVALES` con su mes;
+  `DUDOSA` tira las fechas «previsiblemente»; campo `fuente` en el aviso). La Navidad de Arafo llega por lagenda.org.
+  NO se leen: eldigitalsur.com (Cloudflare) ni la web de Fasnia (error 500 en todo el 25-12-2026: volver a mirarla). Santa Cruz (no responde a programas), Santa Úrsula y El Sauzal (robots.txt lo prohíbe; El Sauzal, fuera en la v152: sus eventos llegan por canarias.events, tenerife.music y Tickety), Los Realejos (certificado no
   válido), Granadilla (corta), Icod (noticias de 2025). Las noticias entran si suenan a evento (`EVENTO`/`NO_EVENTO`, sin
   empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
 - `agenda_otras.py` (también en `eventos.yml`): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas

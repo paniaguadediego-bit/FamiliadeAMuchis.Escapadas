@@ -10,6 +10,8 @@ Qué lee (todas permiten el acceso en su robots.txt):
 - La Laguna: eventos de la portada y de /actualidad/eventos/ («Inicio: …») y titulares de noticias.
 - (v134) Candelaria y El Sauzal: su agenda (API pública «The Events Calendar» de WordPress: fechas, lugar, foto).
 - (v176) Güímar: noticias (www.guimar.es/noticias).
+- (v178) Arafo: las páginas nuevas de su web (casi todo son trámites o carteles en imagen, que no se leen). Arafo y Fasnia: sus fiestas en
+  www.festivalesdeespana.com, solo con fecha segura. La web de Fasnia daba error 500 en todo (25-12-2026); eldigitalsur.com tiene Cloudflare: no se lee.
 - (v134) Tacoronte: noticias (API pública de WordPress, como Puerto de la Cruz). Icod también la tiene, pero sus noticias
   no se actualizan desde 2025 y las fechas sin año acababan en el año siguiente: no se lee.
 - NO se leen: Santa Úrsula (su robots.txt prohíbe todo acceso de programas), Los Realejos (certificado de la web no
@@ -365,6 +367,53 @@ def guimar():
     return out
 
 
+def arafo():
+    """(v178) Arafo: su web no tiene agenda ni fecha de publicación; las páginas nuevas se añaden al final del sitemap. Solo las que llevan el
+    día escrito en el texto y de este año o el que viene."""
+    out = []
+    for u in re.findall(r'<loc>(https://www\.arafo\.es/[^<]+)</loc>', get('https://www.arafo.es/sitemap.xml'))[-12:]:
+        nom = urllib.parse.unquote(u.rsplit('/', 1)[-1]).rsplit('.', 1)[0].replace('-', ' ')
+        if not es_evento(nom) or re.search(r'campamento|beca', nom, re.I):
+            continue
+        pag = get(u); time.sleep(2)
+        cuerpo = (re.search(r'id="imContent".*?(?=id="imFooter")', re.sub(r'<ul.*?</ul>', '', pag, flags=re.S), re.S) or [''])[0]
+        n = de_noticia('Arafo', 'ara', slug(nom)[:50], limpia((re.search(r'<title>(.*?)</title>', pag, re.S) or [None, nom])[1]).split(' - ')[0], u, cuerpo)
+        if n and n['desde']:
+            out.append(n)
+    return out
+
+
+# (v178) Fiestas de Arafo y Fasnia en Festivales de España (schema.org «Event») y su mes. Se miran desde dos meses antes. La Navidad de Arafo, no: lagenda.org la da por horas.
+FESTIVALES = {
+    'Arafo': {'romeria-de-san-isidro-arafo-arafo': 5, 'noche-canaria-de-arafo-arafo': 5, 'fiesta-de-la-cruz-el-aserradero-la-cruz-arafo': 5, 'feria-comarcal-de-artesania-villa-de-arafo': 3,
+              'fiestas-de-san-juanito-playa-de-lima-arafo': 6, 'fiestas-de-la-virgen-del-carmen-arafo-arafo': 7, 'baile-de-taifas-de-arafo': 7, 'romeria-de-san-agustin-arafo-arafo': 8,
+              'fiestas-patronales-arafo-san-juan-degollado-san-agustin-san-bernardo': 8, 'fiestas-de-san-andres-la-hidalga-el-carreton-arafo': 11},
+    'Fasnia': {'fiesta-rural-de-san-valent-in-fuente-nueva-la-zarza-fasnia': 2, 'fiesta-de-los-faroles-la-zarza-fasnia-fasnia': 5, 'fiesta-rural-de-san-antonio-archifira-fasnia': 6,
+               'fiestas-de-la-zarza-nuestra-senora-del-carmen-fasnia': 7, 'fiestas-de-las-eras-nuestra-senora-del-carmen-fasnia': 7, 'fiestas-patronales-de-fasnia-san-joaquin-y-santa-ana-fasnia': 7,
+               'baile-de-magos-fasnia': 8, 'fiestas-de-el-roque-san-roque-fasnia': 8, 'romeria-de-los-roques-fasnia': 9, 'fiestas-de-nuestra-senora-del-rosario-fasnia': 10}}
+# Muchas fichas son «previsiblemente», «en torno al…»: con la fecha a ojo no entran.
+DUDOSA = re.compile(r'previsi|previst|en torno|por confirmar|pendiente|tercera semana|segunda semana|a finales|a principios|se celebrar[aá]n? en (julio|agosto)|entre julio|calendario tradicional', re.I)
+
+
+def festivales(muni):
+    out = []
+    for s, mes in FESTIVALES[muni].items():
+        if (mes - HOY.month) % 12 > 2:
+            continue
+        u = 'https://www.festivalesdeespana.com/festival/' + s; pag = get(u); time.sleep(2)
+        for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', pag, re.S):
+            try:
+                e = json.loads(b)
+            except ValueError:
+                continue
+            if not isinstance(e, dict) or e.get('@type') != 'Event' or DUDOSA.search(e.get('description', '')) or 'Scheduled' not in e.get('eventStatus', ''):
+                continue
+            a = aviso(muni, 'agenda', f'rv-fe-{s}', re.sub(r'\s+20\d\d$', '', e.get('name', '')), u, e.get('startDate', '')[:10], e.get('endDate', '')[:10],
+                      (e.get('location') or {}).get('name', ''), e.get('description', ''))
+            a['fuente'] = 'Festivales de España'; out.append(a); break
+    return out
+
+
 def laguna():
     out, base = [], 'https://www.aytolalaguna.es'
     urls = re.findall(r'href="(/actualidad/eventos/[^"?#]+/)"', get(base + '/') + get(base + '/actualidad/eventos/'))
@@ -420,7 +469,7 @@ def completar_fotos(avisos, antes, tope=60):
     previas = {a['id']: a.get('foto', '') for a in antes}; FALLOS.clear()
     for a in avisos:
         a['foto'] = urllib.parse.urljoin(a['url'], a.get('foto') or previas.get(a['id'], '')) if a.get('foto') or previas.get(a['id']) else ''
-        if a['foto'] or not a['desde'] or tope <= 0 or len(FALLOS) >= 3:  # si las webs no responden, mañana será
+        if a['foto'] or a.get('fuente') or not a['desde'] or tope <= 0 or len(FALLOS) >= 3:  # si las webs no responden, mañana será
             continue
         tope -= 1; a['foto'] = foto_pagina(get(a['url']), a['url']); time.sleep(1)
 
@@ -431,6 +480,7 @@ def main():
     avisos, notas = [], ['Santa Cruz de Tenerife: su web no responde a programas', 'El Sauzal: su robots.txt no deja entrar a programas']
     limite = (HOY - datetime.timedelta(days=45)).isoformat()
     for nombre, f in [('Arona', arona), ('Adeje', adeje), ('La Orotava', orotava), ('Puerto de la Cruz', puerto), ('La Laguna', laguna), ('Güímar', guimar),
+                    ('Arafo', lambda: arafo() + festivales('Arafo')), ('Fasnia', lambda: festivales('Fasnia')),
                     ('Candelaria', lambda: tribe('Candelaria', 'can', 'https://www.candelaria.es')),
                     ('Tacoronte', lambda: wp_noticias('Tacoronte', 'tac', 'https://www.tacoronte.es'))]:
         FALLOS.clear(); r, mal = [], ''

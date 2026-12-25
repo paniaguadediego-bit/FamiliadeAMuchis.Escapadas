@@ -455,7 +455,7 @@ function aplicarRevision() {
   cargarAgenda({ eventos: ok.map(a => { const c = centro(a.municipio), exacto = isFinite(a.lat) && a.lat !== null;
     return { id: a.id, nombre: a.titulo, desde: a.desde, hasta: a.hasta || a.desde, lugar: a.lugar, municipio: a.municipio, categoria: a.categoria || 'otros',
       extracto: a.extracto, foto: a.foto, url: a.url, lat: exacto ? a.lat : c.lat, lon: exacto ? a.lon : c.lon, aprox: !exacto, visto: a.visto || '',
-      fuente: 'Web del Ayuntamiento de ' + a.municipio.replace('San Cristóbal de ', ''), verificar: 'Leído de la web del ayuntamiento: confirma fecha y programa' }; }) }, 'ayto');
+      fuente: a.fuente || 'Web del Ayuntamiento de ' + a.municipio.replace('San Cristóbal de ', ''), verificar: `Leído de ${a.fuente || 'la web del ayuntamiento'}: confirma fecha y programa` }; }) }, 'ayto');
 }
 // (v138) 📰 Anunciados sin fecha: avisos sin día claro que suenan a plan (no crónicas ni obras), leídos hace ≤ 45 días.
 const SF_SI = /festival|concierto|bel[eé]n|jornadas?|taller|programaci[oó]n|encuentro|exposici[oó]n|muestra|abre sus puertas|feria|mercad|ruta|excursi|visita|teatro|cine/i;

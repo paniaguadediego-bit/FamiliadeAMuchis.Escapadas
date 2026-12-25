@@ -24,8 +24,9 @@ function tiempoFalso() {
   const dias = [], horas = [];
   for (let i = 0; i < 16; i++) { const d = new Date(); d.setDate(d.getDate() + i); const f = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); dias.push(f); for (let h = 0; h < 24; h++) horas.push(`${f}T${String(h).padStart(2, '0')}:00`); }
   const z = (ll, mx) => ({ daily: { time: dias, weather_code: dias.map((_, i) => ll && i % 3 === 1 ? 61 : 2), temperature_2m_max: dias.map(() => mx), temperature_2m_min: dias.map(() => mx - 7),
-    precipitation_probability_max: dias.map((_, i) => ll && i % 3 === 1 ? 70 : 10), wind_speed_10m_max: dias.map(() => 20) },
-    hourly: { time: horas, weather_code: horas.map(() => 2), temperature_2m: horas.map(() => mx - 3), precipitation_probability: horas.map(() => 10), wind_speed_10m: horas.map(() => 15) } });
+    precipitation_probability_max: dias.map((_, i) => ll && i % 3 === 1 ? 70 : 10), wind_speed_10m_max: dias.map(() => 20),
+    precipitation_sum: dias.map((_, i) => ll && i % 3 === 1 ? 6.2 : 0), sunrise: dias.map(f => f + 'T07:52'), sunset: dias.map(f => f + 'T18:15') },
+    hourly: { time: horas, weather_code: horas.map(() => 2), temperature_2m: horas.map((_, i) => mx - 7 + Math.round(7 * Math.sin(Math.PI * (i % 24) / 24))), precipitation_probability: horas.map(() => 10), wind_speed_10m: horas.map(() => 15) } });
   return JSON.stringify([z(false, 24), z(false, 25), z(false, 23), z(true, 18), z(true, 20), z(false, 11)]);
 }
 async function abrir({ dispositivo = 'Pixel 7', nuevo = false } = {}) { // nuevo: móvil recién estrenado, con la ventana de bienvenida (v146)

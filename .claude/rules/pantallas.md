@@ -67,4 +67,4 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
 - **Cine**: `cineCabNuevoHTML` (`.cn-tira`) + `carteleraHTML`: cartelera diaria de SensaCine, VOSE, sinopsis y notas.
 - **Grupo** (`viewNube`, y con grupo `grupoNuevoHTML`): miembros, invitar, próximo plan, `ganasNuevoHTML`, `pasaporteNuevoHTML` (`pasAbierto`; los números, de `datosPasaporte`), secciones y ajustes (icono, salir).
 - **Tiempo** (`viewTiempo`, desde Planes): Open-Meteo, 6 zonas (`ZONAS`: Oeste, Sur, Este, La Laguna, Norte, Teide; cada una con su
-  `lugar`), 16 días; mapa del día y tabla del finde. Caché `esc.tiempo16h` (cada 3 h como mucho).
+  `lugar`), 16 días y 5 por horas (`tiempo.h`). Desde la v178: `t-zonas` (zona en `tZona`), `escenaHTML`/`montarEscena` (`escena.js`, 12 fps solo a la vista; quieta con «reducir movimiento»), `diaTiempoHTML` y tabla del finde. Caché `esc.tiempo16h` (cada 3 h como mucho).

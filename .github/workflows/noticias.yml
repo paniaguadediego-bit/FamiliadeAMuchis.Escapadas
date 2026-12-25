@@ -1,5 +1,5 @@
-# 📰 Lee las agendas y noticias de 8 ayuntamientos (Arona, Adeje, La Orotava, Puerto de la Cruz, La Laguna, Candelaria,
-# Tacoronte y Güímar) y las deja en data/revision.json: con fecha salen en Eventos; sin ella, en «Anunciados sin fecha». Cada mañana, a mano o al cambiar el lector.
+# 📰 Lee las agendas y noticias de 9 ayuntamientos (Arona, Adeje, La Orotava, Puerto de la Cruz, La Laguna, Candelaria,
+# Tacoronte, Güímar y Arafo) y las fiestas de Arafo y Fasnia en festivalesdeespana.com, y las deja en data/revision.json: con fecha salen en Eventos; sin ella, en «Anunciados sin fecha». Cada mañana, a mano o al cambiar el lector.
 name: Avisos de los ayuntamientos
 
 on:

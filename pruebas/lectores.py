@@ -87,7 +87,7 @@ def adeje(): no.FALLOS.append('https://adeje'); return []
 no.adeje = adeje
 def rota(): raise ValueError('web cambiada')
 no.orotava = rota
-PERIPLO = no.de_noticia; GUIMAR = no.guimar
+PERIPLO = no.de_noticia; GUIMAR = no.guimar; ARAFO, FESTI = no.arafo, no.festivales; no.arafo = lambda: []; no.festivales = lambda m: []
 for n in ('puerto', 'laguna', 'guimar'): setattr(no, n, lambda: [])
 no.tribe = lambda *a, **k: []
 no.get = lambda u: ''
@@ -136,6 +136,17 @@ def pag_gui(u): return (f'<li class="view-list-item" ><span class="date">{HOY.da
     '<li class="view-list-item" ><span class="date">01</span> <span class="date">Jan</span><div class="post-title"> <a href="/normas">NORMAS ADJUDICACION PUESTOS CABALGATA</a></div></li>') if u.endswith('/noticias') else f'<div property="schema:text" class="field field--name-body x"><p>El {LM(D3)} en la plaza.</p></div>' if u.endswith('/concierto') else ''
 no.get = pag_gui; G = GUIMAR()
 ok('Güímar: el concierto con su fecha, y las normas de puestos fuera', [(a['titulo'], a['desde']) for a in G] == [('Concierto de Navidad', D3.isoformat())])
+# (v178) Arafo y Fasnia: fiestas de festivalesdeespana.com, solo con fecha segura y desde dos meses antes; y las páginas nuevas de Arafo.
+_n = lambda desc: f'<script type="application/ld+json">{json.dumps({"@type": "Event", "name": "Romería — Fasnia 2027", "description": desc, "startDate": dia(9) + "T00:00", "endDate": dia(9), "eventStatus": "https://schema.org/EventScheduled", "location": {"name": "Plaza"}})}</script>'
+PEDIDAS = []; no.FESTIVALES = {'Fasnia': {'segura': HOY.month, 'dudosa': HOY.month, 'lejana': (HOY.month + 5) % 12 + 1}}; no.time.sleep = lambda s: None
+def _get(u): PEDIDAS.append(u); return _n('Se celebra previsiblemente en la plaza' if 'dudosa' in u else 'Se celebra en la plaza')
+no.get = _get; F = FESTI('Fasnia')
+ok('Fasnia: entra la segura, sin el año en el nombre y con su fuente; la «previsiblemente» no', [(a['titulo'], a['desde'], a['fuente']) for a in F] == [('Romería — Fasnia', dia(9), 'Festivales de España')])
+ok('y la de dentro de medio año ni se pide', not any('lejana' in u for u in PEDIDAS))
+_a = {'sitemap.xml': ''.join(f'<loc>https://www.arafo.es/{x}.html</loc>' for x in ('becas-26', 'feria-de-vinos-27', 'fiestas-27')), 'feria-de-vinos-27.html': f'<title>Feria de Vinos - Portal Web</title><div id="imContent"><p>Será el {LM(HOY + datetime.timedelta(days=12))} en la plaza.</p></div><div id="imFooter">',
+      'fiestas-27.html': '<title>Fiestas - Portal</title><div id="imContent"><img src="cartel.png"></div><div id="imFooter">'}
+no.get = lambda u: _a.get(u.split('/')[-1], ''); A = ARAFO()
+ok('Arafo: la que dice el día, sí; la que solo tiene cartel, no', [(a['titulo'], a['desde']) for a in A] == [('Feria de Vinos', dia(12))])
 # (v177) Un día sin año se cuenta desde que se publicó la noticia: lo de octubre leído en diciembre no es del año que viene.
 _pub = HOY - datetime.timedelta(days=70); _fin = _pub + datetime.timedelta(days=6)
 ok('noticia vieja «hasta el … de …»: no salta al año siguiente', PERIPLO('Puerto de la Cruz', 'pue', '1', 'El festival arranca hoy', 'https://x.es/', f'<p>El festival reúne hasta el {LM(_fin)} a treinta autores.</p>', _pub) is None)

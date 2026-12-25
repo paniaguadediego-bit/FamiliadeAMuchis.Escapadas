@@ -63,18 +63,21 @@ const leerTiempo = () => { if (tiempo === undefined) tiempo = load(K_TIEMPO, nul
 async function pedirTiempo() {
   if (tiempoPidiendo || !navigator.onLine) return;
   leerTiempo();
-  if (tiempo && Date.now() - tiempo.t < 3 * 3600e3) return; // como mucho cada 3 h
+  if (tiempo && tiempo.h && Date.now() - tiempo.t < 3 * 3600e3) return; // como mucho cada 3 h
   tiempoPidiendo = true;
   try {
     const zs = Object.keys(ZONAS), la = zs.map(z => ZONAS[z].punto[0]).join(','), lo = zs.map(z => ZONAS[z].punto[1]).join(',');
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=weather_code,temperature_2m,precipitation_probability,wind_speed_10m&timezone=Atlantic%2FCanary&forecast_days=16`, { cache: 'no-store' });
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,precipitation_sum,sunrise,sunset&hourly=weather_code,temperature_2m,precipitation_probability,wind_speed_10m&timezone=Atlantic%2FCanary&forecast_days=16`, { cache: 'no-store' });
     const d = await r.json(), arr = Array.isArray(d) ? d : [d];
-    const porZona = {};
+    const porZona = {}, porHoras = {}, reloj = v => { const m = /T(\d\d):(\d\d)/.exec(v || ''); return m ? +m[1] + m[2] / 60 : undefined; };
     zs.forEach((z, i) => {
       const x = arr[i] && arr[i].daily; if (!x) return;
-      porZona[z] = {}; x.time.forEach((f, j) => { porZona[z][f] = { c: x.weather_code[j], max: x.temperature_2m_max[j], min: x.temperature_2m_min[j], p: x.precipitation_probability_max[j], v: x.wind_speed_10m_max[j] }; });
+      porZona[z] = {}; x.time.forEach((f, j) => { porZona[z][f] = { c: x.weather_code[j], max: x.temperature_2m_max[j], min: x.temperature_2m_min[j], p: x.precipitation_probability_max[j], v: x.wind_speed_10m_max[j], mm: (x.precipitation_sum || [])[j] || 0, sale: reloj((x.sunrise || [])[j]), pone: reloj((x.sunset || [])[j]) }; });
       // La tarde (14 a 20 h) de cada día, con la previsión por horas: se guarda como «AAAA-MM-DDT» (viernes y vísperas de festivo).
       const h = arr[i].hourly; if (!h) return;
+      // (v178) Hora a hora, solo los 5 primeros días: [temperatura, cielo, % de lluvia].
+      const hs = porHoras[z] = {};
+      h.time.slice(0, 120).forEach((t, j) => { (hs[t.slice(0, 10)] = hs[t.slice(0, 10)] || [])[+t.slice(11, 13)] = [Math.round(h.temperature_2m[j] * 10) / 10, h.weather_code[j] ?? 0, h.precipitation_probability[j] ?? 0]; });
       const tardes = {};
       h.time.forEach((t, j) => { const f = t.slice(0, 10), hora = +t.slice(11, 13); if (hora < 14 || hora > 20) return;
         const a = tardes[f] = tardes[f] || { c: 0, max: -99, min: 99, p: 0, v: 0 };
@@ -82,7 +85,7 @@ async function pedirTiempo() {
         a.p = Math.max(a.p, h.precipitation_probability[j] ?? 0); a.v = Math.max(a.v, h.wind_speed_10m[j] ?? 0); });
       for (const [f, a] of Object.entries(tardes)) porZona[z][f + 'T'] = a;
     });
-    if (Object.keys(porZona).length) { tiempo = { t: Date.now(), z: porZona }; save(K_TIEMPO, tiempo); if (tab === 'finde' || tab === 'tiempo') render(); }
+    if (Object.keys(porZona).length) { tiempo = { t: Date.now(), z: porZona, h: porHoras }; save(K_TIEMPO, tiempo); if (tab === 'finde' || tab === 'tiempo') render(); }
   } catch {}
   tiempoPidiendo = false;
 }
@@ -139,45 +142,36 @@ function tiempoHTML() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-findetiempo]'); if (b) { findeTiempo = +b.dataset.findetiempo; render(); } });
 
 // ---------- 🌤️ pestaña Tiempo ----------
-function proximosDiasHTML() {
-  const t = leerTiempo(); if (!t) return '';
-  const dias = []; for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() + i); dias.push(new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10)); }
-  const ds = dias.filter(f => tiempoDe('norte', f)); if (!ds.length) return '';
-  const cab = ds.map(f => { const d = new Date(f + 'T12:00'); return `<th class="${[0, 6].includes(d.getDay()) ? 'finde-dia' : ''}">${d.toLocaleDateString('es-ES', { weekday: 'narrow' }).toUpperCase()}<br><small>${d.getDate()}</small></th>`; }).join('');
-  return `<div class="card tiempo semana"><table><thead><tr><th></th>${cab}</tr></thead><tbody>${(typeof zonasOrden === 'function' ? zonasOrden() : Object.entries(ZONAS)).map(([z, Z]) => `<tr><th title="${esc(Z.lugar)}">${Z.ic}</th>${ds.map(f => { const x = tiempoDe(z, f); if (!x) return '<td>—</td>'; const [ic, txt] = cielo(x.c);
-    return `<td title="${esc(txt)} · ${x.p}% lluvia"><span class="t-ic">${ic}</span><br><b>${Math.round(x.max)}°</b>${x.p >= 40 ? `<div class="t-p">💧${x.p}</div>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
-    <div class="leyenda">${Object.values(ZONAS).map(Z => `${Z.ic} ${Z.lugar}`).join(' · ')}</div></div>`;
+// (v178, pedido del usuario: «como lo tenemos montado en LV») Arriba, las seis zonas con el tiempo de hoy; la elegida, en una escena en pixel
+// art (escena.js) y por horas hoy, mañana y pasado. Abajo, el resto de sus días y la tabla del finde, que compara las seis.
+let tZona = null;
+const zonaT = () => tZona || zonaPortada();
+// Bloques de 2 h, de 8 a 24: el peor cielo, la más alta y la lluvia.
+function bloquesT(z, f, hoy) {
+  const hs = horasDe(z, f), r = [], ya = new Date().getHours();
+  for (let d = 8; d < 24; d += 2) { const l = hs.filter(x => x.hora >= d && x.hora < d + 2); if (l.length) r.push({ d, c: Math.max(...l.map(x => x.codigo)), t: Math.round(Math.max(...l.map(x => x.temp))), p: Math.max(...l.map(x => x.lluvia)), ya: hoy && d + 2 <= ya }); }
+  return r;
+}
+const lluviaT = x => x.mm >= .2 ? `☔ ${x.mm.toFixed(1).replace('.', ',')} mm · ${x.mm < 1 ? 'poca' : x.mm < 5 ? 'algo' : x.mm < 15 ? 'bastante' : 'mucha'}` : x.p >= 25 ? `☔ ${x.p} %` : '';
+const gradosT = x => `<span class="td-g"><b>${Math.round(x.max)}°</b> / ${Math.round(x.min)}°</span>`;
+function diaTiempoHTML(z, f, i) {
+  const x = tiempoDe(z, f), [ic, tx] = cielo(x.c), ll = lluviaT(x);
+  return `<section class="card td"><h3>${['Hoy', 'Mañana', 'Pasado mañana'][i]} · ${esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'short' }).replace(',', '').replace('.', ''))}</h3>
+    <p class="td-l"><span class="td-ic">${ic}</span><span>${esc(tx)}</span>${gradosT(x)}</p>${ll || x.v >= 40 ? `<p class="td-a">${[ll, x.v >= 40 ? `💨 viento de ${Math.round(x.v)} km/h` : ''].filter(Boolean).join(' · ')}</p>` : ''}
+    <div class="td-h">${bloquesT(z, f, i === 0).map(b => `<div class="${b.ya ? 'ya' : ''}"><small>${b.d}h</small><span>${cielo(b.c)[0]}</span><b>${b.t}°</b>${b.p >= 25 ? `<em>${b.p}%</em>` : ''}</div>`).join('')}</div></section>`;
 }
 function viewTiempo() {
   pedirTiempo();
-  return `<button class="enlace volver-mas" data-tab="finde">‹ Planes</button><div class="card tiempo-mapa"><h2>🗺️ Por zonas</h2>${mapaTiempoHTML()}</div>
-    <h2>🌤️ El fin de semana</h2>${tiempoHTML()}
-    <h2>📆 Los próximos días</h2>${proximosDiasHTML() || '<div class="card muted">Sin previsión todavía.</div>'}
-    <p class="muted">Previsión de Open-Meteo en seis puntos de la isla, uno por zona: ${Object.values(ZONAS).map(Z => `${esc(Z.lugar)} (${esc(Z.nom)})`).join(', ')}. En la montaña y en el norte el tiempo cambia rápido: miradlo otra vez antes de salir.</p>`;
+  const volver = '<button class="enlace volver-mas" data-tab="finde">‹ Planes</button>', hoy = hoyISO(), z = zonaT();
+  if (!leerTiempo()) return volver + tiempoHTML();
+  const dias = Array.from({ length: 10 }, (_, i) => masDias(hoy, i)).filter(f => tiempoDe(z, f)), conHoras = dias.filter(f => horasDe(z, f).length).slice(0, 3), resto = dias.filter(f => !conHoras.includes(f)).slice(0, 5);
+  return `${volver}<div class="t-zonas" role="group" aria-label="Zona">${zonasOrden().map(([k, Z]) => { const x = tiempoDe(k, hoy); return `<button data-tzona="${k}" aria-pressed="${k === z}" class="${k === z ? 'on' : ''}"><span>${esc(Z.lugar)}</span><b>${x ? `${cielo(x.c)[0]} ${Math.round(x.max)}°` : '—'}</b></button>`; }).join('')}</div>
+    ${escenaHTML(z)}${conHoras.map((f, i) => diaTiempoHTML(z, f, Math.round((new Date(f + 'T12:00') - new Date(hoy + 'T12:00')) / 864e5))).join('')}
+    ${resto.length ? `<div class="card td-r">${resto.map(f => { const x = tiempoDe(z, f), [ic, tx] = cielo(x.c); return `<div><span class="td-d">${esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric' }))}</span><span class="td-ic">${ic}</span><span class="td-tx">${esc(tx)}${x.p >= 25 ? ` · ${x.p}%` : ''}</span>${gradosT(x)}</div>`; }).join('')}</div>` : ''}
+    <h2>🌤️ El fin de semana, zona a zona</h2>${tiempoHTML()}
+    <p class="muted">Previsión de Open-Meteo, a la hora de Canarias. En la montaña y en el norte el tiempo cambia rápido: miradlo otra vez antes de salir.</p>`;
 }
-// (v57) 🌤️ Previsión plegada al final de Planes: mapita de la isla con el cielo y la máxima de cada zona, el finde y los
-// próximos días. Se abre y se cierra (se recuerda en esc.tiempoabierto); «Ver el tiempo» de cualquier sitio la abre.
-let mapaTDia = null;
-// Dónde se pinta cada zona en el mapita (La Laguna y Santa Cruz, separadas un poco para que no se pisen).
-const POS_MAPA_T = { oeste: [28.2, -16.82], sur: [28.06, -16.68], este: [28.40, -16.26], laguna: [28.545, -16.36], norte: [28.40, -16.56], teide: [28.255, -16.64] };
-function mapaTiempoHTML() {
-  const dias = [];
-  for (let i = 0; i < 10 && dias.length < 7; i++) { const f = masDias(hoyISO(), i); if (tiempoDe('norte', f)) dias.push(f); }
-  if (!dias.length) return '<div class="muted centro">⏳ Buscando el tiempo…</div>';
-  if (!dias.includes(mapaTDia)) mapaTDia = dias[0];
-  const L0 = -16.95, L1 = -16.08, A0 = 27.97, A1 = 28.62, W = 320, k = W / ((L1 - L0) * Math.cos(28.3 * Math.PI / 180)), H = Math.round((A1 - A0) * k);
-  const xy = ([la, lo]) => [((lo - L0) * Math.cos(28.3 * Math.PI / 180) * k).toFixed(1), ((A1 - la) * k).toFixed(1)];
-  const isla = (typeof ISLA !== 'undefined' ? ISLA : []).map(([lo, la]) => xy([la, lo]).join(',')).join(' ');
-  const nomDiaC = f => f === hoyISO() ? 'Hoy' : f === masDias(hoyISO(), 1) ? 'Mañana' : new Date(f + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
-  const marcas = Object.entries(ZONAS).map(([z, Z]) => { const t = tiempoDe(z, mapaTDia); if (!t) return '';
-    const [x, y] = xy(POS_MAPA_T[z] || Z.punto), [ic] = cielo(t.c);
-    return `<g transform="translate(${x} ${y})"><text class="mt-ic" text-anchor="middle" y="0">${ic}</text>
-      <text class="mt-t" text-anchor="middle" y="17">${Math.round(t.max)}°${t.p >= 40 ? ` · ${t.p}%` : ''}</text><text class="mt-n" text-anchor="middle" y="28">${esc(Z.lugar)}</text></g>`; }).join('');
-  return `<div class="chips mt-dias">${dias.map(f => `<button class="chip ${f === mapaTDia ? 'on' : ''}" data-mtdia="${f}">${esc(nomDiaC(f))}</button>`).join('')}</div>
-    <svg class="mapa-t" viewBox="-8 -14 ${W + 16} ${H + 30}" role="img" aria-label="Tiempo por zonas el ${esc(nomDiaC(mapaTDia))}">
-      <polygon class="mt-isla" points="${isla}"/>${marcas}</svg>`;
-}
-document.addEventListener('click', e => { const b = e.target.closest('[data-mtdia]'); if (b) { mapaTDia = b.dataset.mtdia; render(); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-tzona]'); if (b) { tZona = b.dataset.tzona; render(); } });
 
 
 // (v117, pedido del usuario) Portada: solo el saludo con tu nombre y 📖 la palabra canaria de la semana (Academia Canaria de la

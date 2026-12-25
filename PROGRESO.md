@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v178 · El tiempo en pixel art, festivos que se entienden, Arafo y Fasnia (2026-12-25)
+- El tiempo (pedido del usuario: como en su app LV): seis zonas arriba con el día de hoy, la escena en pixel art con las horas (`escena.js`, el dedo o el teclado cambian la hora), hoy, mañana y
+  pasado por horas y cinco días más. Se quedan la tabla del finde (compara zonas); fuera el mapita y la tabla de iconos. Se guardan 5 días por horas y la salida y puesta del sol.
+- Festivos: el botón de la portada dice «Próximo festivo»; al abrirlo, los cinco que vienen con los días que faltan y si hacen puente (`puenteDe`), «¿Y los de tu pueblo?» y la fuente plegada.
+- Arafo y Fasnia: web de Arafo y festivalesdeespana.com, solo fechas seguras. Hoy no añaden nada: la Navidad de Arafo ya entraba por lagenda.org. La web de Fasnia está caída; El Digital Sur, con Cloudflare, no se lee.
+
 ## v177 · Eventos en tres vistas, filtros nuevos y portada más limpia (2026-12-25)
 - Pedido del usuario (eligió «A y A» entre las maquetas): en Eventos y en Teatro, tres botones: «Estos días» (2 semanas), «Más adelante» (por meses) y «Nuevo» (lo anunciado en 7 días,
   por día de anuncio, con botón «Entradas» si la web las vende o «Web» si no). Punto rojo si hay algo sin ver. Antes lo nuevo estaba escondido al final de la tira de días.

@@ -464,10 +464,6 @@ button.ev-ban:first-child { min-height: 9.5rem; }
 .ev-cuenta { align-self: flex-start; background: #fff; color: hsl(330 70% 42%); font-weight: 800; font-size: .78rem; border-radius: 999px; padding: 2px 9px; margin-bottom: 4px; text-shadow: none; }
 .tr-ver { margin-left: auto; color: var(--pri); font-weight: 700; }
 .tiempo th small { font-weight: 400; color: var(--muted); }
-.tiempo.semana table { table-layout: fixed; }
-.tiempo.semana th, .tiempo.semana td { padding: 4px 1px; font-size: .8rem; }
-.tiempo.semana th:first-child { width: 2rem; }
-.tiempo.semana .finde-dia { color: var(--pri); }
 
 /* v19: eventos automáticos, pestaña Eventos, lluvia en el calendario */
 nav#tabs button { font-size: .56rem; letter-spacing: -.02em; }
@@ -679,11 +675,6 @@ details[open] .peli-pista i { transform: rotate(180deg); }
 .confirma .cf-bot { display: flex; gap: 8px; } .confirma .cf-bot button { flex: 1; margin: 0; }
 @keyframes cf-in { from { opacity: 0; } to { opacity: 1; } }
 /* v57: 🌤️ previsión plegada al final de Planes, con mapita */
-.mt-dias { margin: 8px 0 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
-.mt-dias .chip { flex: none; }
-.mapa-t { width: 100%; height: auto; display: block; margin: 4px 0; }
-.mt-isla { fill: color-mix(in srgb, var(--pri) 12%, var(--card, #fff)); stroke: color-mix(in srgb, var(--pri) 40%, transparent); stroke-width: 1.2; }
-.mt-ic { font-size: 22px; } .mt-t { font-size: 11px; font-weight: 700; fill: var(--fg); } .mt-n { font-size: 8.5px; fill: var(--muted, #777); }
 /* v58: filtros de Explorar más claros: título por fila y botones más grandes */
 .filtros-mini { padding: 8px 8px 6px; }
 .filtros-mini .fm-ops { gap: 6px; margin-bottom: 6px; justify-content: flex-start; }
@@ -730,7 +721,6 @@ details[open] .peli-pista i { transform: rotate(180deg); }
 .ev-cats-g button.fm.on::after { content: '✓'; position: absolute; top: 3px; right: 7px; font-size: .7rem; color: var(--pri); font-weight: 800; }
 /* v66: 8 pestañas */
 nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11px; }
-.tiempo-mapa h2 { margin-top: 2px; }
 /* v66: la foto de fondo se queda fija detrás mientras bajas (capa sticky), en vez de estirarse por toda la lista */
 .cine-lista::before { content: none; }
 
@@ -772,7 +762,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v177"; }
+:root { --css-ver: "v178"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
