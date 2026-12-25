@@ -58,6 +58,95 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-el-tanque.2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-el-tanque-2026-tenerife-44870",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"09:30",
+"Misa de Navidad, parroquia de la Sagrada Familia, Erjos"
+],
+[
+"11:00",
+"Misa de Navidad, parroquia del Santísimo Cristo del Calvario"
+],
+[
+"12:15",
+"Misa de Navidad, parroquia de San Antonio de Padua, casco histórico"
+],
+[
+"",
+"Celebración del Día de Navidad, Residencia Geriátrica"
+]
+],
+"2026-12-26": [
+[
+"21:00",
+"Representación del auto sacramental de la Anunciación, el nacimiento de Jesús, la adoración de los pastores y los Reyes Magos. A continuación, recepción de los Reyes Magos y…"
+]
+],
+"2026-12-27": [
+[
+"10:00",
+"XVI Torneo de Ajedrez Navidad El Tanque, Asociación de Vecinos Virgen del Buen Viaje, casco histórico"
+],
+[
+"18:00",
+"Concierto de Navidad de la Agrupación Musical Santísimo Cristo del Calvario de El Tanque, Asociación de Vecinos Virgen del Buen Viaje, casco histórico"
+]
+],
+"2026-12-31": [
+[
+"",
+"Celebración de Fin de Año, Residencia Geriátrica"
+]
+],
+"2027-01-01": [
+[
+"",
+"Celebración de Año Nuevo, Residencia Geriátrica"
+]
+],
+"2027-01-02": [
+[
+"10:00",
+"Entrega de cartas al paje de los Reyes Magos, plaza de San José de Los Llanos"
+]
+],
+"2027-01-04": [
+[
+"08:00",
+"Recogida de regalos para los Reyes Magos, Concejalía de Cultura"
+],
+[
+"10:00",
+"Entrega de cartas al paje de los Reyes Magos, plaza de El Tanque"
+]
+],
+"2027-01-05": [
+[
+"10:00",
+"Recogida de regalos para los Reyes Magos, Concejalía de Cultura"
+],
+[
+"16:00",
+"Misa 'Regalo a nuestros difuntos', cementerio municipal"
+],
+[
+"17:00",
+"Cabalgata de los Reyes Magos, desde el colegio Miguel de Cervantes hasta la plaza del Santísimo Cristo del Calvario"
+],
+[
+"",
+"Visita de los Reyes Magos, Residencia Geriátrica"
+]
+],
+"2027-01-06": [
+[
+"12:00",
+"Misa 'Regalo a nuestros difuntos', cementerio municipal"
+]
+]
+},
 "visto": "",
 "lat": 28.35663,
 "lon": -16.77975,
@@ -75,6 +164,61 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/santa-cruz-la-ciudad-de-la-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/programa-fiestas-santa-cruz-la-ciudad-de-la-navidad-2026-tenerife-diciembre-44652",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"20:30",
+"Concierto de Disney de Los Cantadores, plaza de la Candelaria"
+]
+],
+"2026-12-27": [
+[
+"11:00",
+"Fin de Año Infantil, plaza de la Candelaria"
+]
+],
+"2026-12-30": [
+[
+"18:00",
+"Distrito Joven, Aula Rol, Biblioteca Municipal Central"
+]
+],
+"2026-12-31": [
+[
+"22:00",
+"Fiesta de Fin de Año, plaza de la Candelaria"
+]
+],
+"2027-01-02": [
+[
+"",
+"Navidad Zona Centro, frontal de la plaza del Príncipe"
+]
+],
+"2027-01-03": [
+[
+"",
+"Navidad Zona Centro, frontal de la plaza del Príncipe"
+]
+],
+"2027-01-04": [
+[
+"",
+"Navidad Zona Centro, frontal de la plaza del Príncipe"
+]
+],
+"2027-01-05": [
+[
+"17:00",
+"Espectáculo de recibimiento de los Reyes Magos de Oriente, estadio Heliodoro Rodríguez López"
+],
+[
+"19:00",
+"Cabalgata de Reyes, salida de la avenida de Bélgica, Rambla de Santa Cruz, Ramón y Cajal, Méndez Núñez, El Pilar, Villalba Hervás, La Marina y plaza de la Candelaria. A continuación, Adoración de los Reyes Magos, plaza de la Candelaria"
+]
+]
+},
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -109,6 +253,69 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-adeje-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-adeje-2026-2027-44702",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"20:00",
+"'Garaje Malasaña', comedia musical de los años 80, Auditorio de Adeje"
+]
+],
+"2026-12-27": [
+[
+"19:00",
+"Cine de Navidad, 'El Rey de Reyes', parque de Las Nieves"
+]
+],
+"2026-12-28": [
+[
+"18:00",
+"'Gatoluna', teatro infantil de la compañía Contando Ando, Auditorio de Adeje"
+],
+[
+"19:30",
+"Cantos de Años Nuevos, Asociación Cultural Imoque, calles de Tijoco Alto y La Concepción"
+]
+],
+"2026-12-29": [
+[
+"20:00",
+"Tributo a Manolo Escobar, Auditorio de Adeje"
+]
+],
+"2026-12-31": [
+[
+"23:00",
+"Fiesta de Fin de Año, con Toke Latino, Orquesta Sensación Gomera, DJ La Maldita y Orquesta Maquinaria Band, plaza de San Sebastián, La Caleta"
+]
+],
+"2027-01-02": [
+[
+"18:00",
+"'Rodando Rodari', cuentacuentos infantil con Antonio Conejo, Auditorio de Adeje"
+],
+[
+"19:00",
+"Cine de Navidad, 'Niko, más allá de la aurora boreal', plaza de Armeñime"
+]
+],
+"2027-01-04": [
+[
+"19:00",
+"Cine de Navidad, 'Scrooge: cuento de Navidad', plaza de La Milagrosa, La Hoya"
+]
+],
+"2027-01-05": [
+[
+"17:30",
+"Llegada de los Reyes Magos de Oriente en helicóptero y acto de recibimiento, Campo Municipal de Fútbol de Adeje"
+],
+[
+"19:00",
+"Gran Cabalgata de Reyes, con personajes infantiles del cine y la televisión, calle Grande"
+]
+]
+},
 "visto": "",
 "lat": 28.10139,
 "lon": -16.75528,
@@ -126,6 +333,69 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-adeje-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-adeje-2026-2027-tenerife-noviembre-diciembre-enero-44703",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"20:00",
+"'Garaje Malasaña', comedia musical de los años 80, Auditorio de Adeje"
+]
+],
+"2026-12-27": [
+[
+"19:00",
+"Cine de Navidad, 'El Rey de Reyes', parque de Las Nieves"
+]
+],
+"2026-12-28": [
+[
+"18:00",
+"'Gatoluna', teatro infantil de la compañía Contando Ando, Auditorio de Adeje"
+],
+[
+"19:30",
+"Cantos de Años Nuevos, Asociación Cultural Imoque, calles de Tijoco Alto y La Concepción"
+]
+],
+"2026-12-29": [
+[
+"20:00",
+"Tributo a Manolo Escobar, Auditorio de Adeje"
+]
+],
+"2026-12-31": [
+[
+"23:00",
+"Fiesta de Fin de Año, con Toke Latino, Orquesta Sensación Gomera, DJ La Maldita y Orquesta Maquinaria Band, plaza de San Sebastián, La Caleta"
+]
+],
+"2027-01-02": [
+[
+"18:00",
+"'Rodando Rodari', cuentacuentos infantil con Antonio Conejo, Auditorio de Adeje"
+],
+[
+"19:00",
+"Cine de Navidad, 'Niko, más allá de la aurora boreal', plaza de Armeñime"
+]
+],
+"2027-01-04": [
+[
+"19:00",
+"Cine de Navidad, 'Scrooge: cuento de Navidad', plaza de La Milagrosa, La Hoya"
+]
+],
+"2027-01-05": [
+[
+"17:30",
+"Llegada de los Reyes Magos de Oriente en helicóptero y acto de recibimiento, Campo Municipal de Fútbol de Adeje"
+],
+[
+"19:00",
+"Gran Cabalgata de Reyes, con personajes infantiles del cine y la televisión, calle Grande"
+]
+]
+},
 "visto": "",
 "lat": 28.10139,
 "lon": -16.75528,
@@ -143,6 +413,25 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-puerto-de-la-cruz-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-puerto-de-la-cruz-2026-tenerife-noviembre-diciembre-y-enero-2027-44701",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"20:00",
+"Concierto de Navidad con Cristina Ramos y Jadel, plaza del Charco"
+]
+],
+"2027-01-05": [
+[
+"19:00",
+"Recibimiento de Sus Majestades los Reyes Magos de Oriente, castillo de San Felipe"
+],
+[
+"19:30",
+"Gran Cabalgata de Reyes Magos, entrega de la llave mágica y espectáculo piromusical, recorrido desde la calle Luis Lavaggi hasta la plaza de la Iglesa, pasando por San Blas, Pérez…"
+]
+]
+},
 "visto": "",
 "lat": null,
 "lon": null,
@@ -160,6 +449,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/rita-belenes-orotava-2026.jpg",
 "url": "https://lagenda.org/programacion/xix-ruta-de-belenes-de-la-orotava-tenerife-diciembre-2026-enero-2027-44881",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
 "visto": "",
 "lat": null,
 "lon": null,
@@ -177,6 +467,173 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/candelaria-navidad-2026_0.jpg",
 "url": "https://lagenda.org/programacion/navidad-2026-en-candelaria-tenerife-un-mar-de-estrellas-44871",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"08:00 y 10:00 y 12:00 y 18:00",
+"Misa de Navidad, basílica de Candelaria"
+]
+],
+"2026-12-26": [
+[
+"09:00",
+"V Memorial Iñaki Guerra Esteban, torneo solidario de fútbol, campo de fútbol Bruno Alberto Sabina"
+],
+[
+"09:00",
+"Música en vivo con Fernando Lugo, Mercado de la Producción Local, Centro Comercial Punta Larga"
+],
+[
+"10:00",
+"Mercadillo de Navidad, Centro Comercial Punta Larga"
+],
+[
+"11:00",
+"'¡Menuda magia!', Carolina Purpurina, Centro Comercial Punta Larga"
+],
+[
+"16:00",
+"XIII San Silvestre de Candelaria, avenida Marítima"
+],
+[
+"17:00",
+"Viaje a la Navidad en familia con gafas de realidad virtual, calle La Arena"
+],
+[
+"18:00",
+"Actuación del payaso Cañita Show, Centro Comercial Punta Larga"
+],
+[
+"19:00",
+"Concierto de Navidad 'Voces para la esperanza', Coral Villa de Candelaria, basílica de Candelaria"
+],
+[
+"20:00",
+"Concierto familiar 'Aladdín', Banda de Música Las Candelas, Moisés Évora y Compañía Teatral Valentín Fariña, Espacio Cultural Cine Viejo"
+]
+],
+"2026-12-27": [
+[
+"11:00",
+"Recital de villancicos 'Navidad para mi niño', Taller de Folklore Venxamar, parroquia de Santa Ana"
+],
+[
+"12:00",
+"Concierto familiar 'Aladdín', Banda de Música Las Candelas, Moisés Évora y Compañía Teatral Valentín Fariña, Espacio Cultural Cine Viejo"
+],
+[
+"17:00",
+"Baile de tarde para mayores 'El que no corre… baila', Espacio Cultural Cine Viejo"
+]
+],
+"2026-12-29": [
+[
+"16:30",
+"Viaje a la Navidad en familia con gafas de realidad virtual, rambla de Los Menceyes, pabellón de deportes"
+]
+],
+"2026-12-30": [
+[
+"09:00",
+"Programa especial en directo de Radio Rumberos, Mercado de la Producción Local, Centro Comercial Punta Larga"
+],
+[
+"12:00",
+"Pase previo para medios de comunicación y profesionales de la programación del musical 'Cuando la estrella tocó el mar', Alborada Espacio Artístico, Espacio Cultural Cine Viejo"
+],
+[
+"20:00",
+"Fiesta de despedida de 2026 'Homenaje a Venezuela', Cepillao en Gaitas y Luis Deseda, plaza del Centro Comercial Punta Larga"
+]
+],
+"2026-12-31": [
+[
+"23:00",
+"Fiesta de Fin de Año 'Bienvenido 2027', orquestas Columbia de Barranco Hondo, Sabrosa, Wamampy y Tony del Cielo, recinto junto al Ayuntamiento"
+]
+],
+"2027-01-02": [
+[
+"09:00",
+"II Torneo de Baloncesto 3x3 Año Nuevo Villa de Candelaria, pabellón del CEIP Punta Larga"
+],
+[
+"09:00",
+"Chocolatada con churros, Mercado de la Producción Local, Centro Comercial Punta Larga"
+],
+[
+"10:00",
+"Mercadillo de Navidad, Centro Comercial Punta Larga"
+],
+[
+"11:00",
+"Espectáculo infantil 'Dino Explorer. Jurassic Live', Showtime Canarias, plaza del Centro Comercial Punta Larga"
+],
+[
+"13:00",
+"Desfile de dinosaurios 'Gigantes herbívoros', rambla de Los Menceyes"
+],
+[
+"17:00",
+"Viaje a la Navidad en familia con gafas de realidad virtual, calle La Arena"
+],
+[
+"17:00",
+"'¡Reyes a la vista!', Carolina Purpurina, Centro Comercial Punta Larga"
+],
+[
+"18:00",
+"Desfile de dinosaurios 'El reinado de los carnívoros', rambla de Los Menceyes"
+]
+],
+"2027-01-03": [
+[
+"10:00",
+"2.ª edición del Parque de los Sueños Reales, atracciones hinchables, realidad virtual, escalada, juegos y pintacaras, campo de fútbol Bruno Alberto Sabina, Punta Larga"
+],
+[
+"17:00",
+"Baile de tarde para mayores 'El que no corre… baila', Espacio Cultural Cine Viejo"
+]
+],
+"2027-01-04": [
+[
+"10:00",
+"2.ª edición del Parque de los Sueños Reales, campo de fútbol Bruno Alberto Sabina, Punta Larga"
+],
+[
+"19:00",
+"Concierto 'Villanos. El reino del mal', Los Cantadores, recinto junto al Ayuntamiento"
+]
+],
+"2027-01-05": [
+[
+"16:00",
+"Espectáculo infantil 'Superhéroes: misión Candelaria', Showtime Canarias, plaza del Centro Comercial Punta Larga. A continuación, pasacalle con la Batucada Almagec hasta el…"
+],
+[
+"17:00",
+"Actuación de la Nueva Banda de Igueste, fuente de la Cruz Pérez"
+],
+[
+"18:00",
+"Estreno del musical 'Cuando la estrella tocó el mar', Alborada Espacio Artístico, con dirección artística de Ángel Campos, recinto junto al Ayuntamiento"
+],
+[
+"18:00",
+"Actuación de la violinista Ana Obando, fuente de la Cruz Pérez"
+],
+[
+"19:00",
+"Llegada y recepción de los Reyes Magos de Oriente, acompañados por la Batucada Almagec, recinto junto al Ayuntamiento"
+],
+[
+"20:00",
+"Actuación de la Banda de Música Las Candelas, fuente de la Cruz Pérez"
+]
+]
+},
 "visto": "",
 "lat": null,
 "lon": null,
@@ -194,6 +651,19 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-cajacanarias-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-fundacion-cajacanarias-2026-tenerife-diciembre-44691",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"12:00",
+"Proyección de 'Polar Express', ciclo navideño de Filmoteca CajaCanarias"
+],
+[
+"19:00",
+"'Medio totufo', espectáculo de humor con Darío López"
+]
+]
+},
 "visto": "",
 "lat": 28.37111,
 "lon": -16.77141,
@@ -211,6 +681,173 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/guia-isora-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-guia-de-isora-2026-2027-tenerife-diciembre-enero-44957",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"10:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Chirche."
+],
+[
+"11:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Aripe."
+],
+[
+"19:00",
+"Cine de Navidad, plaza de Acojeja."
+],
+[
+"20:00",
+"Especial de Navidad, Orquesta Sabrosa, plaza del Llano, Alcalá."
+]
+],
+"2026-12-27": [
+[
+"10:30",
+"Visita de los pajes reales y talleres infantiles, plaza de El Jaral."
+],
+[
+"11:30",
+"Visita de los pajes reales y talleres infantiles, plaza de El Pozo."
+],
+[
+"19:00",
+"Concierto navideño, Parranderos de Tágara, Centro Cultural de Alcalá."
+],
+[
+"19:00",
+"Cine de Navidad, plaza de Fonsalía."
+],
+[
+"19:00",
+"Cine de Navidad, plaza de Cueva del Polvo."
+]
+],
+"2026-12-28": [
+[
+"10:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Chiguergue."
+],
+[
+"11:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Chío."
+],
+[
+"17:30",
+"Pasacalle navideño, Agrupación Musical Isorana, Chío."
+],
+[
+"19:00",
+"Cine de Navidad, plaza de Alcalá."
+]
+],
+"2026-12-29": [
+[
+"10:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Acojeja."
+],
+[
+"11:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Piedra Hincada."
+],
+[
+"19:00",
+"Gran Fiesta de Fin de Año Infantil, música, cotillón y actividades familiares, Guía casco."
+],
+[
+"19:00",
+"Cine de Navidad, plaza de Playa de San Juan."
+]
+],
+"2026-12-30": [
+[
+"10:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Agua Dulce."
+],
+[
+"11:30",
+"Visita de los pajes reales y talleres infantiles, plaza de Fonsalía."
+],
+[
+"19:00",
+"Gran Fiesta de Fin de Año Sénior, Grupo Guarapo de La Gomera y La Década Prodigiosa, plaza de Nuestra Señora de la Luz, Guía casco."
+]
+],
+"2026-12-31": [
+[
+"23:30",
+"Gran Fiesta de Fin de Año, Lucrecia, Grupo Bomba de Fuerteventura, Orquesta Guaracha, DJ Javi Plasencia y Code, plaza de Nuestra Señora de la Luz, Guía casco."
+]
+],
+"2027-01-02": [
+[
+"10:30",
+"Visita de los pajes reales y talleres infantiles, plaza Eulogia González Taima, Playa de San Juan."
+],
+[
+"11:00",
+"Parque infantil 'Pingüí', atracciones hinchables, talleres, personajes infantiles y actuaciones musicales, pabellón del IES Manuel Martín González, Guía casco. Entrada gratuita."
+],
+[
+"11:30",
+"Visita de los pajes reales y talleres infantiles, plaza del Llano, Alcalá."
+],
+[
+"17:30",
+"Pasacalle, Agrupación Musical Isorana, Guía casco."
+],
+[
+"18:00",
+"Pasacalle, Banda Virgen de la Luz, Alcalá."
+],
+[
+"19:00",
+"Espectáculo de magia, David de la Torre, Auditorio Municipal de Guía de Isora. Entrada gratuita."
+],
+[
+"19:30",
+"Pasacalle, Banda Virgen de la Luz, Playa de San Juan."
+]
+],
+"2027-01-03": [
+[
+"11:00",
+"Gran Prix Infantil Alcalá 2027, plaza del Llano, Alcalá."
+],
+[
+"11:00",
+"Parque infantil 'Pingüí', atracciones hinchables, talleres y actuaciones musicales, pabellón del IES Manuel Martín González, Guía casco. Entrada gratuita."
+],
+[
+"18:00",
+"Pasacalle, Banda Virgen de la Luz, Guía casco."
+],
+[
+"19:00",
+"Concierto 'Villanos. El reino del mal', Los Cantadores, plaza de Nuestra Señora de la Luz, Guía casco."
+],
+[
+"19:00",
+"Cine de Navidad, plaza de El Pozo."
+]
+],
+"2027-01-04": [
+[
+"19:00",
+"Cine de Navidad, plaza de Nuestra Señora de la Luz, Guía casco."
+]
+],
+"2027-01-05": [
+[
+"18:00",
+"Recepción de los Reyes Magos de Oriente y recogida de cartas, plaza de Chío."
+],
+[
+"19:00",
+"Gran Cabalgata de Reyes, carrozas, bandas de música, cornetas y tambores, zancudos, malabares y dinosaurios, desde la calle del Campo, Guía casco."
+]
+]
+},
 "visto": "",
 "lat": 28.20167,
 "lon": -16.82806,
@@ -228,6 +865,69 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-guimar-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-guimar-2026-tenerife-diciembre-enero-2027-44872",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"",
+"Sigue: carrusel de la Navidad (hasta el 27 de diciembre)"
+]
+],
+"2026-12-26": [
+[
+"16:30",
+"Cabalgata y recogida de cartas por los pajes reales de los Reyes Magos de Oriente, desde la urbanización Francisco Afonso Carrillo hasta la plaza de Fátima"
+],
+[
+"20:30",
+"Concierto de Navidad del Coro Miguel Castillo y entrega del Pentagrama de Honor, Espacio Cultural Los Ángeles (ECLA)"
+],
+[
+"",
+"Sigue: carrusel de la Navidad (hasta el 27 de diciembre)"
+]
+],
+"2026-12-27": [
+[
+"17:00",
+"Cabalgata y recogida de cartas por los pajes reales de los Reyes Magos de Oriente, El Puertito de Güímar"
+],
+[
+"",
+"Sigue: carrusel de la Navidad (hasta el 27 de diciembre)"
+]
+],
+"2026-12-28": [
+[
+"17:00",
+"Fin de Año Infantil, feria con talleres, castillos hinchables y juegos infantiles, carpa de San Pedro"
+],
+[
+"19:00",
+"Espectáculo y uvas de la suerte, plaza de San Pedro"
+]
+],
+"2026-12-31": [
+[
+"12:00",
+"Fin de Año de Día, actuaciones de Ni 1 Pelo de Tonto, orquestas Wamampy, Nueva Línea y Malibú Band, DJ Jacob, DJ Quique Serra y Renzzo El Selector, plaza de San Pedro"
+],
+[
+"12:00",
+"Ludoteca infantil de Fin de Año, carpa de San Pedro"
+]
+],
+"2027-01-05": [
+[
+"16:00",
+"Recibimiento de los Reyes Magos de Oriente, campo de Tasagaya, y posterior cabalgata por la avenida Santa Cruz hasta la parroquia de San Pedro Apóstol. Zona habilitada sin ruidos…"
+],
+[
+"18:00",
+"Cabalgata de los Reyes Magos de Oriente, Agache"
+]
+]
+},
 "visto": "",
 "lat": null,
 "lon": null,
@@ -245,6 +945,159 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-en-la-orotava-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-orotava-2026-tenerife-diciembre-enero-2027-44874",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"09:00",
+"8.º Torneo solidario de voleibol 'Villa de La Orotava', Pabellón Municipal Quiquirá"
+]
+],
+"2026-12-27": [
+[
+"10:30",
+"Fin de Año Infantil, plaza de Franchy Alfaro"
+]
+],
+"2026-12-28": [
+[
+"12:00",
+"Naviteca, taller 'Siente y expresa la música también en Navidad', Ali Wakhanda, Biblioteca Municipal de La Orotava"
+],
+[
+"18:30",
+"Pasacalle navideño, Parranda Villera, zona comercial abierta"
+],
+[
+"20:30",
+"50.º Concierto de Fin de Año, Agrupación Musical Orotava, Liceo de Taoro"
+]
+],
+"2026-12-29": [
+[
+"12:00",
+"Naviteca, sesión de narración oral 'Al calor de los cuentos', Silvia Torrents, Biblioteca Municipal de La Orotava"
+],
+[
+"17:00",
+"'Casi, casi finalizamos el año', talleres infantiles, castillos hinchables, música, chocolatada y pasacalle con la Fanfarria Peña El Casco, plaza de la iglesia de La Perdoma y…"
+]
+],
+"2026-12-30": [
+[
+"12:00",
+"Naviteca, 'Talleres de creación navideña', Colorín Colorado, Biblioteca Municipal de La Orotava"
+],
+[
+"17:00",
+"Actividades infantiles y recogida de cartas por los pajes de los Reyes Magos, Asociación de Vecinos Bebedero Alto"
+]
+],
+"2027-01-02": [
+[
+"09:00",
+"2.ª Batalla de porteros en parejas, Escuela de Porteros Manuel Balayo, estadio Los Cuartos"
+],
+[
+"16:00",
+"Taller y recogida de cartas por los pajes de los Reyes Magos, plaza de Camino de Chasna"
+],
+[
+"17:00",
+"Actividades infantiles y recogida de cartas por los pajes de los Reyes Magos, Asociación de Vecinos Convivencia 21 de Aguamansa"
+],
+[
+"19:00",
+"'Villanos. El reino del mal', Los Cantadores, plaza de la Constitución"
+]
+],
+"2027-01-03": [
+[
+"12:00",
+"Pasacalle navideño, Bentahod, zona comercial abierta"
+],
+[
+"16:00",
+"Taller navideño y recogida de cartas por los pajes de los Reyes Magos, plaza de Benijos"
+],
+[
+"16:30",
+"Espectáculo de títeres, plaza de La Milagrosa de San Antonio"
+],
+[
+"17:00",
+"Actividades infantiles y recogida de cartas por los pajes de los Reyes Magos, plaza de la iglesia de Cañeño"
+],
+[
+"18:00",
+"Recibimiento de los pajes de los Reyes Magos y actividades infantiles, plaza Murga Los Virgueritos, Carmenaty"
+],
+[
+"18:00",
+"'¡Feliz Navidad! La Orotava, la ruta salsera Tenerife', salsa, bachata, merengue, DJ Fran Gil, Laura Mambox, animaciones y sorteos, plaza de la Constitución"
+],
+[
+"18:30",
+"Recibimiento de los pajes de los Reyes Magos, Güicho y Parranda Villera, plaza Paco El Galano de La Luz"
+],
+[
+"20:00",
+"Auto sacramental 'Adoración de los pastores', iglesia de Nuestra Señora de la Concepción"
+]
+],
+"2027-01-04": [
+[
+"12:00",
+"Naviteca, sesión de narración oral 'Cuentos para desayunar', Cathy Torres, Biblioteca Municipal de La Orotava"
+],
+[
+"17:00",
+"Actividades infantiles, Asociación de Vecinos de Pinolere"
+],
+[
+"17:00",
+"Talleres infantiles, castillos hinchables y pasacalle con la Fanfarria Peña El Casco, plaza y zona comercial de La Perdoma"
+],
+[
+"17:00",
+"Roscón gigante solidario de Reyes, avenida Emilio Luque Moreno"
+],
+[
+"18:30",
+"Visita de la Corte Real y recogida de cartas por los pajes de los Reyes Magos, Asociación de Vecinos de Pinolere"
+]
+],
+"2027-01-05": [
+[
+"12:00",
+"Naviteca, sesión de narración oral 'Noche de Reyes', Juan Carlos Toste, Biblioteca Municipal de La Orotava"
+],
+[
+"15:00",
+"Salida de la Corte Real con los Reyes Magos de Oriente, avenida Mercedes Pinto, recorrido por el casco, Villa Arriba, Candelaria del Lomo y La Cancela"
+],
+[
+"15:30",
+"Entrega de las llaves de la Villa a los Reyes Magos y recogida de cartas, actuación de Güicho Estévez, parroquia de San Juan Bautista"
+],
+[
+"17:00",
+"Eucaristía, llegada de los Reyes Magos y entrega de cartas y regalos, iglesia de San Diego, El Rincón"
+],
+[
+"17:00",
+"Cabalgata de los Reyes Magos y posterior recogida de cartas, La Perdoma"
+],
+[
+"20:00",
+"Gran Cabalgata de los Reyes Magos de Oriente, desde el Parque Cultural Doña Chana hasta la plaza del Ayuntamiento"
+],
+[
+"21:30",
+"Auto representación de los Reyes Magos de Oriente y recogida de cartas, plaza del Ayuntamiento"
+]
+]
+},
 "visto": "",
 "lat": null,
 "lon": null,
@@ -262,6 +1115,43 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/ofra-costa-sur-navidad-tenrife-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-ofra-costa-sur-2026-2027-santa-cruz-de-tenerife-44934",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"17:00",
+"Pequenavidad, juegos, talleres y actividades infantiles, plaza de la AAVV Montes Afonso, Santa Clara."
+]
+],
+"2026-12-27": [
+[
+"11:00",
+"Pequenavidad, juegos, talleres y actividades infantiles, Mercado La Abejera, García Escámez."
+]
+],
+"2026-12-28": [
+[
+"11:00",
+"Pequenavidad, juegos, talleres y actividades infantiles, plaza de paseos peatonales, César Casariego."
+]
+],
+"2027-01-02": [
+[
+"11:00",
+"Pequenavidad, juegos, talleres y actividades infantiles, plaza Sacerdote Antonio Gómez Santos, Las Retamas."
+],
+[
+"17:00",
+"Pequenavidad, juegos, talleres y actividades infantiles, plaza San Pío X, San Pío."
+]
+],
+"2027-01-03": [
+[
+"11:00",
+"Pequenavidad, juegos, talleres y actividades infantiles, plaza de Las Moraditas."
+]
+]
+},
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -279,6 +1169,25 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/distrito-joven-santa-cruz-2026-tenerife-navidad.jpg",
 "url": "https://lagenda.org/programacion/distrito-joven-navidad-2026-en-santa-cruz-de-tenerife-diciembre-44935",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"10:30",
+"'Campeonato Gaming', cuatro torneos simultáneos de videojuegos y entrega de premios, Casa de la Juventud Lázaro Siliuto."
+],
+[
+"",
+"'Distrito Joven Te Informa', Distrito Suroeste."
+]
+],
+"2026-12-30": [
+[
+"18:00",
+"Juegos de rol, Biblioteca Municipal Central, TEA."
+]
+]
+},
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -296,6 +1205,51 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-sauzal2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-el-sauzal-2026-2027-tenerife-diciembre-enero-44956",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"19:30",
+"Concierto de Navidad, Los Cantadores con el espectáculo 'Villanos', inspirado en el universo Disney, plaza del Príncipe. Entrada libre. En caso de lluvia, se trasladará al Teatro…"
+]
+],
+"2026-12-28": [
+[
+"16:00",
+"Parque Infantil y Juvenil de El Sauzal, castillos hinchables, talleres, música, deportes y espectáculo infantil navideño, sala La Pirámide, junto al Mercado Municipal."
+],
+[
+"19:00",
+"Visita de los pajes de los Reyes Magos con el buzón mágico, sala La Pirámide."
+]
+],
+"2026-12-30": [
+[
+"16:00",
+"Fiesta de Fin de Año Infantil y Juvenil, castillos hinchables, talleres, deportes, espectáculo infantil, campanadas, DJ Carlos Díaz y Payaso Flo, pabellón del Complejo Paulino…"
+],
+[
+"19:00",
+"Visita de los pajes de los Reyes Magos con el buzón mágico, pabellón del Complejo Paulino Rivero Baute, Ravelo."
+]
+],
+"2026-12-31": [
+[
+"23:00",
+"Fiesta de Fin de Año 2026, DJ Jorge García, Alex Guzmán, excantante de la orquesta Billo’s Caracas Boys, y Grupo Kimbara, Teatro El Sauzal y sus inmediaciones. Entradas: 5 euros…"
+]
+],
+"2027-01-05": [
+[
+"15:00",
+"Caravana de los Reyes Magos de Oriente por los barrios del municipio, salida desde la plaza del Príncipe."
+],
+[
+"19:00",
+"Gran Cabalgata Mágica de Reyes, desde el barrio de El Calvario hasta la plaza del Príncipe. Con tramo libre de ruidos en la ronda Sauzalito y zona reservada para personas con…"
+]
+]
+},
 "visto": "",
 "lat": 28.47917,
 "lon": -16.43694,
@@ -313,6 +1267,93 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/granadilla-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-granadilla-2026-2027-tenerife-programa-festivo-diciembre-enero-44930",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"19:00",
+"Festival de Villancicos 'Con sabor a Navidad', Alisios del Sur, Viñático de San Isidro, Guaydil, Aires de Abona, Sentir Sureño y grupo de teatro Thynisara, Auditorio del SIEC, San…"
+],
+[
+"19:00",
+"'Roller Disco', exhibiciones de patinaje, DJ Linkar, animaciones y bailes, plaza Roja de El Médano."
+]
+],
+"2026-12-27": [
+[
+"10:00",
+"Carrera Popular San Silvestre Medanera, plaza de El Médano."
+],
+[
+"17:00",
+"Fin de Año Infantil, talleres infantiles e hinchables, plaza de la Cultura de San Isidro."
+],
+[
+"18:00",
+"Espectáculo infantil, plaza de la Cultura de San Isidro."
+],
+[
+"20:00",
+"Campanadas y cotillón de la suerte, plaza de la Cultura de San Isidro."
+]
+],
+"2026-12-29": [
+[
+"11:00",
+"'Barrios con magia', visita del paje de los Reyes Magos, recogida de cartas, taller infantil y espectáculo navideño, plaza de El Desierto."
+],
+[
+"18:00",
+"'Barrios con magia', visita del paje de los Reyes Magos, recogida de cartas, taller infantil y espectáculo navideño, plaza de la Iglesia de Chimiche."
+]
+],
+"2026-12-31": [
+[
+"22:00",
+"Gran verbena de Fin de Año, orquestas Los Ideales, Maracaibo, Pasión Gomera, Tropin y DJ Javi Plasencia, plaza de El Médano."
+],
+[
+"23:00",
+"Fiesta de Fin de Año, Orquesta Nueva Ilusión y Fernandito Martín 'El Ferna', plaza de Los Abrigos."
+]
+],
+"2027-01-01": [
+[
+"19:00",
+"Concierto de Año Nuevo, Novae Vocal Group, salón de actos del Convento Franciscano de San Luis Obispo, Granadilla casco."
+]
+],
+"2027-01-02": [
+[
+"19:00",
+"Dinamización musical, A.C. Alisios del Sur, zona comercial de El Médano."
+]
+],
+"2027-01-03": [
+[
+"10:00",
+"Jornadas del Arte, Asociación Artística Granadilla, paseo Marcial García, El Médano."
+],
+[
+"19:00",
+"'De Belén al corazón', Auditorio del SIEC, San Isidro."
+],
+[
+"19:00",
+"Dinamización musical, A.C. Guaydil, zona comercial de Los Abrigos."
+]
+],
+"2027-01-05": [
+[
+"17:00",
+"Recibimiento de los Reyes Magos de Oriente, iglesia de San Antonio de Padua, Granadilla casco."
+],
+[
+"17:30",
+"Gran Cabalgata de los Reyes Magos. Al finalizar, entrega de la llave mágica y recogida de cartas, Pabellón de Deportes Los Hinojeros."
+]
+]
+},
 "visto": "",
 "lat": 28.04568,
 "lon": -16.53719,
@@ -330,6 +1371,117 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-la-guancha-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-guancha-2026-tenerife-diciembre-enero-2027-44943",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"12:00",
+"Santa Misa de Navidad, solemnidad de la Natividad, parroquia del Dulce Nombre de Jesús."
+]
+],
+"2026-12-26": [
+[
+"08:00",
+"11.º Torneo de Navidad 3x3, Club Baloncesto Guancha, Pabellón Plus Ultra."
+],
+[
+"09:00",
+"Torneo de fútbol 'Un gol por la Navidad', trofeo Juan Felipe Rodríguez Jorge, con recogida solidaria de juguetes, Estadio Municipal Montefrío."
+],
+[
+"11:00",
+"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de El Farrobo."
+],
+[
+"17:00",
+"Visita de personajes Disney navideños, calles comerciales."
+]
+],
+"2026-12-27": [
+[
+"11:00",
+"III Torneo de Navidad de Fútbol Veteranos de La Guancha, Estadio Municipal Montefrío."
+],
+[
+"11:00",
+"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de El Farrobo."
+],
+[
+"11:00",
+"San Silvestre Extrem 2026, recorrido por Pedro González Yanes, Juan Luis Reyes, La Asomada, Los Graneros y El Vínculo."
+]
+],
+"2026-12-28": [
+[
+"09:00",
+"Visita al Parque Infantil y Juvenil de Tenerife (PIT), salida desde la plaza de las Ferias. Inscripciones en la Concejalía de Juventud."
+],
+[
+"11:00",
+"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de Las Cucharas."
+]
+],
+"2026-12-29": [
+[
+"11:00",
+"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de Santo Domingo."
+]
+],
+"2026-12-30": [
+[
+"17:00",
+"Gran fiesta de Fin de Año infantil, con el paje de los Reyes Magos, hinchables, cotillón, campanadas y verbena infantil, plaza de la Iglesia, La Guancha casco."
+]
+],
+"2026-12-31": [
+[
+"17:00",
+"Reparto de bombones por los comercios del municipio, calles comerciales."
+],
+[
+"17:00",
+"Celebración de la Santa Misa, parroquia de Santo Domingo de Guzmán."
+]
+],
+"2027-01-01": [
+[
+"18:30",
+"Solemnidad de Santa María, Madre de Dios, y del Dulce Nombre de Jesús, celebración y procesión, parroquia del Dulce Nombre de Jesús."
+]
+],
+"2027-01-02": [
+[
+"11:00",
+"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de Santa Catalina."
+]
+],
+"2027-01-03": [
+[
+"10:00",
+"Reparto de roscón de Reyes, presentando el tique de compra y hasta agotar existencias, plaza de las Ferias."
+],
+[
+"11:00",
+"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de Venezuela, La Guancha de Abajo."
+]
+],
+"2027-01-05": [
+[
+"18:00",
+"Santa Misa, solemnidad de la Epifanía del Señor, parroquia de Santo Domingo de Guzmán."
+],
+[
+"19:00",
+"Gran Cabalgata de los Reyes Magos, desde la calle Los Pinos, con recorrido por Natero, Doctor Fleming, El Vínculo, avenida Hipólito Sinforiano y La Alhóndiga."
+]
+],
+"2027-01-06": [
+[
+"12:00",
+"Santa Misa, solemnidad de la Epifanía del Señor, parroquia del Dulce Nombre de Jesús."
+]
+]
+},
 "visto": "",
 "lat": 28.37383,
 "lon": -16.65158,
@@ -347,6 +1499,59 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-la-vicotria-acentejo-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-victoria-de-acentejo-2026-2027-tenerife-diciembre-44937",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-29": [
+[
+"",
+"Visita al Loro Parque para jóvenes, Casa de la Juventud y del Arte. Plazas limitadas."
+]
+],
+"2026-12-30": [
+[
+"16:30",
+"Empaquetado gratuito de regalos, calle Pérez Díaz."
+]
+],
+"2026-12-31": [
+[
+"11:00",
+"Gran fiesta infantil de fin de año con el espectáculo 'La luz que vive en ti', Parque El Pinar."
+],
+[
+"12:00",
+"'¡A bailar con DJ Renzo!', Parque El Pinar."
+]
+],
+"2027-01-02": [
+[
+"16:30",
+"Empaquetado gratuito de regalos, calle Pérez Díaz."
+]
+],
+"2027-01-03": [
+[
+"16:30",
+"Empaquetado gratuito de regalos, calle Pérez Díaz."
+]
+],
+"2027-01-04": [
+[
+"16:30",
+"Empaquetado gratuito de regalos, calle Pérez Díaz."
+]
+],
+"2027-01-05": [
+[
+"16:30",
+"Empaquetado gratuito de regalos, calle Pérez Díaz."
+],
+[
+"19:00",
+"Gran cabalgata anunciadora de la llegada de SS. MM. los Reyes Magos de Oriente, desde la calle Domingo Salazar hasta el Parque El Pinar."
+]
+]
+},
 "visto": "",
 "lat": 28.43479,
 "lon": -16.46817,
@@ -364,6 +1569,21 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/images/una-villa-de-navidad-san-juan-de-la-rambla-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-san-juan-de-la-rambla-2026-2027-tenerife-diciembre-enero-44888",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-31": [
+[
+"10:00 y 15:00",
+"'Pírdula', parque infantil y juvenil con castillos hinchables, talleres, torneos y exhibiciones, Pabellón Municipal. Entrada gratuita."
+]
+],
+"2027-01-05": [
+[
+"18:00",
+"Recepción de SS. MM. los Reyes Magos de Oriente, recorrido de costumbre."
+]
+]
+},
 "visto": "",
 "lat": 28.39278,
 "lon": -16.65028,
@@ -381,6 +1601,189 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-tegueste-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-tegueste-2026-programa-eventos-diciembre-enero-44759",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"11:00",
+"Misa de Navidad, parroquia de El Portezuelo"
+],
+[
+"11:00",
+"Misa de Navidad, parroquia de San Marcos"
+],
+[
+"12:00",
+"Concierto de Navidad de la Agrupación San Marcos Evangelista, parroquia de San Marcos"
+]
+],
+"2026-12-26": [
+[
+"19:30",
+"Misa de la Natividad, plaza de La Padilla"
+],
+[
+"20:00",
+"Encuentro de villancicos con Ilusión Canaria, Tercera Edad de Tegueste, El Divino de Tegueste, La Sandunga, Pedro Álvarez y Parranda El Abuelo, parroquia de San Marcos"
+]
+],
+"2026-12-27": [
+[
+"10:00",
+"Castillos hinchables y visita del Paje Real para recoger cartas, cancha de Las Toscas"
+],
+[
+"10:00",
+"Recogida de cartas para los Reyes Magos, Mercadillo de Tegueste"
+],
+[
+"10:00",
+"Misa de la Sagrada Familia de Nazaret, parroquia del Sagrado Corazón de Jesús, Pedro Álvarez"
+],
+[
+"11:00",
+"Encuentro de villancicos con Tabercorades, Lava y Picón, Azoca, Venturey y Agrupación Musical El Naciente, parroquia de El Portezuelo"
+],
+[
+"11:00",
+"'Lo Divino', con la Banda Crearte Unión Musical de Tejina, Mercadillo de Tegueste"
+],
+[
+"12:00",
+"Misa de la Sagrada Familia de Nazaret, parroquia de San Marcos"
+],
+[
+"17:00",
+"Misa de Navidad cantada por la Parranda Los Divinos de Tegueste, Centro Cultural Jesús Amador, Las Toscas"
+],
+[
+"19:00",
+"Misa de Navidad, Casita de Madera, El Lomo-El Infierno"
+]
+],
+"2026-12-28": [
+[
+"10:00 y 16:00",
+"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
+]
+],
+"2026-12-29": [
+[
+"10:00 y 16:00",
+"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
+],
+[
+"16:00",
+"Dinamización infantil con castillos hinchables, plaza de El Socorro"
+],
+[
+"17:00",
+"Recogida de cartas para los Reyes Magos, con la Asociación de Reyes Magos El Socorro, plaza de El Socorro"
+]
+],
+"2026-12-30": [
+[
+"10:00 y 16:00",
+"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
+],
+[
+"16:00",
+"Fin de Año Infantil, con el showman Joham García y sus personajes, plaza de San Marcos"
+],
+[
+"17:00",
+"Campanadas infantiles y espectáculo 'El Morocho: Volver a ser peques', plaza de San Marcos"
+]
+],
+"2026-12-31": [
+[
+"10:00 y 16:00",
+"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
+],
+[
+"17:00",
+"San Silvestre Teguestera, organizada por Kuro Obi, plaza de San Marcos"
+],
+[
+"17:30",
+"Misa de Fin de Año, parroquia del Sagrado Corazón de Jesús, Pedro Álvarez"
+],
+[
+"18:00",
+"Misa de Fin de Año, parroquia de El Socorro"
+],
+[
+"18:30",
+"Misa de Fin de Año, parroquia de San Marcos"
+]
+],
+"2027-01-01": [
+[
+"00:00",
+"Fiesta de Fin de Año con el Grupo Atenia, DJ Aitor Llanera y DJ Chaqui, plaza de San Marcos"
+],
+[
+"11:00",
+"Misa de Fin de Año, parroquia de El Portezuelo"
+],
+[
+"12:00",
+"Misa de Santa María Madre de Dios y procesión, parroquia de San Marcos"
+]
+],
+"2027-01-03": [
+[
+"10:00",
+"Misa y procesión del Niño Jesús, seguida de escenificación de los Reyes Magos, parroquia del Sagrado Corazón de Jesús, Pedro Álvarez"
+],
+[
+"12:00",
+"Misa del Niño Jesús, parroquia de San Marcos"
+],
+[
+"16:00",
+"'Navidad en Familia: Cuentos y Sueños', actividades infantiles y visita del Rey Mago, trasera del Quiosco López, calle Nueva"
+]
+],
+"2027-01-04": [
+[
+"17:00",
+"Castillos hinchables, plaza de Pedro Álvarez"
+],
+[
+"18:00",
+"Recogida de cartas por los Reyes Magos, plaza de Pedro Álvarez"
+]
+],
+"2027-01-05": [
+[
+"18:00",
+"Misa de la Epifanía del Señor y auto sacramental de los Reyes Magos, parroquia de El Socorro"
+],
+[
+"19:00",
+"Misa, parroquia de San Marcos"
+],
+[
+"20:00",
+"Cabalgata de los Reyes Magos de Oriente, salida desde la calle El Casino hasta la plaza de San Marcos, seguida de auto sacramental y ofrenda al Niño Jesús cantada por 'Lo Divino…"
+]
+],
+"2027-01-06": [
+[
+"10:00",
+"Misa de Epifanía, parroquia del Sagrado Corazón de Jesús, Pedro Álvarez"
+],
+[
+"11:00",
+"Misa de Epifanía, parroquia de El Portezuelo"
+],
+[
+"12:00",
+"Misa de Epifanía, parroquia de San Marcos"
+]
+]
+},
 "visto": "",
 "lat": 28.51694,
 "lon": -16.3625,
@@ -398,6 +1801,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/images/20261202_cajacanarias_belen_lego_sc_07.jpg",
 "url": "https://lagenda.org/programacion/belen-de-r-lego-2026-fundacion-cajacanarias-tenerife-diciembre-44916",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -415,6 +1819,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/insert_images/belen-garachico.jpg",
 "url": "https://lagenda.org/programacion/el-mar-de-galilea-belen-fundacion-cajacanarias-garachico-tenerife-diciembre-44917",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -432,6 +1837,15 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/mercado-de-invierno-de-vilaflor-de-chasna-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-vilaflor-de-chasna-2026-2027-tenerife-diciembre-enero-45018",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"19:00",
+"Concierto de góspel, Shine Voices."
+]
+]
+},
 "visto": "",
 "lat": 28.16,
 "lon": -16.6372,
@@ -449,6 +1863,21 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/bosque-de-las-nieves-adeje.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-el-bosque-de-las-nieves-adeje-2026-tenerife-44704",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"10:30",
+"'Muévete y disfruta', sesión de barre con Relevé Club y desayuno saludable"
+]
+],
+"2026-12-27": [
+[
+"10:00",
+"'El taller donde nace la ilusión', talleres y actividades inclusivas con recogida solidaria de juguetes y libros"
+]
+]
+},
 "visto": "",
 "lat": 28.10139,
 "lon": -16.75528,
@@ -466,6 +1895,49 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arona-la-magia-de-encontrarnos.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arona-2026-2027-tenerife-diciembre-enero-44991",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"10:30",
+"Taller de manualidades navideñas y pintacaras navideño, Mercado del Agricultor de Arona."
+]
+],
+"2026-12-28": [
+[
+"16:00",
+"'Ruta de los Deseos', Polideportivo de La Florida."
+]
+],
+"2026-12-29": [
+[
+"16:00",
+"'Ruta de los Deseos', Plaza del Madrigal, Guaza."
+]
+],
+"2026-12-30": [
+[
+"16:00",
+"'Ruta de los Deseos', canchas de tenis, Chayofa."
+],
+[
+"17:00",
+"Fin de Año Infantil, Plaza de la Iglesia y Zona Comercial Abierta de Las Galletas."
+]
+],
+"2026-12-31": [
+[
+"22:00",
+"Gran Fiesta de Fin de Año 2026, con las actuaciones de Orquesta Wamampy, Orquesta Malibú, Grupo Saoco, DJ Budi 76, DJ David Pérez, DJ Fabrizio Delgado y DJ Pablo Barrios, fuegos…"
+]
+],
+"2027-01-02": [
+[
+"10:30",
+"Taller de cartas a los Reyes Magos, taller de coronas reales, pintacaras real, Paje Real y Buzón Real, Mercado del Agricultor de Arona."
+]
+]
+},
 "visto": "",
 "lat": 28.09972,
 "lon": -16.68056,
@@ -483,6 +1955,43 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arona-la-magia-de-encontrarnos.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arona-2026-2027-tenerife-diciembre-enero-44992",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"10:30",
+"Taller de manualidades navideñas y pintacaras navideño, Mercado del Agricultor de Arona."
+]
+],
+"2026-12-28": [
+[
+"16:00",
+"'Ruta de los Deseos', Polideportivo de La Florida."
+]
+],
+"2026-12-29": [
+[
+"16:00",
+"'Ruta de los Deseos', Plaza del Madrigal, Guaza."
+]
+],
+"2026-12-30": [
+[
+"16:00",
+"'Ruta de los Deseos', canchas de tenis, Chayofa."
+],
+[
+"17:00",
+"Fin de Año Infantil, Plaza de la Iglesia y Zona Comercial Abierta de Las Galletas."
+]
+],
+"2027-01-02": [
+[
+"10:30",
+"Taller de cartas a los Reyes Magos, taller de coronas reales, pintacaras real, Paje Real y Buzón Real, Mercado del Agricultor de Arona."
+]
+]
+},
 "visto": "",
 "lat": 28.09972,
 "lon": -16.68056,
@@ -500,6 +2009,335 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-realejos-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-los-realejos-2026-2027-tenerife-diciembre-enero-45000",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"10:30",
+"Eucaristía de Navidad, parroquia de la Santa Cruz."
+],
+[
+"11:00",
+"Eucaristía de Navidad, parroquia santuario de Nuestra Señora del Carmen."
+],
+[
+"11:30",
+"Eucaristía de Navidad, parroquia de Nuestra Señora del Buen Viaje."
+],
+[
+"12:00",
+"Eucaristía de Navidad, parroquia matriz de Nuestra Señora de la Concepción."
+],
+[
+"12:00",
+"Eucaristía de Navidad, parroquia de Nuestra Señora de Guadalupe."
+],
+[
+"12:00",
+"Eucaristía de Navidad, parroquia de Nuestra Señora de las Nieves."
+],
+[
+"12:30",
+"Eucaristía de Navidad, parroquia matriz del Apóstol Santiago."
+],
+[
+"18:00",
+"Representación del belén viviente, Tigaiga."
+]
+],
+"2026-12-26": [
+[
+"10:00",
+"Ludoparque de Navidad, plaza de San Agustín."
+],
+[
+"11:00",
+"Pentafonías Brass, Zona Comercial Abierta de La Cruz Santa."
+],
+[
+"12:30",
+"Pentafonías Brass, Zona Comercial Abierta de Realejo Alto."
+],
+[
+"17:00",
+"'La senda de la Natividad', ruta para familias con inscripción previa, plaza de la Iglesia de Realejo Bajo."
+],
+[
+"17:00",
+"Dinamización comercial, zonas comerciales abiertas de Toscal Longuera y San Agustín."
+],
+[
+"17:00",
+"Visita del embajador de los Reyes Magos, Cruz del Peral."
+],
+[
+"17:30",
+"Visita del embajador de los Reyes Magos, El Horno."
+],
+[
+"18:00",
+"Visita del embajador de los Reyes Magos, Las Toscas."
+],
+[
+"18:30",
+"Visita del embajador de los Reyes Magos, El Mocán."
+],
+[
+"19:00",
+"Visita del embajador de los Reyes Magos, La Piñera."
+],
+[
+"19:00",
+"The Vid Band, Zona Comercial Abierta de Toscal Longuera."
+],
+[
+"19:30",
+"Visita del embajador de los Reyes Magos, La Cruz Santa."
+],
+[
+"20:30",
+"Concierto de Olga Cerpa y Mestisay, Teatro Cine Realejos."
+]
+],
+"2026-12-27": [
+[
+"10:00",
+"Ludoparque de Navidad, plaza de San Agustín."
+],
+[
+"10:00",
+"San Silvestre Realejera, Zona Comercial Abierta de Toscal Longuera."
+],
+[
+"11:00",
+"Pentafonías Brass, Zona Comercial Abierta de Toscal Longuera."
+],
+[
+"12:00",
+"Velada de cuentos, Habemus Teatro, Teatro Cine Realejos."
+],
+[
+"12:30",
+"Pentafonías Brass, Zona Comercial Abierta de La Cruz Santa."
+],
+[
+"17:00",
+"'La senda de la Natividad', ruta para familias con inscripción previa, plaza de la Iglesia de Realejo Bajo."
+],
+[
+"17:00",
+"Dinamización comercial, zonas comerciales abiertas de Realejo Alto y Montaña-Zamora."
+],
+[
+"17:00",
+"Visita del embajador de los Reyes Magos, La Carrera."
+],
+[
+"17:30",
+"Visita del embajador de los Reyes Magos, El Jardín."
+],
+[
+"18:00",
+"Visita del embajador de los Reyes Magos, La Higuerita."
+],
+[
+"18:30",
+"Visita del embajador de los Reyes Magos, Toscal Longuera."
+],
+[
+"19:00",
+"The Vid Band, Zona Comercial Abierta de San Agustín."
+],
+[
+"19:00",
+"Concierto de Navidad de la Sociedad Musical Filarmónica, parroquia matriz de Nuestra Señora de la Concepción."
+],
+[
+"19:30",
+"Visita del embajador de los Reyes Magos, San Vicente."
+]
+],
+"2026-12-28": [
+[
+"10:00",
+"Ludoparque de Navidad, plaza de San Agustín."
+],
+[
+"17:00",
+"Dinamización comercial, zonas comerciales abiertas de Icod el Alto y La Cruz Santa."
+],
+[
+"17:00",
+"Visita del embajador de los Reyes Magos, Realejo Bajo."
+],
+[
+"17:30",
+"Visita del embajador de los Reyes Magos, Tigaiga."
+],
+[
+"17:30",
+"Pentafonías Brass, Zona Comercial Abierta de La Cruz Santa."
+],
+[
+"18:00",
+"Visita del embajador de los Reyes Magos, Camino Nuevo."
+],
+[
+"18:30",
+"Visita del embajador de los Reyes Magos, Tanque Arriba."
+],
+[
+"19:00",
+"Pentafonías Brass, Zona Comercial Abierta de Realejo Alto."
+],
+[
+"19:30",
+"Visita del embajador de los Reyes Magos, Icod el Alto."
+],
+[
+"20:30",
+"Acto conmemorativo del nacimiento de José de Viera y Clavijo, Sociedad Círculo Viera y Clavijo."
+]
+],
+"2026-12-29": [
+[
+"17:00",
+"Visita del embajador de los Reyes Magos, Placeres."
+],
+[
+"17:30",
+"Visita del embajador de los Reyes Magos, Las Llanadas."
+],
+[
+"18:00",
+"Visita del embajador de los Reyes Magos, La Ferruja."
+],
+[
+"18:00",
+"Cuentacuentos infantil, Teatro Cine Realejos."
+],
+[
+"18:30",
+"Visita del embajador de los Reyes Magos, Palo Blanco."
+],
+[
+"19:30",
+"Visita del embajador de los Reyes Magos, Realejo Alto."
+]
+],
+"2026-12-30": [
+[
+"17:00",
+"Fin de Año Infantil, plaza de San Agustín."
+],
+[
+"19:00",
+"Concierto de Escuela de Calor, plaza de San Agustín."
+]
+],
+"2026-12-31": [
+[
+"10:00",
+"Espacio Virtual en Acción, atracciones mecánicas y virtuales, plaza Viera y Clavijo."
+]
+],
+"2027-01-02": [
+[
+"10:00",
+"Ludoparque de Navidad, plaza Viera y Clavijo."
+],
+[
+"11:00",
+"Pentafonías Brass, Zona Comercial Abierta de Icod el Alto."
+],
+[
+"12:30",
+"Pentafonías Brass, Zona Comercial Abierta de San Agustín."
+],
+[
+"17:00",
+"Dinamización comercial, zonas comerciales abiertas de La Cruz Santa y Realejo Alto."
+],
+[
+"17:00",
+"Visita del embajador de los Reyes Magos, La Cartaya."
+],
+[
+"17:30",
+"Visita del embajador de los Reyes Magos, La Montaña."
+],
+[
+"18:00",
+"Visita del embajador de los Reyes Magos, La Zamora."
+],
+[
+"18:00",
+"Circo de la Navidad, Teatro Cine Realejos."
+],
+[
+"18:30",
+"Visita del embajador de los Reyes Magos, San Benito."
+],
+[
+"19:00",
+"The Vid Band, Zona Comercial Abierta de Realejo Alto."
+],
+[
+"19:30",
+"Visita del embajador de los Reyes Magos, San Agustín."
+]
+],
+"2027-01-03": [
+[
+"10:00",
+"Ludoparque de Navidad, plaza Viera y Clavijo."
+],
+[
+"11:00",
+"Pentafonías Brass, Zona Comercial Abierta de San Agustín."
+],
+[
+"12:30",
+"Pentafonías Brass, Zona Comercial Abierta de Toscal Longuera."
+],
+[
+"17:00",
+"Dinamización comercial, zonas comerciales abiertas de San Agustín y Toscal Longuera."
+]
+],
+"2027-01-04": [
+[
+"10:00",
+"Ludoparque de Navidad, plaza Viera y Clavijo."
+],
+[
+"17:00",
+"Dinamización comercial, zonas comerciales abiertas de Montaña-Zamora e Icod el Alto."
+],
+[
+"17:30",
+"Pentafonías Brass, Zona Comercial Abierta de Realejo Alto."
+],
+[
+"19:00",
+"Pentafonías Brass, Zona Comercial Abierta de Icod el Alto."
+]
+],
+"2027-01-05": [
+[
+"10:00",
+"Espacio Virtual en Acción, atracciones mecánicas y virtuales, plaza de San Agustín."
+],
+[
+"17:00",
+"Acto de recepción y bienvenida a los Reyes Magos, plaza de La Cruz Santa."
+],
+[
+"19:00",
+"Cabalgata de Reyes, calle Reyes Católicos."
+]
+]
+},
 "visto": "",
 "lat": 28.37952,
 "lon": -16.58363,
@@ -517,6 +2355,85 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-tacoronte-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-tacoronte-2026-2027-tenerife-diciembre-enero-45001",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"12:00",
+"'Polina - Polvo de estrellas', Auditorio Capitol."
+],
+[
+"20:00",
+"Concierto 'Tacoronte suena a Navidad', Aarón Rodríguez, Auditorio Capitol."
+]
+],
+"2026-12-27": [
+[
+"11:00",
+"Gran Fiesta Infantil de Fin de Año, talleres infantiles, verbena infantil, personajes navideños, cotillones y uvas golosinas, cúpula de La Estación."
+],
+[
+"19:00",
+"Concierto de góspel, GSV, Auditorio Capitol."
+]
+],
+"2026-12-30": [
+[
+"16:00",
+"Feria de Atracciones, plaza de La Estación."
+],
+[
+"20:00",
+"Concierto navideño 'Pasaporte mágico', Los Cantadores, espectáculo inspirado en el universo Disney, plaza del Cristo."
+]
+],
+"2026-12-31": [
+[
+"10:00",
+"Pista de hielo, aparcamiento del Ayuntamiento."
+],
+[
+"23:00",
+"Gran Fiesta de Fin de Año, Orquesta Acapulco, Victoria Escudero 'La Leona', Orquesta Caracas, Latin Brothers, Renzzo y El Selector, uvas y cotillón, plaza del Cristo."
+]
+],
+"2027-01-01": [
+[
+"05:00",
+"Chocolatada de Año Nuevo, plaza del Cristo."
+]
+],
+"2027-01-03": [
+[
+"18:00",
+"Concierto Selectos Veladas, Auditorio Capitol."
+]
+],
+"2027-01-05": [
+[
+"10:00",
+"Clausura de la pista de hielo, aparcamiento del Ayuntamiento."
+],
+[
+"11:00",
+"Gran recibimiento de los Reyes Magos de Oriente, hinchables, música y actividades infantiles, plaza del Cristo."
+],
+[
+"18:00",
+"'Cabalgata de la ilusión', recorrido tradicional de los Reyes Magos, carretera general y La Estación."
+],
+[
+"",
+"Clausura de la campaña comercial 'Elfos en acción', ASEMTA, entorno de La Estación."
+]
+],
+"2027-01-06": [
+[
+"07:00",
+"Cabalgata de Reyes del barrio de La Luz."
+]
+]
+},
 "visto": "",
 "lat": null,
 "lon": null,
@@ -534,6 +2451,67 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arafo-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arafo-2026-2027-tenerife-diciembre-enero-45002",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"20:00",
+"Misa de Navidad, iglesia de San Juan Degollado."
+]
+],
+"2026-12-26": [
+[
+"10:30",
+"Visita del Paje Real, talleres y castillos hinchables, Goma-Nube, plaza de San Juan Degollado."
+],
+[
+"21:00",
+"Entrega del Premio Añavingo 2026, Centro Cultural y Recreo."
+]
+],
+"2026-12-31": [
+[
+"23:00",
+"Fiesta de Fin de Año, campanadas, fuegos artificiales, reparto de cotillón y actuaciones de las orquestas La Revelación, Nueva Línea, Dorada Band y Acapulco, plaza de San Juan…"
+]
+],
+"2027-01-01": [
+[
+"19:00",
+"Misa de Año Nuevo, iglesia de San Juan Degollado."
+]
+],
+"2027-01-02": [
+[
+"19:30",
+"Arafo Jazz Festival 2027, Alexis Alonso y Jorge Pardo, Centro Cultural y Recreo. Entrada gratuita, aforo limitado."
+]
+],
+"2027-01-05": [
+[
+"17:00",
+"Tarde de Reyes, llegada de los Reyes Magos de Oriente y actuaciones del Club Deportivo Odali y Black City Miss, campo de fútbol Blas Reyes."
+],
+[
+"19:00",
+"Tradicional Cabalgata de Reyes, carrozas, comparsas y personajes animados, avenida Reyes de España."
+],
+[
+"20:30",
+"Ofrenda de los Reyes Magos al Niño Jesús, iglesia de San Juan Degollado."
+],
+[
+"20:45",
+"Tradicional entrega de regalos a los niños y niñas del municipio, plaza de San Juan Degollado."
+]
+],
+"2027-01-06": [
+[
+"19:00",
+"Misa de Epifanía, iglesia de San Juan Degollado."
+]
+]
+},
 "visto": "",
 "lat": 28.33856,
 "lon": -16.41681,
@@ -551,6 +2529,149 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-icod-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-icod-de-los-vinos-2026-2027-tenerife-diciembre-45013",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"09:30",
+"Misa de Navidad, Parroquia de San Andrés, La Centinela."
+],
+[
+"10:00",
+"Misa de Navidad, Parroquia de El Calvario."
+],
+[
+"10:30",
+"Misa de Navidad, Parroquia de San Bernabé, La Vega."
+],
+[
+"11:00",
+"Misa de Navidad, Parroquia de San Isidro Labrador."
+],
+[
+"12:00",
+"Misa de Navidad, Parroquia de Nuestra Señora de la Candelaria."
+],
+[
+"12:00",
+"Misa de Navidad, Parroquia Matriz de San Marcos Evangelista."
+],
+[
+"18:00",
+"Misa de Navidad, Parroquia de Nuestra Señora del Buen Paso."
+],
+[
+"18:00",
+"Concierto de Tigaray, Plaza Andrés de Lorenzo Cáceres."
+]
+],
+"2026-12-26": [
+[
+"17:30",
+"Actuación de Güicho Estévez, Plaza Luis de León Huerta."
+]
+],
+"2026-12-27": [
+[
+"17:30",
+"Espectáculo 'Max y Nala de Navidad', Plaza Luis de León Huerta."
+]
+],
+"2026-12-28": [
+[
+"17:30",
+"Espectáculo Magic Show, Plaza Luis de León Huerta."
+]
+],
+"2026-12-29": [
+[
+"17:30",
+"Espectáculo 'La muñeca violinista gigante', Plaza Luis de León Huerta."
+]
+],
+"2026-12-30": [
+[
+"16:00",
+"Gran Fiesta de Fin de Año Infantil, Plaza Andrés de Lorenzo Cáceres."
+]
+],
+"2027-01-01": [
+[
+"00:30",
+"Gran Fiesta de Año Nuevo 'Feliz 2027', Orquesta Sabrosa, Orquesta Teymar, Renzzo el Selector y DJ Josu Carmenatis, Plaza Andrés de Lorenzo Cáceres."
+],
+[
+"09:30",
+"Misa de la solemnidad de Santa María Madre de Dios, Parroquia de San Andrés, La Centinela."
+],
+[
+"10:00",
+"Misa, Parroquia de El Calvario."
+],
+[
+"11:00 y 16:30",
+"Misa, Parroquia de San Isidro Labrador."
+],
+[
+"12:00",
+"Misa, Parroquia de Nuestra Señora de la Candelaria."
+],
+[
+"12:00",
+"Misa, Parroquia Matriz de San Marcos Evangelista."
+],
+[
+"18:00",
+"Misa, Parroquia de Nuestra Señora del Buen Paso."
+],
+[
+"19:30",
+"Misa, Parroquia de Nuestra Señora del Amparo."
+]
+],
+"2027-01-02": [
+[
+"17:30",
+"Actuación de la Orquesta Trikitrá, Plaza Luis de León Huerta."
+]
+],
+"2027-01-03": [
+[
+"12:00",
+"Espectáculo itinerante 'Camellos reales', Zona Comercial Abierta."
+],
+[
+"17:30",
+"Gran Roscón de Reyes, Plaza de América."
+]
+],
+"2027-01-04": [
+[
+"17:30",
+"Musical Disney especial Navidad, Plaza Luis de León Huerta."
+]
+],
+"2027-01-05": [
+[
+"10:00",
+"Visita de Sus Majestades los Reyes Magos de Oriente por todos los barrios del municipio."
+],
+[
+"17:00",
+"Recibimiento y entrega de la llave de la ciudad a los Reyes Magos, Plaza de La Centinela."
+],
+[
+"19:30",
+"Gran Cabalgata de Sus Majestades los Reyes Magos de Oriente, acompañados por su corte de honor, desde La Centinela hasta la Plaza Luis de León Huerta. A su llegada, recibimiento…"
+]
+],
+"2027-01-06": [
+[
+"19:00",
+"Concierto de Los Cantadores, Plaza Andrés de Lorenzo Cáceres."
+]
+]
+},
 "visto": "",
 "lat": null,
 "lon": null,
@@ -568,6 +2689,111 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-los-silos-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-los-silos-2026-2027-tenerife-diciembre-enero-44999",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"10:30",
+"Castillo hinchable y animación infantil, Zona Comercial Abierta del casco."
+],
+[
+"16:00",
+"Actividades infantiles de Navidad, Plan Corresponsables, Plaza de San José."
+],
+[
+"19:00",
+"Concierto extraordinario de Navidad, Asociación Musical Nueva Unión de Los Silos, calle Plaza de la Luz."
+],
+[
+"",
+"Maratón de fútbol sala, Pabellón José Luis Rodríguez Cabrera."
+]
+],
+"2026-12-27": [
+[
+"10:30",
+"Fin de Año Infantil, '12 campanadas, 12 compromisos', castillos hinchables, talleres y animación infantil, Plaza de la Iglesia."
+],
+[
+"12:30",
+"Espectáculo musical 'El duende de la Navidad', Los Musipops, campanadas y despedida del año en familia, Plaza de la Iglesia."
+]
+],
+"2026-12-28": [
+[
+"16:00",
+"Actividades infantiles de Navidad y entrega de cartas al paje real de los Reyes Magos, Centro Cultural de Erjos."
+]
+],
+"2026-12-29": [
+[
+"16:00",
+"Actividades infantiles de Navidad y entrega de cartas al paje real de los Reyes Magos, Centro Cultural de Tierra del Trigo."
+]
+],
+"2026-12-30": [
+[
+"16:00",
+"Actividades infantiles de Navidad, Plan Corresponsables, Plaza de San Bernardo."
+]
+],
+"2026-12-31": [
+[
+"14:30",
+"'La última quedada del año', reparto de cotillón y actuaciones de DJ Tomy y La Chalana, Plaza de la Luz."
+]
+],
+"2027-01-02": [
+[
+"10:00",
+"Recogida de paquetes, Antiguo Convento de San Sebastián."
+],
+[
+"17:00",
+"Entrega de cartas al paje real de los Reyes Magos, talleres infantiles y cuentacuentos, Asociación Cultural Mateo Viña, La Caleta de Interián."
+],
+[
+"21:00",
+"Música en Navidad, Plaza de la Luz."
+]
+],
+"2027-01-03": [
+[
+"10:00",
+"Recogida de paquetes, Antiguo Convento de San Sebastián."
+],
+[
+"16:00",
+"Castillos hinchables y animación infantil, Plaza de la Luz."
+],
+[
+"18:00",
+"Apertura oficial de los buzones reales y entrega de cartas a los pajes reales de los Reyes Magos, Asociación Cultural Cabalgata de Reyes de Los Silos, Plaza de la Luz."
+]
+],
+"2027-01-05": [
+[
+"16:30",
+"Espectáculo de títeres 'Los titiricuentos del paje real', Asociación Cultural Cabalgata de Reyes de Los Silos, costa de Los Silos."
+],
+[
+"17:45",
+"Recepción y llegada en helicóptero de los Reyes Magos de Oriente y entrega de la llave mágica del municipio, costa de Los Silos."
+],
+[
+"19:30",
+"Portal viviente, 'La Anunciación del ángel Gabriel a María', trasera de la Iglesia de Nuestra Señora de la Luz."
+],
+[
+"20:00",
+"Cabalgata de los Reyes Magos de Oriente, Asociación Cultural Mateo Viña, La Caleta de Interián."
+],
+[
+"20:00",
+"Cabalgata de los Reyes Magos de Oriente, Asociación Cultural Cabalgata de Reyes de Los Silos, Los Silos."
+]
+]
+},
 "visto": "",
 "lat": 28.36582,
 "lon": -16.81671,
@@ -585,6 +2811,53 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-santa-ursula-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-santa-ursula-2026-2027-tenerife-diciembre-enero-45004",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"10:30 y 15:30",
+"Zona de ocio infantil y ruleta de la suerte, IES Santa Úrsula, Cuesta de la Villa."
+]
+],
+"2026-12-30": [
+[
+"19:30",
+"Fin de Año Familiar 'Gran fiesta bajo el mar', cotillón, talleres, actuaciones familiares y DJ, plaza de Santa Úrsula."
+]
+],
+"2026-12-31": [
+[
+"23:30",
+"Gran Fiesta de Fin de Año 2026, plaza de Santa Úrsula."
+]
+],
+"2027-01-03": [
+[
+"10:30 y 16:30",
+"Empaquetado gratuito de regalos, exterior del Ayuntamiento y Casa Verde."
+],
+[
+"16:30",
+"Pasacalle por la Zona Comercial Abierta, espectáculo musical familiar, personajes y vehículos de la Compañía MiArteFactor, plaza de Santa Úrsula."
+]
+],
+"2027-01-04": [
+[
+"10:30 y 16:30",
+"Empaquetado gratuito de regalos, exterior del Ayuntamiento y Casa Verde."
+]
+],
+"2027-01-05": [
+[
+"10:30",
+"Empaquetado gratuito de regalos, exterior del Ayuntamiento y Casa Verde."
+],
+[
+"19:00",
+"Gran Cabalgata de los Reyes Magos de Oriente, acompañada por la 101 Brass Band, salida desde el Campo de Fútbol Argelio Tabares y recibimiento en el exterior del Ayuntamiento."
+]
+]
+},
 "visto": "",
 "lat": 28.41528,
 "lon": -16.49306,
@@ -602,6 +2875,91 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/gastonavidad-market-2026.jpg",
 "url": "https://lagenda.org/programacion/conciertos-gastronavidad-market-santa-cruz-2026-2027-44681",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"20:00",
+"Concierto de MÎA"
+],
+[
+"22:00",
+"Concierto de Family Soul Band"
+]
+],
+"2026-12-26": [
+[
+"20:00",
+"Concierto de Back to the 80's"
+],
+[
+"22:00",
+"Concierto de Café Quijano"
+]
+],
+"2026-12-27": [
+[
+"21:30",
+"Concierto de Yet Garbey"
+]
+],
+"2026-12-29": [
+[
+"21:00",
+"Concierto de Beatriz López"
+]
+],
+"2027-01-01": [
+[
+"20:30",
+"Concierto de Sofía Dorta"
+],
+[
+"21:30",
+"Concierto de ¡Yo soy RAFF!"
+]
+],
+"2027-01-02": [
+[
+"19:45",
+"Actuación de Yuri"
+],
+[
+"20:00",
+"Actuación de Sofía Povedano"
+],
+[
+"20:30",
+"Concierto de Forever Tina"
+],
+[
+"22:00",
+"Concierto de Los Rebeldes"
+]
+],
+"2027-01-03": [
+[
+"19:30",
+"Concierto de The Miracle Band, tributo a Queen"
+],
+[
+"21:30",
+"Concierto de Última Llave"
+]
+],
+"2027-01-04": [
+[
+"21:00",
+"Concierto de Sonia Gil"
+]
+],
+"2027-01-05": [
+[
+"22:00",
+"Concierto de Miss Music Band"
+]
+]
+},
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -619,6 +2977,177 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/gastonavidad-market-2026.jpg",
 "url": "https://lagenda.org/programacion/gastronavidad-market-santa-cruz-2026-2027-44682",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"19:00",
+"'The Christmas Circus Glam', espectáculo visual"
+],
+[
+"20:00",
+"Concierto de MÎA"
+],
+[
+"22:00",
+"Concierto de Family Soul Band"
+]
+],
+"2026-12-26": [
+[
+"18:30",
+"Musical de la escuela MASFLOW"
+],
+[
+"20:00",
+"Concierto de Back to the 80's"
+],
+[
+"22:00",
+"Concierto de Café Quijano"
+]
+],
+"2026-12-27": [
+[
+"18:30",
+"Masterclass de zumba"
+],
+[
+"20:00",
+"Actuación de Aradance"
+],
+[
+"20:30",
+"Actuación de La Sección UrbanMix, por Beatdem Music"
+],
+[
+"21:00",
+"Espectáculo de Son Canarias"
+],
+[
+"21:30",
+"Concierto de Yet Garbey"
+]
+],
+"2026-12-28": [
+[
+"19:00",
+"Actuación del grupo coreográfico Black City Miss"
+],
+[
+"19:30",
+"Micro abierto de humor, con Tony Tobio como maestro de ceremonias, en colaboración con El Gallinero"
+]
+],
+"2026-12-29": [
+[
+"19:00",
+"Actuación del grupo coreográfico Golden Fusion"
+],
+[
+"19:15",
+"Actuación de la Escuela de Baile Orbital Mambo"
+],
+[
+"19:30",
+"Actuación del grupo coreográfico Ibaute"
+],
+[
+"19:45",
+"Actuación de Wonder Dance Center"
+],
+[
+"21:00",
+"Concierto de Beatriz López"
+]
+],
+"2026-12-30": [
+[
+"19:45",
+"Actuación de Blu Dance Academy"
+],
+[
+"20:30",
+"Campanadas infantiles, fiesta familiar"
+]
+],
+"2027-01-01": [
+[
+"19:30",
+"'New York Dreams', espectáculo visual"
+],
+[
+"20:30",
+"Concierto de Sofía Dorta"
+],
+[
+"21:30",
+"Concierto de ¡Yo soy RAFF!"
+]
+],
+"2027-01-02": [
+[
+"19:45",
+"Actuación de Yuri"
+],
+[
+"20:00",
+"Actuación de Sofía Povedano"
+],
+[
+"20:30",
+"Concierto de Forever Tina"
+],
+[
+"22:00",
+"Concierto de Los Rebeldes"
+]
+],
+"2027-01-03": [
+[
+"18:30",
+"Espectáculo de magia familiar con David Borrás"
+],
+[
+"19:30",
+"Concierto de The Miracle Band, tributo a Queen"
+],
+[
+"21:30",
+"Concierto de Última Llave y Marta Sánchez"
+]
+],
+"2027-01-04": [
+[
+"19:30",
+"Actuación de K-House Dance Academy"
+],
+[
+"19:45",
+"Actuación del grupo coreográfico K-pop Nyssa"
+],
+[
+"20:00",
+"'K-Pop Fantasy', espectáculo infantil"
+],
+[
+"21:00",
+"Concierto de Sonia Gil"
+]
+],
+"2027-01-05": [
+[
+"22:00",
+"Concierto de Miss Music Band"
+]
+],
+"2027-01-06": [
+[
+"",
+"Música ambiente y clausura de GastroNavidad Market"
+]
+]
+},
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -636,6 +3165,21 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-en-el-rosario-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-el-rosario-2026-2027-tenerife-diciembre-enero-45016",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-27": [
+[
+"11:00",
+"Fiesta de Fin de Año Infantil, carpa de la Plaza del Adelantado, La Esperanza."
+]
+],
+"2027-01-05": [
+[
+"16:00",
+"Cabalgata anunciadora municipal de Sus Majestades los Reyes Magos de Oriente, La Esperanza."
+]
+]
+},
 "visto": "",
 "lat": 28.45139,
 "lon": -16.36694,
@@ -653,6 +3197,57 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/san-miguel-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-san-miguel-de-abona-2026-2027-tenerife-diciembre-enero-45017",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-27": [
+[
+"19:30",
+"V Concierto Solidario 'Un sueño', milagro de la fe, villancicos y bailes tradicionales canarios a cargo de la A.C. La Parranda de Aldea, Parroquia de San Miguel Arcángel. Entrada…"
+]
+],
+"2026-12-28": [
+[
+"17:00",
+"'Tu barrio en Navidad', talleres, castillos hinchables y visita de los pajes reales, Plaza de Rina y Francis, Las Zocas."
+]
+],
+"2026-12-29": [
+[
+"17:00",
+"'Tu barrio en Navidad', talleres, castillos hinchables y visita de los pajes reales, Plaza del Centro Cultural, Guargacho."
+]
+],
+"2026-12-30": [
+[
+"17:00",
+"'Tu barrio en Navidad' y Fiesta de Fin de Año Infantil, talleres, castillos hinchables y visita de los pajes reales, Plaza del Centro Cultural Llano del Camello."
+]
+],
+"2027-01-02": [
+[
+"16:00",
+"Diverludo, castillos hinchables, talleres creativos, pintacaras, recogida de cartas para los Reyes Magos y espectáculos infantiles, Pabellón Jonay Risco Pérez."
+]
+],
+"2027-01-03": [
+[
+"16:00",
+"Diverludo, actividades y espectáculos infantiles, Pabellón Jonay Risco Pérez."
+]
+],
+"2027-01-04": [
+[
+"16:00",
+"Diverludo, actividades y espectáculos infantiles, Pabellón Jonay Risco Pérez."
+]
+],
+"2027-01-05": [
+[
+"18:00",
+"Cabalgata de Reyes Magos de Oriente, ofrenda al Niño Jesús, recorrido por las calles del casco y recogida de cartas, desde la Plaza de la Iglesia de San Miguel Arcángel hasta el…"
+]
+]
+},
 "visto": "",
 "lat": 28.09826,
 "lon": -16.61708,
@@ -670,6 +3265,85 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-santiago-del-teide-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-santiago-del-teide-2026-2027-tenerife-45015",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-26": [
+[
+"16:30",
+"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
+]
+],
+"2026-12-28": [
+[
+"10:00",
+"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
+]
+],
+"2026-12-29": [
+[
+"10:00",
+"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
+],
+[
+"11:00",
+"Paseo saludable navideño en familia, celebración de Fin de Año familiar y desayuno saludable, desde el Centro de Salud de Tamaimo hasta la Plaza Abelardo González."
+],
+[
+"18:00",
+"Fiesta de Fin de Año del Mayor, Plaza Buganvilla, Los Gigantes."
+]
+],
+"2026-12-30": [
+[
+"10:00",
+"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
+],
+[
+"16:00",
+"Fiesta de Fin de Año Infantil, Plaza de La Vigilia, Puerto de Santiago."
+]
+],
+"2026-12-31": [
+[
+"10:00",
+"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
+],
+[
+"19:00",
+"Gran Fiesta de Fin de Año, actuaciones de Too Close, Orquesta Tropin, DJ Marcos Gorrín, Maraury Band y Grupo Paraíso, Plaza Buganvilla, Los Gigantes."
+]
+],
+"2027-01-02": [
+[
+"10:00",
+"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
+]
+],
+"2027-01-04": [
+[
+"17:00",
+"Recibimiento de los Reyes Magos de Oriente y entrega de la llave del municipio, Ayuntamiento de Santiago del Teide."
+]
+],
+"2027-01-05": [
+[
+"10:00",
+"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
+],
+[
+"16:00",
+"Visita de los Reyes Magos de Oriente, Centro Cultural de Arguayo."
+],
+[
+"17:00",
+"Visita de los Reyes Magos de Oriente, Centro Social de Tamaimo."
+],
+[
+"18:00",
+"Gran Cabalgata de Reyes Magos, desde Playa de La Arena, por la Avenida Marítima de Puerto de Santiago hasta la Plaza Buganvilla de Los Gigantes, con espectáculo de videomapping…"
+]
+]
+},
 "visto": "",
 "lat": 28.26833,
 "lon": -16.80697,
@@ -687,6 +3361,161 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/garachico-navidad-2026-tenerife.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-garachico-2026-tenerife-diciembre-enero-45014",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-25": [
+[
+"11:00",
+"Eucaristía de Navidad, Parroquia Matriz de Santa Ana."
+],
+[
+"12:00",
+"Eucaristía de Navidad, Parroquia de Nuestra Señora de la Candelaria."
+],
+[
+"12:30",
+"Eucaristía de Navidad, Monasterio de la Inmaculada Concepción."
+]
+],
+"2026-12-26": [
+[
+"09:00",
+"Torneo de Navidad Solidario de Fútbol Base, Peña Barcelonista Los Culegas de Garachico, Campo de Fútbol Municipal de La Caleta."
+],
+[
+"16:00",
+"Parque infantil 'Navilandia' y espectáculo familiar 'Corazón de caramelo', Komba Producciones, Glorieta de San Francisco."
+],
+[
+"16:00",
+"Entrega de cartas al embajador de los Reyes Magos de Oriente, juegos y animación infantil, Plaza de Genovés."
+],
+[
+"18:00",
+"Pasacalle navideño, Asociación Cultural Menceyes de Daute, juegos y animación infantil, calles y Polideportivo de El Guincho."
+],
+[
+"19:00",
+"Entrega de cartas al embajador de los Reyes Magos de Oriente, Plaza de la Libertad."
+]
+],
+"2026-12-27": [
+[
+"16:00",
+"Entrega de cartas al embajador de los Reyes Magos de Oriente, juegos y animación infantil, Centro Cultural de San Juan del Reparo."
+]
+],
+"2026-12-31": [
+[
+"08:30",
+"Eucaristía, Monasterio de la Inmaculada Concepción."
+],
+[
+"16:30",
+"XIV San Silvestre Garachiquense, salida de las categorías infantiles, Glorieta de San Francisco."
+],
+[
+"17:00",
+"XIV San Silvestre Garachiquense, carrera no competitiva de iniciación al running de 1 km, Glorieta de San Francisco."
+],
+[
+"17:00",
+"Eucaristía, Parroquia del Sagrado Corazón de Jesús."
+],
+[
+"17:30",
+"Eucaristía, Parroquia de Nuestra Señora de la Candelaria."
+],
+[
+"18:00",
+"XIV San Silvestre Garachiquense 2026, recorrido por las principales calles de la villa, salida desde la Glorieta de San Francisco."
+],
+[
+"19:00",
+"Eucaristía, Parroquia Matriz de Santa Ana."
+],
+[
+"19:00",
+"Eucaristía, Parroquia de San Andrés."
+],
+[
+"23:30",
+"Campanadas y Fiesta de Fin de Año, Glorieta de San Francisco."
+]
+],
+"2027-01-01": [
+[
+"10:30",
+"Eucaristía de Año Nuevo, Parroquia de San Juan Bautista."
+],
+[
+"12:30",
+"Eucaristía de Año Nuevo, Monasterio de las Concepcionistas Franciscanas."
+],
+[
+"17:00",
+"Eucaristía de Año Nuevo, Parroquia de San Pedro de Daute."
+],
+[
+"18:00",
+"XII Concierto de Año Nuevo de Tenerife, Glorieta de San Francisco."
+]
+],
+"2027-01-02": [
+[
+"17:00",
+"Entrega de cartas al embajador de los Reyes Magos de Oriente, Plaza Mateo Viña."
+]
+],
+"2027-01-03": [
+[
+"08:00",
+"Recogida de paquetes, Asociación Cultural Cabalrey, Antiguo Convento de San Francisco. Imprescindible presentar DNI. Un euro por paquete."
+],
+[
+"16:00",
+"Recogida de paquetes, Asociación Cultural Mateo Viña, Centro Cultural de La Caleta de Interián."
+]
+],
+"2027-01-04": [
+[
+"16:00",
+"Recogida de paquetes, Asociación Cultural Mateo Viña, Centro Cultural de La Caleta de Interián."
+]
+],
+"2027-01-05": [
+[
+"17:00",
+"Eucaristía de la víspera de la Epifanía del Señor, Parroquia de San Pedro de Daute."
+],
+[
+"18:30",
+"Cabalgata de Sus Majestades los Reyes Magos de Oriente, representación escénica de la llegada de los Reyes Magos a Belén y posterior reparto de regalos, desde Las Cruces y por las…"
+],
+[
+"19:30",
+"Eucaristía de la víspera de la Epifanía del Señor y recibimiento de los Reyes Magos de Oriente, Ermita de Nuestra Señora de los Reyes."
+],
+[
+"20:00",
+"Cabalgata de Sus Majestades los Reyes Magos de Oriente, representación escénica, reparto de regalos y degustación de postres y licores típicos, desde el Campo de Fútbol de La…"
+]
+],
+"2027-01-06": [
+[
+"08:30",
+"Eucaristía de la Epifanía del Señor, Monasterio de la Inmaculada Concepción."
+],
+[
+"11:30",
+"Eucaristía de la Epifanía del Señor y posterior procesión, Ermita de Nuestra Señora de los Reyes."
+],
+[
+"20:30",
+"Rezo del Santo Rosario y procesión, Ermita de Nuestra Señora de los Reyes."
+]
+]
+},
 "visto": "",
 "lat": 28.37111,
 "lon": -16.77141,
@@ -704,6 +3533,47 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arico.2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arico-2026-2027-tenerife-diciembre-enero-45005",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2026-12-27": [
+[
+"13:00",
+"Gran Fin de Año para nuestros mayores, previa inscripción en el Área de Mayores, Bodega Cumbres de Abona."
+]
+],
+"2026-12-31": [
+[
+"00:00",
+"Gran Baile de Fin de Año, Orquesta Resistencia Latina y David Pérez, cotillón y campanadas, plaza de Porís de Abona."
+],
+[
+"15:00",
+"V San Silvestre de Arico, carrera de 7 km con salida y llegada en Abades, avenida La Marina."
+]
+],
+"2027-01-02": [
+[
+"11:00",
+"Gran Partido Benéfico de Fútbol y recogida de juguetes, Campo Municipal Francisco Rodríguez de Azero y Salazar."
+],
+[
+"17:00",
+"Actividades y espectáculo infantil, visita de los pajes reales y buzón de cartas a los Reyes Magos, salón de actos del Centro de Mayores de Abades."
+]
+],
+"2027-01-03": [
+[
+"17:00",
+"Actividades y espectáculo infantil, visita de los pajes reales y buzón de cartas a los Reyes Magos, Cine de Arico Viejo."
+]
+],
+"2027-01-05": [
+[
+"17:00",
+"Gran Cabalgata de los Reyes Magos de Oriente, personajes de animación, Villa de Arico."
+]
+]
+},
 "visto": "",
 "lat": 28.14389,
 "lon": -16.44222,
@@ -721,6 +3591,25 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/la-laguna-tu-hogar-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-laguna-2026-2027-tenerife-diciembre-enero-45011",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
+"programa": {
+"2027-01-02": [
+[
+"",
+"Actuación de Abubukaka, Plaza de la Navidad, Plaza del Cristo."
+]
+],
+"2027-01-05": [
+[
+"10:00",
+"Recibimiento de Sus Majestades los Reyes Magos de Oriente, Ayuntamiento de La Laguna. A continuación, comitiva hasta la torre de La Concepción, entrega de las llaves mágicas del…"
+],
+[
+"18:30",
+"Gran Cabalgata de Sus Majestades los Reyes Magos de Oriente, recorrido por las calles Santo Domingo, Obispo Rey Redondo, Hermanos Marrero, Herradores y Heraclio Sánchez."
+]
+]
+},
 "visto": "",
 "lat": 28.48749,
 "lon": -16.31466,
@@ -1078,6 +3967,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/carnaval-tenerife.png",
 "url": "https://lagenda.org/programacion/programa-del-carnaval-de-santa-cruz-de-tenerife-2027-42808",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-25",
 "visto": "2026-12-23",
 "lat": 28.5685,
 "lon": -16.15798,

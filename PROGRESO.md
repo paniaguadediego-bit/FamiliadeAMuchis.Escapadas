@@ -1,5 +1,16 @@
 # PROGRESO
 
+## v176 · Eventos en todos los pueblos y formularios de planes (2026-12-25)
+- Aviso del usuario: alguien de Güímar no veía ni un evento. Sí estaba «Navidad en Güímar», pero como un solo evento de un mes, escondido en «También sigue abierto».
+- 📋 Programa día a día: la ficha de lagenda.org trae cada acto con su hora y el lector lo tiraba. Ahora se guarda (`programa`) y el evento sale en los días con actos,
+  con cuántos son y, al abrirlo, la lista de ese día. Vale para la Navidad de casi todos los municipios y para lo que venga (Carnaval, fiestas). Se relee cada 5 días.
+- Lectura nueva cada mañana: las noticias del Ayuntamiento de Güímar (su robots.txt lo permite).
+- Con favoritos y ningún evento ese día: «En los pueblos de al lado» (a menos de 15 km, lo más cercano primero), y se abre solo lo que sigue abierto.
+- Arreglado: los eventos sin coordenadas de Güímar, Candelaria, Icod, La Orotava, Puerto de la Cruz y Tacoronte no salían en el mapa ni en «cerca de mí».
+- Formularios de planes: se abren bajo la cabecera; en domingo ya no traen el sábado pasado; si falla el envío no se pierde lo escrito (tampoco un comentario);
+  al votar o fijar otra fecha, la vuelta se mueve con la ida; textos de ayuda que caben; «Guardar» del plan B, a la vista en móviles bajos.
+- Prueba nueva: `pruebas/programas.js`; y más casos en `pruebas/lectores.py`.
+
 ## v175 · Icono nuevo: el Teide (2026-12-25)
 - El icono azul con las islas (provisional, de la v11) no pegaba con la interfaz. Elegido por el usuario entre tres: el Teide nevado con el sol coral sobre
   amarillo, en los colores de la app. Cambia en el móvil, en la pantalla que sale al abrir y en el Resumen del año.

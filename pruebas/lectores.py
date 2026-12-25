@@ -87,7 +87,8 @@ def adeje(): no.FALLOS.append('https://adeje'); return []
 no.adeje = adeje
 def rota(): raise ValueError('web cambiada')
 no.orotava = rota
-for n in ('puerto', 'laguna', 'tacoronte'): setattr(no, n, lambda: [])
+GUIMAR = no.guimar
+for n in ('puerto', 'laguna', 'guimar'): setattr(no, n, lambda: [])
 no.tribe = lambda *a, **k: []
 no.get = lambda u: ''
 corre(no.main); R = lee('revision.json', 'avisos'); por = {a['id']: a for a in R}
@@ -113,6 +114,28 @@ ok('canarias.events: portada y meses, sin repetir', ot.de_portada([(base + 'even
 def guagua(org, desc): return ot.a_evento({'name': 'Bajada de la Virgen', 'startDate': '2027-09-07', 'description': desc, 'location': {'name': 'Plaza', 'address': {'addressLocality': 'Güímar'}}, 'organizer': {'name': org}}, 'ce-', 'https://a.es/x', 'a.es')['nombre']
 ok('guagua desde otro municipio: se dice', guagua('Ilustre Ayuntamiento de El Sauzal', 'Salida en guagua hacia Güímar') == 'Bajada de la Virgen (en guagua desde El Sauzal)')
 ok('si es del mismo municipio o no hay guagua, el nombre tal cual', guagua('Ayuntamiento de Güímar', 'Salida en guagua') == guagua('Ayuntamiento de El Sauzal', 'Fiesta') == 'Bajada de la Virgen')
+# (v176) lagenda.org: el programa día a día de una ficha de varios días.
+D0 = HOY + datetime.timedelta(days=2); D1 = D0 + datetime.timedelta(days=1); D3 = D0 + datetime.timedelta(days=3); SEM = 'Lunes Martes Miércoles Jueves Viernes Sábado Domingo'.split()
+LM = lambda d: f'{d.day} de {list(no.MESES)[d.month - 1]}'; CAB = lambda d: f'<p><strong>{SEM[d.weekday()]} {LM(d)}</strong></p>'
+MALA = f'<p><strong>{SEM[(D3.weekday() + 1) % 7]} {LM(D3)}</strong></p>'
+PAG = (f'<h1 class="product_title">Navidad en Güímar</h1><h3>Info</h3>{CAB(HOY - datetime.timedelta(days=1))}<p>10:00 - Ya pasó</p>{CAB(D0)}<p>10:00 - Taller de <em>barro</em>, plaza<br>17:00 - Taller de barro, plaza<br>'
+       f'19:00 - Cabalgata, avenida<br>A continuación - Fuegos<br>Horario sin especificar - Feria, hasta el {LM(D1)}</p>{MALA}<p>20:00 - Día que no cuadra</p>--><p>Categoria</p>{CAB(D3)}<p>9:00 - De otro evento</p>')
+PR = lg.programa(PAG, dia(-1), dia(8), HOY.isoformat())
+ok('programa: solo de hoy en adelante, y fuera el día que no cuadra con su fecha', list(PR) == [D0.isoformat(), D1.isoformat()])
+ok('programa: el mismo acto a dos horas, una vez; «a continuación» va con el suyo', PR.get(D0.isoformat()) == [['10:00 y 17:00', 'Taller de barro, plaza'], ['19:00', 'Cabalgata, avenida. A continuación, Fuegos'], ['', f'Feria, hasta el {LM(D1)}']])
+ok('programa: la feria «hasta el…» sigue al día siguiente', PR.get(D1.isoformat()) == [['', f'Sigue: feria, hasta el {LM(D1)}']])
+ok('ficha sin programa: nada', lg.programa('<h1 class="product_title">X</h1><p>Texto</p>', dia(0), dia(8), HOY.isoformat()) == {})
+# Lo de varios días se vuelve a leer cada pocos días, sin perder lo guardado si ese día no responde.
+uu = lg.BASE + '/programacion/navidad-1234'
+pon('agenda_lagenda.json', [{**ev('lg-1234', uu), 'hasta': dia(8), 'municipio': 'Güímar', 'programa': {dia(-1): [['', 'x']], dia(3): [['', 'y']]}}], completo=True, ignorar=[])
+lg.get = lambda u: '<a href="/programacion/navidad-1234">' if u.endswith('/programacion') else ''
+corre(lg.main); L = lee('agenda_lagenda.json')
+ok('repaso sin respuesta: se queda lo que había, sin los días pasados', len(L) == 1 and list(L[0]['programa']) == [dia(3)] and L[0]['visto'] == '2026-01-01')
+# (v176) Güímar: noticias con el día en inglés y sin año.
+def pag_gui(u): return (f'<li class="view-list-item" ><span class="date">{HOY.day:02d}</span> <span class="date">{HOY:%b}</span><div class="post-title"> <a href="/concierto">Concierto de Navidad</a></div></li>'
+    '<li class="view-list-item" ><span class="date">01</span> <span class="date">Jan</span><div class="post-title"> <a href="/normas">NORMAS ADJUDICACION PUESTOS CABALGATA</a></div></li>') if u.endswith('/noticias') else f'<div property="schema:text" class="field field--name-body x"><p>El {LM(D3)} en la plaza.</p></div>' if u.endswith('/concierto') else ''
+no.get = pag_gui; G = GUIMAR()
+ok('Güímar: el concierto con su fecha, y las normas de puestos fuera', [(a['titulo'], a['desde']) for a in G] == [('Concierto de Navidad', D3.isoformat())])
 # (v155) Las marcas de formato no llegan a la app.
 ok('sin asteriscos ni guiones de lista', ot.limpio('Obra basada en *Niebla*. - **Viernes 8:** 20:00 - 22:00. **Precio:** 5 €') == 'Obra basada en Niebla. · Viernes 8: 20:00 - 22:00. Precio: 5 €')
 ok('ni la que se queda a medias', ot.sin_marcas('Presenta *Usted no está…') == 'Presenta Usted no está…' and ot.sin_marcas('Hotel 5* y más') == 'Hotel 5* y más')

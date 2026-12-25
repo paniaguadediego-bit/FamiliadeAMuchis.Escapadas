@@ -19,7 +19,7 @@ paths:
   (sitemap), `agenda_tickety.py`, `agenda_fever.py` → `data/agenda*.json`; luego `miniaturas_eventos.py`.
 - `noticias.yml` (cada mañana): `noticias_aytos.py` → `data/revision.json` y miniaturas. Lee: Arona (RSS), Adeje (agenda),
   La Orotava (agenda y noticias), Puerto de la Cruz (WordPress), La Laguna (eventos y la LISTA de noticias, porque cada
-  noticia carga el texto con JavaScript), Candelaria (API «The Events Calendar»), Tacoronte (WordPress).
+  noticia carga el texto con JavaScript), Candelaria (API «The Events Calendar»), Tacoronte (WordPress), Güímar (v176, lista de noticias de `www.guimar.es`; muchos programas solo en PDF: no se leen).
   NO se leen: Santa Cruz (no responde a programas), Santa Úrsula y El Sauzal (robots.txt lo prohíbe; El Sauzal, fuera en la v152: sus eventos llegan por canarias.events, tenerife.music y Tickety), Los Realejos (certificado no
   válido), Granadilla (corta), Icod (noticias de 2025). Las noticias entran si suenan a evento (`EVENTO`/`NO_EVENTO`, sin
   empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
@@ -29,6 +29,9 @@ paths:
   Guagua de un ayuntamiento a la fiesta de otro municipio: lo dice el nombre (`salida_en_guagua`, v172); no es un duplicado de la fiesta (p. ej. la del Socorro).
 - `lagenda.yml` (0:17 UTC, de madrugada): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
   nuevas o 40 min por noche, caché `ignorar`/`completo`; ficha leída por su texto (no hay datos estándar).
+  (v176) `programa` = {día: [[hora, acto], …]} en las de varios días (`programa()`; se releen cada `REPASO` días, campo `leido`). En la app, `proximaVez` da el
+  próximo día con actos (no sale como «sigue abierto»), `programaHTML` los lista y `juntarProg` une dos fichas del mismo programa.
+- Evento sin coordenadas → `centroMuni` (el pueblo o, en seis municipios, un sitio de su casco: `CASCO`). Favoritos sin nada ese día → `vecinosHTML` (≤ 15 km).
 - `cine.yml` (0:11, 6:17 y 11:17 UTC): `cartelera_sensacine.py` → `data/cine.json` (5 cines, solo el día: robots).
 - Bloquean y NO se leen: FilmAffinity, Tomaticket, El Corte Inglés (solo enlaces de búsqueda que abre la persona).
 - GitHub lanza lo programado con 5-8 h de retraso: horas de madrugada. En una misma cola (`concurrency`) solo espera uno: cine y

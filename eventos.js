@@ -31,6 +31,7 @@ function fechasEn(s, y) {
 }
 // Próxima vez (o la que está en marcha) a partir de hoy.
 function proximaVez(s, desde = hoyISO()) {
+  if (s && s.programa) { const d = Object.keys(s.programa).sort().find(k => k >= desde); if (d) return [d, d]; } // (v176) con programa por días: el próximo día con actos
   const y = +desde.slice(0, 4);
   for (const yy of [y, y + 1]) { const f = fechasEn(s, yy); if (f && f[1] >= desde) return f; }
   return null;
@@ -69,9 +70,21 @@ function fechaEventoTxt(f) {
   const y = f[0].slice(0, 4) !== hoyISO().slice(0, 4) ? ' de ' + f[0].slice(0, 4) : '';
   const r = f[1] > f[0] ? `del ${t(f[0])} al ${t(f[1])}${y}` : `${t(f[0])}${y}`; return r[0].toUpperCase() + r.slice(1);
 }
+// (v176) Programa día a día («Navidad en Güímar»): el día que se está mirando, entero; los demás, plegados.
+const diaMirado = () => tab === 'eventos' && !evLargo && diaCartel() !== 'finde' ? diaCartel() : hoyISO();
+function programaHTML(s) {
+  if (!s.programa) return '';
+  const ds = Object.keys(s.programa).sort().filter(k => k >= diaMirado()); if (!ds.length) return '';
+  const dia = k => `<h4>${esc(diaTxt(k))}</h4><ul>${s.programa[k].map(([h, t]) => `<li>${h ? `<b>${esc(h)}</b> ` : ''}${esc(t)}</li>`).join('')}</ul>`;
+  return `<div class="prog">${dia(ds[0])}${ds.length > 1 ? `<details><summary>📋 Los días siguientes (${ds.length - 1})</summary>${ds.slice(1).map(dia).join('')}</details>` : ''}</div>`;
+}
+// Dos fichas del mismo programa: se juntan sus actos.
+function juntarProg(a, b) { const o = { ...(a || {}) };
+  for (const [k, l] of Object.entries(b || {})) o[k] = [...(o[k] || []), ...l.filter(([, t]) => !(o[k] || []).some(x => x[1] === t))].sort((x, y) => (x[0] || '99').localeCompare(y[0] || '99'));
+  return o; }
 // En la ficha de un evento: cuándo es la próxima vez.
 function cuandoHTML(s) {
-  if (!esEvento(s)) return '';
+  if (!esEvento(s) || programaHTML(s)) return ''; // con programa, el día ya va en él
   const f = proximaVez(s), hoy = hoyISO();
   if (!f) return s.cuandoTxt ? `<div class="cuando">📅 ${esc(s.cuandoTxt)}</div>` : '';
   const ya = f[0] <= hoy && f[1] >= hoy, dias = Math.round((new Date(f[0] + 'T12:00') - new Date(hoy + 'T12:00')) / 864e5);
@@ -148,6 +161,11 @@ function mismoEvento(a, b) {
   const [m, n] = a.todas.length <= b.todas.length ? [a, b] : [b, a];
   return contenida(m.todas, n.todas) && (juntos || (sinSaber && m.lugar.concat(n.lugar).some(w => a.todas.concat(b.todas).includes(w))));
 }
+// (v176) Centro de cada municipio: su pueblo o, en los seis que no lo tienen en el catálogo, un sitio de su casco. Los eventos de Güímar,
+// Candelaria… que venían sin coordenadas no salían en el mapa ni en «cerca de mí».
+const CASCO = { 'Güímar': 'piramides-guimar', 'Candelaria': 'basilica-candelaria', 'Icod de los Vinos': 'iglesia-san-marcos', 'La Orotava': 'iglesia-concepcion-orotava',
+  'Puerto de la Cruz': 'iglesia-pena-francia', 'Tacoronte': 'iglesia-santa-catalina-tacoronte' };
+const centroMuni = m => { const b = typeof BASE !== 'undefined' ? BASE : []; return b.find(s => s.municipio === m && s.tipo === 'pueblo') || b.find(s => s.id === CASCO[m]) || {}; };
 let AGENDA_ALIAS = {}; // id del repetido que no se enseña → id del que sí (enlaces y planes hechos con él siguen funcionando)
 function cargarAgenda(d, clave = 'tenerife') {
   AGENDAS[clave] = d;
@@ -161,12 +179,14 @@ function cargarAgenda(d, clave = 'tenerife') {
       // misma agenda, dos nombres distintos el mismo día son dos eventos (las obras de un mismo festival) (v94).
       const clv = norm(e.nombre) + '|' + e.desde + '|' + (e.municipio || ''), f = firmaEv(e), dia = porDia[e.desde] || (porDia[e.desde] = []);
       const ya = vistos.get(clv) || (dia.find(o => o.k !== k && mismoEvento(f, o.f)) || {}).id;
+      if (ya && e.programa) { const o = AGENDA_SITIOS.find(x => x.id === ya); if (o) { if (!o.programa) o.categoria = e.categoria; o.programa = juntarProg(o.programa, e.programa); } } // su clase, la de quien trae el programa (la Navidad de Tegueste salía en Teatro)
       if (ya) { AGENDA_ALIAS[e.id] = ya; if (e.foto && !FOTOS_AG[ya]) FOTOS_AG[ya] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url, mini: e.id }; continue; } // (v150) si el repetido trae foto y este no, se aprovecha
       dia.push({ id: e.id, f, k }); vistos.set(clv, e.id);
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
-      AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: e.lat, lon: e.lon, aprox: !!e.aprox, agenda: true,
+      const c = isFinite(e.lat) && e.lat !== null ? e : { ...centroMuni(e.municipio), aprox: true };
+      AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: c.lat ?? null, lon: c.lon ?? null, aprox: !!c.aprox, agenda: true,
         categoria: e.categoria, lugar: e.lugar, desc: e.extracto || '', fuente: e.fuente || FUENTE_AG[k][0], url: e.url, ...(e.verificar ? { verificar: e.verificar } : {}),
-        cuando: { tipo: 'fechas', lista: [[e.desde, e.hasta]] }, visto: e.visto || '' });
+        cuando: { tipo: 'fechas', lista: [[e.desde, e.hasta]] }, visto: e.visto || '', ...(e.programa && Object.keys(e.programa).length ? { programa: e.programa } : {}) });
     }
   }
 }
@@ -255,6 +275,19 @@ const esFav = s => typeof favIc === 'function' && favIc(s) !== '';
 const pasaFav = s => lmVer() instanceof Set ? [...lmVer()].some(k => muniEnQuick(s.municipio, k)) : !evSoloFav() || esFav(s);
 
 const sinFavHTML = () => lmVer() instanceof Set || evSoloFav() ? `<div class="card muted">${evSoloFav() ? 'Nada de tus favoritos' : 'Nada en esa zona'} en estas fechas. <button class="enlace" data-lomio="">Ver toda la isla</button></div>` : '';
+// (v176) Ningún evento en tus pueblos ese día: lo de los pueblos de al lado (del centro de uno al del otro), lo más cercano primero.
+const KM_VECINOS = 15;
+// La Orotava está a 14 km de Güímar en línea recta, pero con la cumbre en medio: no se mezclan el norte y el sur (La Laguna y Tegueste tocan a los dos).
+const vertiente = m => muniEnZona(m, 'norte') ? 'n' : zonaMuni(m) === 'laguna' ? '' : 's';
+const mismoLado = (a, b) => { const x = vertiente(a), y = vertiente(b); return !x || !y || x === y; };
+function vecinosHTML(a, z, cs) {
+  if (!evSoloFav()) return '';
+  const pt = m => { const s = centroMuni(m); return isFinite(s.lat) ? [s.lat, s.lon] : null; };
+  const mios = MUNICIPIOS.filter(m => favMuni(m) && pt(m)), km = {}; if (!mios.length) return '';
+  MUNICIPIOS.forEach(m => { const p = pt(m); if (p && !favMuni(m)) km[m] = Math.min(...mios.map(x => mismoLado(x, m) ? kmEntre(pt(x), p) : 999)); });
+  const l = eventosEntre(a, z).filter(([s, f]) => km[s.municipio] <= KM_VECINOS && cs.has(catDe(s)) && !sigueAbierto(f, a)).sort((x, y) => km[x[0].municipio] - km[y[0].municipio]).slice(0, 8);
+  return l.length ? `<h3 class="ct-dia">En los pueblos de al lado</h3>${cartelesHTML(l)}` : '';
+}
 let evRango = null;
 // Categorías elegidas (una a una; «Todas» / «Ninguna»). Solo cine = cartelera completa.
 let evCats = null; const leerCats = () => {
@@ -293,9 +326,9 @@ function porDiasHTML(lista, desde) {
   return ordenarEventos(lista.map(([s, f]) => [s, [f[0] < hoy && f[1] >= hoy ? hoy : f[0], f[1]]]), desde).map(([s, f]) => { const c = f[0] !== dia ? `<h3 class="ev-dia">${esc(diaTxt(f[0]))}</h3>` : ''; dia = f[0]; return c + fichaHTML(s); }).join('');
 }
 const semCuerpo = k => tab === 'cultura' ? teatroCarteles(SEMS[k]) : SEMS[k].sigue ? (l => tab === 'eventos' && !evLargo ? cartelesHTML(l) : l.map(([s]) => fichaHTML(s)).join(''))(SEMS[k].lista) : porDiasHTML(SEMS[k].lista, SEMS[k].desde);
-function sigueHTML(k, lista) {
+function sigueHTML(k, lista, abre = false) {
   if (!lista.length) return '';
-  return semHTML(k, 'sem-sigue', 'También sigue abierto', String(lista.length), lista.slice().sort((x, y) => x[1][1].localeCompare(y[1][1])), '', semAbierta(k, false), true);
+  return semHTML(k, 'sem-sigue', 'También sigue abierto', String(lista.length), lista.slice().sort((x, y) => x[1][1].localeCompare(y[1][1])), '', semAbierta(k, abre), true);
 }
 function semHTML(k, cls, titulo, nTxt, lista, desde, abierta, sigue) {
   SEMS[k] = { ids: new Set(lista.map(([s]) => s.id)), lista, desde, sigue };
@@ -440,7 +473,7 @@ function cargarRevision(d) { REVISION = d ? { ...d, avisos: (d.avisos || []).fil
 const revEstado = id => { const g = typeof enGrupo === 'function' && enGrupo(); const r = g ? (NUBE.revision || {})[id] : load('esc.revision', {})[id]; return r ? (r.estado || r) : ''; };
 function aplicarRevision() {
   if (!REVISION) return;
-  const centro = m => (typeof BASE !== 'undefined' ? BASE : []).find(s => s.municipio === m && s.tipo === 'pueblo') || {};
+  const centro = centroMuni;
   // (v94) Ya no hay bandeja «Por revisar»: todo aviso con fecha entra como evento (con VERIFICAR); si no interesa, ✖️ No.
   const ok = (REVISION.avisos || []).filter(a => a.desde && revEstado(a.id) !== 'no');
   cargarAgenda({ eventos: ok.map(a => { const c = centro(a.municipio), exacto = isFinite(a.lat) && a.lat !== null;

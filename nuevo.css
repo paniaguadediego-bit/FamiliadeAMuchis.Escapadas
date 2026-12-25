@@ -284,3 +284,12 @@
 [data-nuevo] .volver-mas { min-height: 44px; }
 .lm + .lm-z { justify-content: center; } .lm-z + .lm-q { text-align: center; }
 .ct-cab button[data-agsel] { padding: 0 14px; }
+
+/* (v176) Programa día a día de un evento */
+.prog { margin: 10px 0; padding: 12px 14px; border-radius: 14px; background: var(--bloque); }
+.prog h4 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
+.prog ul { margin: 0 0 4px; padding: 0; list-style: none; }
+.prog li { padding: 6px 0; border-top: 1px solid var(--line); line-height: 1.35; }
+.prog details h4 { margin-top: 14px; }
+.prog summary { min-height: 40px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.plan-b-form .row { margin-top: 8px; }

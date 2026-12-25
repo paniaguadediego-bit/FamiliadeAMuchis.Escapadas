@@ -24,8 +24,9 @@ const enCartel = s => tab === 'cultura' || tab === 'eventos' && !evLargo && s.ti
 const cartelCls = s => ` ct ct-${tab === 'cultura' ? 'd' + new Date(teatroDia(s) + 'T12:00').getDay() : catDe(s)}${cartelGrande === s.id ? ' ct-grande' : ''}${s.nombre.length > 44 ? ' ct-largo' : ''}`;
 function cartelHTML(s, est) {
   const d = diaCartel(), f = proximaVez(s, d === 'finde' ? undefined : d), hasta = tab === 'cultura' ? (f ? f[0] < hoyISO() ? hastaTxt(f) : `${f[0] === f[1] ? new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '') + ' ' : ''}${fechaCorta(f)}` : '') : f && f[1] > (d === 'finde' ? f[0] : d) ? hastaTxt(f) : '', km = distCasa(s), g = cartelGrande === s.id;
+  const na = tab !== 'cultura' && s.programa && f && s.programa[f[0]] ? s.programa[f[0]].length : 0, cuanto = na ? `${na} acto${na === 1 ? '' : 's'}` : hasta;
   const mini = `<span class="ct-foto"${g && fotoSrc(s.id, true) ? ` style="background-image:url('${esc(fotoSrc(s.id, true))}')"` : ''}>${g ? fotoImg(s.id) : miniFicha(s)}</span>`;
-  return `<summary>${g ? mini : ''}<span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${hasta ? `<b>${esc(hasta)}</b>` : ''}<span>${esc(muniCorto(s.municipio))}</span>${km != null ? `<span>a ${esc(fmtKm(km))}</span>` : ''}<span class="est">${est}</span></span>${g ? '' : mini}</span></summary>`;
+  return `<summary>${g ? mini : ''}<span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${cuanto ? `<b>${esc(cuanto)}</b>` : ''}<span>${esc(muniCorto(s.municipio))}</span>${km != null ? `<span>a ${esc(fmtKm(km))}</span>` : ''}<span class="est">${est}</span></span>${g ? '' : mini}</span></summary>`;
 }
 // El día elegido: una fecha, o 'finde' (el finde entero, con su puente). Sin elegir, hoy.
 const diaCartel = () => evVer === 'finde' ? 'finde' : /^\d{4}-/.test(evVer) && evVer >= hoyISO() ? evVer : hoyISO();
@@ -52,7 +53,7 @@ document.addEventListener('click', e => {
 });
 function eventosCartelera(sab) {
   const cs = leerCats(), pasa = l => l.filter(([s]) => cs.has(catDe(s))), todo = catsEventos().every(k => cs.has(k));
-  const hoy = hoyISO(), d = diaCartel(), { a, ...ls } = listaEventos(d, sab, evCerca), [lista, siguen, corta] = [ls.lista, ls.siguen, ls.corta].map(pasa), corto = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('es-ES', o).replace('.', '');
+  const hoy = hoyISO(), d = diaCartel(), { a, z, ...ls } = listaEventos(d, sab, evCerca), [lista, siguen, corta] = [ls.lista, ls.siguen, ls.corta].map(pasa), corto = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('es-ES', o).replace('.', '');
   const dias = []; for (let x = hoy; x <= isoMas(sab, 8); x = isoMas(x, 1)) dias.push(x);
   // El cartel grande: con foto suya, primero los destacados y los 💛.
   const g = corta.filter(([s]) => fotoPropia(s.id)).sort((x, y) => (y[0].destacado ? 2 : 0) + (favIc(y[0]) ? 1 : 0) - (x[0].destacado ? 2 : 0) - (favIc(x[0]) ? 1 : 0))[0];
@@ -65,7 +66,7 @@ function eventosCartelera(sab) {
   return evCabHTML() + tira + `<div class="ct-cab"><h2>${esc(tit)}<small>${n} evento${n === 1 ? '' : 's'}</small></h2><button class="${d === 'finde' ? 'on' : ''}" data-evdia="finde" aria-pressed="${d === 'finde'}">Todo el finde</button><button class="${evCerca ? 'on' : ''}" data-evcerca aria-pressed="${evCerca}" aria-label="Cerca de mí" title="Cerca de mí">${icN('cerca')}</button></div>`
     + (evCerca ? `<p class="muted ct-nota">${casa() ? `A menos de ${KM_CERCA} km. Si no se sabe el sitio exacto, cuenta el centro del municipio.` : 'Buscando dónde estás…'}</p>` : '')
     + focoHTML(lista) + cuerpo + (n ? '' : !todo ? '<div class="card muted">Nada con los filtros que has puesto. <button class="enlace" data-evcats="todas">Ver todo tipo de eventos</button></div>' : sinFavHTML() || `<div class="card muted">Nada ${evCerca ? 'cerca de ti ' : ''}${d === hoy ? 'hoy' : 'ese día'}${siguen.length ? ', salvo lo que sigue abierto' : ''}. Prueba con otro día.</div>`)
-    + sigueHTML('sigue', siguen) + (evCerca ? '' : sinFechaHTML()) + '<div class="ev-luego"><button data-evluego>Ver lo que viene más adelante</button></div>' + (enGrupo() ? propioBotonHTML('evento') : '');
+    + sigueHTML('sigue', siguen, !n) + (n ? '' : vecinosHTML(a, z, cs)) + (evCerca ? '' : sinFechaHTML()) + '<div class="ev-luego"><button data-evluego>Ver lo que viene más adelante</button></div>' + (enGrupo() ? propioBotonHTML('evento') : '');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-evdia]'); if (!b) return; const k = b.dataset.evdia;
   evVer = k === 'finde' && evVer === 'finde' ? '' : k; evFoco = null; render(); });

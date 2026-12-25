@@ -26,7 +26,7 @@ const P = require('./comun');
   console.log('Área metro: La Laguna y Santa Cruz favoritos:', await p.evaluate(() => favMuni('San Cristóbal de La Laguna') && favMuni('Santa Cruz de Tenerife')), '| Arafo no:', await p.evaluate(() => !favMuni('Arafo')));
   await P.tab(p, 'eventos'); await p.waitForTimeout(300);
   const ev = await p.evaluate(() => [...document.querySelectorAll('details.ficha')].map(d => [!!d.querySelector('.fav-ic'), (SITIOS.find(s => s.id === d.dataset.ficha) || {}).municipio]));
-  console.log('Eventos con 💛:', ev.filter(x => x[0]).length, '| todos de Santa Cruz o La Laguna (o Adeje/Garachico):', ev.filter(x => x[0]).every(x => /Santa Cruz|Laguna|Adeje|Garachico/.test(x[1])), '| sin 💛 fuera:', ev.filter(x => !x[0]).every(x => !/Santa Cruz|Laguna/.test(x[1] || '')));
+  console.log('Eventos con 💛:', ev.filter(x => x[0]).length, '| todos de Santa Cruz o La Laguna o Tegueste (o Adeje/Garachico):', ev.filter(x => x[0]).every(x => /Santa Cruz|Laguna|Tegueste|Adeje|Garachico/.test(x[1])), '| sin 💛 fuera:', ev.filter(x => !x[0]).every(x => !/Santa Cruz|Laguna/.test(x[1] || '')));
   await p.$eval('.fav-ic', x => x.closest('details').scrollIntoView({ block: 'center' })); console.log('Captura:', await P.captura(p, 'fav-eventos'));
   await P.tab(p, 'cultura'); await p.evaluate(() => { culSec = 'teatro'; render(); }); await p.waitForTimeout(300);
   console.log('Cartelera (teatro) con 💛:', await p.locator('details.ficha .fav-ic').count());

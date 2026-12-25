@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""📰 Eventos de las webs de 8 ayuntamientos → data/revision.json. Con fecha, salen en Eventos; sin ella, en la caja
+"""📰 Eventos de las webs de los ayuntamientos → data/revision.json. Con fecha, salen en Eventos; sin ella, en la caja
 «📰 Anunciados sin fecha».
 
 Qué lee (todas permiten el acceso en su robots.txt):
@@ -9,6 +9,7 @@ Qué lee (todas permiten el acceso en su robots.txt):
 - Puerto de la Cruz: noticias (API pública de WordPress del propio sitio).
 - La Laguna: eventos de la portada y de /actualidad/eventos/ («Inicio: …») y titulares de noticias.
 - (v134) Candelaria y El Sauzal: su agenda (API pública «The Events Calendar» de WordPress: fechas, lugar, foto).
+- (v176) Güímar: noticias (www.guimar.es/noticias).
 - (v134) Tacoronte: noticias (API pública de WordPress, como Puerto de la Cruz). Icod también la tiene, pero sus noticias
   no se actualizan desde 2025 y las fechas sin año acababan en el año siguiente: no se lee.
 - NO se leen: Santa Úrsula (su robots.txt prohíbe todo acceso de programas), Los Realejos (certificado de la web no
@@ -34,7 +35,7 @@ EVENTO = re.compile(r'concierto|festival|feria|fiesta|romer[ií]a|carnaval|navid
                     r'cine|recital|desfile|carrera|marat[oó]n|torneo|jornadas?|encuentro|tapas|zarzuela|[oó]pera|danza|'
                     r'circo|magia|pregón|procesi|encendido|alumbrado|celebra|homenaje|gala|programa', re.I)
 NO_EVENTO = re.compile(r'pleno|junta de gobierno|presupuesto|licitaci|subvenci|convocatoria|empleo|obras? |comunicado|'
-                       r'bases |ayudas|contrat|tasa|ordenanza|polic[ií]a|vandal|cierre|corte de|tr[aá]fico|'
+                       r'bases |adjudicaci|elecciones|electoral|registro cerrado|ayudas|contrat|tasa|ordenanza|polic[ií]a|vandal|cierre|corte de|tr[aá]fico|'
                        r'busca[n]? (personal|trabajador)|ofertas? de (trabajo|empleo)|selecci[oó]n de personal|vacantes?|'
                        r'puestos? de trabajo|bolsa de|inserci[oó]n laboral|desemple|empleab|donaci[oó]n de sangre|dnie|pasaporte|'
                        r'exposici[oó]n p[uú]blica del|expediente|cuenta general|informaci[oó]n p[uú]blica', re.I)  # (v77) ferias de empleo, no eventos
@@ -326,6 +327,29 @@ def tribe(muni, pref, base):
     return out
 
 
+def guimar():
+    """(v176) Güímar: las 2 primeras páginas de sus noticias (Drupal): titular, foto, entradilla y día («09 Dec», sin año)."""
+    out, base, mes = [], 'https://www.guimar.es', 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
+    for p in (0, 1):
+        lista = get(base + '/noticias' + (f'?page={p}' if p else '')); time.sleep(2)
+        for art in re.findall(r'<li class="view-list-item".*?</li>', lista, re.S):
+            ut = re.search(r'post-title">\s*<a href="(/[^"?#]+)"[^>]*>(.*?)</a>', art, re.S)
+            fp = re.search(r'class="date">(\d{1,2})</span>\s*<span class="date">(\w{3})', art)
+            if not ut or not fp or fp.group(2).lower() not in mes:
+                continue
+            pub = datetime.date(HOY.year, mes.index(fp.group(2).lower()) + 1, int(fp.group(1)))
+            pub = pub.replace(year=pub.year - 1) if pub > HOY else pub
+            tit = limpia(ut.group(2)); cuerpo = ''
+            if es_evento(tit):  # en la lista el texto viene cortado
+                pag = get(base + ut.group(1)); time.sleep(2)
+                cuerpo = (re.search(r'<div property="schema:text"[^>]*field--name-body[^>]*>(.*?)</div>', pag, re.S) or [None, ''])[1]
+            n = de_noticia('Güímar', 'gui', slug(ut.group(1))[:50], tit, base + ut.group(1), cuerpo, pub)
+            if n:
+                foto = re.search(r'<img[^>]+src="([^"]+)"', art)
+                n['foto'] = urllib.parse.urljoin(base, html.unescape(foto.group(1))) if foto else ''; out.append(n)
+    return out
+
+
 def laguna():
     out, base = [], 'https://www.aytolalaguna.es'
     urls = re.findall(r'href="(/actualidad/eventos/[^"?#]+/)"', get(base + '/') + get(base + '/actualidad/eventos/'))
@@ -391,7 +415,7 @@ def main():
     antes = leer(ruta, 'avisos'); previos = {a['id']: a.get('visto', '') for a in antes}
     avisos, notas = [], ['Santa Cruz de Tenerife: su web no responde a programas', 'El Sauzal: su robots.txt no deja entrar a programas']
     limite = (HOY - datetime.timedelta(days=45)).isoformat()
-    for nombre, f in [('Arona', arona), ('Adeje', adeje), ('La Orotava', orotava), ('Puerto de la Cruz', puerto), ('La Laguna', laguna),
+    for nombre, f in [('Arona', arona), ('Adeje', adeje), ('La Orotava', orotava), ('Puerto de la Cruz', puerto), ('La Laguna', laguna), ('Güímar', guimar),
                     ('Candelaria', lambda: tribe('Candelaria', 'can', 'https://www.candelaria.es')),
                     ('Tacoronte', lambda: wp_noticias('Tacoronte', 'tac', 'https://www.tacoronte.es'))]:
         FALLOS.clear(); r, mal = [], ''

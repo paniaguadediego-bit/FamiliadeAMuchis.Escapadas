@@ -47,7 +47,7 @@ async function grupo() {
   ok('Votación: sigue viva al pasar su primera fecha', await p.evaluate(() => proximosPlanes().length === 1));
   ok('Votación: la fecha pasada ya no se ofrece', await p.evaluate(() => (votacionHTML(NUBE.planes[0]).match(/data-plan="votar"/g) || []).length === 2));
   await p.evaluate(() => fijar('a', masDias(hoyISO(), 6))); await w(p, 300);
-  ok('Fijar: día nuevo y sin «hasta» anterior', await p.evaluate(() => { const x = __store.planes.a; return x.fecha === masDias(hoyISO(), 6) && !x.hasta && !x.opciones; }));
+  ok('Fijar: día nuevo y la vuelta, movida con él (3 días), no la anterior', await p.evaluate(() => { const x = __store.planes.a; return x.fecha === masDias(hoyISO(), 6) && x.hasta === masDias(hoyISO(), 8) && !x.opciones; }));
   await ponerPlan(p, { fecha: -3, opciones: [-3, -2] });
   ok('Votación con todas las fechas pasadas: ya no sale', await p.evaluate(() => proximosPlanes().length === 0));
   // Formulario a medias mientras el grupo marca algo.

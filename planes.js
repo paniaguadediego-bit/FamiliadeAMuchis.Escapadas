@@ -53,15 +53,21 @@ async function proponerPlan(d) {
   if (sitioId && sitioId.startsWith('ag-')) destino = ((sitio(sitioId) || {}).nombre || destino).slice(0, 80);
   if (!sitioId && !destino) destino = isla !== 'tenerife' ? `Finde en ${ISLAS[isla].nombre}` : '';
   if (!sitioId && !destino) return alert('¿A dónde? Escribe un sitio o un destino.');
+  if ((d.opciones || []).some(f => f && f < hoyISO())) return alert('Una de las otras fechas ya ha pasado.');
+  const formAntes = planForm, escrito = Object.fromEntries(Object.entries(BORRADOR).filter(([k]) => k.startsWith('pl-'))); // por si no se puede enviar
   planForm = null; borrarBorrador(/^pl-/);
-  const planB = leerB(d.planB);
+  const planB = leerB(d.planB), dias = d.hasta && d.hasta > d.fecha ? durDias([d.fecha, d.hasta]) : 0;
   // 🗳️ Varias fechas para votar: la primera hace de fecha del plan hasta que quien propone fije una.
   const opciones = [...new Set([d.fecha, ...(d.opciones || [])].filter(f => /^\d{4}-\d{2}-\d{2}$/.test(f || '') && f >= hoyISO()))].sort().slice(0, 3);
   if (opciones.length > 1) d.fecha = opciones[0];
+  const hasta = dias ? masDias(d.fecha, dias) : ''; // (v176) la vuelta va con la ida: antes, con otra fecha más temprana, el plan duraba hasta la vuelta de la primera
   try {
-    await colPlanes().add({ ...(opciones.length > 1 ? { opciones, votos: {} } : {}), sitioId, destino, isla, fecha: d.fecha, hasta: d.hasta && d.hasta > d.fecha ? d.hasta : '', nota: String(d.nota || '').trim().slice(0, 300),
+    await colPlanes().add({ ...(opciones.length > 1 ? { opciones, votos: {} } : {}), sitioId, destino, isla, fecha: d.fecha, hasta, nota: String(d.nota || '').trim().slice(0, 300),
       propone: NUBE.user.uid, apuntados: [NUBE.user.uid], creado: firebase.firestore.FieldValue.serverTimestamp(), ...(planB ? { planB } : {}) });
-  } catch (e) { alert('No se pudo proponer (' + (e.code || e.message) + '). ¿Están publicadas las reglas nuevas?'); }
+  } catch (e) {
+    if (!planForm) { planForm = formAntes; Object.assign(BORRADOR, escrito); } // lo escrito vuelve al formulario
+    alert('No se pudo proponer (' + (e.code || e.message) + '). No se ha perdido lo que has escrito: prueba otra vez.');
+  }
   refrescarVista();
 }
 // ---------- 🅱️ plan B ----------
@@ -101,7 +107,7 @@ function planBHTML(p) {
       ${b ? '' : (() => { const ideas = ideasB(p); return ideas.length ? `<div class="ideas-b">Ideas de plan B para ese día:${ideas.map(x => `<div class="idea-b"><button class="plan-b-s" data-irficha="${esc(x.id)}">${tipoIc(x.tipo)} ${esc(x.nombre)}</button><small class="muted"> ${esc(x.municipio)}</small><button class="sec mini" data-plan="b-usar" data-id="${esc(p.id)}" data-sitio="${esc(x.id)}">🅱️ Usar</button></div>`).join('')}</div>` : ''; })()}</div>`;
   }
   if (planBForm === p.id) {
-    h += `<div class="plan-b-form"><input id="pb-${esc(p.id)}" list="pl-sitios-b" maxlength="80" aria-label="Plan B: un sitio de la app o lo que queráis" placeholder="🅱️ Plan B: un sitio de la app o lo que queráis" value="${esc(bs ? bs.nombre : b ? b.destino : '')}">
+    h += `<div class="plan-b-form"><input id="pb-${esc(p.id)}" list="pl-sitios-b" maxlength="80" aria-label="Plan B: un sitio de la app o lo que queráis" placeholder="Sitio o lo que queráis" value="${esc(bs ? bs.nombre : b ? b.destino : '')}">
       <datalist id="pl-sitios-b">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>
       <div class="row"><button class="mini" data-plan="b-guardar" data-id="${esc(p.id)}">Guardar</button>${b ? `<button class="sec mini" data-plan="b-quitar" data-id="${esc(p.id)}">Quitar plan B</button>` : ''}<button class="sec mini" data-plan="b-cerrar">Cancelar</button></div></div>`;
   } else if (b) h += `<div class="plan-b">🅱️ <span>Plan B:</span> ${nombreB} <button class="sec mini" data-plan="b-abrir" data-id="${esc(p.id)}" aria-label="Cambiar plan B">✏️</button></div>`;
@@ -136,7 +142,7 @@ function votar(id, f) {
 function fijar(id, f) {
   const D = firebase.firestore.FieldValue;
   const p = (NUBE.planes || []).find(x => x.id === id) || {};
-  colPlanes().doc(id).update({ fecha: f, ...(p.hasta && p.hasta < f ? { hasta: '' } : {}), opciones: D.delete(), votos: D.delete() }).catch(e => alert('No se pudo (' + (e.code || e.message) + ').'));
+  colPlanes().doc(id).update({ fecha: f, ...(p.hasta ? { hasta: p.hasta > p.fecha ? masDias(f, durDias([p.fecha, p.hasta])) : '' } : {}), opciones: D.delete(), votos: D.delete() }).catch(e => alert('No se pudo (' + (e.code || e.message) + ').'));
 }
 // 💬 Comentarios de cada plan (idea de Howbout): grupos/{gid}/comentarios/{id} = { planId, uid, texto, creado }.
 // Una sola escucha para todo el grupo; cada uno escribe y borra solo lo suyo.
@@ -160,7 +166,7 @@ function comentar(planId) {
   const i = document.getElementById('cm-' + planId), t = (i && i.value || '').trim().slice(0, 300); if (!t) return;
   i.value = ''; borrarBorrador(/^cm-/); i.blur();
   NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('comentarios').add({ planId, uid: NUBE.user.uid, texto: t, creado: Date.now() })
-    .catch(e => alert('No se pudo enviar (' + (e.code || e.message) + ').'));
+    .catch(e => { const k = 'cm-' + planId, x = document.getElementById(k); if (!(x && x.value)) { BORRADOR[k] = t; ponerBorrador(); } alert('No se pudo enviar (' + (e.code || e.message) + ').'); });
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('cm-')) comentar(e.target.id.slice(3)); });
 function planHTML(p, { conSitio = true, compacto = false } = {}) {
@@ -187,21 +193,22 @@ function planHTML(p, { conSitio = true, compacto = false } = {}) {
 }
 // Formulario: desde una ficha (sitio fijo) o desde un día de la agenda (sitio, destino libre u otra isla).
 function formPlanHTML(f) {
-  const s = f.sitioId && sitio(f.sitioId), v = s && esEvento(s) ? proximaVez(s) : null; // (v150) un evento se propone para su día, no para el sábado
-  const sab = f.carrusel === 'a' && f.sabado ? f.sabado : v ? (v[0] > hoyISO() ? v[0] : hoyISO()) : f.sabado || proximoSabado(), unDia = v && v[0] === v[1];
-  return `<div class="card plan-form">
+  const s = f.sitioId && sitio(f.sitioId), v = s && esEvento(s) ? tab === 'eventos' && !evLargo && diaCartel() !== 'finde' && proximaVez(s, diaCartel()) || proximaVez(s) : null; // (v150) un evento se propone para su día, no para el sábado
+  const desdeHoy = x => x > hoyISO() ? x : hoyISO(); // en domingo, «este sábado» ya ha pasado
+  const sab = desdeHoy(f.carrusel === 'a' && f.sabado ? f.sabado : v ? v[0] : f.sabado || proximoSabado()), unDia = v && v[0] === v[1];
+  return `<div class="card plan-form" id="plan-form">
     ${s ? `<b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b>` : `${Object.values(ISLAS).filter(i => i.activa).length > 1 ? `<label class="muted" for="pl-isla">Isla</label>
       <select id="pl-isla">${Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => `<option value="${k}">${i.ic} ${esc(i.nombre)}</option>`).join('')}</select>` : ''}
       <label class="muted" for="pl-destino">¿A dónde?</label>
-      <input id="pl-destino" list="pl-sitios" maxlength="80" aria-label="Un sitio de la app o lo que queráis («Finde en La Palma»)" placeholder="Un sitio de la app o lo que queráis («Finde en La Palma»)">
+      <input id="pl-destino" list="pl-sitios" maxlength="80" placeholder="Sitio o lo que queráis">
       <datalist id="pl-sitios">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>`}
     <div class="row"><div style="flex:1"><label class="muted" for="pl-fecha">Día</label><input type="date" id="pl-fecha" value="${sab}" min="${hoyISO()}"></div>
       ${unDia ? '' : `<div style="flex:1"><label class="muted" for="pl-hasta">Hasta (opcional)</label><input type="date" id="pl-hasta" min="${hoyISO()}"></div>`}</div>
     ${unDia ? '' : `<details class="pl-votar"><summary>🗳️ ¿No sabéis qué día? Añade otras fechas y que el grupo vote</summary>
       <div class="row"><div style="flex:1"><label class="muted" for="pl-op2">Otra fecha</label><input type="date" id="pl-op2" min="${hoyISO()}"></div>
         <div style="flex:1"><label class="muted" for="pl-op3">Y otra</label><input type="date" id="pl-op3" min="${hoyISO()}"></div></div></details>`}
-    <input id="pl-nota" maxlength="300" aria-label="Hora, punto de encuentro, barco… (opcional)" placeholder="Hora, punto de encuentro, barco… (opcional)">
-    <input id="pl-b" list="pl-sitios-b" maxlength="80" aria-label="Plan B por si acaso (opcional)" placeholder="🅱️ Plan B por si acaso (opcional)">
+    <label class="muted" for="pl-nota">Nota (opcional)</label><input id="pl-nota" maxlength="300" placeholder="Hora, lugar de quedada…">
+    <label class="muted" for="pl-b">🅱️ Plan B (opcional)</label><input id="pl-b" list="pl-sitios-b" maxlength="80" placeholder="Por si llueve o cierra">
     <datalist id="pl-sitios-b">${SITIOS.map(x => `<option value="${esc(x.nombre)}">`).join('')}</datalist>
     <div class="row"><button data-plan="crear">📅 Proponer al grupo</button><button class="sec" data-plan="cerrar">Cancelar</button></div></div>`;
 }
@@ -308,10 +315,16 @@ document.addEventListener('click', e => {
 });
 
 
+// (v176) El formulario, justo debajo de la cabecera: centrado, en un móvil bajo quedaba medio tapado (como el de añadir, v173).
+function verPlanForm() { const f = document.querySelector('.plan-form'), h = document.querySelector('header'); if (!f) return; fijarFicha('plan-form', (h ? h.offsetHeight : 0) + 10); }
+document.addEventListener('change', e => { // la vuelta no puede ser antes que la ida
+  if (e.target.id !== 'pl-fecha') return; const h = document.getElementById('pl-hasta'); if (!h) return;
+  h.min = e.target.value || hoyISO(); if (h.value && h.value < h.min) { h.value = ''; delete BORRADOR['pl-hasta']; }
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   const a = b.dataset.plan, id = b.dataset.id, val = k => (document.getElementById(k) || {}).value || '';
-  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado, carrusel: b.dataset.carrusel }; render(); const f = document.querySelector('.plan-form'); if (f) f.scrollIntoView({ block: 'center' }); }
+  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado, carrusel: b.dataset.carrusel }; render(); verPlanForm(); }
   else if (a === 'cerrar') { planForm = null; borrarBorrador(/^pl-/); render(); }
   else if (a === 'crear') proponerPlan({ sitioId: planForm && planForm.sitioId, destino: val('pl-destino'), isla: val('pl-isla') || 'tenerife', fecha: val('pl-fecha'), opciones: [val('pl-op2'), val('pl-op3')], hasta: val('pl-hasta'), nota: val('pl-nota'), planB: val('pl-b') });
   else if (a === 'si' || a === 'no') apuntarse(id, a === 'si');
@@ -321,7 +334,7 @@ document.addEventListener('click', e => {
   else if (a === 'coment-borrar') { confirmar({ ic: '💬', titulo: '¿Borrar tu comentario?', si: 'Sí, borrar', peligro: true }).then(ok => { if (ok) NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('comentarios').doc(id).delete().catch(() => {}); }); }
   else if (a === 'fijar') fijar(id, b.dataset.f);
   else if (a === 'cancelar') cancelarPlan(id);
-  else if (a === 'b-abrir') { planBForm = id; borrarBorrador(/^pb-/); render(); const f = document.getElementById('pb-' + id); if (f) f.focus(); }
+  else if (a === 'b-abrir') { planBForm = id; borrarBorrador(/^pb-/); render(); const f = document.getElementById('pb-' + id); if (f) { f.focus({ preventScroll: true }); f.closest('.plan-b-form').scrollIntoView({ block: 'center' }); } }
   else if (a === 'b-cerrar') { planBForm = null; borrarBorrador(/^pb-/); render(); }
   else if (a === 'b-guardar') { const b = leerB(val('pb-' + id)); if (!b) return alert('Escribe el plan B.'); guardarB(id, b); }
   else if (a === 'b-quitar') guardarB(id, null);
