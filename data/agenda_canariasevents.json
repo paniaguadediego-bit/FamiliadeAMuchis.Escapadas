@@ -1,6 +1,6 @@
 {
 "fuente": "Canarias Events · canarias.events",
-"actualizado": "2026-12-24T07:39Z",
+"actualizado": "2026-12-25T06:47Z",
 "eventos": [
 {
 "id": "ce-b014d72a-ii-bel-n-participativo-del-municipio",
@@ -127,6 +127,24 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-16T08:47:25",
 "visto": ""
+},
+{
+"id": "ce-2c5128e3-bel-n-de-presidencia-del-gobierno",
+"nombre": "Belén de Presidencia del Gobierno",
+"desde": "2026-12-02",
+"hasta": "2027-01-04",
+"lugar": "Presidencia del Gobierno de Canarias, Av. José Manuel Guimerá, 1",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "feria",
+"extracto": "Belén artesanal del colectivo Amigos del Belén de La Laguna, instalado en la sede de Presidencia del Gobierno de Canarias. Horario de visita: de lunes a viernes, 09:00–20:00. Cerrado el 24, 25 y 31 de diciembre y el 1 de enero; horarios…",
+"foto": "",
+"url": "https://canarias.events/es/tenerife/event/2c5128e3-bel-n-de-presidencia-del-gobierno/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12",
+"visto": "2026-12-25"
 },
 {
 "id": "ce-df2a4ee9-juguetes-del-mar",
@@ -540,24 +558,6 @@
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-11-21T20:26:07",
-"visto": ""
-},
-{
-"id": "ce-6cdedf37-representaci-n-del-bel-n-viviente-a-cargo-del-g",
-"nombre": "Representación del Belén Viviente a cargo del grupo de Catequesis de la Parroquia de Araya.",
-"desde": "2026-12-24",
-"hasta": "2026-12-24",
-"lugar": "Parroquia de Araya",
-"municipio": "Candelaria",
-"categoria": "feria",
-"extracto": "Representación del Belén Viviente a cargo del grupo de Catequesis de la Parroquia de Araya. 19:00 Representación.",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/Belen-Viviente-07-scaled-namcRQ14ROfG9B4suv30rToQb24AZ3.jpg",
-"url": "https://canarias.events/es/tenerife/event/6cdedf37-representaci-n-del-bel-n-viviente-a-cargo-del-grupo-de-catequesis-de-la-parroquia-de-araya/",
-"lat": null,
-"lon": null,
-"aprox": false,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-01T09:19:55",
 "visto": ""
 },
 {
@@ -1425,24 +1425,6 @@
 "visto": ""
 },
 {
-"id": "ce-e75dedd7-campanadas-2027",
-"nombre": "Campanadas 2027",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza de la Constitución",
-"municipio": "La Orotava",
-"categoria": "otros",
-"extracto": "La Plaza de la Constitución de La Orotava acogerá las Campanadas 2027 para despedir el año y dar la bienvenida al nuevo calendario con música y actuaciones en directo. Programa musical: - K-Narias - St. Pedro - Tonny Tun Tun - Grupo…",
-"foto": "",
-"url": "https://canarias.events/es/tenerife/event/e75dedd7-campanadas-2027/",
-"lat": null,
-"lon": null,
-"aprox": false,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-05T08:47:25",
-"visto": ""
-},
-{
 "id": "ce-1d0fe45c-campanadas-2027-en-la-orotava",
 "nombre": "Campanadas 2027 en La Orotava",
 "desde": "2026-12-31",
@@ -1801,6 +1783,24 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-21T19:01:32",
 "visto": "2026-12-22"
+},
+{
+"id": "ce-d6fc1da1-bel-n-de-cajacanarias",
+"nombre": "Belén de CajaCanarias",
+"desde": "2027-01-05",
+"hasta": "2027-01-05",
+"lugar": "Fundación CajaCanarias, Plaza del Patriotismo, 1",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "feria",
+"extracto": "Belén de la Fundación CajaCanarias, visitable hasta el 5 de enero de 2027.",
+"foto": "",
+"url": "https://canarias.events/es/tenerife/event/d6fc1da1-bel-n-de-cajacanarias/",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12",
+"visto": "2026-12-25"
 },
 {
 "id": "ce-b3898d36-cabalgata-anunciadora-municipal-de-los-reyes-ma",
@@ -4608,7 +4608,6 @@
 "https://canarias.events/es/tenerife/event/c1b6811e-la-ropa-vieja-de-cuca/": "2026-11-08T23:21:35",
 "https://canarias.events/es/tenerife/event/c89fda48-acto-literario-musical-por-el-d-a-internacional-de-la-no-violencia-contra-la-mujer/": "2026-11-11T14:37:49",
 "https://canarias.events/es/tenerife/event/b5f48fad-los-m-sicos-de-bremen/": "2026-11-29T08:49:08",
-"https://canarias.events/es/tenerife/event/5377e755-luc-a-gal-n-en-tenerife-maternidad-real/": "2026-09-28T06:54:47",
 "https://canarias.events/es/tenerife/event/772d8031-mao-fujita/": "2026-11-11T14:30:56",
 "https://canarias.events/es/tenerife/event/4bfdbdb0-maru-candel/": "2026-11-05T07:12:26",
 "https://canarias.events/es/tenerife/event/16edf443-michel-gallero/": "2026-11-05T07:12:22",
@@ -4624,7 +4623,6 @@
 "https://canarias.events/es/tenerife/event/882ff6a0-pablo-sainz-villegas/": "2026-11-22T20:19:15",
 "https://canarias.events/es/tenerife/event/a5a8fa07-pajarillos-en-la-cabeza/": "2026-11-14T14:34:34",
 "https://canarias.events/es/tenerife/event/90ad6e3e-paquito-d-rivera-tr-o/": "2026-11-23T20:19:43",
-"https://canarias.events/es/tenerife/event/e44617cd-paul-lewis/": "2026-11-02T12:13:17",
 "https://canarias.events/es/tenerife/event/b943a4a8-actuaci-n-del-grupo-los-cantadores-en-la-plaza-de-la-vigilia/": "2026-12-10T20:22:59",
 "https://canarias.events/es/tenerife/event/45f4e24a-petite-lorena-tremenda/": "2026-12-17T08:49:42",
 "https://canarias.events/es/tenerife/event/52dbe6d7-phil-collins-tribute-show/": "2026-11-16T14:30:54",
@@ -4647,7 +4645,6 @@
 "https://canarias.events/es/tenerife/event/222680f9-concierto-especial-de-santa-cecilia/": "2026-11-21T20:22:48",
 "https://canarias.events/es/tenerife/event/c769b5ba-pasacalles-y-rondas-de-lo-divino-con-parrandas-enam-rate-de-la-navidad-en-candelaria/": "2026-12-01T09:18:27",
 "https://canarias.events/es/tenerife/event/d814e297-encendido-del-alumbrado-navide-o-de-el-rosario/": "2026-11-12T14:38:26",
-"https://canarias.events/es/tenerife/event/779b959c-charla-sobre-violencia-obst-trica-y-los-derechos-durante-el-embarazo-parto-y-posparto/": "2026-11-18T08:25:34",
 "https://canarias.events/es/tenerife/event/3311780a-tardeo-juvenil/": "2026-12-14T20:05:33",
 "https://canarias.events/es/tenerife/event/5ffca836-tchaikovsky-s-symphony-no-4/": "2026-11-02T12:13:25",
 "https://canarias.events/es/tenerife/event/949c5270-tesoros-del-bosque/": "2026-12-02T08:51:57",
@@ -4706,9 +4703,7 @@
 "https://canarias.events/es/tenerife/event/9c06ca37-un-juguete-mil-ilusiones/": "2026-11-16T14:40:37",
 "https://canarias.events/es/tenerife/event/c2430314-xiv-certamen-de-cortos-probosco/": "2026-10-29T09:30:35",
 "https://canarias.events/es/tenerife/event/c358e650-taller-de-meditaci-n-e-inteligencia-emocional/": "2026-10-15T07:37:58",
-"https://canarias.events/es/tenerife/event/92d90b1a-preestreno-del-documental-i-m-watchin-you-guachinches-de-tenerife/": "2026-09-24T06:52:30",
 "https://canarias.events/es/tenerife/event/04a3c001-paleoimagen-momias-guanches-medicina/": "2026-12-19T16:05:33",
-"https://canarias.events/es/tenerife/event/f2312ca2-mi-primer-festival-infantil/": "2026-09-13T22:45:39",
 "https://canarias.events/es/tenerife/event/dec13609-tejiendo-lazos-mi-hijo-a-adolescente-y-yo/": "2026-09-29T19:12:48",
 "https://canarias.events/es/tenerife/event/3944da74-c-a-pieles-espect-culo-arona/": "2026-10-01T14:23:31",
 "https://canarias.events/es/tenerife/event/0c1fb892-taller-de-confecci-n-de-la-fantas-a-de-carnaval-2027/": "2026-10-08T12:10:44",
@@ -4764,7 +4759,6 @@
 "https://canarias.events/es/tenerife/event/fdb06fe0-fin-de-a-o-infantil/": "2026-12-23T02:04:04",
 "https://canarias.events/es/tenerife/event/c5d23e51-ballets-de-tenerife-90-a-os-de-danza-homenaje-a-un-legado-miguel-navarro/": "2026-12-20T14:01:56",
 "https://canarias.events/es/tenerife/event/08af6e63-jornada-familiar-de-navidad-en-el-pit/": "2026-12-23T01:53:46",
-"https://canarias.events/es/tenerife/event/8b6c71f2-club-de-escritura-la-l-con-la-a/": "2026-11-22T20:23:32",
 "https://canarias.events/es/tenerife/event/dc1a029e-club-de-escritura-la-l-con-la-a/": "2026-12-02T08:49:43",
 "https://canarias.events/es/tenerife/event/a2642e92-el-zapatero-real/": "2026-12-23T01:57:05",
 "https://canarias.events/es/tenerife/event/5903c546-concierto-extraordinario-de-navidad-en-el-lago-marti-nez/": "2026-12-23T01:31:17",
@@ -4774,6 +4768,7 @@
 "https://canarias.events/es/tenerife/event/89990a69-navidad-por-barrios-en-la-rambla/": "2026-12-18T10:04:44",
 "https://canarias.events/es/tenerife/event/e6381d38-representaci-n-del-bel-n-viviente-de-tamaimo/": "2026-12-23T00:39:09",
 "https://canarias.events/es/tenerife/event/e9ab7367-actividades-de-navidad-en-la-casa-de-la-juventud/": "2026-12-23T01:24:56",
-"https://canarias.events/es/tenerife/event/514d5240-pases-de-videomapping-la-llave-de-la-navidad/": "2026-12-01T09:19:39"
+"https://canarias.events/es/tenerife/event/514d5240-pases-de-videomapping-la-llave-de-la-navidad/": "2026-12-01T09:19:39",
+"https://canarias.events/es/tenerife/event/6cdedf37-representaci-n-del-bel-n-viviente-a-cargo-del-grupo-de-catequesis-de-la-parroquia-de-araya/": "2026-12-01T09:19:55"
 }
 }

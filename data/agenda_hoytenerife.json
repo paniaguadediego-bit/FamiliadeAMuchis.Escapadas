@@ -1,6 +1,6 @@
 {
 "fuente": "Hoy Tenerife · hoytenerife.app",
-"actualizado": "2026-12-24T07:39Z",
+"actualizado": "2026-12-25T06:47Z",
 "eventos": [
 {
 "id": "ht-materialidad-y-demora-centro-de-arte-l-recova-santa-cruz",
@@ -396,24 +396,6 @@
 "aprox": false,
 "verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
 "lm": "",
-"visto": ""
-},
-{
-"id": "ht-representacion-del-belen-viviente-a-cargo-del-grupo-de-c",
-"nombre": "Representación del belén viviente a cargo del grupo de catequesis",
-"desde": "2026-12-24",
-"hasta": "2026-12-24",
-"lugar": "Parroquia de Araya",
-"municipio": "Candelaria",
-"categoria": "feria",
-"extracto": "Esta representación del belén viviente corre a cargo del grupo de catequesis y se celebra en la Parroquia de Araya, en Candelaria (Tenerife). El jueves 24 de diciembre a las 19:00 horas.",
-"foto": "https://www.hoytenerife.app/images/planes/073434c61a53a86815d50e4deb717372cb11e31f22736705fcd7be5ab4895542/b8b507880073f9ac8995bb978bfd8054f02032f0c5bbd0f5d0f468ac3c189199/1920x1080/jpg/",
-"url": "https://www.hoytenerife.app/planes/representacion-del-belen-viviente-a-cargo-del-grupo-de-catequesis-parroquia-de-araya-candelaria/",
-"lat": 28.362924,
-"lon": -16.3938458,
-"aprox": false,
-"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "2026-12-04",
 "visto": ""
 },
 {
@@ -6289,6 +6271,7 @@
 "https://www.hoytenerife.app/planes/senderismo-por-el-interior-del-parque-rural-de-teno-santiago-del-teide/": "",
 "https://www.hoytenerife.app/planes/excursion-a-siam-park-con-entradas-desde-el-sur-de-tenerife-los-gigantes/": "",
 "https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-basica-piramides-de-guimar-s-a-u-guimar/": "",
-"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/": ""
+"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/": "",
+"https://www.hoytenerife.app/planes/representacion-del-belen-viviente-a-cargo-del-grupo-de-catequesis-parroquia-de-araya-candelaria/": "2026-12-04"
 }
 }
