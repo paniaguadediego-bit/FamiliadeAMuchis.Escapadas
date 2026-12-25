@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-24T06:45Z",
+"actualizado": "2026-12-25T01:29Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
@@ -86,38 +86,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
-},
-{
-"id": "rv-can-48016",
-"municipio": "Candelaria",
-"clase": "agenda",
-"titulo": "Misas de Nochebuena.",
-"url": "https://www.candelaria.es/event/misas-de-nochebuena-3/",
-"desde": "2026-12-24",
-"categoria": "otros",
-"hasta": "2026-12-24",
-"lugar": "",
-"extracto": "24 de Diciembre. 18.00 h. Araya. 19.00 h. Igueste 20.00 h. Las Cuevecitas. 23.00 h. Basílica de Candelaria 24.00 h. Barranco Hondo Las misas de Navidad en la Basílica serán el viernes 25 a las 8.00, 10.00, 12.00 y 18.00 h.",
-"foto": "https://www.candelaria.es/wp-content/uploads/Captura-de-pantalla-2026-11-19-154501-2.png",
-"lat": null,
-"lon": null,
-"visto": ""
-},
-{
-"id": "rv-can-48018",
-"municipio": "Candelaria",
-"clase": "agenda",
-"titulo": "Representación del Belén Viviente a cargo del grupo de Catequesis de la Parroquia de Araya.",
-"url": "https://www.candelaria.es/event/representacion-del-belen-viviente-a-cargo-del-grupo-de-catequesis-de-la-parroquia-de-araya/",
-"desde": "2026-12-24",
-"categoria": "feria",
-"hasta": "2026-12-24",
-"lugar": "",
-"extracto": "Jueves 24 de Diciembre. 19:00 horas. Lugar: Parroquia de Araya.",
-"foto": "https://www.candelaria.es/wp-content/uploads/Belen-Viviente-07-scaled.jpg",
-"lat": null,
-"lon": null,
-"visto": ""
 },
 {
 "id": "rv-lagn-los-cinco-cementerios-de-la-laguna-abriran-durante",
@@ -1114,6 +1082,22 @@
 "lat": 28.052973,
 "lon": -16.713093,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-pue-30824",
+"municipio": "Puerto de la Cruz",
+"clase": "noticia",
+"titulo": "Periplo arranca hoy en Puerto de la Cruz con las crónicas de Brandoli, la distopía de Volpi y la exposición ‘Travesías:",
+"url": "https://www.puertodelacruz.es/noticias/2026/10/19/buenos-dperiplo-arranca-hoy-en-puerto-de-la-cruz-con-las-cronicas-de-brandoli-la-distopia-de-volpi-y-la-exposicion-travesiasias/",
+"desde": "2027-10-25",
+"categoria": "musica",
+"hasta": "2027-10-25",
+"lugar": "",
+"extracto": "El festival reúne hasta el domingo 25 de octubre a una treintena de autores y abre su programación con la presentación de ‘Carbonara con nata’, de Javier Brandoli; ‘La República’, de Jorge Volpi, y el fotolibro ‘Travesías. Menores…",
+"foto": "https://www.puertodelacruz.es/sitecontent/uploads/2026/10/festival-periplo-2026.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-25"
 },
 {
 "id": "rv-gui-marca-gastronomica-y-producto-local-raiz-del-valle",
