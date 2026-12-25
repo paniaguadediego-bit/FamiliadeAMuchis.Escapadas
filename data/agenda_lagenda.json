@@ -1,6 +1,6 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2026-12-24T06:19Z",
+"actualizado": "2026-12-25T01:27Z",
 "completo": true,
 "ignorar": [
 "https://lagenda.org/programacion/27-festival-de-navidad-troveros-de-asieta-tenerife-leal-teatro-diciembre-2026-44744",
@@ -223,23 +223,6 @@
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true
-},
-{
-"id": "lg-44634",
-"nombre": "Feria de Navidad - La Orotava 2026",
-"desde": "2026-11-27",
-"hasta": "2026-12-24",
-"lugar": "",
-"municipio": "La Orotava",
-"categoria": "feria",
-"extracto": "Tradicional Feria de Navidad. La Orotava se llenará de ambiente navideño, ilusión y comercio local con una nueva edición de esta feria, donde podrás encontrar regalos y detalles ideales para estas… Del 27 de noviembre al 8 de diciembre y del 11 al 24 de diciembre. Plaza de la Constitución de La Orotava.11:00 a 20:00",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/feria-de-la-navidad-orotava-2026.jpg",
-"url": "https://lagenda.org/programacion/feria-de-navidad-la-orotava-2026-tenerife-noviembre-diciembre-44634",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": null,
-"lon": null,
-"aprox": false
 },
 {
 "id": "lg-44702",
@@ -3613,23 +3596,6 @@
 "visto": "",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-45084",
-"nombre": "Yexza Lara & Pablo Selnik",
-"desde": "2026-12-24",
-"hasta": "2026-12-24",
-"lugar": "Santa Cruz",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "feria",
-"extracto": "Song Jam, Especial Navidad en Santa Cruz de Tenerife con Yexza Lara y Pablo Selnik 17:30 en Crudo Tenerife",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/yexzaypablo_0.jpg",
-"url": "https://lagenda.org/programacion/yexza-lara-pablo-selnik-tenerife-crudo-concierto-diciembre-2026-45084",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "2026-12-23",
-"lat": 28.5685,
-"lon": -16.15798,
 "aprox": true
 },
 {
