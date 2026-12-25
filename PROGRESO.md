@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v175 · Icono nuevo: el Teide (2026-12-25)
+- El icono azul con las islas (provisional, de la v11) no pegaba con la interfaz. Elegido por el usuario entre tres: el Teide nevado con el sol coral sobre
+  amarillo, en los colores de la app. Cambia en el móvil, en la pantalla que sale al abrir y en el Resumen del año.
+- El color de arranque pasa de verde a blanco, como la cabecera.
+- Con la app ya instalada, el icono puede tardar unos días en cambiar; si no cambia, quitarla e instalarla otra vez.
+
 ## v174 · El municipio, por la ubicación (2026-12-24)
 - Al añadir un sitio o un evento salía «Adeje» ya elegido (el primero de la lista). Ahora empieza en «Elige municipio» y se rellena al poner la ubicación.
 - Es el del sitio del catálogo más cercano, así que cerca de un límite puede fallar: el formulario lo dice y se puede cambiar. Si lo eliges tú, ya no se toca.

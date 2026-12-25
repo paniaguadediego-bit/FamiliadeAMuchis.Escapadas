@@ -1,16 +1,17 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v174**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v175**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. Un solo diseño y un solo modo. Tarea cerrada: no queda nada a medias.
 
-## Hecho en esta sesión (v170-v174; el detalle y lo anterior, en `PROGRESO.md`)
+## Hecho en esta sesión (v170-v175; el detalle y lo anterior, en `PROGRESO.md`)
 - **v170** 🧹 quitado del todo el diseño de antes (sigue en git, v169): casi todos los `.js`, `styles.css`, `nuevo.css`, `index.html`, pruebas y `.claude/rules/pantallas.md`.
 - **v171** 📷 tu foto en un sitio, solo en tu móvil y sin datos ocultos; va en la copia: `misfotos.js` (nuevo), `app.js`, `nuevo.js`, `pruebas/fotos_mias.js`.
 - **v172** el formulario dice «evento» o «sitio» (`propios.js`); la guagua de El Sauzal al Socorro lo dice en el nombre, no era un duplicado
   (`salida_en_guagua` en `herramientas/agenda_otras.py`, `pruebas/lectores.py`).
 - **v173** el formulario de añadir se abre a la vista y no desaparece al cambiar de tipo (`verFormPropio` en `propios.js`).
 - **v174** el municipio sale de la ubicación; si lo eliges tú, manda el tuyo (`ponerUbicacion`, `muniMano` en `propios.js`). Prueba: `pruebas/formulario_propio.js`.
+- **v175** icono y pantalla de arranque nuevos, el Teide (`icons/`, `manifest.json`, `index.html`): opción C, elegida por el usuario.
 
 ## Siguiente paso exacto
 Si el usuario cuenta cómo le ha ido en el móvil (foto propia, teclado en el formulario), arreglar eso primero. Si solo dice «Sigue» o «continúa»: repasar los
@@ -22,7 +23,8 @@ escrito, que no traigan nada mal elegido de entrada. Empezar por una captura de 
 - Otras islas: aplazado por el usuario (esqueleto en `islas.js`).
 - Coordenada dudosa de la Ermita de Santa Catalina: sin fuente que la confirme.
 
-## Por probar en el móvil del usuario (nada de v170-v174 se ha visto en un móvil real)
+## Por probar en el móvil del usuario (nada de v170-v175 se ha visto en un móvil real)
+- Si cambia el icono en la app ya instalada (puede tardar días; si no, reinstalar).
 - Poner una foto con la cámara y desde la galería (en las pruebas, solo archivos simulados).
 - Si el teclado tapa algo en el formulario de añadir.
 - Planes con otra persona del grupo (proponer, apuntarse, votar, comentar) y el botón atrás con la app instalada.
@@ -39,7 +41,7 @@ escrito, que no traigan nada mal elegido de entrada. Empezar por una captura de 
 - Maquetas A/B/C del rediseño (enlace en `IDEAS.md`): no borrarlas.
 
 ## Verificación
-Última pasada (v174): 44 pruebas, lectores y modo avión, bien.
+Última pasada (v175): 44 pruebas, lectores y modo avión, bien.
 ```bash
 node pruebas/coherencia.js            # versiones, documentos y datos (1 segundo)
 ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/tmp/s.$$ 2>&1 && ! grep -q "❌" /tmp/s.$$ && echo "ok {}" || { echo "MAL {}"; grep "❌" /tmp/s.$$; }'
@@ -48,4 +50,4 @@ for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/Fam
 ```
 Modo avión: la prueba usada no está en el repo (`comun.js` bloquea el service worker). Con Playwright: abrir con el service worker permitido, recargar, `setOffline(true)`,
 recargar y comprobar que `SITIOS` y las agendas cargan sin errores.
-En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v174.
+En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v175.
