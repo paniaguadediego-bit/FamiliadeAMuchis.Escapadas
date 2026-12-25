@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-25T01:29Z",
+"actualizado": "2026-12-25T22:50Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
@@ -1146,6 +1146,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-20"
+},
+{
+"id": "rv-oro-xix-ruta-de-belenes-de-la-villa-de-la-orotava-2026",
+"municipio": "La Orotava",
+"clase": "agenda",
+"titulo": "XIX Ruta de Belenes de la Villa de La Orotava 2026",
+"url": "https://www.laorotava.es/es/agenda/xix-ruta-de-belenes-de-la-villa-de-la-orotava-2026",
+"desde": "",
+"categoria": "feria",
+"hasta": "",
+"lugar": "",
+"extracto": "",
+"foto": "",
+"lat": null,
+"lon": null,
+"visto": "2026-12-25"
 },
 {
 "id": "rv-pue-31006",
