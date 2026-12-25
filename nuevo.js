@@ -215,12 +215,12 @@ function grupoNuevoHTML({ yo, aviso, g, ms, mis, otros }) {
 }
 function ganasNuevoHTML() {
   const mio = s => marca(s.id).estado === 'quiero', l = SITIOS.filter(s => mio(s) || (marca(s.id).estado !== 'fuimos' && otrosEn(s.id).quiero.length)).sort((a, b) => ganas(b.id) - ganas(a.id));
-  return `<div class="ex-tit"><h2>Con ganas de ir</h2></div>${l.length ? `<div class="ex-fila" data-lado="gganas">${l.slice(0, 20).map(s => `<button class="ex-s" data-irficha="${esc(s.id)}"><span class="ex-f ct-t-${s.tipo}">${fotoImg(s.id, '', true) || `<i aria-hidden="true">${tipoIc(s.tipo)}</i>`}<span class="gr-q">${[mio(s) && NUBE.perfil, ...otrosEn(s.id).quiero.map(([u]) => perfilDe(u))].filter(Boolean).slice(0, 4).map(p => carita(p)).join('')}</span></span><b>${esc(s.nombre)}</b><small>${esc(muniCorto(s.municipio))}</small></button>`).join('')}</div>`
+  return `<div class="ex-tit gr-gan"><h2>Con ganas de ir</h2></div>${l.length ? `<div class="ex-fila" data-lado="gganas">${l.slice(0, 20).map(s => `<button class="ex-s" data-irficha="${esc(s.id)}"><span class="ex-f ct-t-${s.tipo}">${fotoImg(s.id, '', true) || `<i aria-hidden="true">${tipoIc(s.tipo)}</i>`}<span class="gr-q">${[mio(s) && NUBE.perfil, ...otrosEn(s.id).quiero.map(([u]) => perfilDe(u))].filter(Boolean).slice(0, 4).map(p => carita(p)).join('')}</span></span><b>${esc(s.nombre)}</b><small>${esc(muniCorto(s.municipio))}</small></button>`).join('')}</div>`
     : '<p class="muted">Nada todavía. En Explorar, toca «Quiero ir» en lo que os apetezca y saldrá aquí.</p>'}`;
 }
 function pasaporteNuevoHTML() {
   const { porMuni, hechos, zonas, reto } = datosPasaporte(), falta = reto ? reto[1].length - reto[2].length : 0;
-  return `<div class="ex-tit"><h2>Pasaporte de Tenerife</h2><button data-pasabre aria-expanded="${pasAbierto}">${pasAbierto ? 'Resumir' : 'Ver los sellos'}</button></div>
+  return `<div class="ex-tit gr-pas"><h2>Pasaporte de Tenerife</h2><button data-pasabre aria-expanded="${pasAbierto}">${pasAbierto ? 'Resumir' : 'Ver los sellos'}</button></div>
     ${pasAbierto ? pasaporteHTML() : `<div class="ps"><div class="ps-n"><b>${hechos.length}</b><span>de 31 municipios con algún sitio visitado${reto ? `<small>${falta === 1 ? 'Solo falta 1' : `Faltan ${falta}`} para completar ${esc(reto[0].nom)}</small>` : ''}</span></div>
       ${zonas.map(([Z, l, h]) => `<div class="ps-z"><span>${esc(Z.nom.replace(' y alrededores', ''))}</span><span class="ps-c" role="img" aria-label="${h.length} de ${l.length}">${[...l].sort((a, b) => !!porMuni[b].vistos - !!porMuni[a].vistos).map(m => `<i class="${porMuni[m].vistos ? 'si' : ''}"></i>`).join('')}</span><small>${h.length}/${l.length}</small></div>`).join('')}</div>`}`;
 }
@@ -233,7 +233,7 @@ const secItem = (s, sub) => { const [k, ic, n, f] = s, on = masSec === k;
   return `<div class="mas-item ${sub ? 'ms-t ms-' + k : ''} ${on ? 'on' : ''}"><button class="mas-btn" ${f ? `data-massec="${k}" aria-expanded="${on}"` : `data-tab="${k}"`}><span class="mas-ic">${ic}</span><span>${esc(n)}${sub ? `<small>${esc(sub[k] || '')}</small>` : ''}</span><i>${f && on ? '▴' : '›'}</i></button>${on && f ? `<div class="mas-panel">${f()}</div>` : ''}</div>`; };
 function seccionesHTML(ks) {
   const t = tiempoDe(zonaPortada(), hoyISO()), pf = festivosEntre(hoyISO(), masDias(hoyISO(), 120))[0], nv = Object.values(marcas).filter(m => m.estado === 'fuimos').length;
-  const sub = { guia: 'Aprende tocando', tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Municipios, cines y teatros', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
+  const sub = { guia: 'Cada pantalla, explicada', tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Municipios, cines y teatros', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
   const l = secsMas().filter(s => ks.includes(s[0]));
   return `<div class="ms-g${l.length % 2 ? ' impar' : ''}">${l.map(s => secItem(s, sub)).join('')}</div>`;
 }

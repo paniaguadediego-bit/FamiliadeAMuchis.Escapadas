@@ -5,10 +5,11 @@ paths:
 ---
 # 👣 Guía para quien no conoce la app (v179)
 Inspirada en la de MIO-Check del usuario («Aprende haciendo», «Conoce la app», «Resolver una duda»), pero sobre la app de verdad: aquí tocar no estropea nada.
+- **Miniaturas** (v181): `GUIA_PANT`, una por pantalla. Cada zona lleva su dibujo (`h`, datos de ejemplo), su texto y `sel`, lo mismo en la app de verdad; «Llévame» lo señala (`arrancarGuia` con un solo paso y `mini` para volver). `miniHTML`, `abrirMini(id, i)`, `miniVe` (zona encendida siempre a la vista). Si cambia una pantalla, cambiar su dibujo.
 - `GUIA_REC`: recorridos y pasos (qué significa cada campo, al principio de `guia.js`). `GUIA_DUDAS`: dudas con «Llévame». `viewGuia` (vista `guia`), `empezarGuia(id)`, `guIr`, `salirGuia`.
 - La tira (`.gu-tira`) va encima de la barra y no tapa lo señalado (`guCentra`); el aro (`.gu-aro`) lo sigue aunque la página se repinte. Se avanza tocando el botón real o con «Hazlo por mí».
 - Nunca marca, borra ni comparte por la persona: esos botones se señalan sin `toca`. Los de grupo se enseñan con un ejemplo inventado (`guDemo`), que no guarda nada.
-- Se llega desde: la bienvenida (paso 3), la invitación amarilla de Planes (una vez, `esc.guia`), «Lo tuyo» y el enlace `#guia` (para mandarlo a alguien).
+- Se llega desde: la bienvenida (paso 3) y la invitación amarilla de Planes (una vez, `esc.guia`), que abren la primera miniatura, «Lo tuyo» y el enlace `#guia` (para mandarlo a alguien).
 - Si cambia un botón de los que señala, cambiar aquí su `sel`: `pruebas/guia.js` recorre todo y avisa.
 
 ## Las siete personas con las que se pensó (simuladas, no son usuarios reales)

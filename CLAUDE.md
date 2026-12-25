@@ -47,7 +47,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `favoritos.js`: 💛 menú de favoritos con fotos y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `misfotos.js`: 📷 tu foto en un sitio, solo en el móvil (IndexedDB `esc-fotos`, `MIS_FOTOS`; nunca a Firestore ni a terceros) y en la copia.
-- `guia.js`: 👣 guía para quien no conoce la app: recorridos sobre la app de verdad (`GUIA_REC`), dudas (`GUIA_DUDAS`), invitación en Planes y enlace `#guia`.
+- `guia.js`: 👣 guía para quien no conoce la app: pantallas en miniatura (`GUIA_PANT`), recorridos sobre la app de verdad (`GUIA_REC`), dudas (`GUIA_DUDAS`), invitación en Planes y enlace `#guia`.
 - `movimiento.js`: entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
 - `nuevo.js` + `nuevo.css`: 🎨 las pantallas (nació como «diseño nuevo»; único desde la v170): colores, iconos dibujados (`icN`), cartelera
   de Eventos, agenda de Planes (`agendaHTML`), Explorar (`explorarHTML`) sendero con su trazado (`senderoHTML`),

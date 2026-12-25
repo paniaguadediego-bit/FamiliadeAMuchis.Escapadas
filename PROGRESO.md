@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v181 · 📱 La guía enseña cada pantalla en miniatura (2026-12-25)
+- Pedido del usuario: la forma de enseñar de MIO-Check. Cinco pantallas (Planes, Explorar, la ficha de un sitio, Eventos y Grupo) dibujadas en un móvil pequeño, con una zona encendida y numerada, el resto apagado y dos frases. Se puede tocar cualquier zona del dibujo.
+- «Llévame» abre la pantalla de verdad con esa misma zona señalada y un botón para volver a donde ibas. Los cuatro recorridos siguen, ahora como «Practica tocando».
+- La bienvenida y la invitación de Planes empiezan por las miniaturas. En móviles bajos o con letra grande, el texto y los botones quedan siempre a la vista y el dibujo se coloca solo. Prueba: `pruebas/guia.js`.
+
 ## v180 · Corregido lo que se atascaba al usarla como diez personas distintas (2026-12-25)
 - Pedido del usuario: usar la app con distintos perfiles (madre, senderista, turista, mayor con letra grande, desconfiado, quien organiza, joven, cine y teatro, coleccionista y escritorio) y arreglar lo que saliera. Personas simuladas. Prueba: `pruebas/personas.js`.
 - **Buscador**: entiende erratas («tiede» → ¿Querías decir teide?), «Ver los que faltan» en vez de «afina la búsqueda», «qué hacer hoy» lleva a los eventos de hoy, y sin resultados da salidas (Google Maps, eventos de hoy, sitios por tipo). «niños» pone primero lo que va bien con ellos.

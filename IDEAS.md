@@ -18,8 +18,8 @@ Pedidas por el usuario (2026-11-20). Se van tachando al hacerlas; cada una se an
       primero afinar Tenerife.
 
 ## Guía con móvil en miniatura (2026-12-25)
-- [ ] Al usuario le gusta cómo enseña MIO-Check: una ficha por pantalla con un móvil dibujado, una zona iluminada y numerada (el resto apagado),
-      título y dos frases, «Siguiente · 1 de 4» y «Llévame» a la pantalla de verdad. Muestra hecha con el estilo de Escapadas; falta que diga si sustituye a los recorridos o convive.
+- [x] (v181, junto con los recorridos) Al usuario le gusta cómo enseña MIO-Check: una ficha por pantalla con un móvil dibujado, una zona iluminada y numerada (el resto apagado),
+      título y dos frases, «Siguiente · 1 de 4» y «Llévame» a la pantalla de verdad.
 
 ## Rediseño: maquetas guardadas (2026-12-23)
 Lienzo privado del usuario: https://claude.ai/artifact/8iYX2vcTBe2T8DMLdpuZcH (no borrar ninguna; puede cambiar de idea).
