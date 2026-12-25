@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v178';
+const VERSION = 'v179';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -169,8 +169,8 @@ applyLetra();
 // ---------- pestañas ----------
 // (v169) Cuatro habitaciones; lo tuyo y los ajustes, en tu cara (vista `mas`). Vistas internas: finde, tiempo, eventos, cultura, sitios, mapa, grupo, mas.
 const TABS = [['finde', 'Planes'], ['explorar', 'Explorar'], ['eventos', 'Eventos'], ['grupo', 'Grupo']];
-const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', mas: 'Más' };
-const CASA_DE = { sitios: 'explorar', mapa: 'explorar', cultura: 'eventos', tiempo: 'finde', mas: '' }; // (v169) qué botón de la barra se marca en cada vista
+const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', guia: 'Guía', mas: 'Más' };
+const CASA_DE = { sitios: 'explorar', mapa: 'explorar', cultura: 'eventos', tiempo: 'finde', guia: '', mas: '' }; // (v169) qué botón de la barra se marca en cada vista
 const pestañaDe = t => CASA_DE[t] ?? t; // (v98) Cine y Teatro = vista «cultura»
 let tab = load('esc.tab', 'finde');
 if (!VISTAS[tab]) tab = 'finde';
@@ -209,7 +209,7 @@ function render() {
   // (v90) Al cambiar de pestaña (no al repintar dentro de ella), la vista entra con un fundido corto y las tarjetas en cascada.
   if (v.dataset.vista !== tab) { v.dataset.dir = sentidoVista(v.dataset.vista, tab); v.dataset.vista = tab; v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); clearTimeout(v._entra); v._entra = setTimeout(() => v.classList.remove('entra'), 700); }
   v.innerHTML = tab === 'finde' ? viewFinde() : tab === 'tiempo' ? viewTiempo() : tab === 'eventos' ? viewEventos() : tab === 'cultura' ? viewCultura() : tab === 'sitios' ? viewSitios() : tab === 'mapa' ? viewMapa()
-    : tab === 'grupo' ? viewGrupo() : viewMas();
+    : tab === 'grupo' ? viewGrupo() : tab === 'guia' ? viewGuia() : viewMas();
   if (typeof ponerBorrador === 'function') ponerBorrador(); // (v145) lo que se estaba escribiendo no se pierde al repintar
   if (typeof planVisto !== 'undefined' && planVisto) pintarPlanVisto(); // (v152) la ventana del plan, al día
   if (tab === 'mapa') pintarMapa();
@@ -243,7 +243,8 @@ function compartir(clave) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-compartir]'); if (b) { e.preventDefault(); compartir(b.dataset.compartir); } });
 function abrirEnlace() {
   const h = decodeURIComponent(location.hash.slice(1)); if (!h || !SITIOS.length) return;
-  if (h.startsWith('f=') && sitio(h.slice(2))) { const b = document.createElement('button'); b.dataset.irficha = h.slice(2); b.hidden = true; document.body.append(b); b.click(); b.remove(); }
+  if (h === 'guia') ir('guia'); // (v179) enlace para mandar la guía a alguien
+  else if (h.startsWith('f=') && sitio(h.slice(2))) { const b = document.createElement('button'); b.dataset.irficha = h.slice(2); b.hidden = true; document.body.append(b); b.click(); b.remove(); }
   else if (/^d=\d{4}-\d{2}-\d{2}$/.test(h) && typeof calSel !== 'undefined') { calSel = h.slice(2); ir('finde'); setTimeout(() => { const x = document.querySelector('.pl-agenda'); if (x) x.scrollIntoView({ block: 'start' }); }, 300); }
   else if (h.startsWith('f=') && (!AGENDAS_LISTAS || (h.startsWith('f=g-') && grupoEsperado() && !NUBE.propiosListos))) return; // (v145) aún falta por cargar: se reintenta
   else if (h.startsWith('f=')) avisoEnlace();
@@ -741,6 +742,7 @@ let masSec = '';
 const secsMas = () => [ // (v169) se reparten entre Planes, Grupo y lo tuyo (`SECS_*` en nuevo.js)
     ['tiempo', '🌤️', 'El tiempo', null], // (v81) ya no es pestaña: abre su página
     !grupoEsperado() && ['pasaporte', '🛂', 'Pasaporte y con ganas de ir', () => pasaporteHTML() + ganasHTML()],
+    ['guia', '👣', 'Guía de la app', null],
     ['favoritos', '💛', 'Favoritos', () => favoritosHTML()],
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
     ['diario', '📔', 'Mi diario', () => diarioHTML()],

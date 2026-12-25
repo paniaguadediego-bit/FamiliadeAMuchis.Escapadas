@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v179 · 👣 Guía para quien no conoce la app (2026-12-25)
+- Pedido del usuario: una guía como la de MIO-Check, pensada poniéndose en la piel de varias personas (tabla en `.claude/rules/guia.md`). Cuatro recorridos sobre la app de verdad y doce dudas con «Llévame».
+- Se llega desde la bienvenida, una invitación en Planes (una vez, también para quien ya tenía la app), «Lo tuyo» y el enlace `#guia`.
+- Arreglado de paso: la bienvenida hablaba de un 👤 que ya no existe (es ⋮) y la pantalla de Grupo parecía solo para la Familia de A Muchis; ahora dice que cualquiera crea el suyo, y qué ve el grupo.
+
 ## v178 · El tiempo en pixel art, festivos que se entienden, Arafo y Fasnia (2026-12-25)
 - El tiempo (pedido del usuario: como en su app LV): seis zonas arriba con el día de hoy, la escena en pixel art con las horas (`escena.js`, el dedo o el teclado cambian la hora), hoy, mañana y
   pasado por horas y cinco días más. Se quedan la tabla del finde (compara zonas); fuera el mapita y la tabla de iconos. Se guardan 5 días por horas y la salida y puesta del sol.

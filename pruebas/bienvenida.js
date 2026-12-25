@@ -9,7 +9,7 @@ async function primera() {
   await p.reload(); await p.waitForTimeout(900); ok('Si se cierra a medias, vuelve a salir con lo marcado', await p.locator('.bv .fav-card.on').count() === 1);
   await p.click('[data-bienvenida="seguir"]'); await p.click('.bv [data-v="leal"]'); await p.click('.bv [data-v="E0622"]'); await P.captura(p, 'bienvenida2');
   await p.click('[data-bienvenida="seguir"]'); await P.captura(p, 'bienvenida3');
-  ok('Paso 3: 4 elegidos y dónde cambiarlos', await p.locator('.bv .fav-sel button').count() === 4 && /tu botón de arriba/.test(await p.textContent('.bv-donde')));
+  ok('Paso 3: 4 elegidos y dónde cambiarlos', await p.locator('.bv .fav-sel button').count() === 4 && /el botón de arriba/.test(await p.textContent('.bv-donde')));
   await p.click('[data-bienvenida="fin"]'); await p.reload(); await p.waitForTimeout(900); ok('Hecha: no vuelve a salir', await p.locator('.bv').count() === 0);
   await P.tab(p, 'mas'); await p.click('[data-massec="favoritos"]'); await p.waitForTimeout(300); ok('El menú enseña lo elegido', await p.locator('.fav-tapa .fav-sel button').count() === 4);
   await p.$eval('.fav', x => x.scrollIntoView()); await p.evaluate(() => scrollBy(0, -80)); await P.captura(p, 'favoritos_menu');

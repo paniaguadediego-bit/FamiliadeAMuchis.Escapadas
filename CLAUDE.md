@@ -30,11 +30,12 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `catalogo.md`: campos de `sitios.json`, municipios, tipos, fuentes y fotos.
 - `pantallas.md`: navegación, las cuatro habitaciones, favoritos y qué hay en cada pestaña.
 - `grupo.md`: marcas, grupos, planes, Firestore y sus reglas.
+- `guia.md`: la guía de uso y las personas con las que se pensó.
 - `eventos.md`: agendas, avisos de ayuntamientos, cine, miniaturas, qué webs NO se leen y por qué.
 
 ## Archivos
 - `index.html` · `styles.css` · `sw.js` · `manifest.json` · `icons/` (el Teide, elegido en la v175; los PNG salen de `icon.svg` y, a sangre, de `icon-maskable.svg`; `icons/cat/*.webp` = dibujos del usuario).
-- Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, escena, finde, diario, favoritos, movimiento, nuevo, misfotos, app.
+- Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, escena, finde, diario, favoritos, movimiento, nuevo, misfotos, guia, app.
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
 - `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, secciones (`secsMas`), buscador).
 - `nube.js`: Firebase (Google, perfil, grupos, marcas compartidas, pestaña Grupo). `firebase-config.js`: `window.FIREBASE_CONFIG`.
@@ -46,6 +47,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `favoritos.js`: 💛 menú de favoritos con fotos y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `misfotos.js`: 📷 tu foto en un sitio, solo en el móvil (IndexedDB `esc-fotos`, `MIS_FOTOS`; nunca a Firestore ni a terceros) y en la copia.
+- `guia.js`: 👣 guía para quien no conoce la app: recorridos sobre la app de verdad (`GUIA_REC`), dudas (`GUIA_DUDAS`), invitación en Planes y enlace `#guia`.
 - `movimiento.js`: entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
 - `nuevo.js` + `nuevo.css`: 🎨 las pantallas (nació como «diseño nuevo»; único desde la v170): colores, iconos dibujados (`icN`), cartelera
   de Eventos, agenda de Planes (`agendaHTML`), Explorar (`explorarHTML`) sendero con su trazado (`senderoHTML`),
@@ -63,7 +65,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 este finde · 💡 idea ·
 🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche y su modo del mapa · 📍 dónde está o cerca de mí · 📅 fecha o día ·
-🔗 web y entradas · 🕰️ sigue abierto · 📋 lista o programa por días · 📷 foto (la tuya, su crédito y la sección Fotos) · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona.
+🔗 web y entradas · 🕰️ sigue abierto · 📋 lista o programa por días · 📷 foto (la tuya, su crédito y la sección Fotos) · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 👣 guía.
 La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_NUEVO`).
 
 ## Lecciones (no repetir)

@@ -321,10 +321,10 @@ function viewNube() {
   if (NUBE.estado === 'error') return aviso;
   if (NUBE.estado !== 'lista') return '<div class="vacio"><div class="grande">⏳</div>Conectando…</div>';
   if (!NUBE.user) return `<div class="vacio"><div class="grande">👥</div><p class="big">Escapadas en grupo</p>
-    <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para unirte a la Familia de A Muchis.</p></div>
+    <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para crear tu grupo o unirte al de tu gente con su código.</p></div>
     <div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>
     ${aviso}<button data-nube="entrar">Entrar con Google</button>
-    <p class="muted">Solo se guarda tu nombre y el emoji que elijas; tu correo no se enseña a nadie.</p>`;
+    <p class="muted">El grupo ve tu nombre, tu emoji y lo que marques; tu correo no se enseña a nadie.</p>`;
   if (!NUBE.perfil) return '<div class="vacio"><div class="grande">⏳</div>Cargando tu perfil…</div>' + aviso;
   const p = NUBE.perfil;
   if (NUBE.editarPerfil) return `<h2>🙂 Tu perfil</h2>${aviso}

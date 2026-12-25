@@ -231,12 +231,13 @@ const secItem = (s, sub) => { const [k, ic, n, f] = s, on = masSec === k;
   return `<div class="mas-item ${sub ? 'ms-t ms-' + k : ''} ${on ? 'on' : ''}"><button class="mas-btn" ${f ? `data-massec="${k}" aria-expanded="${on}"` : `data-tab="${k}"`}><span class="mas-ic">${ic}</span><span>${esc(n)}${sub ? `<small>${esc(sub[k] || '')}</small>` : ''}</span><i>${f && on ? '▴' : '›'}</i></button>${on && f ? `<div class="mas-panel">${f()}</div>` : ''}</div>`; };
 function seccionesHTML(ks) {
   const t = tiempoDe(zonaPortada(), hoyISO()), pf = festivosEntre(hoyISO(), masDias(hoyISO(), 120))[0], nv = Object.values(marcas).filter(m => m.estado === 'fuimos').length;
-  const sub = { tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Municipios, cines y teatros', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
+  const sub = { guia: 'Aprende tocando', tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Municipios, cines y teatros', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
   const l = secsMas().filter(s => ks.includes(s[0]));
   return `<div class="ms-g${l.length % 2 ? ' impar' : ''}">${l.map(s => secItem(s, sub)).join('')}</div>`;
 }
 // Abre una sección esté donde esté (buscador, «Cambiar» de favoritos…) y la deja a la vista.
 function abrirSec(k) {
+  if (k === 'guia') { ir(k); return; } // tiene página propia
   const v = SECS_PLANES.includes(k) ? 'finde' : SECS_GRUPO.includes(k) ? 'grupo' : 'mas';
   masSec = k; ir(v);
   setTimeout(() => { const x = document.querySelector('.mas-item.on'); if (x && k !== 'festivos') scrollBy(0, x.getBoundingClientRect().top - document.getElementById('top').getBoundingClientRect().bottom - 8); }, 60);
@@ -248,7 +249,7 @@ function loTuyoHTML() {
   return `<button class="enlace volver-mas" data-volver>‹ Volver</button>
     <button class="lt-yo" ${yo ? 'data-miperfil' : 'data-tab="grupo"'}>${yo ? carita(yo) : '<span class="lt-ic" aria-hidden="true">👥</span>'}<span><b>${esc(yo ? yo.nombre || 'Tú' : 'Entrar con tu gente')}</b><small>${yo ? 'Cambiar nombre, emoji y color' : 'Para compartir marcas y planes'}</small></span><i aria-hidden="true">›</i></button>
     ${g ? selectorGruposHTML('en-tuyo') : ''}
-    ${seccionesHTML(['favoritos'])}
+    ${seccionesHTML(['guia', 'favoritos'])}
     <div class="ex-tit"><h2>Ajustes</h2></div>${elige('Tema', Object.entries(TEMAS).map(([k, x]) => [k, x[1]]), T, 'data-tema')}${elige('Letra', Object.entries(LETRAS), L, 'data-setletra')}
     <div class="mas-lista">${de(SECS_AJUSTES).map(s => secItem(s)).join('')}</div>
     <div class="mas-lista peligro">${de(['borrar']).map(s => secItem(s)).join('')}</div>
@@ -342,7 +343,7 @@ function portadaChips(z, t) {
 }
 // Portada en mosaico: la foto limpia (solo el nombre del sitio) y los tres datos en bloques de color al lado y debajo.
 function portadaNuevaHTML({ saludo, fecha, z, t, s0, fotos }) {
-  return `<div class="pn-cab"><h2 class="portada-hola">${esc(saludo)}</h2><div class="portada-l"><span>${esc(fecha)}</span></div>${portadaChips(z, t)}</div>
+  return `<div class="pn-cab"><h2 class="portada-hola">${esc(saludo)}</h2><div class="portada-l"><span>${esc(fecha)}</span></div>${guInvita()}${portadaChips(z, t)}</div>
     <div class="pn"><div class="portada-h" data-pase>${fotos}${s0 ? `<button class="pf-ir" data-irficha="${esc(s0.id)}" aria-label="Ver ${esc(s0.nombre)}"></button><div class="portada-tx"><div class="pf-nom" aria-hidden="true"><b data-pfnom>${esc(s0.nombre)}</b><span class="pf-cred">Foto: Wikimedia Commons</span></div></div>` : ''}</div>${portadaBotones()}</div>`;
 }
 // Teatro: carteles por semana, cada día de la semana con su color; el primero de la semana más cercana, a lo ancho y con su foto.
