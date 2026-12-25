@@ -1,5 +1,15 @@
 # PROGRESO
 
+## v177 · Eventos en tres vistas, filtros nuevos y portada más limpia (2026-12-25)
+- Pedido del usuario (eligió «A y A» entre las maquetas): en Eventos y en Teatro, tres botones: «Estos días» (2 semanas), «Más adelante» (por meses) y «Nuevo» (lo anunciado en 7 días,
+  por día de anuncio, con botón «Entradas» si la web las vende o «Web» si no). Punto rojo si hay algo sin ver. Antes lo nuevo estaba escondido al final de la tira de días.
+- Portada: el tiempo y el próximo festivo, en dos botones pequeños bajo la fecha; fuera los dos bloques grandes del final.
+- Paneles de «Filtros» rehechos (tampoco le convencían). Eventos: solo «¿Qué te apetece?»; tocar un tipo deja solo ese. Explorar: todo alineado, marcas/grupo/orden en una línea cada uno,
+  «Ver N sitios» al final, y lo que está puesto se ve fuera y se quita de un toque.
+- Fechas: una noticia de octubre leída en diciembre salía para el octubre siguiente (Periplo); ahora un día sin año se cuenta desde que se publicó. Canarias Events da actos de esta Navidad
+  con año 2027: no se corrige a ojo, se avisa en la fila.
+- Quitado: las semanas plegadas de Eventos, el «Cuándo» de los filtros y la caja «¡Nuevo!». Pruebas rehechas: `filtros_arriba.js` y `novedades.js`.
+
 ## v176 · Eventos en todos los pueblos y formularios de planes (2026-12-25)
 - Aviso del usuario: alguien de Güímar no veía ni un evento. Sí estaba «Navidad en Güímar», pero como un solo evento de un mes, escondido en «También sigue abierto».
 - 📋 Programa día a día: la ficha de lagenda.org trae cada acto con su hora y el lector lo tiraba. Ahora se guarda (`programa`) y el evento sale en los días con actos,

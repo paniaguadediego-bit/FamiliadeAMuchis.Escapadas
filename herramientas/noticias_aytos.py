@@ -89,12 +89,18 @@ def texto(pag):
     return re.sub(r'(\s*\|\s*)+', ' | ', re.sub(r'\s+', ' ', t))
 
 
+# (v177) Un día sin año se cuenta desde que se publicó la noticia, no desde hoy: «hasta el domingo 25 de octubre», publicado en octubre
+# y leído en diciembre, salía para el octubre siguiente.
+PUBLICADO = None
+
+
 def dia(d, mes, anio=None):
+    ref = PUBLICADO or HOY
     try:
-        f = datetime.date(int(anio) if anio else HOY.year, MESES[mes.lower()], int(d))
+        f = datetime.date(int(anio) if anio else ref.year, MESES[mes.lower()], int(d))
     except ValueError:
         return None
-    if not anio and f < HOY - datetime.timedelta(days=60):
+    if not anio and f < ref - datetime.timedelta(days=60):
         f = f.replace(year=f.year + 1)
     return f
 
@@ -176,7 +182,16 @@ def es_evento(titulo):
     return bool(EVENTO.search(titulo)) and not NO_EVENTO.search(titulo)
 
 
-def de_noticia(muni, pref, id_, titulo, url, cuerpo='', publicado=None, pagina=False):  # noqa: C901
+def de_noticia(muni, pref, id_, titulo, url, cuerpo='', publicado=None, pagina=False):
+    global PUBLICADO
+    PUBLICADO = publicado
+    try:
+        return _de_noticia(muni, pref, id_, titulo, url, cuerpo, publicado, pagina)
+    finally:
+        PUBLICADO = None
+
+
+def _de_noticia(muni, pref, id_, titulo, url, cuerpo, publicado, pagina):  # noqa: C901
     """Noticia con pinta de evento: fecha del titular, del texto o («este sábado») desde el día de publicación.
     Con pagina=True, si el resumen no trae fecha se lee la noticia entera."""
     if not es_evento(titulo):

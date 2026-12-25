@@ -67,8 +67,8 @@ async function conGrupo(p) {
 }
 // Pestaña de abajo si existe (finde, explorar, eventos, grupo); si no, la vista (sitios, mapa, tiempo, cine, teatro, mas).
 const tab = async (p, t) => { if (await p.locator(`#tabs [data-tab="${t}"]`).count()) await p.click(`#tabs [data-tab="${t}"]`); else await p.evaluate(x => ir(x), t); await p.waitForTimeout(300); };
-// (v169) Las semanas y las categorías de Eventos están detrás de «Filtros»: las deja abiertas.
-const semanas = p => p.evaluate(() => { evLargo = true; evFiltros = true; render(); });
+// (v177) Eventos y Teatro tienen tres vistas: 'dias', 'luego' (por meses) y 'nuevo'. Deja puesta una y, si se pide, los filtros abiertos.
+const vista = (p, v, filtros = false) => p.evaluate(([v, f]) => { evSec = v; evFiltros = f; evMes = ''; render(); }, [v, filtros]);
 // Abre una sección esté donde esté (festivos, en Planes; diario, en Grupo…).
 const seccion = async (p, k) => { await p.evaluate(k => { masSec = ''; abrirSec(k); }, k); await p.waitForTimeout(300); };
 const captura = async (p, nombre, entera = false) => { fs.mkdirSync(CAPTURAS, { recursive: true }); const f = path.join(CAPTURAS, nombre + '.png'); await p.screenshot({ path: f, fullPage: entera }); return path.relative(RAIZ, f); };
@@ -78,4 +78,4 @@ let fallos = 0; const log = console.log;
 console.log = (...a) => { if (a.includes(false)) fallos++; log(...a); };
 const ok = (n, c, det) => { if (!c) fallos++; log(c ? '✅' : '❌', n, c || det === undefined ? '' : JSON.stringify(det)); };
 process.on('exit', () => { if (fallos) { log(`❌ ${fallos} comprobaciones fallidas`); process.exitCode = 1; } });
-module.exports = { ok, abrir, conGrupo, tab, captura, semanas, seccion };
+module.exports = { ok, abrir, conGrupo, tab, captura, vista, seccion };

@@ -21,7 +21,7 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
 
 ## Navegación
 - **Cuatro habitaciones** (v169). Barra `TABS`: Planes · Explorar · Eventos · Grupo; `CASA_DE` dice cuál se marca (`pestañaDe`).
-  Las secciones salen de `secsMas()` y se pintan con `seccionesHTML(claves)`: `SECS_PLANES` (tiempo, festivos), `SECS_GRUPO` (pasaporte sin grupo, diario, resumen);
+  Las secciones salen de `secsMas()` y se pintan con `seccionesHTML(claves)`: `SECS_PLANES` (tiempo, festivos; desde la v177 son los dos botones de la portada, `portadaChips`), `SECS_GRUPO` (pasaporte sin grupo, diario, resumen);
   favoritos y `SECS_AJUSTES`, en «Lo tuyo» (`loTuyoHTML`, vista `mas`), que se abre con tu cara (`#menubtn`, `pintarMenuBtn`; no hay menú) y vuelve a donde estabas (`vueltaA`,
   `volverDeMas`, también con «atrás»). Para abrir una sección, `abrirSec(k)`, no `ir('mas')`. Selector de caras `selHTML`: Todo · Teatro · Cine y Lista · Mapa.
 - Vistas internas: `finde` (Planes), `sitios` (Explorar), `mapa`, `eventos`, `cultura` (Teatro o Cine según `culSec`),
@@ -47,7 +47,7 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
   Agenda: días de `agendaDias` (sin elegir, hoy y el finde con su puente; al tocar uno, `calSel`, `[data-agsel]`, SOLO ese día), `agendaDiaHTML`, planes con
   `planCartelHTML` y «¿Vamos?» (`data-carrusel="a"`: el formulario sale en ese día y con esa fecha). `ladoX` recuerda lo deslizado de lado.
 - **Explorar** (`viewSitios`): `explorarCab` + `explorarHTML` sin búsqueda ni filtros; si no, lista por municipio (banners con «N ✅ · total» sin eventos ni senderos,
-  `cuentaTicks`), por zona u otros órdenes; más filtros plegados (marcas, grupo, 🧸, colecciones 🌧️/💦). Senderos: `trazoSVG` con `TRAZOS`.
+  `cuentaTicks`), por zona u otros órdenes. Panel de «Filtros» (`filtrosHTML`, `exFiltros`): pastillas de tipo y especial, una línea para marcas, grupo y orden, y «Ver N sitios»; lo puesto sale fuera (`.fx`) y se quita de un toque. Senderos: `trazoSVG` con `TRAZOS`.
 - **Fichas** (`fichaHTML`): marcas arriba; ⭐/🧸/nota solo con marca; caritas del grupo; planes; pie con fuente, 📤, 🗺️.
   Eventos: hojita de fecha (`hojaHTML`), dibujo de categoría en la esquina (`.cat-esquina`, `catSello`), foto de la sala de
   fondo (`salaFoto`: Leal, Guimerá, Auditorio; Candlelight, un degradado `velas`). Al abrir una ficha no debe saltar (`fijarFicha`).
@@ -55,12 +55,15 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
 - **Mapa** (`viewMapa` → `mapaNuevoHTML`; propio, sin librerías; calles de OSM con conexión): zoom 9-16 (`MPZ`), puntitos y desde el zoom 11 iconos (12 en
   los modos, `mpzIconos`). Modos 🥾 pateo y 🍷 guachincheo (`MP_MODOS`, `mpModo`): solo ese tipo (pateo con trazados). Panel «📍 Municipios».
   El color de puntos y filtros sale de la clase `ct-t-<tipo>` de `nuevo.css`, la misma de Explorar.
-- **Eventos**: día a día (`eventosCartelera`; el día es `evVer`; `evCerca` = a menos de 15 km, no se guarda) y, detrás de «Filtros» (`evFiltros`), categorías (`CAT_EV`, `CAT_IMG`;
-  cine y teatro van aparte, `CULTURA`) y fechas; `evLargo` = por semanas, en lista y con ¡Nuevo!. Desde portada o agenda, `evPorDia`.
-  Semanas plegadas perezosas (`semHTML`/`llenarSem`: las fichas se crean al abrir), por días (`porDiasHTML`); lo ya abierto que dura > 4 días, en «🕰️ También sigue abierto» (`sigueAbierto`, `sigueHTML`).
-  Franjas (`.ev-sem`, ¡Nuevo!, sin fecha): color liso, pegadas a la cabecera (`--cab-h` menos los 14 px de margen que añade `altoCab`).
-  «¡Nuevo!» (`novedadesHTML`, Eventos y Teatro, nunca Cine): anunciado en los últimos 7 días y que empieza dentro de ≥ 3.
-- **Teatro**: `teatroCarteles` y `teatroGrande`; color por día de la semana (`ct-d0`…`ct-d6`, `teatroDia`); fechas `RANGOS` (`esc.culrango`, `filtrosArribaHTML`).
+- **Eventos y Teatro, tres vistas** (v177, `evSec`, `evSecHTML`): «Estos días» (`dias`: 14 días, `DIAS_CERCA`; en Eventos día a día con `eventosCartelera`, el día es `evVer`,
+  `evCerca` = a menos de 15 km, no se guarda), «Más adelante» (`luego`, `luegoHTML`: desde el día 14, un mes cada vez, `evMes`, 40 filas y «Ver más»; cada evento, en el mes en que
+  empieza) y «Nuevo» (`nuevo`, `nuevoAnunciadoHTML`: anunciado en 7 días y que empieza dentro de ≥ 3; botón «Entradas» solo si la web vende, `VENDEN`; si no, «Web»). Nunca en Cine.
+  Las dos últimas, en filas (`filaDentro`, `enFila`, fecha en `FILA_F`). `anioRaro`: anunciado casi justo un año antes → aviso de año dudoso, sin corregirlo. Desde portada o agenda, `evPorDia`.
+  Tus favoritos, ahí en una línea (`loMioLinea`; en Planes, el selector entero `loMioHTML`).
+  «Filtros» (`evFiltros`): solo el tipo (`catsHTML`, `CAT_EV`, `CAT_IMG`; cine y teatro van aparte, `CULTURA`): tocar uno deja solo ese, luego se suman, y ninguno = todos (`ponerCats`).
+  Lo ya abierto que dura > 4 días, en «🕰️ También sigue abierto» (`sigueAbierto`, `sigueHTML`; plegado perezoso con `semHTML`/`llenarSem`).
+  Franjas (`.ev-sem`, sin fecha): color liso, pegadas a la cabecera (`--cab-h` menos los 14 px de margen que añade `altoCab`).
+- **Teatro**: `teatroCarteles` y `teatroGrande`; color por día de la semana (`ct-d0`…`ct-d6`, `teatroDia`); en «Estos días», por semanas.
 - **Cine**: `cineCabNuevoHTML` (`.cn-tira`) + `carteleraHTML`: cartelera diaria de SensaCine, VOSE, sinopsis y notas.
 - **Grupo** (`viewNube`, y con grupo `grupoNuevoHTML`): miembros, invitar, próximo plan, `ganasNuevoHTML`, `pasaporteNuevoHTML` (`pasAbierto`; los números, de `datosPasaporte`), secciones y ajustes (icono, salir).
 - **Tiempo** (`viewTiempo`, desde Planes): Open-Meteo, 6 zonas (`ZONAS`: Oeste, Sur, Este, La Laguna, Norte, Teide; cada una con su

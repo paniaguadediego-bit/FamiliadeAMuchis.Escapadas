@@ -13,7 +13,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   di('Teatro: carteles, uno grande y el primero', t.n > 0 && t.ct && t.grande <= 1 && t.primero, t); di('cada cartel dice su fecha, por orden y con el color de su día', t.fecha && t.orden && t.color, t);
   await p.locator('.ficha.ct:not(.ct-grande) > summary').first().click(); await p.waitForTimeout(400); di('un cartel se abre con su ficha', await p.locator('.ficha.ct[open] .cuerpo').first().isVisible()); di('Teatro: ancho', await ancho());
   const otra = p.locator('details.ev-sem:not([open]):not(.sem-sigue) > summary').first(); if (await otra.count()) { await otra.click(); await p.waitForTimeout(300); di('las semanas plegadas también son carteles', await ev(() => [...document.querySelectorAll('details.ev-sem[open] .ficha')].every(x => x.classList.contains('ct')))); }
-  const liso = () => ev(() => [...document.querySelectorAll('.ev-sem > summary, .nuevo-ban')].every(x => { const s = getComputedStyle(x); return s.backgroundImage === 'none' && s.boxShadow === 'none' && x.getBoundingClientRect().height >= 44; }));
+  const liso = () => ev(() => [...document.querySelectorAll('.ev-sem > summary')].every(x => { const s = getComputedStyle(x); return s.backgroundImage === 'none' && s.boxShadow === 'none' && x.getBoundingClientRect().height >= 44; }));
   di('Teatro: franjas lisas', await liso());
   await ev(() => { document.querySelector('details.ev-sem[open]').scrollIntoView(); scrollBy(0, 300); }); await p.waitForTimeout(300);
   const hueco = await ev(() => document.querySelector('details.ev-sem[open] > summary').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom); di('la franja se pega a la cabecera, sin hueco', Math.abs(hueco) <= 1.5, hueco);
@@ -21,7 +21,6 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   const n = await p.locator('.cn-tira [data-cine]').count(); di('Cine: todos los cines en botones', n > 1 && n === await ev(() => CINE.cines.filter(c => c.peliculas.length || c.aviso).length));
   const id = await p.locator('.cn-tira [data-cine]').nth(n - 1).getAttribute('data-cine'); await p.locator(`.cn-tira [data-cine="${id}"]`).click(); await p.waitForTimeout(300);
   di('al tocar uno, sale el suyo y se queda a la vista', await ev(id => { const b = document.querySelector(`.cn-tira [data-cine="${id}"]`), r = b.getBoundingClientRect(); return cineSel === id && b.classList.contains('on') && r.left >= 0 && r.right <= innerWidth + 1; }, id)); di('Cine: ancho', await ancho());
-  await ve('eventos'); await ev(() => { evLargo = true; render(); }); di('Eventos por semanas: franjas lisas', await liso()); await ev(() => { evLargo = false; render(); });
   await p.setViewportSize({ width: 188, height: 640 }); for (const v of ['finde', 'teatro', 'cine']) { await ve(v, 250); di(`${v} a 188 px`, await ancho()); }
   di('letra muy grande: los botones del cine no se salen', await ev(() => [...document.querySelectorAll('[data-cinecuerpo] .chips > *')].every(x => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })));
   di('sin errores: ' + errores, !errores.length); await cerrar(); process.exit(); })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });

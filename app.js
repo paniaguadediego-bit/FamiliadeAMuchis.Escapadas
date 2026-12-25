@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v176';
+const VERSION = 'v177';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -215,7 +215,7 @@ function render() {
   if (tab === 'mapa') pintarMapa();
   alAparecer(); trasNuevo();
   if (tab === 'finde') moverPase();
-  if (((tab === 'eventos' && evLargo) || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
+  if (evSec === 'nuevo' && (tab === 'eventos' || (tab === 'cultura' && culSec === 'teatro')) && typeof novMarcarVisto === 'function' && AGENDA_SITIOS.length) novMarcarVisto(tab === 'eventos' ? 'eventos' : 'teatro');
   if ((tab === 'sitios' || tab === 'eventos' || tab === 'cultura') && irFicha) {
     // Directo a la ficha (también si las fotos de encima tardan en cargar y la empujan).
     const id = irFicha; irFicha = null; let y = null;
@@ -295,9 +295,9 @@ function fichaHTML(s) {
   // (v94) Tu marca se ve de un vistazo: tinte y etiqueta (🔖 Quiero ir · ✅ Visitado · ✖️ No me interesa, apagada) y 📅 si hay plan.
   const conPlan = typeof enGrupo === 'function' && enGrupo() && typeof proximosPlanes === 'function' && proximosPlanes().some(p => p.sitioId === s.id);
   const pill = e ? `<span class="est-pill p-${e}">${ESTADOS[e][0]} ${e === 'no' ? 'No me interesa' : ESTADOS[e][1]}</span>` : conPlan ? '<span class="est-pill p-plan">📅 Plan</span>' : '';
-  const ct = enCartel(s), est = `${caritasMini(s.id)}${pill}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}`; // (v162) cartelera
-  return `<details class="ficha${ct ? cartelCls(s) : ''} ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:${sala === 'velas' ? 'linear-gradient(100deg, transparent 30%, #f59e0b 75%, #7c2d12)' : `url('${esc(sala)}')`}"` : ''}>
-    ${ct ? cartelHTML(s, est) : `<summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${miniFicha(s)}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
+  const ct = enCartel(s), fi = !ct && enFila(s), est = `${caritasMini(s.id)}${pill}${m.estrellas ? `<small> ${'⭐'.repeat(m.estrellas)}</small>` : ''}`; // (v162) cartelera
+  return `<details class="ficha${ct ? cartelCls(s) : fi ? ' fila' : ''} ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:${sala === 'velas' ? 'linear-gradient(100deg, transparent 30%, #f59e0b 75%, #7c2d12)' : `url('${esc(sala)}')`}"` : ''}>
+    ${ct ? cartelHTML(s, est) : fi ? `<summary>${filaDentro(s, est)}</summary>` : `<summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${miniFicha(s)}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
       ${s.tipo === 'evento' && typeof catSello === 'function' ? `<span class="cat-esquina">${catSello(s)}</span>` : ''}<span class="est">${est}</span></summary>`}
     <div class="cuerpo">
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}
@@ -347,7 +347,6 @@ document.addEventListener('toggle', e => {
       if (Date.now() - toqueSummary < 600) fijarFicha(d.id, d.classList.contains('ct') ? toqueAlto : undefined); }
     else abiertas.delete(d.dataset.ficha);
   }
-  if ('fmmas' in d.dataset) save('esc.fmmas', d.open);
   if (d.dataset.muni) { if (d.open) muniAbiertos.add(d.dataset.muni); else muniAbiertos.delete(d.dataset.muni); }
 }, true);
 document.addEventListener('click', e => {
@@ -372,8 +371,8 @@ document.addEventListener('click', e => {
   const id = b.dataset.irficha, s = sitio(id); if (!s) return;
   evFoco = s.tipo === 'evento' ? id : null;
   // Los eventos tienen su pestaña.
-  if (s.tipo === 'evento' && typeof CULTURA !== 'undefined' && CULTURA.includes(catDe(s))) { abiertas.add(id); irFicha = id; culSec = catDe(s); culRango = 'anio'; evCerradas.clear(); ir('cultura'); return; }
-  if (s.tipo === 'evento') { abiertas.add(id); irFicha = id; ponerCats(catsEventos()); evRango = 'anio'; evCerradas.clear(); ir('eventos'); return; }
+  if (s.tipo === 'evento' && typeof CULTURA !== 'undefined' && CULTURA.includes(catDe(s))) { abiertas.add(id); irFicha = id; culSec = catDe(s); evSec = 'dias'; evCerradas.clear(); ir('cultura'); return; }
+  if (s.tipo === 'evento') { abiertas.add(id); irFicha = id; ponerCats(catsEventos()); evSec = 'dias'; evCerradas.clear(); ir('eventos'); return; }
   abiertas.add(id); muniAbiertos.add(s.municipio); irFicha = id; fTipo = fEst = fGrupo = fZona = fNinos = fCol = ''; q = ''; if (orden !== 'municipio') { orden = 'municipio'; save('esc.orden', orden); } ir('sitios');
 });
 
@@ -460,7 +459,6 @@ function ordenar(lista) {
   return l;
 }
 function filtrosHTML(lista) {
-  const masAbiertos = load('esc.fmmas', false); // (v77) Especial, Tus marcas y El grupo, plegados
   const tiposHay = Object.keys(TIPOS).filter(t => SITIOS.some(s => s.tipo === t));
   const activos = [
     fTipo && ['fTipo', tipoIc(fTipo) + ' ' + tipoNom(fTipo)],
@@ -470,22 +468,19 @@ function filtrosHTML(lista) {
     fNinos && ['fNinos', '🧸 Con niños'],
     fCol && ['fCol', COLECCIONES[fCol][0] + ' ' + COLECCIONES[fCol][1]]
   ].filter(Boolean);
-  const isla = ISLAS[islaSel];
-  // Siempre a la vista y en pequeño: una fila de botoncitos por grupo (tocar otra vez quita el filtro).
-  // (v58) Cada fila con su título y botones más grandes; sin la fila de zonas (ya se filtra por municipios).
-  const pills = (clave, actual, ops, tit) => `<div class="fm-ops">${tit ? `<span class="fm-tit">${tit}</span>` : ''}${ops.map(([k, ic, n]) => `<button class="fm ${actual === k ? 'on' : ''}" data-filtro="${clave}" data-v="${esc(k)}" aria-pressed="${actual === k}">${ic} ${esc(n)}</button>`).join('')}</div>`;
+  // (v177) Un panel limpio detrás de «Filtros»: pastillas para el tipo y lo especial; el resto, en una línea cada uno. Lo puesto se ve siempre y se quita de un toque.
+  const pills = (clave, actual, ops) => ops.map(([k, ic, n]) => `<button class="fm ${actual === k ? 'on' : ''}" data-filtro="${clave}" data-v="${esc(k)}" aria-pressed="${actual === k}"><span>${ic}</span>${esc(n)}</button>`).join('');
+  const lin = (tit, at, ops, act) => `<label class="fl"><span>${tit}</span><select ${at}>${ops.map(([k, n]) => `<option value="${k}" ${act === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const islas = Object.entries(ISLAS).filter(([, i]) => i.activa);
   return `<div class="buscador"><input id="q" type="search" aria-label="Buscar sitio, pueblo o tipo" placeholder="🔍 Buscar sitio, pueblo o tipo" value="${esc(q)}" autocomplete="off"></div>
-    <div class="filtros-mini">
-      <div class="fm-tipos">${pills('fTipo', fTipo, tiposHay.map(t => [t, tipoIc(t), tipoNom(t).split(' ')[0]]))}</div>
-      <details class="fm-mas" data-fmmas ${masAbiertos || fEst || fGrupo || fNinos || fCol ? 'open' : ''}><summary>⚙️ Más filtros${[fEst, fGrupo, fNinos, fCol].filter(Boolean).length ? ` (${[fEst, fGrupo, fNinos, fCol].filter(Boolean).length})` : ''}</summary>
-      <div class="fm-ops"><span class="fm-tit">Especial</span>${[['fNinos', 'si', '🧸', 'Con niños', fNinos], ...Object.entries(COLECCIONES).map(([k, [ic, n]]) => ['fCol', k, ic, n, fCol])].map(([c, k, ic, n, act]) => `<button class="fm ${act === k ? 'on' : ''}" data-filtro="${c}" data-v="${k}" aria-pressed="${act === k}">${ic} ${esc(n)}</button>`).join('')}</div>
-      ${pills('fEst', fEst, ESTADOS_F.slice(1), 'Tus marcas')}
-      ${enGrupo() ? pills('fGrupo', fGrupo, GRUPO_F.slice(1), 'El grupo') : ''}
-      </details>
-      ${Object.values(ISLAS).filter(i => i.activa).length > 1 ? pills('isla', islaSel, Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => [k, i.ic, i.nombre])) : ''}
-      <div class="fm-pie"><label class="orden-sel"><span class="vh">Ordenar</span><select id="orden">${Object.entries(ORDENES).map(([k, n]) => `<option value="${k}" ${orden === k ? 'selected' : ''}>↕️ ${n.slice(n.indexOf(' ') + 1)}</option>`).join('')}</select></label>
-        ${activos.length ? '<button class="fm quitar" data-filtro="limpiar">✕ Quitar filtros</button>' : ''}</div>
-    </div>`;
+    ${activos.length || q || orden !== 'municipio' ? `<div class="fx"><button data-exvolver>‹ Todo Explorar</button>${activos.map(([k, n]) => `<button class="fm on" data-filtro="${k}" aria-label="Quitar el filtro ${esc(n)}">${esc(n)} ✕</button>`).join('')}</div>` : ''}
+    <section class="filtros-mini" aria-label="Filtros">
+      <h3>Tipo de sitio</h3><div class="fo">${pills('fTipo', fTipo, tiposHay.map(t => [t, tipoIc(t), tipoNom(t).split(' ')[0]]))}</div>
+      <h3>Especial</h3><div class="fo">${pills('fNinos', fNinos, [['si', '🧸', 'Con niños']])}${pills('fCol', fCol, Object.entries(COLECCIONES).map(([k, [ic, n]]) => [k, ic, n]))}</div>
+      <div class="fls">${islas.length > 1 ? lin('Isla', 'data-fsel="isla"', islas.map(([k, i]) => [k, i.nombre]), islaSel) : ''}${lin('Tus marcas', 'data-fsel="fEst"', ESTADOS_F.map(([k, , n]) => [k, n]), fEst)}
+        ${enGrupo() ? lin('El grupo', 'data-fsel="fGrupo"', GRUPO_F.map(([k, , n]) => [k, n]), fGrupo) : ''}${lin('Ordenar', 'id="orden"', Object.entries(ORDENES).map(([k, n]) => [k, n.slice(n.indexOf(' ') + 1)]), orden)}</div>
+      <button class="fv" data-exfiltros>Ver ${lista.length} sitios</button>
+    </section>`;
 }
 // Búsqueda o filtros sin resultados: por qué puede ser y qué hacer (quitar filtros, buscar fuera o añadirlo el grupo).
 function sinResultadosHTML() {
@@ -509,7 +504,7 @@ function viewSitios() {
   const lista = ordenar(filtrados()), filtro = !!(q || fTipo || fEst || fGrupo || fZona || fNinos || fCol);
   const total = SITIOS.filter(s => enIsla(s) && !s.agenda).length; // (v148) sin los eventos de las agendas, que aquí no salen
   const portada = !filtro && orden === 'municipio'; // (v163) la portada de Explorar
-  const cab = explorarCab(filtro || orden !== 'municipio') + `<div class="ex-filtros${portada && !exFiltros ? ' cerrado' : ''}">${filtrosHTML(lista)}</div>` + (portada ? explorarHTML(lista) : `<p class="muted cuenta-lista">${lista.length} sitios</p>`) + propioBotonHTML();
+  const cab = explorarCab() + `<div class="ex-filtros${exFiltros ? '' : ' cerrado'}">${filtrosHTML(lista)}</div>` + (portada ? explorarHTML(lista) : `<p class="muted cuenta-lista">${lista.length} sitios</p>`) + propioBotonHTML();
   if (!lista.length) return cab + sinResultadosHTML();
   // Agrupado: por municipio (banners) o por zona; si no, lista seguida en el orden elegido.
   // Buscando: lista seguida, primero lo que coincide en el nombre (ver ordenar).
@@ -538,6 +533,8 @@ document.addEventListener('click', e => {
   else if (k === 'fTipo') fTipo = v; else if (k === 'fEst') fEst = v; else if (k === 'fGrupo') fGrupo = v; else if (k === 'fZona') fZona = v; else if (k === 'fCol') fCol = v;
   render();
 });
+document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.fsel, v = e.target.value; if (!f) return;
+  if (f === 'fEst') fEst = v; else if (f === 'fGrupo') fGrupo = v; else if (f === 'isla') { islaSel = v; save('esc.isla', v); } render(); });
 document.addEventListener('change', e => { if (e.target.id === 'orden') { orden = e.target.value; save('esc.orden', orden); render(); } });
 let qT = 0;
 document.addEventListener('input', e => {

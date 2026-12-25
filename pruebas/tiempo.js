@@ -3,7 +3,7 @@ const P = require('./comun');
 (async () => {
   const { p, errores, cerrar } = await P.abrir();
   console.log('Pestañas:', await p.$$eval('#tabs button', x => x.map(e => e.textContent.replace(/\d+\+?$/, '').trim()).join(' · ')));
-  await P.tab(p, 'finde'); await p.click('.ms-g [data-tab="tiempo"]'); await p.waitForTimeout(400);
+  await P.tab(p, 'finde'); await p.click('.pch [data-tab="tiempo"]'); await p.waitForTimeout(400);
   console.log('Pestaña marcada desde Tiempo:', await p.$eval('#tabs button.on', b => b.dataset.tab));
   console.log('Tiempo:', await p.evaluate(() => tab), '| mapita:', await p.locator('svg.mapa-t').count(), '| zonas:', await p.locator('.mapa-t g').count(), '| días:', await p.locator('[data-mtdia]').count());
   await p.locator('[data-mtdia]').nth(1).click(); await p.waitForTimeout(200);

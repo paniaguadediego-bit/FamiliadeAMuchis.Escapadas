@@ -38,7 +38,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
 - `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, secciones (`secsMas`), buscador).
 - `nube.js`: Firebase (Google, perfil, grupos, marcas compartidas, pestaña Grupo). `firebase-config.js`: `window.FIREBASE_CONFIG`.
-- `eventos.js`: reglas de fecha, agendas automáticas, pestañas Eventos/Teatro/Cine, ¡Nuevo!, avisos de ayuntamientos.
+- `eventos.js`: reglas de fecha, agendas automáticas, pestañas Eventos/Teatro/Cine, «Más adelante» y «Nuevo», avisos de ayuntamientos.
 - `planes.js`: planes del grupo, ventana del plan, disponibilidad, bloques de días (`bloqueDe`). `finde.js`: Planes (portada), tiempo, ubicación (`pedirAqui`).
 - `propios.js`: sitios del grupo (`mezclarSitios()` → `SITIOS`). `diario.js`: diario, Resumen del año (PDF por Imprimir), pasaporte.
 - `festivos.js` + `data/festivos.json`: festivos (BOE) y locales (BOC). `islas.js`: islas (solo Tenerife activa) y `MUNI`.

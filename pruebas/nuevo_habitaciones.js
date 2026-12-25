@@ -8,7 +8,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   for (const [v, b] of [['tiempo', 'finde'], ['sitios', 'explorar'], ['mapa', 'explorar'], ['eventos', 'eventos'], ['teatro', 'eventos'], ['cine', 'eventos'], ['grupo', 'grupo'], ['mas', '']]) { await ev(v => ir(v), v); await pausa(120); di(`${v}: se marca «${b}» y cabe`, await barra() === b && await bien(), await barra()); }
   // Un solo modo
   // Todo lo que había en Más sigue en algún sitio
-  const vistos = new Set(); for (const v of ['finde', 'grupo', 'mas']) { await ev(v => ir(v), v); await pausa(150); (await ev(() => [...document.querySelectorAll('.mas-btn')].map(b => b.dataset.massec || b.dataset.tab))).forEach(k => vistos.add(k)); }
+  const vistos = new Set(); for (const v of ['finde', 'grupo', 'mas']) { await ev(v => ir(v), v); await pausa(150); (await ev(() => [...document.querySelectorAll('.mas-btn, .pch button')].map(b => b.dataset.massec || b.dataset.tab))).forEach(k => vistos.add(k)); }
   const secs = await ev(() => secsMas().map(s => s[0])); di('no se ha perdido ninguna sección', secs.length >= 9 && secs.every(k => vistos.has(k)), [secs, [...vistos]]);
   for (const k of secs.filter(k => k !== 'tiempo')) { await ev(k => { ir('eventos'); abrirSec(k); }, k); await pausa(500); const r = await ev(() => { const x = document.querySelector('.mas-item.on'), b = x && x.getBoundingClientRect(); return b && { alto: b.top, cab: document.getElementById('top').getBoundingClientRect().bottom, fin: innerHeight, n: document.querySelectorAll('.mas-panel').length }; });
     di(`${k}: se abre y queda a la vista`, r && r.n === 1 && r.alto >= r.cab - 2 && r.alto < r.fin - 120 && await bien(), r); }
@@ -17,16 +17,14 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   await p.click('.sel [data-tab="cine"]'); await pausa(); di('Cine desde el selector', await p.locator('.cn-tira').isVisible()); await p.click('.sel [data-tab="eventos"]'); await pausa(); di('y de vuelta a Todo', await p.locator('.tira-dias').isVisible());
   // Filtros
   await ev(() => { lmPon('todo'); evPorDia('finde'); render(); }); const n0 = await p.locator('.ct').count();
-  di('los filtros, guardados', !(await p.locator('.ev-cats').count())); await p.click('[data-evfiltros]'); await pausa(); di('se abren con categorías y fechas', await p.locator('.ev-fil .ev-cats button').count() >= 6 && await p.locator('#ev-rango').isVisible()); await captura(p, 'nuevo_filtros');
-  await p.click('[data-evcats="ninguna"]'); await pausa(); await p.click('[data-evcat="musica"]'); await pausa(); di('solo música', await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => catDe(sitio(f.dataset.ficha)) === 'musica')) && await p.locator('.ct').count() < n0 && /\(1\)/.test(await p.textContent('.sel-b')));
+  di('los filtros, guardados', !(await p.locator('.ev-cats').count())); await p.click('[data-evfiltros]'); await pausa(); di('se abren con todos los tipos', await p.locator('.ev-fil [data-evcat]').count() >= 6 && await p.locator('[data-evcats="todas"].on').count() === 1); await captura(p, 'nuevo_filtros');
+  await p.click('[data-evcat="musica"]'); await pausa(); di('solo música', await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => catDe(sitio(f.dataset.ficha)) === 'musica')) && await p.locator('.ct').count() < n0 && /\(1\)/.test(await p.textContent('.sel-b')));
   await p.click('[data-evfiltros]'); di('cerrados, se sabe que hay un filtro', /\(1\)/.test(await p.textContent('.sel-b')) && await p.locator('.sel-b.on').count() === 1);
-  await ev(() => { ponerCats([]); render(); }); di('si no sale nada, se puede quitar', await p.locator('.card [data-evcats="todas"]').isVisible()); await p.click('.card [data-evcats="todas"]'); await pausa(); di('vuelve todo', await p.locator('.ct').count() === n0);
-  // Más adelante, por semanas
-  await p.locator('.ev-luego [data-evluego]').click(); await pausa(); di('más adelante: por semanas, dos meses', await p.locator('details.ev-sem').count() > 3 && await ev(() => evRango === 'dos' && scrollY === 0) && await bien());
-  await p.click('[data-evfiltros]'); await p.selectOption('#ev-rango', 'anio'); await pausa(); di('un año', await ev(() => evLargo && evRango === 'anio')); await p.selectOption('#ev-rango', 'dia'); await pausa(); di('día a día otra vez', await p.locator('.tira-dias').isVisible());
-  await ev(() => { document.querySelector('.tira-mas').click(); }); await pausa(); await p.click('[data-evdiario]'); await pausa(); di('desde la tira de días, ida y vuelta', await p.locator('.tira-dias').isVisible()); await p.click('[data-evfiltros]');
+  await p.click('[data-evfiltros]'); await p.click('[data-evcats="todas"]'); await pausa(); di('vuelve todo', await p.locator('.ct').count() === n0);
+  // Más adelante, por meses
+  await p.locator('.ev-luego [data-evsec="luego"]').click(); await pausa(); di('más adelante, desde el final de la página', await ev(() => evSec === 'luego' && scrollY === 0) && await p.locator('[data-evmes]').count() > 2 && await bien()); await p.click('[data-evsec="dias"]'); await pausa(); di('y vuelta a los días', await p.locator('.tira-dias button').count() === 14);
   // La portada y la agenda abren ese día aunque hubiera filtros o semanas
-  await ev(() => { ponerCats(['musica']); evLargo = true; ir('finde'); }); await pausa(); await p.click('[data-pverev="finde"]'); await pausa(); di('la portada abre el finde entero, sin filtros', await ev(() => !evLargo && diaCartel() === 'finde' && leerCats().size === catsEventos().length));
+  await ev(() => { ponerCats(['musica']); evSec = 'luego'; ir('finde'); }); await pausa(); await p.click('[data-pverev="finde"]'); await pausa(); di('la portada abre el finde entero, sin filtros', await ev(() => evSec === 'dias' && diaCartel() === 'finde' && leerCats().size === catsEventos().length));
   // Tiempo y festivos, en Planes
   await ev(() => ir('finde')); await pausa(); await p.locator('.ag-t').first().click(); await pausa(); di('tocar el tiempo de un día abre El tiempo', await ev(() => tab === 'tiempo')); await p.click('.volver-mas'); await pausa(); di('y vuelve a Planes', await ev(() => tab === 'finde'));
   // Explorar: Lista y Mapa

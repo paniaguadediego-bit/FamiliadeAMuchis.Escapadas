@@ -87,7 +87,7 @@ def adeje(): no.FALLOS.append('https://adeje'); return []
 no.adeje = adeje
 def rota(): raise ValueError('web cambiada')
 no.orotava = rota
-GUIMAR = no.guimar
+PERIPLO = no.de_noticia; GUIMAR = no.guimar
 for n in ('puerto', 'laguna', 'guimar'): setattr(no, n, lambda: [])
 no.tribe = lambda *a, **k: []
 no.get = lambda u: ''
@@ -136,6 +136,11 @@ def pag_gui(u): return (f'<li class="view-list-item" ><span class="date">{HOY.da
     '<li class="view-list-item" ><span class="date">01</span> <span class="date">Jan</span><div class="post-title"> <a href="/normas">NORMAS ADJUDICACION PUESTOS CABALGATA</a></div></li>') if u.endswith('/noticias') else f'<div property="schema:text" class="field field--name-body x"><p>El {LM(D3)} en la plaza.</p></div>' if u.endswith('/concierto') else ''
 no.get = pag_gui; G = GUIMAR()
 ok('Güímar: el concierto con su fecha, y las normas de puestos fuera', [(a['titulo'], a['desde']) for a in G] == [('Concierto de Navidad', D3.isoformat())])
+# (v177) Un día sin año se cuenta desde que se publicó la noticia: lo de octubre leído en diciembre no es del año que viene.
+_pub = HOY - datetime.timedelta(days=70); _fin = _pub + datetime.timedelta(days=6)
+ok('noticia vieja «hasta el … de …»: no salta al año siguiente', PERIPLO('Puerto de la Cruz', 'pue', '1', 'El festival arranca hoy', 'https://x.es/', f'<p>El festival reúne hasta el {LM(_fin)} a treinta autores.</p>', _pub) is None)
+_pr = HOY + datetime.timedelta(days=20); _n = PERIPLO('Puerto de la Cruz', 'pue', '2', 'Gran concierto', 'https://x.es/', f'<p>Será el {LM(_pr)} en la plaza.</p>', HOY)
+ok('y la de dentro de 20 días sigue saliendo', _n and _n['desde'] == _pr.isoformat())
 # (v155) Las marcas de formato no llegan a la app.
 ok('sin asteriscos ni guiones de lista', ot.limpio('Obra basada en *Niebla*. - **Viernes 8:** 20:00 - 22:00. **Precio:** 5 €') == 'Obra basada en Niebla. · Viernes 8: 20:00 - 22:00. Precio: 5 €')
 ok('ni la que se queda a medias', ot.sin_marcas('Presenta *Usted no está…') == 'Presenta Usted no está…' and ot.sin_marcas('Hotel 5* y más') == 'Hotel 5* y más')
