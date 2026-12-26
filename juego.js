@@ -4,7 +4,7 @@
 // Firestore: grupos/{gid}/finca/p0…p24 {cultivo, plantado, quien, riegos: {'AAAA-MM-DD': uid}} y j-{uid} {cosecha: {papa: 3}} (cada uno, lo suyo).
 // Entregas (v200): e-{día en que empezó el encargo} {cultivo, n, quien}: solo se crea, así nadie entrega dos veces. En la despensa queda lo cosechado menos lo entregado.
 // Sin grupo (o si la nube no deja), se juega en el móvil: `esc.finca`. Dibujos: herramientas/finca.py → icons/finca.png.
-const FI_HOJA = /*HOJA*/"brote papa papa_l papa_f millo millo_l millo_f tomate tomate_l tomate_f vina vina_l vina_f platano platano_l platano_f calabaza calabaza_l calabaza_f aguacate aguacate_l aguacate_f strelitzia strelitzia_l strelitzia_f seca mojada hierba hierba2 casa maceta drago faro basilica piramide auditorio torre barca barril pino molino vela almendro charco tajinaste sombrilla bartolo pastor candelaria benavente gallina yeray azada regadera cama sofa mesa silla tele cocina nevera estanteria lampara alfombra cesta hamaca surf acuario cuadro ventana timple farolillos"/*FIN*/.split(' ');
+const FI_HOJA = /*HOJA*/"brote papa papa_l papa_f millo millo_l millo_f tomate tomate_l tomate_f vina vina_l vina_f platano platano_l platano_f calabaza calabaza_l calabaza_f aguacate aguacate_l aguacate_f strelitzia strelitzia_l strelitzia_f seca mojada hierba hierba2 casa maceta drago faro basilica piramide auditorio torre barca barril pino molino vela almendro charco tajinaste sombrilla chicharro salema sargo cabrilla vieja bocinegro sama medregal mermelada bizcocho arrugadas viejapapas potaje escaldon caldo crema ensalada morena pulpo cholla mora tomillo berros castana almendra tuno seta gramola chimenea telescopio futbolin bartolo pastor candelaria benavente gallina yeray azada regadera cama sofa mesa silla tele cocina nevera estanteria lampara alfombra cesta hamaca surf acuario cuadro ventana timple farolillos"/*FIN*/.split(' ');
 const FI = 5, FI_T = 64, FI_COLS = 7, FI_FILAS = 11, FI_Y = 3; // parcelas por lado, píxeles por casilla, casillas de la escena y fila donde empieza el huerto
 // dias: cuántos días distintos hay que regarla. Se abre con `c` cosechas entre todos o con `m` municipios visitados.
 const CULTIVOS = { papa: { n: 'Papas', dias: 2, c: 0 }, millo: { n: 'Millo', dias: 3, c: 5 }, tomate: { n: 'Tomates', dias: 3, c: 12 }, vina: { n: 'Viña', dias: 5, c: 25 }, platano: { n: 'Plátanos', dias: 6, c: 40 },
@@ -54,9 +54,9 @@ const fiCol = () => NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('
 function seguirFinca(gid) {
   dejarFinca();
   NUBE.offFinca = NUBE.db.collection('grupos').doc(gid).collection('finca').onSnapshot(q => {
-    const p = {}, c = {}, e = {}, h = {};
-    q.forEach(x => { const v = x.data() || {}; if (/^p\d+$/.test(x.id)) { if (Object.hasOwn(CULTIVOS, v.cultivo) && v.riegos && typeof v.riegos === 'object') p[x.id] = v; } else if (x.id.startsWith('j-')) c[x.id.slice(2)] = v.cosecha || {}; else if (x.id.startsWith('e-') && Object.hasOwn(CULTIVOS, v.cultivo) && Number.isFinite(v.n)) e[x.id.slice(2)] = v; else if (x.id.startsWith('h-')) h[x.id.slice(2)] = caLimpia(v); });
-    NUBE.finca = { p, c, e, h }; NUBE.fincaMal = false; if (tab === 'finca') fincaAlDia(); else if (tab === 'grupo') refrescarVista();
+    const p = {}, c = {}, e = {}, h = {}, m = {};
+    q.forEach(x => { const v = x.data() || {}; if (/^p\d+$/.test(x.id)) { if (Object.hasOwn(CULTIVOS, v.cultivo) && v.riegos && typeof v.riegos === 'object') p[x.id] = v; } else if (x.id.startsWith('j-')) c[x.id.slice(2)] = v.cosecha || {}; else if (x.id.startsWith('e-') && Object.hasOwn(CULTIVOS, v.cultivo) && Number.isFinite(v.n)) e[x.id.slice(2)] = v; else if (x.id.startsWith('h-')) h[x.id.slice(2)] = caLimpia(v); else if (x.id.startsWith('m-')) { const u = x.id.slice(2); if (u === NUBE.user.uid) ofLlega(v); m[u] = ofLimpia(v).gasto; } });
+    NUBE.finca = { p, c, e, h, m }; NUBE.fincaMal = false; if (tab === 'finca') fincaAlDia(); else if (tab === 'grupo') refrescarVista();
   }, () => { NUBE.fincaMal = true; if (tab === 'finca') render(); });
 }
 function dejarFinca() { if (NUBE.offFinca) NUBE.offFinca(); NUBE.offFinca = null; NUBE.finca = null; NUBE.fincaMal = false; }
@@ -91,7 +91,7 @@ function fiEncargo(mas = 0) { // mas = 1: el siguiente, para ir plantando
   return { id, v: FI_ORDEN[b % FI_ORDEN.length], k, n: hecho ? hecho.n : 2 + h % 3, hecho, quedan: 5 - (n - b * 5) };
 }
 const fiSuma = d => { const s = {}; for (const x of Object.values(d.c)) for (const [k, v] of Object.entries(x)) if (Object.hasOwn(CULTIVOS, k) && Number.isFinite(v)) s[k] = (s[k] || 0) + v; return s; };
-const fiDespensa = d => { const s = fiSuma(d); for (const e of Object.values(d.e)) s[e.cultivo] = Math.max(0, (s[e.cultivo] || 0) - e.n); return s; };
+const fiDespensa = d => { const s = fiSuma(d); for (const e of Object.values(d.e)) s[e.cultivo] = Math.max(0, (s[e.cultivo] || 0) - e.n); for (const g of ofGastos()) for (const [k, n] of Object.entries(g)) s[k] = Math.max(0, (s[k] || 0) - n); return s; };
 function fiEntregar() {
   const q = fiEncargo(), d = fiDatos(); if (q.hecho || (fiDespensa(d)[q.k] || 0) < q.n) return;
   const v = { cultivo: q.k, n: q.n, quien: fiYo(), creado: Date.now() }, hay = Object.keys(d.e).length + 1, L = FI_LOGROS.find(l => l[0] === hay);
@@ -155,6 +155,7 @@ function fiResumen() { // para el botón de Grupo
 }
 function viewFinca() {
   const g = enGrupo(); if (g && !NUBE.offFinca) seguirFinca(NUBE.grupo.id);
+  if (OF_SITIOS[fiSitio]) return viewOficio();
   if (fiSitio !== 'huerto') return `${fiSitio === 'casas' && !caForma ? `<button class="enlace volver-mas" data-tab="grupo">‹ Grupo</button><div class="fi-cab"><h2>${g && !NUBE.fincaMal ? `Las casas de ${esc(NUBE.grupo.nombre)}` : 'Tu casa'}</h2></div>${fiPestanas()}` : ''}${viewCasas()}`;
   setTimeout(montarFinca); if (Date.now() - fiCuando > 15000) fiMsg = '';
   return `<button class="enlace volver-mas" data-tab="grupo">‹ Grupo</button>
@@ -179,7 +180,7 @@ function fiBajoHTML() {
   const enc = `<h3>Encargo de ${V.n}</h3><div class="fi-enc">${fiDibujo(q.k + '_f', 48)}<span><b>${q.n} de ${CULTIVOS[q.k].n.toLowerCase()}</b><small>${q.hecho ? `Entregado${fiGrupo() && NUBE.miembros[q.hecho.quien] ? ` por ${esc(q.hecho.quien === yo ? 'ti' : perfilDe(q.hecho.quien).nombre || '')}` : ''}. Vuelve otro vecino ${fiDias(q.quedan)}.` : `Hay ${hay} en la despensa. ${q.quedan === 1 ? 'Último día.' : `Quedan ${q.quedan} días.`}`}</small></span>${q.hecho ? '' : `<button data-fientrega ${hay < q.n ? 'disabled' : ''}>Entregar</button>`}</div>
     <p class="muted">Después, ${VECINOS[prox.v].n} querrá ${prox.n} de ${CULTIVOS[prox.k].n.toLowerCase()}. Entregas: ${ne}.${sig ? ` Con ${sig[0]} llega: ${sig[1].toLowerCase()}.` : ' ¡La finca está completa!'}</p>`;
   const vec = `<div class="fi-vec" role="group" aria-label="Hablar con">${Object.entries(VECINOS).map(([k, v]) => `<button data-fivecino="${k}" aria-label="Hablar con ${v.n}">${fiDibujo(k, 44)}<small>${v.n.replace(/^(Cho|Cha) |, el pastor$| Benavente$/g, '')}</small></button>`).join('')}</div>`;
-  return `${vec}${enc}${cerradas.length ? `<h3>Próximas semillas</h3><div class="fi-prox">${cerradas.map(([k, C]) => `<span>${fiDibujo(k + '_f', 40)}<b>${C.n}</b><small>Con ${falta(C)}</small></span>`).join('')}</div>` : ''}
+  return `${vec}${enc}${ofRecadosHTML()}${cerradas.length ? `<h3>Próximas semillas</h3><div class="fi-prox">${cerradas.map(([k, C]) => `<span>${fiDibujo(k + '_f', 40)}<b>${C.n}</b><small>Con ${falta(C)}</small></span>`).join('')}</div>` : ''}
     <h3>Cosechado <small>${total}</small></h3>${total ? `<div class="fi-alm">${Object.entries(suma).map(([k, v]) => `<span>${fiDibujo(k + '_f', 32)}<b>${v}</b><small>quedan ${tengo[k] || 0}</small><span class="vh">${CULTIVOS[k].n}</span></span>`).join('')}</div>` : '<p class="muted">Nada todavía. Toca una parcela para plantar tus primeras papas.</p>'}
     ${quien.length > 1 ? `<div class="fi-gente">${quien.map(([u, v]) => `<span>${carita(perfilDe(u))} ${esc(u === yo ? 'Tú' : perfilDe(u).nombre || '')} <b>${v}</b></span>`).join('')}</div>` : ''}
     <h3>Adornos <small>${n} de ${MUNICIPIOS.length}</small></h3><p class="muted">Cada municipio que visitáis trae uno a la finca: marca «Visitado» en cualquiera de sus sitios.</p>

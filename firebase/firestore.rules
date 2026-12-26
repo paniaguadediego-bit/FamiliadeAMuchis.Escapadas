@@ -127,6 +127,17 @@ service cloud.firestore {
             && request.resource.data.keys().hasOnly(['cosecha', 'actualizado'])
             && request.resource.data.cosecha is map && request.resource.data.cosecha.size() <= 8
             && request.resource.data.actualizado is number)
+          // Oficios (v202): m-{uid}, lo pescado, recolectado y cocinado. Solo el suyo.
+          || (fid == 'm-' + yo()
+            && request.resource.data.keys().hasOnly(['cosas', 'album', 'gasto', 'perras', 'cana', 'cesta', 'compras', 'hechos', 'recados', 'actualizado'])
+            && request.resource.data.cosas is map && request.resource.data.cosas.size() <= 60
+            && request.resource.data.album is map && request.resource.data.album.size() <= 60
+            && request.resource.data.gasto is map && request.resource.data.gasto.size() <= 8
+            && request.resource.data.compras is list && request.resource.data.compras.size() <= 40
+            && request.resource.data.recados is list && request.resource.data.recados.size() <= 3
+            && request.resource.data.perras is int && request.resource.data.hechos is int
+            && request.resource.data.cana is int && request.resource.data.cesta is int
+            && request.resource.data.actualizado is number)
           // 🏘 Casas (v201): h-{uid}. La cambia quien la hizo o quien vive en ella.
           || (fid.matches('^h-.+$') && (fid == 'h-' + yo() || (resource != null && yo() in resource.data.con))
             && request.resource.data.keys().hasOnly(['isla', 'muni', 'barrio', 'con', 'muebles', 'pared', 'suelo', 'actualizado'])

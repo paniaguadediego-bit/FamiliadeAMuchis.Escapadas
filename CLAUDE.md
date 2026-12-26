@@ -35,7 +35,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 
 ## Archivos
 - `index.html` · `styles.css` · `sw.js` · `manifest.json` · `icons/` (el Teide, elegido en la v175; los PNG salen de `icon.svg` y, a sangre, de `icon-maskable.svg`; `icons/cat/*.webp` = dibujos del usuario).
-- Orden de carga: firebase-config, islas, festivos, avatares, nube, eventos, planes, propios, palabras, escena, finde, diario, favoritos, movimiento, nuevo, juego, casas, misfotos, guia, app.
+- Orden de carga: firebase-config, islas, festivos, avatares, nube, eventos, planes, propios, palabras, escena, finde, diario, favoritos, movimiento, nuevo, juego, casas, oficios, misfotos, guia, app.
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
 - `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, secciones (`secsMas`), buscador, instalar).
 - `icons/compartir.png`: la tarjeta que enseña WhatsApp (`og:` de `index.html`).
@@ -50,6 +50,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `juego.js` + `icons/finca.png`: 🥔 la finca del grupo (`viewFinca`, `tocarParcela`, `CULTIVOS`, `ADORNOS`, `VECINOS`, `FI_CHARLAS`, `fiEncargo`), dibujos de `herramientas/finca.py`; reglas en `.claude/rules/grupo.md`.
 - `casas.js`: 🥔 las casas del grupo en la finca (`viewCasas`, `MUEBLES`, `caCambia`). Quién vive dónde, solo en Firestore: nunca en el repositorio.
+- `oficios.js`: 🥔 pescar, recolectar, cocinar, recados y perras (`viewOficio`, `PECES`, `SILVESTRE`, `PLATOS`, `ofD`, `MUEBLES_TIENDA`).
 - `misfotos.js`: 📷 tu foto en un sitio, solo en el móvil (IndexedDB `esc-fotos`, `MIS_FOTOS`; nunca a Firestore ni a terceros) y en la copia.
 - `guia.js`: 👣 guía para quien no conoce la app: pantallas en miniatura (`GUIA_PANT`), recorridos sobre la app de verdad (`GUIA_REC`), dudas (`GUIA_DUDAS`), invitación en Planes y enlace `#guia`.
 - `movimiento.js`: entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).

@@ -137,6 +137,44 @@ def cuadro(L): R(L, 6, 12, 52, 38, MAD); R(L, 11, 17, 42, 28, '#96d4f4'); L.pol(
 def ventana(L): R(L, 8, 6, 48, 50, '#3f7a4a'); R(L, 13, 11, 38, 40, '#96d4f4'); R(L, 13, 40, 38, 11, '#2f7fb8'); R(L, 30, 11, 4, 40, '#3f7a4a'); R(L, 13, 28, 38, 4, '#3f7a4a')
 def timple(L): R(L, 29, 4, 6, 32, TR); R(L, 27, 2, 10, 8, '#5a3a26'); L.ova(32, 38, 9, 9, '#c9853f'); L.ova(32, 50, 12, 11, '#c9853f'); L.ova(32, 45, 3.4, 3.4, '#3a2416')
 def farolillos(L): R(L, 0, 14, 64, 2, TR); [(L.ova(x, 26, 7, 9, c), R(L, x - 3, 15, 6, 3, '#5a3a26')) for x, c in ((11, '#e2405f'), (32, '#ffd400'), (53, '#4f8fc9'))]
+# --- oficios (v202): peces de Canarias, lo del monte, platos y muebles de la tienda ---
+def pez(cuerpo, panza, aleta, alto=13, largo=22, raya=None, extra=None):
+    def f(L):
+        L.pol([(47, 32), (61, 20), (58, 32), (61, 45)], aleta); L.pol([(22, 32 - alto + 2), (32, 32 - alto - 8), (44, 32 - alto + 5)], aleta); L.pol([(28, 32 + alto - 3), (36, 32 + alto + 6), (40, 32 + alto - 5)], aleta); L.ova(29, 32, largo, alto, cuerpo); L.ova(26, 32 + alto * .45, largo * .72, alto * .5, panza, borde=False)
+        if raya:
+            for x in (22, 30, 38, 45): L.pol([(x, 34 - alto), (x + 3, 34 - alto), (x + 2, 29 + alto), (x - 1, 29 + alto)], raya, borde=False)
+        if extra: extra(L)
+        L.ova(15, 29, 3.6, 3.6, '#ffffff'); L.px(14, 28, '#1b1026', 3, 3); L.px(8, 35, '#7a2433', 4)
+    return f
+PEZ = dict(chicharro=pez('#5f8fae', '#e6eef4', '#3a6480', 9), salema=pez('#c9ced8', '#f4f4f0', '#9aa3b2', 13, extra=lambda L: [R(L, 14, y, 30, 1.6, '#f0b429') for y in (26, 31, 36)]), sargo=pez('#c3c8d0', '#eef0f2', '#5d6076', 16, 20, '#3a3440'), cabrilla=pez('#b5622f', '#f0c9a0', '#8a4522', 13, 22, '#7a3a1c'), vieja=pez('#d9443a', '#f29a7a', '#ffd400', 14), bocinegro=pez('#f0a3a8', '#fbe3e0', '#d9667a', 16, 21), sama=pez('#e2665c', '#fbd9cc', '#b83a3a', 18, 23), medregal=pez('#4f7f9c', '#dfe8ee', '#d9a441', 14, 25, extra=lambda L: R(L, 12, 29, 36, 2.4, '#f0c040')))
+def morena(L): L.pol([(6, 24), (18, 16), (30, 22), (38, 34), (48, 36), (60, 26), (58, 40), (46, 49), (32, 46), (24, 34), (16, 32), (8, 34)], '#6b4a2a'); [L.ova(x, y, 2.2, 2.2, '#f0c040') for x, y in ((22, 24), (29, 30), (34, 39), (44, 42), (53, 38), (17, 27))]; L.ova(13, 23, 3, 3, '#ffffff'); L.px(12, 22, '#1b1026', 2, 2)
+def pulpo(L):
+    for a, b in ((8, 50), (17, 58), (28, 60), (38, 60), (48, 57), (56, 49)): L.pol([(28 + (a - 32) * .2, 34), (36 + (a - 32) * .2, 34), (a + 4, b), (a - 3, b)], '#b8506a')
+    L.ova(32, 24, 17, 17, '#d06a84'); [(L.ova(x, 26, 4, 5, '#ffffff'), L.px(x - 1, 25, '#1b1026', 3, 4)) for x in (25, 39)]
+def cholla(L): L.ova(32, 32, 13, 27, '#1f9fb0'); L.ova(32, 32, 9, 22, '#7fd0dc'); L.pol([(31, 16), (34, 16), (43, 32), (39, 34), (32, 22), (25, 34), (21, 32)], '#ffd400')
+def mora(L): [L.ova(x, y, 6, 6, '#5a2a6b') for x, y in ((22, 26), (33, 24), (43, 28), (27, 36), (38, 37), (32, 46))]; hoja(L, 32, 20, -14, -8, V); hoja(L, 32, 20, 14, -8, V2)
+def tomillo(L):
+    for x, a in ((32, 0), (28, -14), (36, 14), (30, -7), (34, 7)): L.pol([(x - 1, 58), (x + 1, 58), (32 + a * 1.4 + 1, 14 + abs(a)), (32 + a * 1.4 - 1, 14 + abs(a))], V3); [L.ova(32 + a * 1.4 * q + (x - 32) * (1 - q), 58 - (44 - abs(a)) * q, 3.4, 2.6, V2 if q < .9 else '#c9a0e0') for q in (.35, .55, .75, .95)]
+def berros(L): [tallo(L, x, 34, 58, V2, 3) for x in (22, 32, 42)]; [L.ova(x, y, 8, 7, c) for x, y, c in ((18, 32, V), (30, 24, V2), (44, 30, V), (25, 42, V2), (38, 42, V))]
+def castana(L): L.pol([(32, 12), (50, 28), (50, 44), (40, 54), (24, 54), (14, 44), (14, 28)], '#7a3f1f'); L.pol([(17, 44), (47, 44), (40, 54), (24, 54)], '#d9b48a')
+def almendra(L): [L.pol([(x, y - 17), (x + 10, y - 2), (x + 8, y + 11), (x, y + 16), (x - 8, y + 11), (x - 10, y - 2)], c) for x, y, c in ((22, 28, '#c98a4c'), (43, 38, '#b5743a'))]
+def tuno(L): L.ova(32, 36, 15, 21, '#d9443a'); L.ova(32, 17, 9, 4, '#a83a5a'); [L.px(x, y, '#ffe9a0', 2, 2) for x, y in ((24, 28), (32, 26), (40, 29), (22, 38), (31, 37), (40, 40), (28, 48), (37, 49))]
+def seta(L): L.pol([(26, 32), (38, 32), (40, 58), (24, 58)], '#f3e6cf'); L.pol([(8, 36), (13, 20), (24, 11), (40, 11), (51, 20), (56, 36)], '#b5743a'); [L.ova(x, y, 3, 2.4, '#e8c9a0') for x, y in ((22, 24), (34, 18), (44, 28))]
+def plato(f, borde='#f7f7fb'):
+    def g(L): L.ova(32, 44, 28, 14, borde); L.ova(32, 42, 21, 9, '#dfe4ee'); f(L)
+    return g
+def cuenco(col, tr): return lambda L: (L.pol([(6, 32), (58, 32), (50, 54), (40, 59), (24, 59), (14, 54)], '#b5622f'), L.ova(32, 32, 26, 9, col), [L.ova(x, y, 4, 3, c) for x, y, c in tr])
+PL = dict(mermelada=lambda L: (R(L, 16, 20, 32, 38, '#7a3f9e'), R(L, 14, 10, 36, 11, '#e2405f'), R(L, 20, 32, 24, 14, '#fbf6ee')), bizcocho=plato(lambda L: (R(L, 14, 24, 36, 18, '#d9a35c'), L.ova(32, 24, 18, 6, '#b5743a'), [L.ova(x, 23, 3, 2, '#f7e6c8') for x in (22, 32, 42)])),
+    arrugadas=plato(lambda L: ([L.ova(x, y, 7, 6, '#c9a06a') for x, y in ((20, 39), (32, 34), (44, 39), (30, 43))], L.ova(47, 48, 7, 4, '#d9443a'))), viejapapas=plato(lambda L: (L.pol([(42, 36), (54, 28), (54, 46)], '#ffd400'), L.ova(29, 37, 17, 8, '#d9443a'), L.ova(46, 46, 5, 4, '#c9a06a'), L.ova(20, 47, 5, 4, '#c9a06a'))),
+    potaje=cuenco('#5f8a3a', ((22, 31, '#d8ab6c'), (34, 33, '#f5c33b'), (43, 30, V2))), escaldon=cuenco('#c99a55', ((25, 32, '#e8c98a'), (40, 31, '#e2402f'))), caldo=cuenco('#e8a050', ((22, 32, '#f7f1e6'), (34, 30, '#e2402f'), (43, 33, '#d8ab6c'))), crema=cuenco('#f08c2b', ((28, 31, '#ffd9a0'), (38, 33, V2))),
+    ensalada=plato(lambda L: [L.ova(x, y, 7, 5, c) for x, y, c in ((20, 38, '#a8c95a'), (31, 34, '#7fae5a'), (43, 38, '#e2402f'), (32, 44, '#e2402f'), (24, 45, V2))]))
+def gramola(L): R(L, 12, 34, 40, 26, TR); L.ova(32, 35, 17, 5, '#2b2733'); L.pol([(36, 32), (30, 18), (34, 4), (58, 8), (56, 24), (42, 24), (41, 32)], '#d9a441')
+def chimenea(L): R(L, 6, 12, 52, 48, '#8b8fa3'); R(L, 3, 8, 58, 8, TR); R(L, 16, 28, 32, 32, '#26202c'); L.pol([(20, 58), (24, 42), (30, 48), (33, 34), (39, 47), (43, 43), (45, 58)], '#f08a3c'); L.pol([(27, 58), (32, 46), (38, 58)], '#ffd400')
+def telescopio(L): [L.pol([(30, 34), (34, 34), (x + 3, 61), (x - 2, 61)], TR) for x in (16, 32, 48)]; L.pol([(8, 32), (12, 40), (48, 22), (42, 10)], '#4f6fae'); L.pol([(42, 8), (48, 23), (56, 19), (49, 4)], '#9cc6ea')
+def futbolin(L): R(L, 6, 24, 52, 24, MAD); R(L, 11, 28, 42, 15, '#4fae5a'); [(R(L, x, 20, 2, 28, '#c9ced8'), L.ova(x + 1, 35, 3, 4, c)) for x, c in ((17, '#e2405f'), (27, '#4f8fc9'), (36, '#e2405f'), (45, '#4f8fc9'))]; [R(L, x, 48, 5, 13, TR) for x in (9, 50)]
+for q in (PEZ, PL):
+    for k, f in q.items(): f.__name__ = k; D[k] = pieza(f)
+for f in (morena, pulpo, cholla, mora, tomillo, berros, castana, almendra, tuno, seta, gramola, chimenea, telescopio, futbolin): D[f.__name__] = pieza(f)
 for f in (bartolo, pastor, candelaria, benavente, gallina, yeray, azada, regadera, cama, sofa, mesa, silla, tele, cocina, nevera, estanteria, lampara, alfombra, cesta, hamaca, surf, acuario, cuadro, ventana, timple, farolillos): D[f.__name__] = pieza(f)
 if __name__ == '__main__':
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ks = list(D); fil = -(-len(ks) // 8); o = Image.new('RGBA', (512, fil * 64))

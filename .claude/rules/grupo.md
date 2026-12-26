@@ -5,6 +5,7 @@ paths:
   - "propios.js"
   - "juego.js"
   - "casas.js"
+  - "oficios.js"
   - "firebase/**"
   - "firebase-config.js"
   - "firebase.json"
@@ -35,3 +36,5 @@ paths:
   Mundo vivo (v201): lo tocado va a `fiCola` y se hace al llegar andando (`fiTrabaja`, `FI_PASOS`); al salir, `fiVaciar` lo termina de golpe. `fiAg` = vecinos, animales y gente; `fiVida` = paseos y charlas. Sin animaciones (reduced-motion), todo al momento.
   Las quejas de `FI_CHARLAS` van a la situación, nunca a un colectivo; Pepe Benavente no opina de nada.
   Casas (v201): `h-{uid}` {isla, muni, barrio, con: [uids], muebles: {casilla: mueble}, pared, suelo}; la cambian quien la hizo y quien vive en ella, campo a campo. De noche los animales duermen repartidos en ellas. Prueba: `pruebas/casas.js`.
+  Oficios (v202): `m-{uid}` {cosas, album, gasto, perras, cana, cesta, compras, hechos, recados, actualizado}, solo el suyo; copia en `esc.oficio.{uid}` y gana el `actualizado` más nuevo. Sube cada 4 s como mucho (`ofGuarda` → `ofSube`), no en cada toque.
+  Despensa = cosechado − entregado − `gasto` de todos. Las perras solo compran mejoras y muebles de `MUEBLES_TIENDA`; los demás muebles son gratis. Pepe Benavente no pide recados. Prueba: `pruebas/oficios.js`.

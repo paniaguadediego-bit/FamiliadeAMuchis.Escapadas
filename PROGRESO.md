@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v202 · 🥔 Oficios: algo que hacer siempre (2026-12-26)
+- La finca tiene cinco sitios: Huerto, Costa, Monte, Cocina y Casas.
+- Pescar (11 capturas, puntería, morena solo de noche), recolectar (7 cosas, regalo a las cinco seguidas) y cocinar (9 platos, de memoria, con estrellas).
+- Tres recados siempre abiertos, que pagan perras; con ellas se mejoran la caña y la cesta y se compran 6 muebles especiales.
+- Lo cocinado sale de la despensa del grupo; lo demás es de cada persona (`m-{uid}`, reglas nuevas). Prueba nueva: `oficios.js`.
+
 ## v201 · 🥔 Mundo vivo y casas (2026-12-26)
 - Tu personaje va andando, cava con la azada, siembra, riega y cosecha; se pueden apuntar varias parcelas seguidas. Tocar la hierba pasea, un vecino habla y un animal se deja acariciar.
 - Cinco vecinos que pasean y charlan entre ellos: colas, vivienda, vacacional, turismo, sanidad, precios (temas de las encuestas de 2026).
