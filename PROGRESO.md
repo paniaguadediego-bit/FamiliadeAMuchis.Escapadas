@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v198 · Atrás dos veces para salir (2026-12-26)
+- En Planes, el primer «atrás» avisa («Pulsa atrás otra vez para salir») y el segundo, en 2,5 s, sale.
+- Atrás cierra antes lo que esté abierto: preguntas, zona, plan, buscador y resumen. Prueba nueva: `atras.js`.
+
 ## v197 · Probada en su dirección real (2026-12-26)
 - Si la web del tiempo falla, se dice y hay «Probar otra vez» (se quedaba en «Buscando…»); no se insiste hasta pasados 5 min.
 - Si Google no puede abrirse, un mensaje que se entiende en vez de «auth/internal-error». Prueba nueva: `fallos_red.js`.

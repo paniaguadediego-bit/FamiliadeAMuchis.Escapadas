@@ -26,7 +26,8 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
   `volverDeMas`, también con «atrás»). Para abrir una sección, `abrirSec(k)`, no `ir('mas')`. Selector de caras `selHTML`: Todo · Teatro · Cine y Lista · Mapa.
 - Vistas internas: `finde` (Planes), `sitios` (Explorar), `mapa`, `eventos`, `cultura` (Teatro o Cine según `culSec`),
   `tiempo`, `grupo`, `mas`. `ir(t)`: `'explorar'` → sitios; `'cine'|'teatro'` → cultura.
-- Botón atrás: desde cualquier pestaña vuelve a Planes (`history.pushState({escTab:1})` al salir de Planes; `popstate`).
+- Botón atrás (v198): siempre hay una entrada de más (`ponerGuarda`); atrás cierra lo abierto (`atrasDentro`: añadir ahí cada ventana nueva), si no vuelve a Planes y,
+  en Planes, avisa: solo sale si se repite en 2,5 s. Prueba: `pruebas/atras.js`.
   No añadir más entradas de historial. Enlaces `#f=<id>` (ficha) , `#g=…` (invitación al grupo) y `#d=AAAA-MM-DD` (día de la agenda): `abrirEnlace()`.
 - Arranque (`app.js`): agendas y avisos se cargan a la vez y se pintan una vez (`AGENDAS_LISTAS`); lo demás con `renderPronto`.
   `main` mide 720 px centrado (NO `main, .card {max-width:100%}`); la barra de arriba cubre todo el ancho.

@@ -411,3 +411,6 @@ html[data-nuevo] body :is(input:not([type="checkbox"]):not([type="radio"]), sele
 [data-nuevo] #view .av-elige button.on { border-color: var(--pri); box-shadow: 0 0 0 2px var(--pri); }
 .av-elige .av { display: block; width: 64px; max-width: 100%; height: auto; aspect-ratio: 1; margin: 0 auto; border-radius: 0; } .av-elige small { display: block; font-size: .72rem; line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
 .pf-pie { position: sticky; bottom: var(--nav-h, 60px); z-index: 2; padding: 8px 0; background: var(--card); } .pf-pie button { margin: 0; }
+
+/* (v198) atrás en Planes: el primer toque avisa */
+.sale-av { position: fixed; z-index: 1500; left: 50%; bottom: calc(var(--nav-h, 60px) + 14px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 999px; background: #1b1026; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / .25), 0 6px 20px rgb(0 0 0 / .3); font-weight: 600; text-align: center; pointer-events: none; }

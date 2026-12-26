@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v197';
+const VERSION = 'v198';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -183,19 +183,30 @@ function ir(t) {
   if (t === 'mas' && tab !== 'mas') vueltaA = { t: tab, y: scrollY }; // (v169) de dónde venías al abrir lo tuyo
   const antes = tab;
   tab = t; save('esc.tab', t); window.scrollTo(0, 0); render();
-  // (v122) Botón «atrás» del móvil: desde cualquier pestaña vuelve a Planes (y desde Planes, sale de la app como siempre).
-  // Fuera de Planes hay una sola entrada de más en el historial; al volver a Planes con la barra, se gasta.
-  if (antes === 'finde' && t !== 'finde') history.pushState({ escTab: 1 }, '');
-  else if (antes !== 'finde' && t === 'finde' && history.state && history.state.escTab) history.back();
+}
+// Botón «atrás» del móvil (v122, v198): siempre hay UNA entrada de más en el historial (la «guarda», state.escTab). Atrás la gasta y aquí se decide:
+// cerrar lo que esté abierto, volver a Planes o, ya en Planes, avisar; solo si se repite en 2,5 s se sale. Nadie más toca el historial.
+history.scrollRestoration = 'manual'; // que atrás no mueva la página
+let hayGuarda = !!(history.state && history.state.escTab), salidaT = 0;
+function ponerGuarda() { clearTimeout(salidaT); salidaT = 0; const a = document.querySelector('.sale-av'); if (a) a.remove(); if (!hayGuarda && !location.hash) { history.pushState({ escTab: 1 }, ''); hayGuarda = true; } }
+function atrasDentro() { // true: había algo que hacer dentro de la app
+  const c = document.querySelector('.confirma-fondo:not(.plan-capa)'), r = document.querySelector('#resumen [data-resumencerrar]');
+  if (c) c.click(); else if (r) r.click(); else if (zonaCapa()) cerrarZona(); else if (planVisto) cerrarPlanVisto(); else if (document.querySelector('.busca-capa')) cerrarBusca();
+  else if (guAtras()) ; else if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') volverDeMas(); // desde lo tuyo: a donde estabas
+  else if (tab !== 'finde') { tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render(); }
+  else return false;
+  return true;
 }
 addEventListener('popstate', () => {
-  if (location.hash || tab === 'finde') return; // los enlaces #f= / #d= los atiende abrirEnlace
-  if (typeof cerrarBusca === 'function') cerrarBusca();
-  if (zonaCapa()) { cerrarZona(); history.pushState({ escTab: 1 }, ''); return; }
-  if (guAtras()) { if (tab !== 'finde') history.pushState({ escTab: 1 }, ''); return; }
-  if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') { volverDeMas(); history.pushState({ escTab: 1 }, ''); return; } // atrás desde lo tuyo: a donde estabas
-  tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render();
+  if (location.hash) return; // los enlaces #f= / #d= los atiende abrirEnlace
+  const enGuarda = !!(history.state && history.state.escTab); hayGuarda = enGuarda;
+  if (atrasDentro()) return ponerGuarda();
+  if (enGuarda) return history.back(); // quedaba una guarda de más (un enlace abierto con la app ya abierta)
+  if (esIphone() && yaInstalada()) return ponerGuarda(); // ahí «atrás» no sale de la app: no hay nada que avisar
+  const a = document.createElement('div'); a.className = 'sale-av'; a.setAttribute('role', 'status'); a.textContent = 'Pulsa atrás otra vez para salir'; document.body.append(a);
+  clearTimeout(salidaT); salidaT = setTimeout(ponerGuarda, 2500);
 });
+for (const x of ['pointerdown', 'keydown']) addEventListener(x, () => { if (salidaT) ponerGuarda(); }, true); // si sigue usando la app, vuelve a hacer falta avisar
 function pintarTabs() {
   $('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="${k === pestañaDe(tab) ? 'on' : ''}" data-tab="${k}"><span>${icN(k)}</span>${n}</button>`).join('');
 }
@@ -258,7 +269,7 @@ function abrirEnlace() {
   else if (h.startsWith('f=') && (!AGENDAS_LISTAS || (h.startsWith('f=g-') && grupoEsperado() && !NUBE.propiosListos))) return; // (v145) aún falta por cargar: se reintenta
   else if (h.startsWith('f=')) avisoEnlace();
   else return;
-  history.replaceState(null, '', location.pathname + location.search);
+  history.replaceState(hayGuarda ? { escTab: 1 } : null, '', location.pathname + location.search); ponerGuarda();
 }
 // (v145) El enlace es de algo que ya no está (un evento pasado) o de un sitio de un grupo en el que no estás.
 function avisoEnlace() { confirmar({ ic: '🔗', titulo: 'Este enlace ya no se puede abrir', texto: 'Puede ser un evento que ya pasó o un sitio de un grupo en el que no estás.', si: 'Ver eventos', no: 'Cerrar' }).then(ok => { if (ok) ir('eventos'); }); }
@@ -831,7 +842,7 @@ $('#file').addEventListener('change', async e => {
 // ---------- arranque ----------
 // (v77) La versión ya no va en la cabecera: solo al pie de «Lo tuyo».
 render(); cargarMisFotos();
-if (tab !== 'finde' && !(history.state && history.state.escTab)) history.pushState({ escTab: 1 }, ''); // (v122) atrás → Planes
+ponerGuarda(); // (v198) atrás no saca de la app a la primera
 iniciarNube();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 // (v193) La app abierta en segundo plano de un día para otro: al volver, se pone al día (Hoy, eventos y palabra de la semana).

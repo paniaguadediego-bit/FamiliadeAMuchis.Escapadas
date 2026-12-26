@@ -17,6 +17,9 @@ Pedidas por el usuario (2026-11-20). Se van tachando al hacerlas; cada una se an
 - [ ] Otras islas: activar su catálogo (el esqueleto ya está en islas.js). APLAZADO por el usuario:
       primero afinar Tenerife.
 
+- [ ] **Mini juego al estilo Stardew Valley** (preguntado el 2026-12-26, sin decidir): finquita canaria en pixel art con tu personaje de los iconos de perfil;
+      plantar papas o plataneras, regar y cosechar, sin conexión ni librerías. Falta que diga si individual o con el grupo (bastante más difícil).
+
 ## Guía con móvil en miniatura (2026-12-25)
 - [x] (v181, junto con los recorridos) Al usuario le gusta cómo enseña MIO-Check: una ficha por pantalla con un móvil dibujado, una zona iluminada y numerada (el resto apagado),
       título y dos frases, «Siguiente · 1 de 4» y «Llévame» a la pantalla de verdad.

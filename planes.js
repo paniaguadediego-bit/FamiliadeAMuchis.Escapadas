@@ -297,7 +297,6 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-cierraplan], .plan-hoja [data-irficha]') || (e.target.classList && e.target.classList.contains('plan-capa'))) cerrarPlanVisto();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && planVisto && !document.querySelector('.confirma')) cerrarPlanVisto(); });
-addEventListener('popstate', () => { if (planVisto) cerrarPlanVisto(); });
 
 // ---------- 👍 / 🙅 ¿Puedes ese día? ----------
 // grupos/{gid}/disponibilidad/{uid}: { uid, no: [claves de día], si: [claves de día], actualizado }. Cada uno el suyo.
