@@ -147,7 +147,7 @@ function fiHablar(k) { // ir a hablar con un vecino
 function fiContesta(k) { const f = fiFrase(k); fiAg[k].hasta = fiT + 4500; fiSig = fiT + 6500; fiDice(k, f); fiMsg = `${VECINOS[k].n}: «${f}»`; const m = document.querySelector('.fi-msg'); if (m) m.textContent = fiMsg; }
 
 // ---------- pantalla ----------
-const fiDibujo = (k, z = 44) => { const i = FI_HOJA.indexOf(k); return `<i class="fi-d" aria-hidden="true" style="width:${z}px;height:${z}px;background-size:${8 * z}px auto;background-position:${-(i % 8) * z}px ${-Math.floor(i / 8) * z}px"></i>`; };
+const fiDibujo = (k, z = 44) => { const i = FI_HOJA.indexOf(k); return `<i class="fi-dib" aria-hidden="true" style="width:${z}px;height:${z}px;background-size:${8 * z}px auto;background-position:${-(i % 8) * z}px ${-Math.floor(i / 8) * z}px"></i>`; };
 const fiNombre = i => { const v = fiDatos().p['p' + i]; if (!v) return `Parcela ${i + 1}: vacía, tocar para plantar`; const e = fiEstado(v); return `Parcela ${i + 1}: ${e.C.n}, ${e.lista ? 'tocar para cosechar' : e.regada ? 'regada hoy' : 'tocar para regar'}`; };
 function fiResumen() { // para el botón de Grupo
   const l = Object.values(fiDatos().p).map(fiEstado), a = l.filter(e => e.lista).length, b = l.filter(e => !e.lista && !e.regada).length, q = fiEncargo();

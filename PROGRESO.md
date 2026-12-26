@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v205 · Las fechas de Eventos se vuelven a ver (2026-12-26)
+- Desde la v199, la casilla de la fecha (Eventos y Festivos) compartía la clase `fi-d` con los dibujos de la finca y salía sin fondo y con hojas encima. La de la finca se llama ahora `fi-dib`.
+- Prueba nueva: `fechas_visibles.js` (contraste de las fechas y ninguna clase compartida entre la finca y el resto).
+
 ## v204 · Nombres de animales enteros (2026-12-26)
 - Sin nombre propio, «Lagarto gigante» y «Camello canario» salían cortados: el límite pasa de 14 a 16 letras.
 

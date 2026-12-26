@@ -91,6 +91,7 @@ La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_N
 - La app instalada se queda abierta días: lo que dependa de la fecha se pone al día al volver (`revisarDia`, v193).
 - Campos con letra ≥ 16 px (Safari hace zoom solo) y `color-scheme` según el tema: `pruebas/moviles.js` (v194).
 - En iPhone, la app instalada no comparte datos con Safari, y Safari borra lo guardado tras 7 días sin usarla.
+- Las clases CSS son de toda la app: antes de estrenar una, buscarla (`fi-d` era ya la fecha de Eventos y la finca la dejó sin fondo seis versiones).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Ventanas y menús fijos: probarlos con letra grande y en móvil bajo (360×640); deben acabar encima de la barra (`--nav-h`) y llegar a su última opción.
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo; en la v170, `:is(summary, .x)` se llevó las franjas).
