@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v200';
+const VERSION = 'v201';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -192,7 +192,7 @@ function ponerGuarda() { clearTimeout(salidaT); salidaT = 0; const a = document.
 function atrasDentro() { // true: había algo que hacer dentro de la app
   const c = document.querySelector('.confirma-fondo:not(.plan-capa)'), r = document.querySelector('#resumen [data-resumencerrar]');
   if (c) c.click(); else if (r) r.click(); else if (zonaCapa()) cerrarZona(); else if (planVisto) cerrarPlanVisto(); else if (document.querySelector('.busca-capa')) cerrarBusca();
-  else if (tab === 'finca') ir('grupo'); else if (guAtras()) ; else if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') volverDeMas(); // desde lo tuyo: a donde estabas
+  else if (caAtras()) ; else if (tab === 'finca') ir('grupo'); else if (guAtras()) ; else if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') volverDeMas(); // desde lo tuyo: a donde estabas
   else if (tab !== 'finde') { tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render(); }
   else return false;
   return true;

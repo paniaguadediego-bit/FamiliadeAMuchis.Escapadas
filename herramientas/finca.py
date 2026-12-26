@@ -110,7 +110,34 @@ def benavente(L):  # traje de verbena y micrófono
     av.cuerpo(L, P[1], pant='#26222e', camisa='#2f55b8', bota='#15121a'); L.pol([(29, 32), (35, 32), (32, 41)], '#ffffff'); [L.px(x, y, '#ffe27a', 2, 2) for x, y in ((25, 36), (37, 38), (26, 42), (38, 34))]; av.cabeza(L, P[1], '#4a2c16', cej='#3a2a26', b='risa'); av.flequillo(L, 'raya', '#3a2a26')
     L.pol([(44, 40), (47, 38), (52, 47), (49, 48)], '#26222e'); L.ova(44, 37, 4, 4, '#c9ced8')
 def gallina(L): L.pol([(14, 34), (6, 26), (10, 44)], '#b5622f'); L.ova(28, 42, 17, 13, '#c9743a'); L.ova(26, 41, 9, 7, '#a8572a'); L.ova(44, 28, 8, 9, '#d98a4c'); L.pol([(39, 21), (42, 14), (45, 19), (48, 14), (50, 22)], '#e2402f'); L.pol([(51, 27), (59, 30), (51, 33)], '#f5c33b'); L.px(46, 25, '#1b1026', 3, 3); [L.px(x, 54, '#f0a030', 2, 7) for x in (24, 32)]
-for f in (bartolo, pastor, candelaria, benavente, gallina): D[f.__name__] = pieza(f)
+def yeray(L):  # el joven, con gorra y camiseta
+    av.cuerpo(L, P[1], pant='#3a4a6b', camisa='#1f9fb0', bota='#f3f3f3'); L.pol([(26, 37), (38, 37), (38, 39), (26, 39)], '#ffd400'); av.cabeza(L, P[1], '#4a2c16', cej='#2a1a18', b='risa'); L.pol([(20, 17), (21, 9), (27, 5), (37, 5), (43, 9), (44, 17)], '#e2405f'); L.pol([(19, 15), (45, 15), (49, 19), (17, 19)], '#a82a44')
+def azada(L):  # mango abajo, hierro arriba: gira desde la mano (32, 58)
+    L.pol([(30, 10), (34, 10), (34, 60), (30, 60)], MAD); L.pol([(28, 6), (52, 8), (54, 20), (47, 20), (44, 14), (28, 14)], '#9aa3b2')
+def regadera(L): L.pol([(14, 28), (40, 28), (42, 54), (12, 54)], '#4f8fc9'); L.pol([(40, 44), (56, 24), (60, 27), (43, 53)], '#3a74ab'); L.pol([(53, 19), (63, 27), (60, 31), (50, 23)], '#9cc6ea'); L.pol([(16, 28), (20, 16), (34, 16), (38, 28), (34, 28), (31, 20), (23, 20), (20, 28)], '#3a74ab')
+# --- muebles de las casas (v201) ---
+R = lambda L, x, y, w, h, c: L.pol([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], c)
+def cama(L): R(L, 10, 6, 44, 16, TR); R(L, 12, 16, 40, 42, '#f7f1e6'); R(L, 12, 32, 40, 26, '#4f8fc9'); L.ova(23, 24, 8, 5, '#ffffff'); L.ova(41, 24, 8, 5, '#ffffff'); R(L, 10, 56, 4, 6, TR); R(L, 50, 56, 4, 6, TR)
+def sofa(L): R(L, 8, 22, 48, 22, '#c0504d'); R(L, 8, 40, 48, 14, '#d9706a'); L.ova(9, 42, 6, 11, '#a83e3b'); L.ova(55, 42, 6, 11, '#a83e3b'); L.ova(24, 34, 7, 6, '#ffd98a'); [R(L, x, 54, 4, 5, TR) for x in (11, 49)]
+def mesa(L): [R(L, x, 36, 5, 24, TR) for x in (9, 50)]; L.ova(32, 32, 29, 10, MAD); L.ova(26, 30, 6, 3, '#f7f1e6'); L.ova(41, 29, 4, 5, '#e2402f')
+def silla(L): R(L, 18, 10, 28, 24, MAD); R(L, 16, 34, 32, 8, '#f0b429'); [R(L, x, 42, 4, 18, TR) for x in (17, 43)]
+def tele(L): R(L, 8, 44, 48, 14, TR); R(L, 6, 12, 52, 30, '#2b2733'); R(L, 10, 16, 44, 22, '#6fc1ee'); L.pol([(18, 38), (30, 23), (42, 38)], '#8a7480')
+def cocina(L): R(L, 10, 20, 44, 40, '#e8e6ee'); R(L, 15, 32, 34, 22, '#3a3440'); R(L, 19, 36, 26, 12, '#f08a3c'); [L.ova(x, 26, 2.4, 2.4, '#5d6076') for x in (18, 27, 37, 46)]; L.ova(32, 14, 11, 7, '#c0504d')
+def nevera(L): R(L, 14, 4, 36, 56, '#dfe8f0'); R(L, 14, 22, 36, 2, '#8b8fa3'); [R(L, 19, y, 3, h, '#5d6076') for y, h in ((9, 9), (28, 16))]; R(L, 34, 30, 8, 8, '#ffd400')
+def estanteria(L):
+    R(L, 8, 4, 48, 56, TR); [R(L, 12, y, 40, 14, '#5a3a26') for y in (8, 25, 42)]
+    for y in (8, 25, 42): [R(L, 13 + i * 6, y + i % 3, 5, 14 - i % 3, c) for i, c in enumerate(('#e2402f', '#4f8fc9', '#f0b429', '#6fb54a', '#b58ad0', '#e8e6ee'))]
+def lampara(L): R(L, 30, 24, 4, 34, '#5d6076'); L.ova(32, 59, 10, 3, '#5d6076'); L.pol([(22, 6), (42, 6), (50, 26), (14, 26)], '#ffd98a')
+def alfombra(L): L.ova(32, 42, 30, 17, '#c0504d'); L.ova(32, 42, 23, 12, '#f3e3c8'); L.ova(32, 42, 14, 7, '#2f55b8')
+def cesta(L): L.ova(32, 48, 24, 12, '#b5854a'); L.ova(32, 44, 18, 7, '#f6d0cf')
+def hamaca(L): R(L, 4, 12, 4, 48, TR); R(L, 56, 12, 4, 48, TR); L.pol([(6, 18), (20, 34), (32, 38), (44, 34), (58, 18), (52, 42), (32, 52), (12, 42)], '#1f9fb0'); L.pol([(22, 35), (30, 38), (30, 51), (18, 46)], '#ffd400')
+def surf(L): L.pol([(32, 2), (42, 14), (45, 34), (40, 60), (24, 60), (19, 34), (22, 14)], '#fff3d2'); R(L, 30, 8, 4, 50, '#ff7a59')
+def acuario(L): R(L, 10, 44, 44, 16, TR); R(L, 8, 16, 48, 28, '#5fb8e0'); L.ova(24, 30, 6, 4, '#f08a3c'); L.ova(42, 26, 5, 3, '#ffd400'); [tallo(L, x, 32, 43, V, 3) for x in (15, 34, 50)]
+def cuadro(L): R(L, 6, 12, 52, 38, MAD); R(L, 11, 17, 42, 28, '#96d4f4'); L.pol([(13, 45), (28, 24), (36, 24), (51, 45)], '#8a7480'); L.pol([(25, 28), (28, 24), (36, 24), (39, 28), (32, 31)], '#ffffff')
+def ventana(L): R(L, 8, 6, 48, 50, '#3f7a4a'); R(L, 13, 11, 38, 40, '#96d4f4'); R(L, 13, 40, 38, 11, '#2f7fb8'); R(L, 30, 11, 4, 40, '#3f7a4a'); R(L, 13, 28, 38, 4, '#3f7a4a')
+def timple(L): R(L, 29, 4, 6, 32, TR); R(L, 27, 2, 10, 8, '#5a3a26'); L.ova(32, 38, 9, 9, '#c9853f'); L.ova(32, 50, 12, 11, '#c9853f'); L.ova(32, 45, 3.4, 3.4, '#3a2416')
+def farolillos(L): R(L, 0, 14, 64, 2, TR); [(L.ova(x, 26, 7, 9, c), R(L, x - 3, 15, 6, 3, '#5a3a26')) for x, c in ((11, '#e2405f'), (32, '#ffd400'), (53, '#4f8fc9'))]
+for f in (bartolo, pastor, candelaria, benavente, gallina, yeray, azada, regadera, cama, sofa, mesa, silla, tele, cocina, nevera, estanteria, lampara, alfombra, cesta, hamaca, surf, acuario, cuadro, ventana, timple, farolillos): D[f.__name__] = pieza(f)
 if __name__ == '__main__':
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ks = list(D); fil = -(-len(ks) // 8); o = Image.new('RGBA', (512, fil * 64))
     for i, k in enumerate(ks): o.paste(D[k], (i % 8 * 64, i // 8 * 64))

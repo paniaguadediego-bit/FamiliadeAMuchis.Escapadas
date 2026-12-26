@@ -4,6 +4,7 @@ paths:
   - "planes.js"
   - "propios.js"
   - "juego.js"
+  - "casas.js"
   - "firebase/**"
   - "firebase-config.js"
   - "firebase.json"
@@ -31,3 +32,6 @@ paths:
   Regar = `update` de solo ese día, para no pisar cambios de otra persona. Sin grupo o sin permiso, `esc.finca` en el móvil. Cultivo nuevo: también en las reglas. Prueba: `pruebas/finca.js`.
   Encargos (v200): cada 5 días un vecino pide algo (`fiEncargo`, igual para todo el grupo); entregar crea `e-{día}` {cultivo, n, quien, creado} una sola vez; despensa = cosechado − entregado; animales por entregas (`FI_LOGROS`).
   Vecinos inventados. No retratar a particulares ni a personas fallecidas, ni atribuir a nadie real frases que no consten (Pepe Benavente, artista público: solo el título de su programa).
+  Mundo vivo (v201): lo tocado va a `fiCola` y se hace al llegar andando (`fiTrabaja`, `FI_PASOS`); al salir, `fiVaciar` lo termina de golpe. `fiAg` = vecinos, animales y gente; `fiVida` = paseos y charlas. Sin animaciones (reduced-motion), todo al momento.
+  Las quejas de `FI_CHARLAS` van a la situación, nunca a un colectivo; Pepe Benavente no opina de nada.
+  Casas (v201): `h-{uid}` {isla, muni, barrio, con: [uids], muebles: {casilla: mueble}, pared, suelo}; la cambian quien la hizo y quien vive en ella, campo a campo. De noche los animales duermen repartidos en ellas. Prueba: `pruebas/casas.js`.

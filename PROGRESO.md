@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v201 · 🥔 Mundo vivo y casas (2026-12-26)
+- Tu personaje va andando, cava con la azada, siembra, riega y cosecha; se pueden apuntar varias parcelas seguidas. Tocar la hierba pasea, un vecino habla y un animal se deja acariciar.
+- Cinco vecinos que pasean y charlan entre ellos: colas, vivienda, vacacional, turismo, sanidad, precios (temas de las encuestas de 2026).
+- Casas: cada persona o pareja pone la suya en el mapa (Tenerife u otra isla) y la decora con 20 muebles, 6 paredes y 4 suelos. De noche los animales duermen en ellas.
+- Datos de quién vive dónde: solo en el grupo (Firestore). Prueba nueva: `casas.js`.
+
 ## v200 · 🥔 Vecinos y encargos en la finca (2026-12-26)
 - Cuatro vecinos por turnos, con bocadillo (tocarlo cambia el dicho): Cho Bartolo, Cha Candelaria, el pastor y Pepe Benavente (homenaje).
 - Encargos cada 5 días, con el siguiente anunciado; despensa; animales y verbena según las entregas; compartir una foto de la finca.

@@ -38,10 +38,11 @@ Lienzo privado del usuario: https://claude.ai/artifact/8iYX2vcTBe2T8DMLdpuZcH (n
 
 ## La finca, como un juego de verdad (pedido 2026-12-26; por fases, pendiente de confirmar)
 Meta del usuario: que entretenga más de 15 minutos seguidos y «se viva como un juego como tal».
-- [ ] **Fase 1, mundo vivo:** caminar con pasos y tardar en llegar; animación de azada, plantar, regar y cosechar; vecinos que pasean, hablan entre ellos y se quejan.
+- [x] **Fase 1, mundo vivo (v201, con casas para cada persona o pareja):** caminar con pasos y tardar en llegar; animación de azada, plantar, regar y cosechar; vecinos que pasean, hablan entre ellos y se quejan.
 - [ ] **Fase 2, actividades para jugar seguido:** algo que hacer cuando el huerto ya está regado (pesca, recolectar, cocinar, recados).
+- Decidido: se camina tocando el sitio; cada persona cría los suyos; si no se cuidan, enferman pero no mueren. Cuando existan, los de cada uno dormirán en su casa.
 - [ ] **Fase 3, crianza:** animales endémicos o típicos canarios, tipo tamagotchi, con progresión real por días y estadísticas pensadas ya para el combate.
 - [ ] **Fase 4, combates por turnos:** equipos de 3; clases, fortalezas y debilidades; ataques, defensas, superataques, superdefensas y esquivas a elegir. Contra equipos del grupo llevados por el móvil y, después, retos en vivo.
-- Quejas de los vecinos, con lo que sale en las encuestas de 2026: vivienda y alquiler, colas de la TF-5 y la TF-1, modelo turístico, sanidad, coste de la vida. «Turismo sanitario» (pedido): sin fuente todavía. La queja va a la situación, no a un colectivo.
+- Quejas de los vecinos, con lo que sale en las encuestas de 2026: vivienda y alquiler, colas de la TF-5 y la TF-1, modelo turístico, sanidad, coste de la vida. «Turismo sanitario» (pedido): rtvc.es, 23-02-2026, saturación por población y turismo. La queja va a la situación, no a un colectivo.
   Fuentes: Sociobarómetro de Canarias 9.ª ed. (eldiario.es 1_13739388), atlanticohoy.com 1571304, diariodeavisos.elespanol.com/2026/06/ciudadania-canarias-no-escuchada-por-instituciones.
 - Animales con ficha oficial (gobiernodecanarias.org/ganaderia/temas/razas_autoctonas): camello canario, burro majorero, vaca canaria. Por buscar: lagartos gigantes, pinzón azul, cochino negro, cabras, presa y podenco.
