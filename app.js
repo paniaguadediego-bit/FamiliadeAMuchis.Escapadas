@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v184';
+const VERSION = 'v185';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -559,8 +559,8 @@ document.addEventListener('input', e => {
 // ---------- 🗺️ Mapa propio (sin librerías) ----------
 // Teselas de OpenStreetMap con conexión (se guardan las vistas); sin conexión, la silueta de la isla y los puntos.
 const MPT = 256, MPZ = [9, 16], MPZ_ICONOS = 12; // zoom mínimo y máximo; desde MPZ_ICONOS se ve el icono de cada tipo
-// (v130) Sin senderos ni guachinches hay muchos menos puntos: los iconos ya desde el zoom 11.
-const mpzIconos = () => MP_DENSOS.some(t => mpTipos.has(t)) ? MPZ_ICONOS : 11;
+// (v130) Los que son menos, con icono ya desde el zoom 11; senderos y guachinches, que son muchos, desde el 12.
+const mpPunto = (t, z) => z < (MP_DENSOS.includes(t) ? MPZ_ICONOS : 11); // ¿puntito o icono?
 const mpX = (lon, z) => (lon + 180) / 360 * MPT * 2 ** z;
 const mpY = (lat, z) => { const s = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * MPT * 2 ** z; };
 const mpLon = (x, z) => x / (MPT * 2 ** z) * 360 - 180;
@@ -572,10 +572,10 @@ const ISLA = [[-16.923, 28.342], [-16.84, 28.37], [-16.765, 28.375], [-16.72, 28
   [-16.72, 28.05], [-16.74, 28.08], [-16.82, 28.18], [-16.84, 28.245], [-16.9, 28.3]];
 const MP = { z: null, c: [28.29, -16.6], sel: null, yo: null };
 // Tipos que se ven en el mapa: ninguno elegido = todos; se pueden elegir uno o varios.
-// (v120, pedido del usuario) Senderos y guachinches llenan el mapa: sin nada elegido no salen. (v184) Al elegirlos se suman como los demás tipos.
+// Senderos y guachinches son la mitad del mapa: con «Todo», de lejos van en puntos más pequeños, suaves y por debajo (v185; antes no salían y era raro).
 const MP_DENSOS = ['sendero', 'guachinche'];
 const mpTipos = new Set([...load('esc.mptipos', []), load('esc.mpmodo', '')].filter(Boolean)); localStorage.removeItem('esc.mpmodo'); // hasta la v183, los dos iban en «modos» aparte
-const mpVe = t => mpTipos.size ? mpTipos.has(t) : !MP_DENSOS.includes(t);
+const mpVe = t => !mpTipos.size || mpTipos.has(t);
 const mpPon = l => { mpTipos.clear(); l.forEach(t => mpTipos.add(t)); save('esc.mptipos', l); };
 // Al tocar un tipo cambian solo los botones y los puntos: ni la fila se mueve ni el mapa se vuelve a cargar. Si a la vista no queda ninguno, se aleja hasta verlos.
 function mpTocaTipo(k) {
@@ -644,31 +644,32 @@ function mpDibujar(el) {
         if (ty < 0 || ty >= n) continue;
         h += `<img class="mp-t" alt="" draggable="false" src="https://tile.openstreetmap.org/${z}/${((tx % n) + n) % n}/${ty}.png" style="left:${tx * MPT - ox}px;top:${ty * MPT - oy}px" onerror="this.remove()">`;
       }
-  // Puntitos minúsculos hasta el zoom 12; desde ahí, el icono de cada tipo (más grande al acercarse).
-  const peq = z < mpzIconos(), S = z >= 15 ? 1 : z >= 14 ? .9 : .8;
+  // De lejos, puntitos; al acercarse, el icono de cada tipo (`mpPunto`).
+  const S = z >= 15 ? 1 : z >= 14 ? .9 : .8;
   // Puntos que se pisan: se separan empujando cada pareja que choca, con un muelle suave hacia su sitio real
   // (como en viaje-corea). Un hilo marca dónde está de verdad el que se ha movido.
-  const vis = puntos().map(s => { const [x, y] = P(s.lat, s.lon); return { s, x, y, x0: x, y0: y }; })
-    .filter(o => o.x > -40 && o.y > -40 && o.x < W + 40 && o.y < H + 40), D = peq ? 0 : 30 * S;
+  const vis = puntos().map(s => { const [x, y] = P(s.lat, s.lon); return { s, x, y, x0: x, y0: y, peq: mpPunto(s.tipo, z) }; })
+    .filter(o => o.x > -40 && o.y > -40 && o.x < W + 40 && o.y < H + 40), D = 30 * S, gr = vis.filter(o => !o.peq); // solo se apartan los iconos
   for (let it = 0; it < 60; it++) {
     let mov = false;
-    for (let a = 0; a < vis.length; a++) for (let c = a + 1; c < vis.length; c++) {
-      const A = vis[a], B = vis[c]; let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
+    for (let a = 0; a < gr.length; a++) for (let c = a + 1; c < gr.length; c++) {
+      const A = gr[a], B = gr[c]; let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
       if (d >= D) continue; mov = true;
       if (d < 0.01) { const ang = (c * 2.39996) % (2 * Math.PI); dx = Math.cos(ang); dy = Math.sin(ang); d = 1; }
       const f = (D - d) / d / 2; A.x -= dx * f; A.y -= dy * f; B.x += dx * f; B.y += dy * f;
     }
-    vis.forEach(o => { o.x += (o.x0 - o.x) * 0.02; o.y += (o.y0 - o.y) * 0.02; });
+    gr.forEach(o => { o.x += (o.x0 - o.x) * 0.02; o.y += (o.y0 - o.y) * 0.02; });
     if (!mov) break;
   }
   const hilos = vis.filter(o => Math.hypot(o.x - o.x0, o.y - o.y0) > 6);
   if (hilos.length) h += `<svg class="mp-hilo" width="${W}" height="${H}">${hilos.map(o => `<line x1="${o.x0.toFixed(1)}" y1="${o.y0.toFixed(1)}" x2="${o.x.toFixed(1)}" y2="${o.y.toFixed(1)}"/>`).join('')}</svg>`;
-  vis.forEach(({ s, x, y }) => {
-    const e = marca(s.id).estado;
-    h += `<button class="mp-pt ${peq ? 'peq' : ''} ${e ? 'e-' + e : ''} ${MP.sel === s.id ? 'sel' : ''} ${enGrupo() && otrosEn(s.id).fuimos.length ? 'g-fue' : ''}${' ct-t-' + s.tipo}" data-mpp="${esc(s.id)}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" aria-label="${esc(s.nombre)}">${tipoIc(s.tipo)}</button>`;
+  const suave = o => o.peq && !mpTipos.size && MP_DENSOS.includes(o.s.tipo); vis.sort((a, b) => suave(b) - suave(a));
+  vis.forEach(o => {
+    const { s, x, y, peq } = o;    const e = marca(s.id).estado;
+    h += `<button class="mp-pt ${peq ? 'peq' : ''} ${suave(o) ? 'suave' : ''} ${e ? 'e-' + e : ''} ${MP.sel === s.id ? 'sel' : ''} ${enGrupo() && otrosEn(s.id).fuimos.length ? 'g-fue' : ''}${' ct-t-' + s.tipo}" data-mpp="${esc(s.id)}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" aria-label="${esc(s.nombre)}">${tipoIc(s.tipo)}</button>`;
   });
   if (MP.yo) { const [x, y] = P(MP.yo[0], MP.yo[1]); h += `<span class="mp-yo" style="left:${x}px;top:${y}px"></span>`; }
-  const zb = el.querySelector('.mp-zoom'); if (zb) { zb.textContent = peq ? '🔎 Acerca para ver qué es cada punto' : ''; zb.hidden = !peq; }
+  const zb = el.querySelector('.mp-zoom'); if (zb) { const hay = vis.some(o => o.peq); zb.textContent = hay ? '🔎 Acerca para ver qué es cada punto' : ''; zb.hidden = !hay; }
   const capa = el.querySelector('.mp-capa'); capa.style.transform = ''; capa.style.setProperty('--mps', S); capa.innerHTML = h;
   const inf = el.querySelector('.mp-info'), s = MP.sel && sitio(MP.sel);
   inf.innerHTML = s ? mpFicha(s) : ''; inf.classList.toggle('on', !!s);

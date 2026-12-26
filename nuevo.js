@@ -273,7 +273,7 @@ function mapaNuevoHTML(tiposHay, munis) {
     <div class="mapa" id="mapa"><div class="mp-vista"><div class="mp-capa"></div></div>
       <div class="mp-bot"><button data-mpz="1" aria-label="Acercar">+</button><button data-mpz="-1" aria-label="Alejar">−</button><button data-mpfit aria-label="Ver toda la isla">⤢</button><button data-mpyo aria-label="Dónde estoy">${icN('cerca')}</button></div>
       <div class="mp-zoom" aria-live="polite"></div><div class="mp-attr">© OpenStreetMap</div><div class="mp-info"></div></div>
-    <p class="muted mc-nota"${mpTipos.size ? ' style="visibility:hidden"' : ''}>Los senderos y los guachinches salen al elegirlos arriba.</p>`;
+    <p class="muted mc-nota"${mpTipos.size ? ' style="visibility:hidden"' : ''}>Están todos los sitios. Lo que tiene fecha sale al tocar «Eventos».</p>`;
 }
 
 // ---------- cabecera y favoritos (v165) ----------

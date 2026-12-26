@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v185 · «Todo» en el mapa es todo (2026-12-26)
+- Al usuario le resultaba raro que «Todo» no enseñara senderos ni guachinches. De tres ideas eligió que salgan de verdad: 514 sitios.
+- Para que no tapen al resto, de lejos van en puntos más pequeños y suaves, por debajo; al acercarse pasan a icono. Si se eligen a propósito, se ven como los demás.
+- Los eventos con fecha (unos 600, muchos sin sitio exacto) siguen saliendo solo con «Eventos»; lo dice la nota de debajo del mapa.
+
 ## v184 · Los botones del mapa (2026-12-26)
 - Queja del usuario: Senderos, Guachinches, Playas… no respondían bien. Al tocar uno aparecía «✕ Quitar» delante y la fila saltaba: el toque siguiente caía en otro. Ahora hay un «Todo» fijo y nada se mueve.
 - Senderos y guachinches se suman como los demás (antes eran «modos» que apagaban el resto). Sin nada elegido siguen sin salir, porque llenan el mapa.

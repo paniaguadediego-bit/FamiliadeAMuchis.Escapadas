@@ -27,7 +27,7 @@ const GUIA_REC = [
     { v: 'sitios', sel: '.ficha[open] .ficha-ir', t: 'Cómo llegar', x: 'Abre Google Maps con el sitio puesto. Si ves ⚠️, compruébalo antes de ir.' },
     { v: 'sitios', sel: '.ficha[open] .row-est, .ficha[open] [data-est="fuimos"]', t: '¿Ya has estado?', x: '«Visitado» le pone el sello a ese municipio en tu pasaporte, en Grupo.' },
     { v: 'sitios', sel: '[data-tab="mapa"]', toca: 1, t: 'Míralos en el mapa', x: 'Para ver qué más hay al lado.' },
-    { v: 'mapa', sel: '.mc-fila', t: 'Elige qué ver', x: 'Los senderos y los guachinches salen al tocarlos aquí.' }] },
+    { v: 'mapa', sel: '.mc-fila', t: 'Elige qué ver', x: '«Todo» enseña todos los sitios. Toca un tipo para ver solo ese, o varios a la vez.' }] },
   { id: 'grupo', ic: '👥', t: 'Quedar con mi gente', s: 'Con un ejemplo, sin entrar en ningún sitio', c: 'lila', pasos: [
     { v: 'grupo', sel: '#tabs [data-tab="grupo"]', t: 'El grupo es opcional', x: 'Todo lo demás funciona sin cuenta. Sirve para no preguntar por WhatsApp «¿y a ti qué te apetece?».' },
     { v: 'grupo', demo: 'ganas', t: 'Cada cual marca lo suyo', x: 'Ana y Leo quieren ir al mismo sitio. Toca tú también «Quiero ir».' },

@@ -168,7 +168,7 @@
 .mc { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 14px; border: 0; border-radius: 999px; background: var(--bloque); color: var(--fg); font-weight: 700; font-size: .92rem; display: inline-flex; align-items: center; gap: 7px; } .mc i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); }
 .mc.on { background: var(--c); color: var(--t); } .mc.on i { background: var(--t); } .mc.ct-t-todo { --c: var(--fg); --t: var(--bg); }
 .ct-t-evento { --c: #c22a9c; --t: #ffffff; } .ct-t-restaurante { --c: #8a4b1f; --t: #ffffff; }
-[data-nuevo] .mapa { height: calc(100dvh - 17.5rem); min-height: 300px; max-height: none; border: 0; border-radius: 20px; } .mc-nota { margin: 6px 0 0; font-size: .84rem; text-align: center; }
+[data-nuevo] .mapa { height: calc(100dvh - 17.5rem); min-height: 300px; max-height: none; border: 0; border-radius: 20px; } .mp-pt.peq.suave:not(.e-quiero, .e-fuimos, .sel) { width: 7px; height: 7px; border-width: 1px; opacity: .7; } .mc-nota { margin: 6px 0 0; font-size: .84rem; text-align: center; }
 [data-nuevo] .mp-bot button { width: 44px; height: 44px; border: 0; border-radius: 14px; display: grid; place-items: center; } [data-nuevo] .mp-zoom { border: 0; font-size: .8rem; font-weight: 600; padding: 5px 11px; }
 [data-nuevo] .mp-pt { background: var(--c); border-color: #ffffff; } [data-nuevo] .mp-pt.sel { outline: 3px solid #1b1026; }
 [data-nuevo] .mp-pt.peq { width: 10px; height: 10px; border: 1.5px solid #ffffff; box-shadow: 0 0 0 .5px rgba(27,16,38,.5); } [data-nuevo] .mp-pt.peq:is(.e-quiero, .e-fuimos) { width: 14px; height: 14px; border: 2.5px solid #1b1026; } [data-nuevo] .mp-pt.peq.sel { width: 18px; height: 18px; }
