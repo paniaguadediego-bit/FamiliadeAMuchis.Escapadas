@@ -2,6 +2,7 @@
 const P = require('./comun'), { ok } = P;
 async function primera() {
   const { p, errores, cerrar } = await P.abrir({ nuevo: true });
+  await p.waitForSelector('.bv', { timeout: 8000 }).catch(() => {});
   ok('Móvil nuevo: sale la ventana', await p.locator('.bv').count() === 1); ok('Paso 1: la isla y cinco zonas', await p.locator('.bv .zn-r').count() === 6);
   await p.waitForTimeout(400); await P.captura(p, 'bienvenida1');
   await p.click('.bv [data-zn="norte"]'); await p.click('.bv [data-znabre="sur"]'); await p.click('.bv [data-znmuni="Adeje"]');

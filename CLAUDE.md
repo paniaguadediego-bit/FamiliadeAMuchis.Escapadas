@@ -37,7 +37,8 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `index.html` · `styles.css` · `sw.js` · `manifest.json` · `icons/` (el Teide, elegido en la v175; los PNG salen de `icon.svg` y, a sangre, de `icon-maskable.svg`; `icons/cat/*.webp` = dibujos del usuario).
 - Orden de carga: firebase-config, islas, festivos, nube, eventos, planes, propios, palabras, escena, finde, diario, favoritos, movimiento, nuevo, misfotos, guia, app.
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
-- `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, secciones (`secsMas`), buscador).
+- `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, secciones (`secsMas`), buscador, instalar).
+- `icons/compartir.png`: la tarjeta que enseña WhatsApp (`og:` de `index.html`).
 - `nube.js`: Firebase (Google, perfil, grupos, marcas compartidas, pestaña Grupo). `firebase-config.js`: `window.FIREBASE_CONFIG`.
 - `eventos.js`: reglas de fecha, agendas automáticas, pestañas Eventos/Teatro/Cine, «Más adelante» y «Nuevo», avisos de ayuntamientos.
 - `planes.js`: planes del grupo, ventana del plan, disponibilidad, bloques de días (`bloqueDe`). `finde.js`: Planes (portada), tiempo, ubicación (`pedirAqui`).
@@ -65,7 +66,7 @@ Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valor
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 este finde · 💡 idea ·
 🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche · 📍 dónde está, tu zona o cerca de mí · 📅 fecha o día ·
-🔗 web y entradas · 🕰️ sigue abierto · 📋 lista o programa por días · 📷 foto (la tuya, su crédito y la sección Fotos) · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 👣 guía.
+🔗 web y entradas · 🕰️ sigue abierto · 📋 lista o programa por días · 📷 foto (la tuya, su crédito y la sección Fotos) · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 👣 guía · 📲 instalar.
 La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_NUEVO`).
 
 ## Lecciones (no repetir)
@@ -82,6 +83,7 @@ La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_N
 - Lo que se abre por enlace o buscador puede estar filtrado: `evFoco` lo enseña aparte; los enlaces se reintentan al cargar las agendas.
 - Nada que se desplace en vertical dentro de la página: atrapa el dedo al bajar (la rueda que tenía Planes, queja del usuario). Lo que se desliza, de lado (`data-lado`).
 - Service worker: una respuesta `opaque` puede ser un error; de Wikimedia y OSM se pide con CORS y solo se guarda si `r.ok` (`guardarSiVale`).
+- La app instalada se queda abierta días: lo que dependa de la fecha se pone al día al volver (`revisarDia`, v193).
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Ventanas y menús fijos: probarlos con letra grande y en móvil bajo (360×640); deben acabar encima de la barra (`--nav-h`) y llegar a su última opción.
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo; en la v170, `:is(summary, .x)` se llevó las franjas).

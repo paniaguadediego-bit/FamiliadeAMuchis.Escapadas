@@ -180,7 +180,7 @@ function cargarAgenda(d, clave = 'tenerife') {
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
       const c = isFinite(e.lat) && e.lat !== null ? e : { ...centroMuni(e.municipio), aprox: true };
       AGENDA_SITIOS.push({ id: e.id, nombre: e.nombre, tipo: 'evento', municipio: e.municipio || '', lat: c.lat ?? null, lon: c.lon ?? null, aprox: !!c.aprox, agenda: true,
-        categoria: e.categoria, lugar: e.lugar, desc: e.extracto || '', fuente: e.fuente || FUENTE_AG[k][0], url: e.url, ...(e.verificar ? { verificar: e.verificar } : {}),
+        categoria: e.categoria, lugar: e.lugar, desc: sinCorte(e.extracto || ''), fuente: e.fuente || FUENTE_AG[k][0], url: e.url, ...(e.verificar ? { verificar: e.verificar } : {}),
         cuando: { tipo: 'fechas', lista: [[e.desde, e.hasta]] }, visto: e.visto || '', ...(e.programa && Object.keys(e.programa).length ? { programa: e.programa } : {}) });
     }
   }
@@ -268,6 +268,8 @@ document.addEventListener('click', e => {
 // ---------- 🎟️ pestaña Eventos ----------
 const evSoloFav = () => hayZona(); // ¿se está viendo solo tu zona?
 const esFav = s => !!s && (favMuni(s.municipio) || favTeatro(s));
+// (v193) Webtenerife da el texto cortado a media frase: con «…» se ve que sigue.
+const sinCorte = t => t.length > 140 && /[\p{L},;:]$/u.test(t) ? t.replace(/[\s,;:]+$/, '') + '…' : t;
 // (v183) Lo que se ve en Planes, Eventos y Teatro: tu zona (más tus teatros 💛) o toda la isla. Se elige en una sola ventana (favoritos.js) y se queda.
 const pasaFav = s => !evSoloFav() || esFav(s);
 const sinFavHTML = (que = 'Nada en tu zona', cuando = ' en estas fechas') => evSoloFav() ? `<div class="card muted">${que} (${esc(zonaTxt())})${cuando}. <button class="enlace" data-zona>Cambiar zona</button></div>` : '';

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v192';
+const VERSION = 'v193';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -539,7 +539,8 @@ function viewSitios() {
       <div class="fichas">${ss.map(fichaHTML).join('')}</div></details>`).join('')}</div>`;
 }
 // (v116, pedido del usuario) El «N ✅ · total» de cada municipio no cuenta fiestas/eventos ni senderos (siguen en la lista).
-const cuentaTicks = ss => { const c = ss.filter(s => s.tipo !== 'evento' && s.tipo !== 'sendero'); return `${c.filter(s => marca(s.id).estado === 'fuimos').length} ✅ · ${c.length}`; };
+const cuentaVisto = (v, n) => v ? `${v} ✅ · ${n}` : `${n} sitio${n === 1 ? '' : 's'}`; // (v193) sin visitar nada, «0 ✅ · 8» no se entendía
+const cuentaTicks = ss => { const c = ss.filter(s => s.tipo !== 'evento' && s.tipo !== 'sendero'); return cuentaVisto(c.filter(s => marca(s.id).estado === 'fuimos').length, c.length); };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-filtro]'); if (!b) return;
   const k = b.dataset.filtro, v = b.dataset.v;
@@ -772,8 +773,8 @@ const secsMas = () => [ // (v169) se reparten entre Planes, Grupo y lo tuyo (`SE
       <button class="sec" data-fotosdl>⬇️ Descargar todas las fotos</button></div>`],
     ['copia', '💾', 'Copia de mis marcas y fotos', () => `<div class="card"><p class="muted">Tus marcas y tus fotos viven en este móvil. Guarda una copia (lleva las dos cosas) por si cambias de móvil o borras datos del navegador.</p>
       <div class="row"><button class="sec" data-exportar>⬇️ Exportar</button><button class="sec" data-importar>⬆️ Importar</button></div></div>`],
-    ['instalar', '📲', 'Instalar en el móvil', () => `<div class="card"><ol class="pasos"><li><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».</li>
-      <li><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</li>
+    ['instalar', '📲', 'Instalar en el móvil', () => `<div class="card">${instalarBtnHTML()}<ol class="pasos"><li><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».</li>
+      <li><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio». Hazlo antes de marcar sitios: la app instalada empieza de cero.</li>
       <li>Ábrela una vez con conexión: desde entonces funciona sin ella (las calles del mapa, solo las zonas que hayas visto).</li></ol></div>`],
     ['datos', '📚', 'Sobre los datos', () => `<div class="card"><p>Cada sitio lleva su fuente. Lo marcado con <span class="ver">⚠️ VERIFICAR</span> está pendiente de comprobar (coordenadas, horarios, precios o accesos): confírmalo antes de ir.</p>
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
@@ -833,6 +834,28 @@ render(); cargarMisFotos();
 if (tab !== 'finde' && !(history.state && history.state.escTab)) history.pushState({ escTab: 1 }, ''); // (v122) atrás → Planes
 iniciarNube();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+// (v193) La app abierta en segundo plano de un día para otro: al volver, se pone al día (Hoy, eventos y palabra de la semana).
+const DIA_ABIERTA = hoyISO(); let diaPintado = DIA_ABIERTA;
+function revisarDia() {
+  const d = hoyISO(); if (document.hidden || d === DIA_ABIERTA) return;
+  const a = document.activeElement, escribe = (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) || planForm || Object.keys(BORRADOR).length;
+  if (!escribe) location.reload(); else if (d !== diaPintado) { diaPintado = d; refrescarVista(); } // a medio escribir: no se pierde nada
+}
+for (const x of ['visibilitychange', 'pageshow', 'focus']) addEventListener(x, revisarDia, true);
+
+// (v193) Instalar con un toque donde el navegador lo ofrece (Chrome en Android); en iPhone, los pasos.
+let instalarEv = null;
+const yaInstalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const instalarBtnHTML = () => instalarEv ? '<button data-instalar>📲 Instalar ahora</button>' : '';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalarEv = e; if (bvPaso === 3 && document.querySelector('.bv')) pintarBienvenida(); });
+addEventListener('appinstalled', () => { instalarEv = null; });
+document.addEventListener('click', async e => {
+  if (!e.target.closest('[data-instalar]') || !instalarEv) return;
+  const ev = instalarEv; instalarEv = null; // solo se puede usar una vez
+  try { await ev.prompt(); } catch {}
+  if (document.querySelector('.bv')) pintarBienvenida(); else render();
+});
+
 if ('serviceWorker' in navigator) {
   // Si llega una versión nueva, recarga una vez para usarla (sin perder datos).
   const habiaSW = !!navigator.serviceWorker.controller; let recargado = false;

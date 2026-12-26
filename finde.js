@@ -217,7 +217,7 @@ function palabraHTML() {
   const w = palabraSemana(); if (!w) return '';
   return `<div class="palabra-c"><button data-palabra aria-expanded="${palabraAbierta}"><span>📖 Palabra canaria de la semana: <b>${esc(w.lema)}</b></span> <span class="palabra-fl">${palabraAbierta ? '▴' : '▾'}</span></button>
     ${palabraAbierta ? `<div class="palabra-def">${w.d.map((x, i) => `<p>${w.d.length > 1 ? `<b>${i + 1}.</b> ` : ''}${esc(x.t)}${x.ej ? ` <i>${esc(x.ej)}</i>` : ''}</p>`).join('')}
-      <a class="palabra-pie" href="${esc(w.url)}" target="_blank" rel="noopener">📚 Academia Canaria de la Lengua</a></div>` : ''}</div>`;
+      <p class="muted">Cambia cada lunes.</p><a class="palabra-pie" href="${esc(w.url)}" target="_blank" rel="noopener">📚 Academia Canaria de la Lengua</a></div>` : ''}</div>`;
 }
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-pverev]'); if (v) {

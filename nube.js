@@ -346,7 +346,7 @@ function viewNube() {
   if (!NUBE.user && invitacion()) return `${aviso}${invitacionHTML()}<div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>
     <p class="muted">El grupo ve tu nombre, tu emoji y lo que marques; tu correo no se enseña a nadie.</p>`;
   if (!NUBE.user) return `<div class="vacio"><div class="grande">👥</div><p class="big">Escapadas en grupo</p>
-    <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para crear tu grupo o unirte al de tu gente con su código.</p></div>
+    <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para crear tu grupo o unirte al de tu gente con su enlace o su código.</p></div>
     <div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>
     ${aviso}<button data-nube="entrar">Entrar con Google</button>
     <p class="muted">El grupo ve tu nombre, tu emoji y lo que marques; tu correo no se enseña a nadie.</p>`;

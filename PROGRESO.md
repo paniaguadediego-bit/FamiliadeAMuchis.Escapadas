@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v193 · Repaso antes de compartirla con amistades (2026-12-26)
+- La app abierta en segundo plano no cambiaba de día: seguían «Hoy», los eventos y la palabra de la semana anteriores. Ahora se pone al día al volver.
+- WhatsApp enseña una tarjeta con dibujo y texto al pegar el enlace (`og:`, `icons/compartir.png`).
+- Al abrir un evento por enlace, su título ya no queda tapado por el de la semana.
+- Instalar: botón en Android (si el navegador lo ofrece) y pasos en la bienvenida.
+- Municipios sin visitar: «8 sitios» en vez de «0 ✅ · 8». Textos cortados de la agenda de Turismo, con «…».
+
 ## v192 · La invitación al grupo lleva el código puesto (2026-12-26)
 - «Invitar» manda un enlace (`#g=CÓDIGO~Nombre`): quien lo abre ve «Te invitan a …», entra con Google y toca «Unirme». Sin copiar nada.
 - La invitación se guarda en el móvil hasta unirse o decir «Ahora no»; nunca une sola. El código sigue en el mensaje por si hace falta.
