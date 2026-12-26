@@ -2,68 +2,48 @@
 
 ## Estado
 PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v205**, en `main` y en la rama
-`claude/claude-md-s1-1yc1xi`. Un solo diseño y un solo modo. Tarea cerrada: no queda nada a medias.
+`claude/claude-md-s1-1yc1xi`. Tarea cerrada: no queda código a medias. El juego de la finca lleva 3 de sus 4 fases; la 4.ª (combates) está ⏸️ **en pausa**
+por decisión del usuario, que pidió que se lo recordáramos más adelante.
 
-## Hecho en esta sesión (v170-v205; el detalle y lo anterior, en `PROGRESO.md`)
-- **v170** 🧹 quitado del todo el diseño de antes (sigue en git, v169): casi todos los `.js`, `styles.css`, `nuevo.css`, `index.html`, pruebas y `.claude/rules/pantallas.md`.
-- **v171** 📷 tu foto en un sitio, solo en tu móvil y sin datos ocultos; va en la copia: `misfotos.js` (nuevo), `app.js`, `nuevo.js`, `pruebas/fotos_mias.js`.
-- **v172** el formulario dice «evento» o «sitio» (`propios.js`); la guagua de El Sauzal al Socorro lo dice en el nombre, no era un duplicado
-  (`salida_en_guagua` en `herramientas/agenda_otras.py`, `pruebas/lectores.py`).
-- **v173** el formulario de añadir se abre a la vista y no desaparece al cambiar de tipo (`verFormPropio` en `propios.js`).
-- **v174** el municipio sale de la ubicación; si lo eliges tú, manda el tuyo (`ponerUbicacion`, `muniMano` en `propios.js`). Prueba: `pruebas/formulario_propio.js`.
-- **v175** icono y pantalla de arranque nuevos, el Teide (`icons/`, `manifest.json`, `index.html`): opción C, elegida por el usuario.
-- **v176** programas día a día de lagenda.org, Ayuntamiento de Güímar, «En los pueblos de al lado», centros de municipio (`agenda_lagenda.py`, `noticias_aytos.py`,
-  `eventos.js`, `nuevo.js`) y repaso de los formularios de `planes.js`. Prueba: `pruebas/programas.js`.
-- **v177** Eventos y Teatro en tres vistas, filtros de Eventos y Explorar rehechos, tiempo y festivo bajo la fecha (`eventos.js`, `nuevo.js`, `app.js`, `nuevo.css`); años de las noticias
-  (`noticias_aytos.py`). Pruebas: `pruebas/filtros_arriba.js`, `pruebas/novedades.js`.
-- **v178** El tiempo en pixel art (`escena.js`, `finde.js`), festivos claros (`festivos.js`), Arafo y Fasnia (`noticias_aytos.py`). Prueba: `pruebas/tiempo.js`.
-- ⏸️ **Recordar al usuario:** los combates de la finca (fase 4 de `IDEAS.md`) están en pausa; pidió que se lo recordáramos más adelante.
-- **v205** Fechas de Eventos y Festivos visibles otra vez (choque de la clase `fi-d`).
-- **v204** Nombres de animales hasta 16 letras (salían cortados).
-- **v203** 🥔 Criar animales (`animales.js`, reglas `a-{uid}`).
-- **v202** 🥔 Oficios (`oficios.js`, reglas `m-{uid}`): pescar, recolectar, cocinar, recados y tienda.
-- **v201** 🥔 Mundo vivo (andar, azada, charlas) y casas del grupo (`casas.js`, reglas `h-{uid}`). 
-- **v200** 🥔 Vecinos, encargos, animales y foto en la finca (reglas nuevas: `e-{día}`).
-- **v199** 🥔 La finca: juego del grupo (Grupo → La finca), con reglas nuevas de Firestore.
-- **v198** Atrás dos veces para salir; atrás cierra lo abierto.
-- **v197** Probada en su dirección real; avisos claros si fallan el tiempo o Google.
-- **v196** Senderos circulares corregidos, eventos repetidos y anuncios fuera, nombres limpios.
-- **v195** Iconos de perfil en pixel art (caras, animales, personajes y trajes) y color del aro explicado.
-- **v194** Revisada en 7 móviles simulados (iPhone y Android): zoom de Safari, botones pequeños, modo oscuro.
-- **v193** Repaso como persona nueva: cambio de día al volver, tarjeta de WhatsApp, instalar, enlaces a eventos sin tapar.
-- **v192** La invitación al grupo es un enlace con el código puesto.
-- **v191** Proponer un plan y el grupo: avisos sin red, llevar al plan recién propuesto, días de la votación.
-- **v190** Auditoría de usuario nuevo: fechas de Navidad con un año de más, Teatro, buscador, tarjeta del mapa, fotos que fallan y grupo sin red.
-- **v189** Teatro: de entrada, abierto solo «Este finde y estos días».
-- **v188** Quitado el «Ver lo que viene más adelante» del final de Eventos y Teatro.
-- **v187** La palabra canaria, debajo del tiempo y el festivo.
-- **v186** «Proponer un plan»: formulario suelto y sin día (`planForm.suelto`).
-- **v185** «Todo» del mapa enseña todos los sitios; senderos y guachinches, de lejos, en puntos suaves.
-- **v184** Botones del mapa: fijos, se suman todos (`mpTocaTipo`, `MP_DENSOS`; sin modos).
-- **v183** 📍 Tu zona: un botón y una ventana (`zonaBtnHTML`, `abrirZona`, en `favoritos.js`); lo elegido se queda. 💛 solo teatros y cines.
-- **v182** La guía vuelve a donde estabas sin dejar nada abierto (`guFoto`, `guLimpia`, `guSale`) y cada miniatura acaba en el menú.
-- **v181** 📱 Pantallas en miniatura en la guía (`GUIA_PANT` en `guia.js`), como MIO-Check; conviven con los recorridos (decisión del usuario).
-- **v180** Correcciones tras usarla como diez personas simuladas (`pruebas/personas.js`).
-- **v179** 👣 Guía (`guia.js`; el porqué, en `.claude/rules/guia.md`). Prueba: `pruebas/guia.js`. Falta: verla en un móvil real y con alguien que no conozca la app.
+## Hecho en esta sesión (lo último; v170-v198 y el detalle, en `PROGRESO.md`)
+- **v205** Fechas de Eventos y Festivos legibles otra vez: chocaban dos usos de la clase `fi-d`; la de la finca es ahora `fi-dib` (`juego.js`, `nuevo.css`). Prueba: `pruebas/fechas_visibles.js`.
+- **v204** Nombres de animales hasta 16 letras; salían cortados (`animales.js`).
+- **v203** 🥔 Criar animales: seis especies, cuidados, crecimiento por días, entrenos y clases (`animales.js`, reglas `a-{uid}`). Prueba: `pruebas/animales.js`.
+- **v202** 🥔 Pescar, recolectar, cocinar, recados y tienda (`oficios.js`, reglas `m-{uid}`). Prueba: `pruebas/oficios.js`.
+- **v201** 🥔 Mundo vivo (andar, azada, charlas) y casas del grupo (`casas.js`, reglas `h-{uid}`). Prueba: `pruebas/casas.js`.
+- **v199-v200** 🥔 La finca del grupo, vecinos, encargos y foto (`juego.js`, `herramientas/finca.py`, `icons/finca.png`). Prueba: `pruebas/finca.js`.
+- Las reglas nuevas (`firebase/firestore.rules`) están publicadas; se publican solas al llegar a `main`.
 
 ## Siguiente paso exacto
-Si el usuario cuenta cómo le ha ido en el móvil, arreglar eso primero. Si solo dice «Sigue» o «continúa»: ver qué municipios siguen con pocos eventos fuera de Navidad
-(contar por municipio en `data/agenda*.json` y `data/revision.json`) y buscarles una fuente que lo permita, empezando por los que no tienen lector: Arico,
-Garachico, Los Silos, Buenavista, Santiago del Teide y Guía de Isora. Mirar su `robots.txt` antes de la primera lectura.
+Recordar al usuario que los combates están en pausa y preguntarle si los retoma. No empezarlos sin su «sí» o «Sigue».
+- **Si los retoma:** releer `.claude/rules/grupo.md` y la fase 4 de `IDEAS.md`, y hacer primero los combates contra el móvil. Propuesta ya contada al usuario: equipos de 3 por turnos;
+  ataque, defensa, esquivo, superataque y superdefensa; Volcán gana a Monte, Monte a Cumbre y Cumbre a Volcán (`BI_GANA`); estadísticas de `biStat`; rivales: los vecinos y los equipos del grupo
+  (`NUBE.finca.a`); perder no castiga (cansados, no enfermos); ganar da perras y experiencia; con menos de tres animales, los vecinos prestan. Los retos en vivo, después.
+- **Si no:** arreglar lo que cuente del móvil y, si no hay nada, buscar fuentes de eventos para los municipios sin lector: Arico, Garachico, Los Silos, Buenavista, Santiago del Teide y
+  Guía de Isora (contar antes los eventos por municipio en `data/agenda*.json` y `data/revision.json`, y mirar el `robots.txt` antes de la primera lectura).
 
 ## Decisiones abiertas (esperan al usuario)
+- Cuándo retomar los combates. Si quiere un aviso con fecha, tiene que decir el día.
+- Sixtolo: solo consta la frase de los coyotes (la dice Yeray). Si pasa otras, se añaden.
 - Que el grupo vea las fotos propias: habría que subirlas a la nube. No hacerlo sin que lo pida.
 - Otras islas: aplazado por el usuario (esqueleto en `islas.js`).
 - Coordenada dudosa de la Ermita de Santa Catalina: sin fuente que la confirme.
 
-## Por probar en el móvil del usuario (nada de v170-v205 se ha visto en un móvil real)
+## Por probar en móviles reales
+El usuario usa la app en su Android (mandó una captura de Eventos el 26-12-2026). De ahí salió el fallo de las fechas; falta que confirme que en la v205 las ve bien. Sin confirmar:
+- La finca entre dos personas de un grupo real: huerto, casas, despensa y animales (aquí solo con Firestore simulado).
+- iPhone y Safari reales.
 - Si cambia el icono en la app ya instalada (puede tardar días; si no, reinstalar).
-- Poner una foto con la cámara y desde la galería (en las pruebas, solo archivos simulados).
-- Si el teclado tapa algo en el formulario de añadir.
-- Planes con otra persona del grupo (proponer, apuntarse, votar, comentar) y el botón atrás con la app instalada.
-- Parpadeo: el usuario dijo (21-12-2026) que ve «menos»; sin medir en su móvil.
+- Poner una foto con la cámara y desde la galería; si el teclado tapa algo en el formulario de añadir.
+- Planes con otra persona (proponer, apuntarse, votar, comentar) y el doble «atrás» para salir.
+- La guía con alguien que no conozca la app. Parpadeo: el usuario dijo (21-12-2026) que ve «menos».
 
 ## Restricciones activas (además de las reglas de `CLAUDE.md`)
+- Finca: quién vive dónde y los nombres del grupo, solo en Firestore; nunca en código, pruebas ni documentos. Los animales enferman pero NUNCA mueren. Lo que cría cada persona es suyo.
+- Personajes: no retratar a particulares ni a fallecidos, ni atribuir a nadie real frases que no consten. Pepe Benavente solo dice «¡Quiero ser como Pepe!» y no pide recados.
+  Las quejas de los vecinos van a la situación, nunca a un colectivo.
+- Dato nuevo en `finca/{fid}` = regla nueva en `firebase/firestore.rules`; comprobar después que la ejecución «Publicar reglas de Firestore» sale bien. Especie nueva: también en las reglas.
+- Clases CSS: buscarlas antes de estrenarlas (`fi-`, `of-`, `bi-` y `ca-` son de la finca, salvo `fi-d`, `fi-t` y `fi-v`, que son de las filas de Eventos y Festivos).
 - Webs que NO se leen y por qué: `.claude/rules/eventos.md`.
 - unslop-anything: no instalarla ni crear `.unslop-anything/`.
 - Fotos propias: nunca a Firestore ni a terceros. Para saber si un sitio tiene foto, `tieneFoto(id)`, no `FOTOS[id]`.
@@ -74,10 +54,11 @@ Garachico, Los Silos, Buenavista, Santiago del Teide y Guía de Isora. Mirar su 
 - Maquetas A/B/C del rediseño (enlace en `IDEAS.md`): no borrarlas.
 
 ## Verificación
-Última pasada (v205): 46 pruebas, lectores y modo avión, bien.
+Última pasada (v205): 61 pruebas, lectores y modo avión, bien; la v205 también se comprobó en su dirección real.
 ```bash
 node pruebas/coherencia.js            # versiones, documentos y datos (1 segundo)
-ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/tmp/s.$$ 2>&1 && ! grep -q "❌" /tmp/s.$$ && echo "ok {}" || { echo "MAL {}"; grep "❌" /tmp/s.$$; }'
+ls pruebas/*.js | grep -v "comun\|fotos_red" | xargs -P 7 -I{} sh -c 'timeout 170 node {} >/tmp/s.$$ 2>&1 && ! grep -q "❌" /tmp/s.$$ && echo "ok {}" || { echo "MAL {}"; grep "❌" /tmp/s.$$; }'
+node pruebas/fotos_red.js             # sola, al final: se mide con reloj y falla si el equipo va cargado
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
 for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
 ```
