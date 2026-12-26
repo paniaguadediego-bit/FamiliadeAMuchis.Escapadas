@@ -53,7 +53,9 @@ async function entrarGoogle() {
       : c === 'auth/unauthorized-domain' ? 'Falta añadir paniaguadediego-bit.github.io en Firebase → Authentication → Configuración → Dominios autorizados.'
       : c === 'auth/configuration-not-found' || c === 'auth/operation-not-allowed' ? 'Falta activar la entrada con Google en Firebase → Authentication → Método de acceso.'
       : c === 'auth/network-request-failed' ? 'Sin conexión. Para entrar hace falta internet (solo la primera vez).'
-      : 'No se pudo entrar: ' + (e && e.message || c));
+      // (v197) Se veía «Firebase: Error (auth/internal-error)»: es que la página de Google no llegó a cargar.
+      : c === 'auth/internal-error' || c === 'auth/web-storage-unsupported' || c === 'auth/operation-not-supported-in-this-environment' ? 'Google no ha podido abrirse. Abre este enlace en Chrome o Safari (no dentro de otra app), quita el bloqueador de anuncios si tienes uno y vuelve a probar.'
+      : `No se pudo entrar. Vuelve a probar en un rato. (${String(c || 'sin código').replace('auth/', '')})`);
   }
 }
 async function salirCuenta() {

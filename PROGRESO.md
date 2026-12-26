@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v197 · Probada en su dirección real (2026-12-26)
+- Si la web del tiempo falla, se dice y hay «Probar otra vez» (se quedaba en «Buscando…»); no se insiste hasta pasados 5 min.
+- Si Google no puede abrirse, un mensaje que se entiende en vez de «auth/internal-error». Prueba nueva: `fallos_red.js`.
+
 ## v196 · Último repaso antes de compartir (2026-12-26)
 - Senderos: tres salían «circular, vuelve al inicio» y su trazado no vuelve (PR-TF 06.3, PR-TF 53.1, PNT-14); ahora lineales y con ⚠️. Dos al revés (PNT-13, PNT-07.1). Manda el trazado (`repasa` en `herramientas/senderos_cabildo.py`).
 - Eventos: el mismo evento largo con otro día de inicio en otra web sale una vez; si la otra da más días, se dice con ⚠️. Fuera pases de prensa, encuestas y bonos.

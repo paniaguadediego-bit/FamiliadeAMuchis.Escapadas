@@ -58,16 +58,17 @@ const WMO = [[0, '☀️', 'Despejado'], [1, '🌤️', 'Poco nuboso'], [2, '⛅
   [86, '🌨️', 'Chubascos de nieve'], [99, '⛈️', 'Tormenta']];
 const cielo = c => (WMO.find(([n]) => c <= n) || WMO[WMO.length - 1]).slice(1);
 // Se lee de localStorage la primera vez que hace falta (finde.js se carga antes que app.js, que trae load/save).
-let tiempo, tiempoPidiendo = false;
+let tiempo, tiempoPidiendo = false, tiempoFallo = 0; // cuándo falló: no se insiste hasta pasados 5 min (v197)
 const leerTiempo = () => { if (tiempo === undefined) tiempo = load(K_TIEMPO, null); return tiempo; };
 async function pedirTiempo() {
-  if (tiempoPidiendo || !navigator.onLine) return;
+  if (tiempoPidiendo || !navigator.onLine || Date.now() - tiempoFallo < 3e5) return;
   leerTiempo();
   if (tiempo && tiempo.h && Date.now() - tiempo.t < 3 * 3600e3) return; // como mucho cada 3 h
   tiempoPidiendo = true;
   try {
     const zs = Object.keys(ZONAS), la = zs.map(z => ZONAS[z].punto[0]).join(','), lo = zs.map(z => ZONAS[z].punto[1]).join(',');
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,precipitation_sum,sunrise,sunset&hourly=weather_code,temperature_2m,precipitation_probability,wind_speed_10m&timezone=Atlantic%2FCanary&forecast_days=16`, { cache: 'no-store' });
+    if (!r.ok) throw r.status;
     const d = await r.json(), arr = Array.isArray(d) ? d : [d];
     const porZona = {}, porHoras = {}, reloj = v => { const m = /T(\d\d):(\d\d)/.exec(v || ''); return m ? +m[1] + m[2] / 60 : undefined; };
     zs.forEach((z, i) => {
@@ -85,10 +86,12 @@ async function pedirTiempo() {
         a.p = Math.max(a.p, h.precipitation_probability[j] ?? 0); a.v = Math.max(a.v, h.wind_speed_10m[j] ?? 0); });
       for (const [f, a] of Object.entries(tardes)) porZona[z][f + 'T'] = a;
     });
-    if (Object.keys(porZona).length) { tiempo = { t: Date.now(), z: porZona, h: porHoras }; save(K_TIEMPO, tiempo); if (tab === 'finde' || tab === 'tiempo') render(); }
-  } catch {}
+    if (!Object.keys(porZona).length) throw 0;
+    { tiempoFallo = 0; tiempo = { t: Date.now(), z: porZona, h: porHoras }; save(K_TIEMPO, tiempo); if (tab === 'finde' || tab === 'tiempo') render(); }
+  } catch { tiempoFallo = Date.now(); if (tab === 'tiempo' && !tiempo) setTimeout(render); }
   tiempoPidiendo = false;
 }
+document.addEventListener('click', e => { if (e.target.closest('[data-tiempootra]')) { tiempoFallo = 0; pedirTiempo(); render(); } });
 const tiempoDe = (z, f) => { const t = leerTiempo(); return (t && t.z[z] && t.z[z][f]) || null; };
 // ¿Se puede ir a algo así ese día con ese tiempo?
 function tiempoVale(s, f) {
@@ -126,7 +129,7 @@ function findesConTiempo() {
   return r;
 }
 function tiempoHTML() {
-  if (!leerTiempo()) return `<div class="card muted">${navigator.onLine ? '⏳ Buscando el tiempo…' : 'Sin conexión: el tiempo saldrá cuando vuelva internet.'}</div>`;
+  if (!leerTiempo()) return `<div class="card muted">${navigator.onLine ? tiempoFallo ? 'La web del tiempo no responde ahora mismo. <button data-tiempootra>Probar otra vez</button>' : '⏳ Buscando el tiempo…' : 'Sin conexión: el tiempo saldrá cuando vuelva internet.'}</div>`;
   const fs = findesConTiempo(); if (!fs.length) return '<div class="card muted">Sin previsión para el finde todavía.</div>';
   if (findeTiempo >= fs.length) findeTiempo = 0;
   const F = fs[findeTiempo], dias = F.dias;
@@ -286,4 +289,4 @@ function viewFindeS5() {
   const sec = (k, html) => html && html.trim() ? `<section class="pl-sec pl-${k}">${html}</section>` : '';
   return `<div class="planes">${portadaHTML()}${agendaHTML()}</div>`;
 }
-addEventListener('online', () => { if (typeof tab !== 'undefined' && (tab === 'finde')) { if (leerTiempo()) tiempo.t = 0; pedirTiempo(); } });
+addEventListener('online', () => { if (typeof tab !== 'undefined' && (tab === 'finde')) { if (leerTiempo()) tiempo.t = 0; tiempoFallo = 0; pedirTiempo(); } });
