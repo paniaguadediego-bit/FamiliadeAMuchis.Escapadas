@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v186 · Proponer un plan, sin día puesto (2026-12-26)
+- El botón «Proponer un plan» de Planes daba por hecho el próximo sábado y metía el formulario dentro de ese día (en sábado, en «Hoy»). Ahora sale suelto, encima de los días, y con el día vacío.
+- Tocar un día de la tira lo pone en el formulario. Sin día no se propone, y se dice junto al campo. El botón «Plan» de cada día sigue igual.
+
 ## v185 · «Todo» en el mapa es todo (2026-12-26)
 - Al usuario le resultaba raro que «Todo» no enseñara senderos ni guachinches. De tres ideas eligió que salgan de verdad: 514 sitios.
 - Para que no tapen al resto, de lejos van en puntos más pequeños y suaves, por debajo; al acercarse pasan a icono. Si se eligen a propósito, se ven como los demás.

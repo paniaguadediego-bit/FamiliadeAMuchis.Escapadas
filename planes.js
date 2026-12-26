@@ -43,23 +43,23 @@ function ponerBorrador() {
   if (BORRADOR['pl-op2'] || BORRADOR['pl-op3']) { const d = document.querySelector('.pl-votar'); if (d) d.open = true; }
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (t.id && ES_BORRADOR.test(t.id)) BORRADOR[t.id] = t.value; }));
-// (v180) Sin destino: se dice junto al campo y se lleva allí (antes, un aviso del navegador… y salían emojis de fiesta).
-function faltaDestino() {
-  const c = document.getElementById('pl-destino'); if (!c) return;
-  if (!document.getElementById('pl-falta')) c.insertAdjacentHTML('afterend', '<p class="pl-falta" id="pl-falta" role="alert">Escribe a dónde vamos: un sitio o lo que queráis.</p>');
+// (v180) Falta el destino o el día: se dice junto al campo y se lleva allí (antes, un aviso del navegador… y salían emojis de fiesta).
+function faltaCampo(id, tx) {
+  const c = document.getElementById(id); if (!c) return;
+  document.querySelectorAll('#pl-falta').forEach(x => x.remove()); c.insertAdjacentHTML('afterend', `<p class="pl-falta" id="pl-falta" role="alert">${esc(tx)}</p>`);
   c.setAttribute('aria-describedby', 'pl-falta'); c.setAttribute('aria-invalid', 'true'); c.focus();
   c.addEventListener('input', () => { const x = document.getElementById('pl-falta'); if (x) x.remove(); c.removeAttribute('aria-invalid'); }, { once: true });
 }
 async function proponerPlan(d) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha || '')) return alert('Elige un día.');
-  if (d.fecha < hoyISO()) return alert('Ese día ya ha pasado.');
+  if (d.fecha && d.fecha < hoyISO()) return alert('Ese día ya ha pasado.');
   if (d.hasta && d.hasta < d.fecha) return alert('La vuelta es antes que la ida.');
   const isla = ISLAS[d.isla] ? d.isla : 'tenerife';
   let sitioId = d.sitioId || '', destino = String(d.destino || '').trim().slice(0, 80);
   if (!sitioId && destino && isla === 'tenerife') { const s = SITIOS.find(x => sinTildes(x.nombre) === sinTildes(destino)); if (s) { sitioId = s.id; destino = ''; } }
   if (sitioId && sitioId.startsWith('ag-')) destino = ((sitio(sitioId) || {}).nombre || destino).slice(0, 80);
   if (!sitioId && !destino) destino = isla !== 'tenerife' ? `Finde en ${ISLAS[isla].nombre}` : '';
-  if (!sitioId && !destino) return faltaDestino();
+  if (!sitioId && !destino) return faltaCampo('pl-destino', 'Escribe a dónde vamos: un sitio o lo que queráis.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha || '')) return faltaCampo('pl-fecha', 'Elige el día.');
   if ((d.opciones || []).some(f => f && f < hoyISO())) return alert('Una de las otras fechas ya ha pasado.');
   const formAntes = planForm, escrito = Object.fromEntries(Object.entries(BORRADOR).filter(([k]) => k.startsWith('pl-'))); // por si no se puede enviar
   planForm = null; borrarBorrador(/^pl-/);
@@ -202,8 +202,8 @@ function planHTML(p, { conSitio = true, compacto = false } = {}) {
 function formPlanHTML(f) {
   const s = f.sitioId && sitio(f.sitioId), v = s && esEvento(s) ? tab === 'eventos' && evSec === 'dias' && diaCartel() !== 'finde' && proximaVez(s, diaCartel()) || proximaVez(s) : null; // (v150) un evento se propone para su día, no para el sábado
   const desdeHoy = x => x > hoyISO() ? x : hoyISO(); // en domingo, «este sábado» ya ha pasado
-  const sab = desdeHoy(f.carrusel === 'a' && f.sabado ? f.sabado : v ? v[0] : f.sabado || proximoSabado()), unDia = v && v[0] === v[1];
-  return `<div class="card plan-form" id="plan-form">
+  const sab = f.suelto ? calSel || '' : desdeHoy(f.carrusel === 'a' && f.sabado ? f.sabado : v ? v[0] : f.sabado || proximoSabado()), unDia = v && v[0] === v[1];
+  return `<div class="card plan-form" id="plan-form">${f.suelto ? '<h2>Proponer un plan</h2>' : ''}
     ${s ? `<b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b>` : `${Object.values(ISLAS).filter(i => i.activa).length > 1 ? `<label class="muted" for="pl-isla">Isla</label>
       <select id="pl-isla">${Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => `<option value="${k}">${i.ic} ${esc(i.nombre)}</option>`).join('')}</select>` : ''}
       <label class="muted" for="pl-destino">¿A dónde?</label>
@@ -331,7 +331,7 @@ document.addEventListener('change', e => { // la vuelta no puede ser antes que l
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   const a = b.dataset.plan, id = b.dataset.id, val = k => (document.getElementById(k) || {}).value || '';
-  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado, carrusel: b.dataset.carrusel }; render(); verPlanForm(); }
+  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado, carrusel: b.dataset.carrusel, suelto: !b.dataset.sabado }; render(); verPlanForm(); }
   else if (a === 'cerrar') { planForm = null; borrarBorrador(/^pl-/); render(); }
   else if (a === 'crear') proponerPlan({ sitioId: planForm && planForm.sitioId, destino: val('pl-destino'), isla: val('pl-isla') || 'tenerife', fecha: val('pl-fecha'), opciones: [val('pl-op2'), val('pl-op3')], hasta: val('pl-hasta'), nota: val('pl-nota'), planB: val('pl-b') });
   else if (a === 'si' || a === 'no') apuntarse(id, a === 'si');

@@ -108,7 +108,8 @@ function agendaHTML() {
   const tit = !calSel ? (dias.length > 1 && diaSemana(hoy) !== 6 && diaSemana(hoy) !== 0 ? 'Hoy y el finde' : 'Este finde') : mayus(diaTxt(calSel).replace(/^(Hoy|Mañana), /, ''));
   const fd = planForm && (planForm.carrusel || !planForm.sitioId) ? planForm.sabado : '', hayForm = fd && g; // dónde va el formulario de proponer
   const vistos = new Set(dias), mas = g && !calSel ? proximosPlanes().filter(p => ![...vistos].some(d => planEntre(p, d, d))).sort((x, y) => diaPlan(x).localeCompare(diaPlan(y))) : [];
-  return `<section class="pl-agenda"><div class="ct-cab"><h2>${esc(tit)}${mej ? `<small>💫 El mejor día: ${esc(nomDia(mej.k))} (${mej.si} pueden)</small>` : ''}</h2>${calSel ? '<button data-agsel="">Hoy y el finde</button>' : ''}</div>${invitaHTML()}${zonaBtnHTML()}${tira}
+  // (v186, pedido del usuario) Desde el botón de arriba, el formulario va suelto y sin día (antes, dentro del próximo sábado, aunque fuera hoy).
+  return `${g && planForm && planForm.suelto ? formPlanHTML(planForm) : ''}<section class="pl-agenda"><div class="ct-cab"><h2>${esc(tit)}${mej ? `<small>💫 El mejor día: ${esc(nomDia(mej.k))} (${mej.si} pueden)</small>` : ''}</h2>${calSel ? '<button data-agsel="">Hoy y el finde</button>' : ''}</div>${invitaHTML()}${zonaBtnHTML()}${tira}
     ${hayForm && !vistos.has(fd) ? formPlanHTML(planForm) : ''}${claves.map((k, i) => agendaDiaHTML(dias[i], k, hayForm && fd === dias[i])).join('')}
     ${mas.length ? `<h2>Más planes</h2>${mas.map(planCartelHTML).join('')}` : ''}</section>`;
 }
@@ -135,7 +136,8 @@ function planCartelHTML(p) {
     <div class="ag-plan-p"><span class="ag-caras">${van.slice(0, 6).map(u => carita(perfilDe(u))).join('')}</span><button class="ag-com" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${vot ? '🗳️ Votar' : `💬 ${nc || 'Comentar'}`}</button><button class="${voy ? 'voy' : 'ir'}" data-plan="${voy ? 'no' : 'si'}" data-id="${esc(p.id)}" aria-pressed="${voy}">${voy ? '✓ Voy' : 'Me apunto'}</button></div></div>`;
 }
 document.addEventListener('click', e => {
-  const s = e.target.closest('[data-agsel]'); if (s) { calSel = s.dataset.agsel === calSel ? null : s.dataset.agsel || null; planForm = null; ladoX.agenda = calSel ? ladoX.agenda : 0; render(); return; }
+  const s = e.target.closest('[data-agsel]'); if (s) { calSel = s.dataset.agsel === calSel ? null : s.dataset.agsel || null; const suelto = planForm && planForm.suelto; if (!suelto) planForm = null; ladoX.agenda = calSel ? ladoX.agenda : 0; render();
+    const c = suelto && document.getElementById('pl-fecha'); if (c) { c.value = calSel || ''; ['input', 'change'].forEach(x => c.dispatchEvent(new Event(x, { bubbles: true }))); } return; } // con el formulario suelto abierto, tocar un día lo pone
   const v = e.target.closest('[data-agver]'); if (v) { evPorDia(v.dataset.agver); evCerca = false; evFoco = null; ir('eventos'); }
 });
 // Al abrir un evento desde un día de la agenda, Eventos sale por ese día.

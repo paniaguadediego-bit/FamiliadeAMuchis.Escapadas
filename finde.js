@@ -197,7 +197,7 @@ function portadaBotones() {
   const h = n('hoy'), f = n('finde'), g = typeof enGrupo === 'function' && enGrupo();
   const p = g && proximosPlanes().sort((a, b) => diaPlan(a).localeCompare(diaPlan(b)))[0];
   let plan = bot('data-tab="grupo"', '👥', 'Grupo', 'crear o entrar');
-  if (g && !p) plan = bot(`data-plan="abrir" data-sabado="${proximoSabado()}" data-carrusel="0"`, '🙋', 'Proponer', 'un plan');
+  if (g && !p) plan = bot(`data-plan="abrir"`, '🙋', 'Proponer', 'un plan');
   if (p) { const d = diaPlan(p), hoy = hoyISO(), s = p.sitioId && sitio(p.sitioId), van = (p.apuntados || []).length;
     const cuando = enVotacion(p) ? 'Votar' : d <= hoy ? 'Hoy' : d === masDias(hoy, 1) ? 'Mañana' : d < masDias(hoy, 7) ? nomDia(d) : new Date(d + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '');
     plan = bot(`data-verplan="${esc(p.id)}" aria-haspopup="dialog"`, enVotacion(p) ? '🗳️' : '🙋', cuando, s ? s.nombre : p.destino || 'Plan', `Próximo plan: ${s ? s.nombre : p.destino || 'Plan'}, ${cuando}, ${van === 1 ? 'va 1' : `van ${van}`}`); }

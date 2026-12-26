@@ -36,6 +36,7 @@ function saltar(x, y, ic) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-est], [data-plan="si"], [data-plan="crear"], [data-plan="votar"]'); if (!b || b.classList.contains('on') || b.getAttribute('aria-pressed') === 'true' || b.dataset.est === 'no') return;
+  if (b.dataset.plan === 'crear' && !(document.getElementById('pl-fecha') || { value: 'x' }).value) return;
   if (b.dataset.plan === 'crear' && !(planForm && planForm.sitioId) && !(document.getElementById('pl-destino') || { value: 'x' }).value.trim()) return; // (v180) sin destino no se crea: nada que celebrar
   const r = b.getBoundingClientRect(); saltar(r.left + r.width / 2, r.top + r.height / 2, b.dataset.est === 'quiero' ? '🔖' : b.dataset.est ? '✅' : b.dataset.plan === 'votar' ? '🗳️' : '🙋');
 }, true);
