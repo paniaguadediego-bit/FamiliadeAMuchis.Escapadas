@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v203 · 🥔 Criar animales (2026-12-26)
+- Seis animales canarios para criar: lagarto gigante, pinzón azul, presa canario, cabra, camello y cochino negro. El primero es gratis; los demás, con perras.
+- Comida, mimos y limpieza bajan con las horas; un día con las tres cosas los hace crecer (cría, joven, grande, leyenda). Descuidados enferman, no mueren.
+- Tres entrenos con minijuego: fuerza, defensa y agilidad. Lo que comen también mejora. Clases Volcán, Monte y Cumbre, listas para los combates.
+- De noche duermen en la casa de su dueño. Reglas nuevas (`a-{uid}`). Prueba nueva: `animales.js`.
+
 ## v202 · 🥔 Oficios: algo que hacer siempre (2026-12-26)
 - La finca tiene cinco sitios: Huerto, Costa, Monte, Cocina y Casas.
 - Pescar (11 capturas, puntería, morena solo de noche), recolectar (7 cosas, regalo a las cinco seguidas) y cocinar (9 platos, de memoria, con estrellas).

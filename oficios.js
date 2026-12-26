@@ -2,7 +2,7 @@
 // 🥔 Oficios de la finca (v202, fase 2: «que entretenga más de 15 minutos»): pescar en la costa, recolectar en el monte, cocinar y hacer recados a los vecinos.
 // Todo da perras, la moneda antigua, para mejorar la caña y la cesta o comprar muebles especiales. Sin esperas ni límites al día.
 // Lo de cada persona va en `esc.oficio.{uid}` y en grupos/{gid}/finca/m-{uid} (solo lo escribe ella). `gasto` = lo que ha cocinado de la despensa del grupo.
-const OF_SITIOS = { costa: 'La costa', monte: 'El monte', cocina: 'La cocina' };
+const OF_SITIOS = { costa: 'La costa', monte: 'El monte', cocina: 'La cocina', animales: 'Mis animales' };
 // v = perras que vale; d = dificultad (toques acertados que pide); p = lo a menudo que pica. noche: solo de 20:00 a 7:00.
 const PECES = { chicharro: { n: 'Chicharro', v: 2, d: 1, p: 24 }, salema: { n: 'Salema', v: 2, d: 1, p: 20 }, sargo: { n: 'Sargo', v: 3, d: 1, p: 16 }, cabrilla: { n: 'Cabrilla', v: 4, d: 2, p: 14 }, vieja: { n: 'Vieja', v: 5, d: 2, p: 12 }, bocinegro: { n: 'Bocinegro', v: 6, d: 2, p: 9 }, pulpo: { n: 'Pulpo', v: 7, d: 2, p: 7 }, sama: { n: 'Sama', v: 11, d: 3, p: 4 }, medregal: { n: 'Medregal', v: 14, d: 3, p: 3 }, morena: { n: 'Morena', v: 12, d: 3, p: 10, noche: true }, cholla: { n: 'Una cholla', v: 1, d: 1, p: 5 } };
 const SILVESTRE = { mora: { n: 'Moras', v: 1, p: 24 }, tomillo: { n: 'Tomillo', v: 1, p: 20 }, berros: { n: 'Berros', v: 2, p: 18 }, castana: { n: 'Castañas', v: 2, p: 15 }, almendra: { n: 'Almendras', v: 3, p: 12 }, tuno: { n: 'Tunos', v: 3, p: 10 }, seta: { n: 'Setas', v: 5, p: 5 } };
@@ -61,6 +61,7 @@ function viewOficio() {
   const cab = `<button class="enlace volver-mas" data-tab="grupo">‹ Grupo</button><div class="fi-cab"><h2>${OF_SITIOS[k]}</h2></div>${g && NUBE.fincaMal ? '<p class="card muted">No se ha podido abrir la finca del grupo. De momento juegas solo en este móvil.</p>' : ''}${fiPestanas()}<p class="fi-msg of-msg" role="status"></p>`;
   if (k === 'costa') return `${cab}<div class="of-esc"><canvas id="oficio" width="448" height="360" aria-hidden="true"></canvas></div><button class="of-boton" data-ofpesca>Lanzar</button><div class="of-bajo"></div>`;
   if (k === 'monte') return `${cab}<div class="of-esc"><canvas id="oficio" width="448" height="448" aria-hidden="true"></canvas><div class="of-claros" role="group" aria-label="El monte">${Array.from({ length: 9 }, (_, i) => `<button data-ofclaro="${i}"></button>`).join('')}</div></div><div class="of-bajo"></div>`;
+  if (k === 'animales') return `${cab}<div class="of-esc"><canvas id="oficio" width="448" height="300" aria-hidden="true"></canvas></div><div class="bi-mando">${biMandoHTML()}</div><div class="of-bajo"></div>`;
   return `${cab}<div class="of-bajo"></div>`;
 }
 function ofBolsaHTML(lista, titulo) { // lo que llevas de aquí, para vender de una en una; lo que aún no has visto, en sombra
@@ -71,14 +72,15 @@ function ofMejoraHTML(q) { const M = OF_MEJORAS[q], n = ofD()[q], pr = OF_PRECIO
 function ofBajoHTML() {
   if (fiSitio === 'costa') return `${ofRecadosHTML()}${ofMejoraHTML('cana')}${ofBolsaHTML(PECES, 'Pesca')}<details class="fi-como"><summary>Cómo se pesca</summary><p>Lanza y espera. Cuando el corcho se hunda, toca «¡Ahora!». Luego toca «¡Tira!» cada vez que la raya pase por la zona verde. Los peces grandes piden más aciertos, y la morena solo sale de noche.</p></details>`;
   if (fiSitio === 'monte') return `${ofRecadosHTML()}${ofMejoraHTML('cesta')}${ofBolsaHTML(SILVESTRE, 'Recolecta')}<details class="fi-como"><summary>Cómo se recolecta</summary><p>Toca lo que vaya saliendo antes de que se esconda. Si coges cinco seguidas sin entretenerte, llevas una de regalo.</p></details>`;
+  if (fiSitio === 'animales') return biBajoHTML();
   if (ofCo) return ofCocinaHTML();
   const p = Object.entries(PLATOS).map(([k, P]) => { const falta = Object.entries(P.de).some(([i, n]) => ofHay(i) < n); return `<div>${ofDib(k, 48)}<span><b>${P.n}</b><small class="of-ing">${Object.entries(P.de).map(([i, n]) => `<span class="${ofHay(i) < n ? 'falta' : ''}">${ofDib(i, 22)}${ofNom(i)} ${ofHay(i)}/${n}</span>`).join('')}</small></span><button data-ofcocina="${k}" ${falta ? 'disabled' : ''}>Cocinar</button></div>`; }).join('');
   return `${ofRecadosHTML()}<h3>Recetas</h3><div class="of-rec of-platos">${p}</div><p class="muted">Lo del huerto sale de la despensa${fiGrupo() ? ' del grupo' : ''}; el pescado y lo del monte, de lo tuyo.</p>${ofBolsaHTML(PLATOS, 'Platos')}`;
 }
 function ofAlDia() {
-  const c = document.querySelector('.of-bajo'); if (!c) return; const f = document.activeElement, q = f && c.contains(f) && [...f.attributes].find(a => a.name.startsWith('data-of')), ab = c.querySelector('details[open]'); c.innerHTML = ofBajoHTML(); if (ab && c.querySelector('details')) c.querySelector('details').open = true;
+  const c = document.querySelector('.of-bajo'); if (!c) return; const f = document.activeElement, q = f && c.contains(f) && [...f.attributes].find(a => /^data-(of|bi)/.test(a.name)), ab = c.querySelector('details[open]'); c.innerHTML = ofBajoHTML(); if (ab && c.querySelector('details')) c.querySelector('details').open = true;
   if (q) { const b = c.querySelector(`[${q.name}="${q.value}"]`); if (b) b.focus({ preventScroll: true }); }
-  const m = document.querySelector('.of-msg'); if (m) m.textContent = ofMsg || { costa: 'Lanza la caña y atento al corcho.', monte: 'Toca lo que vaya saliendo.', cocina: 'Elige una receta y acuérdate de los pasos.' }[fiSitio];
+  const m = document.querySelector('.of-msg'); if (m) m.textContent = ofMsg || { costa: 'Lanza la caña y atento al corcho.', monte: 'Toca lo que vaya saliendo.', cocina: 'Elige una receta y acuérdate de los pasos.', animales: fiSitio === 'animales' ? biFrase() : '' }[fiSitio];
 }
 
 // ---------- cocinar: acordarse de los pasos ----------
@@ -133,10 +135,11 @@ function ofMonta() {
 addEventListener('visibilitychange', () => { if (!document.hidden && tab === 'finca' && OF_SITIOS[fiSitio]) ofMonta(); });
 function ofBucle() {
   if (ofCorre || fiQuieto() || !document.getElementById('oficio')) return; let antes = performance.now();
-  const paso = t => { ofCorre = 0; if (tab !== 'finca' || document.hidden || !document.getElementById('oficio')) { ofP = { f: 'nada', t: ofT }; ofM.va = null; return; } ofCorre = requestAnimationFrame(paso); if (t - antes < 28) return; const dt = Math.min(80, t - antes) * fiPrisa; antes = t; ofT += dt; ofPaso(dt); ofPinta(); };
+  const paso = t => { ofCorre = 0; if (tab !== 'finca' || document.hidden || !document.getElementById('oficio')) { ofP = { f: 'nada', t: ofT }; ofM.va = null; biE = null; return; } ofCorre = requestAnimationFrame(paso); if (t - antes < 28) return; const dt = Math.min(80, t - antes) * fiPrisa; antes = t; ofT += dt; ofPaso(dt); ofPinta(); };
   ofCorre = requestAnimationFrame(paso);
 }
 function ofPaso(dt) {
+  if (fiSitio === 'animales') biPaso(dt);
   if (fiSitio === 'costa') { const p = ofP, d = ofT - p.t; if (p.f === 'espera' && d > p.tarda) ofPica(); else if (p.f === 'pica' && d > 1500) ofEscapa('Se fue con la carnada.'); else if (p.f === 'tira' && d > 14000) ofEscapa('Se cansó de esperar y se fue.'); }
   if (fiSitio === 'monte') {
     if (ofT > ofM.sig && Object.keys(ofM.l).length < 4) { ofM.sig = ofT + fiAzar(500, 1500); ofNace(); }
@@ -147,7 +150,8 @@ function ofPaso(dt) {
 }
 function ofPinta() {
   const c = document.getElementById('oficio'); if (!c || !ofYo || !fiImg.complete || !fiImg.naturalWidth) return; const x = c.getContext('2d'), W = 448, H = c.height, R = (k, a, b, w, h) => { x.fillStyle = k; x.fillRect(Math.round(a), Math.round(b), w, h); }, mio = (NUBE.user && NUBE.perfil) || { emoji: 'av-senderista' }, noche = esNoche(), quieto = { ruta: [], mira: -1, fase: 0 }; x.imageSmoothingEnabled = false;
-  if (fiSitio === 'costa') {
+  if (fiSitio === 'animales') biPinta(x, W, H, R);
+  else if (fiSitio === 'costa') {
     R(noche ? '#2c3570' : '#96d4f4', 0, 0, W, 110); R(noche ? '#1d2350' : '#6fc1ee', 0, 0, W, 50); if (noche) for (let i = 0; i < 26; i++) R('#fff6d0', i * 83 % W, i * 37 % 90, 3, 3);
     x.fillStyle = noche ? '#3a3f63' : '#8fae9a'; x.beginPath(); x.moveTo(20, 110); x.lineTo(70, 86); x.lineTo(130, 78); x.lineTo(190, 96); x.lineTo(230, 110); x.fill(); // otra isla, al fondo
     R(noche ? '#1f4a78' : '#3f97cf', 0, 108, W, H); R(noche ? '#2a5c8f' : '#57abdd', 0, 108, W, 34); for (let i = 0; i < 46; i++) R(noche ? '#3a6fa3' : '#8fcdee', (i * 97 + Math.sin(ofT / 900 + i) * 8) % W, 120 + i * 53 % (H - 130), 16, 3);
@@ -163,7 +167,7 @@ function ofPinta() {
     const l = []; for (let i = 0; i < 9; i++) { const q = ofClaro(i), o = ofM.l[i]; x.fillStyle = 'rgb(16 40 20 / .3)'; x.beginPath(); x.ellipse(q.x, q.y + 12, 36, 12, 0, 0, 7); x.fill(); if (o) { const s = fiQuieto() ? 1 : Math.min(1, (ofT - o.t) / 220), queda = o.d - (ofT - o.t), z = 54 * s; if (queda < 1800 && !fiQuieto() && Math.floor(ofT / 130) % 2) continue; l.push([q.y - 46, () => fiPieza(x, o.k, q.x - z / 2, q.y + 14 - z, z)]); } }
     l.push([ofYo.y, () => { ofYo.agacha = !!(ofM.va && ofM.va.t); fiGente(x, mio, ofYo); }]); l.sort((a, b) => a[0] - b[0]).forEach(f => f[1]());
   }
-  for (const f of ofFx) { const q = fiQuieto() ? .3 : (ofT - f.t) / 1500; x.globalAlpha = Math.max(0, 1 - q * q * q); if (f.x === undefined) { const z = 96; fiPieza(x, f.k, 176, 120 - q * 60, z); } else fiPieza(x, f.k, f.x, f.y - q * 60, 48); x.globalAlpha = 1; }
+  for (const f of ofFx) { const q = fiQuieto() ? .3 : (ofT - f.t) / 1500; x.globalAlpha = Math.max(0, 1 - q * q * q); if (f.k === 'amor') { const y = f.y - q * 40; if (q >= 0) { R('#e2405f', f.x, y, 5, 5); R('#e2405f', f.x + 7, y, 5, 5); R('#e2405f', f.x, y + 4, 12, 4); R('#e2405f', f.x + 3, y + 8, 6, 3); } } else if (f.x === undefined) { const z = 96; fiPieza(x, f.k, 176, 120 - q * 60, z); } else fiPieza(x, f.k, f.x, f.y - q * 60, 48); x.globalAlpha = 1; }
 }
 document.addEventListener('pointerdown', e => { const c = e.target.closest('[data-ofclaro]'); if (c && tab === 'finca') ofVe(+c.dataset.ofclaro); }); // al bajar el dedo: aquí el tiempo cuenta
 document.addEventListener('click', e => {

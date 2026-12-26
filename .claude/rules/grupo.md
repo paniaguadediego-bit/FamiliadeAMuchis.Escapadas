@@ -6,6 +6,7 @@ paths:
   - "juego.js"
   - "casas.js"
   - "oficios.js"
+  - "animales.js"
   - "firebase/**"
   - "firebase-config.js"
   - "firebase.json"
@@ -38,3 +39,5 @@ paths:
   Casas (v201): `h-{uid}` {isla, muni, barrio, con: [uids], muebles: {casilla: mueble}, pared, suelo}; la cambian quien la hizo y quien vive en ella, campo a campo. De noche los animales duermen repartidos en ellas. Prueba: `pruebas/casas.js`.
   Oficios (v202): `m-{uid}` {cosas, album, gasto, perras, cana, cesta, compras, hechos, recados, actualizado}, solo el suyo; copia en `esc.oficio.{uid}` y gana el `actualizado` más nuevo. Sube cada 4 s como mucho (`ofGuarda` → `ofSube`), no en cada toque.
   Despensa = cosechado − entregado − `gasto` de todos. Las perras solo compran mejoras y muebles de `MUEBLES_TIENDA`; los demás muebles son gratis. Pepe Benavente no pide recados. Prueba: `pruebas/oficios.js`.
+  Animales (v203): `a-{uid}` {bichos: {especie: {n, dias, h, m, l, t, malo, p, hoy}}, actualizado}, solo los suyos; copia en `esc.bichos.{uid}`. `h`/`m`/`l` son comida, mimos y limpieza en el momento `t`: lo de ahora se calcula (`biAhora`), no hay reloj en marcha.
+  Un día cuidado = las tres cosas el mismo día. Enferma tras un día con la comida a cero; se cura con 2 de tomillo; NUNCA muere (decisión del usuario). 3 entrenos y 3 mejoras de comida al día. Especie nueva: también en las reglas. Prueba: `pruebas/animales.js`.

@@ -138,6 +138,12 @@ service cloud.firestore {
             && request.resource.data.perras is int && request.resource.data.hechos is int
             && request.resource.data.cana is int && request.resource.data.cesta is int
             && request.resource.data.actualizado is number)
+          // Animales (v203): a-{uid}, los que cría cada persona. Solo los suyos.
+          || (fid == 'a-' + yo()
+            && request.resource.data.keys().hasOnly(['bichos', 'actualizado'])
+            && request.resource.data.bichos is map
+            && request.resource.data.bichos.keys().hasOnly(['lagarto', 'pinzon', 'presa', 'cabra', 'camello', 'cochino'])
+            && request.resource.data.actualizado is number)
           // 🏘 Casas (v201): h-{uid}. La cambia quien la hizo o quien vive en ella.
           || (fid.matches('^h-.+$') && (fid == 'h-' + yo() || (resource != null && yo() in resource.data.con))
             && request.resource.data.keys().hasOnly(['isla', 'muni', 'barrio', 'con', 'muebles', 'pared', 'suelo', 'actualizado'])

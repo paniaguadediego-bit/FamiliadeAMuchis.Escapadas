@@ -174,6 +174,15 @@ def telescopio(L): [L.pol([(30, 34), (34, 34), (x + 3, 61), (x - 2, 61)], TR) fo
 def futbolin(L): R(L, 6, 24, 52, 24, MAD); R(L, 11, 28, 42, 15, '#4fae5a'); [(R(L, x, 20, 2, 28, '#c9ced8'), L.ova(x + 1, 35, 3, 4, c)) for x, c in ((17, '#e2405f'), (27, '#4f8fc9'), (36, '#e2405f'), (45, '#4f8fc9'))]; [R(L, x, 48, 5, 13, TR) for x in (9, 50)]
 for q in (PEZ, PL):
     for k, f in q.items(): f.__name__ = k; D[k] = pieza(f)
+# --- animales para criar (v203) ---
+def pinzon(L):  # pinzón azul
+    B = '#4f7fb8'; L.pol([(40, 50), (57, 46), (59, 52), (42, 58)], '#33547f'); L.ova(32, 47, 14, 13, B); L.ova(32, 51, 8, 8, '#b9d0e6'); [L.pol([(32 + l * 11, 38), (32 + l * 19, 44), (32 + l * 15, 57), (32 + l * 9, 52)], '#33547f') for l in (-1, 1)]; [L.pol([(32 + l * 13, 46), (32 + l * 17.5, 47), (32 + l * 17, 49.6), (32 + l * 12.6, 48.6)], '#eef4fa') for l in (-1, 1)]
+    [L.pol([(32 + l * 4 - 1.4, 58), (32 + l * 4 + 1.4, 58), (32 + l * 6 + 2, 62), (32 + l * 6 - 3, 62)], '#8a6a52') for l in (-1, 1)]; L.pol([(28, 12), (32, 4), (37, 12)], B); L.ova(32, 25, 18, 16, B); av.ojos(L, 32, 26, '#2a1626', 9, 8, w=5); L.pol([(27, 30), (37, 30), (32, 38)], '#8f9bb0'); av.colorete(L, 32, 32, 13, '#e79aa8', 3)
+def presa(L):  # presa canario, bardino
+    av.bicho(L, '#9a6a3a', '#e8d5b5', '#5a3a1e', lambda: av.par(L, [(10, 14), (17, 8), (22, 16), (18, 24), (13, 20)], '#5a3a22'), (9, 6.4, '#3a2a26'), cola=([(41, 52), (52, 44), (56, 46), (48, 56), (42, 58)], '#9a6a3a')); [L.px(x, y, '#5a3a22', w, 1) for x, y, w in ((20, 15, 5), (28, 13, 4), (36, 15, 6), (18, 19, 3), (43, 19, 4), (22, 46, 4), (38, 47, 4), (21, 50, 3), (40, 51, 3))]; L.px(28, 36, '#fbf6ee', 1, 2); L.px(35, 36, '#fbf6ee', 1, 2)
+def cochino(L):  # cochino negro
+    av.bicho(L, '#3a3440', '#5a505f', '#7a4a22', lambda: av.par(L, [(8, 12), (15, 5), (21, 14), (17, 23), (10, 19)], '#2b2630', '#8a5a66'), None, cola=([(41, 50), (50, 46), (54, 41), (56, 45), (51, 51), (43, 55)], '#3a3440'), patas='#2b2630', nariz=None); L.ova(32, 33, 8, 5.4, '#d98a94'); L.px(28, 32, '#7a3a46', 2, 3); L.px(34, 32, '#7a3a46', 2, 3)
+for k, f in dict(lagarto=av.lagarto, pinzon=pinzon, presa=presa, cabra=av.cabra, camello=av.camello, cochino=cochino).items(): D['bi_' + k] = pieza(f)
 for f in (morena, pulpo, cholla, mora, tomillo, berros, castana, almendra, tuno, seta, gramola, chimenea, telescopio, futbolin): D[f.__name__] = pieza(f)
 for f in (bartolo, pastor, candelaria, benavente, gallina, yeray, azada, regadera, cama, sofa, mesa, silla, tele, cocina, nevera, estanteria, lampara, alfombra, cesta, hamaca, surf, acuario, cuadro, ventana, timple, farolillos): D[f.__name__] = pieza(f)
 if __name__ == '__main__':

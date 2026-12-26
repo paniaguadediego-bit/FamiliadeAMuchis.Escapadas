@@ -32,10 +32,10 @@ function caCrea(v) {
 }
 // De noche los animales de la finca duermen repartidos por las casas; de día están en el campo.
 const esNoche = () => { const h = new Date().getHours(); return h < 7 || h >= 20; };
-const caAnimales = id => { const l = caIds(), ne = Object.keys(fiDatos().e).length; return !esNoche() ? [] : FI_LOGROS.filter(x => x[2] && ne >= x[0]).map(x => x[2]).filter((_, i) => l[i % l.length] === id); };
+const caAnimales = id => { const l = caIds(), ne = Object.keys(fiDatos().e).length; return !esNoche() ? [] : [...biDeCasa(caGente(id)), ...FI_LOGROS.filter(x => x[2] && ne >= x[0]).map(x => x[2]).filter((_, i) => l[i % l.length] === id)]; }; // los que cría quien vive ahí y los de la finca que tocan
 
 // ---------- pantallas ----------
-const fiPestanas = () => `<div class="fi-pest" role="group" aria-label="Parte de la finca">${[['huerto', 'Huerto'], ['costa', 'Costa'], ['monte', 'Monte'], ['cocina', 'Cocina'], ['casas', 'Casas']].map(([k, n]) => `<button data-fisitio="${k}" aria-pressed="${k === (fiSitio === 'huerto' || OF_SITIOS[fiSitio] ? fiSitio : 'casas')}">${n}</button>`).join('')}</div>`;
+const fiPestanas = () => `<div class="fi-pest" role="group" aria-label="Parte de la finca">${[['huerto', 'Huerto'], ['costa', 'Costa'], ['monte', 'Monte'], ['cocina', 'Cocina'], ['animales', 'Animales'], ['casas', 'Casas']].map(([k, n]) => `<button data-fisitio="${k}" aria-pressed="${k === (fiSitio === 'huerto' || OF_SITIOS[fiSitio] ? fiSitio : 'casas')}">${n}</button>`).join('')}</div>`;
 function viewCasas() {
   if (fiGrupo() && !NUBE.finca) return '<p class="muted">⏳ Abriendo las casas…</p>';
   if (fiSitio !== 'casas' && !caIds().includes(fiSitio)) { fiSitio = 'casas'; caEdita = false; }
@@ -76,11 +76,11 @@ function caCasaHTML(id) {
     ${caEdita && mia ? `<div class="ca-col"><span>Pared</span>${pinta(PAREDES, 'pared', c.pared)}</div><div class="ca-col"><span>Suelo</span>${pinta(SUELOS, 'suelo', c.suelo)}</div>${id === fiYo() ? `<button class="enlace" data-cadeshace>${caDeshacer ? 'Tocar otra vez para quitarla con todo' : 'Quitar esta casa'}</button>` : ''}`
       : `<p class="muted">${esNoche() ? caAnimales(id).length ? 'Los animales ya están recogidos.' : '' : 'De día los animales están en el campo. De noche duermen repartidos por las casas.'}</p>`}`;
 }
-function caAtras() { if (tab !== 'finca' || fiSitio === 'huerto') return false; if (caForma) caForma = null; else if (caEdita) caEdita = false; else if (ofCo) { ofCo = null; ofMsg = ''; } else fiSitio = fiSitio === 'casas' || OF_SITIOS[fiSitio] ? 'huerto' : 'casas'; caHecho = ''; caDeshacer = false; render(); return true; }
+function caAtras() { if (tab !== 'finca' || fiSitio === 'huerto') return false; if (caForma) caForma = null; else if (caEdita) caEdita = false; else if (biE || biForma) { biE = null; biForma = ''; } else if (ofCo) { ofCo = null; ofMsg = ''; } else fiSitio = fiSitio === 'casas' || OF_SITIOS[fiSitio] ? 'huerto' : 'casas'; caHecho = ''; caDeshacer = false; render(); return true; }
 function casasAlDia() { if (tab !== 'finca' || fiSitio === 'huerto' || caForma) return; if (OF_SITIOS[fiSitio]) { if (document.querySelector('.of-bajo')) ofAlDia(); else render(); return; } const f = document.activeElement, s = f && ['cacas', 'camueble', 'capared', 'casuelo', 'caedita'].find(k => f.dataset[k] !== undefined), q = s && `[data-${s}="${f.dataset[s]}"]`; render(); if (q) { const b = document.querySelector(q); if (b) b.focus({ preventScroll: true }); } }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || tab !== 'finca') return; const D = b.dataset;
-  if (D.fisitio !== undefined) { fiSitio = D.fisitio; caEdita = false; caForma = null; caHecho = ''; ofMsg = ''; ofCo = null; caDeshacer = false; caAg = {}; render(); return scrollTo(0, 0); }
+  if (D.fisitio !== undefined) { fiSitio = D.fisitio; caEdita = false; caForma = null; caHecho = ''; ofMsg = ''; ofCo = null; biE = null; biForma = ''; biComida = false; caDeshacer = false; caAg = {}; render(); return scrollTo(0, 0); }
   if (D.caforma !== undefined) { caForma = D.caforma ? { id: fiSitio, ...caLimpia(caTodas()[fiSitio]) } : { isla: 'tenerife', muni: MUNICIPIOS[0], barrio: '', con: [] }; render(); return scrollTo(0, 0); }
   if (D.canoforma !== undefined) { caForma = null; return render(); }
   if (D.caedita !== undefined) { caEdita = !caEdita; caDeshacer = false; caHecho = caEdita ? 'Elige un mueble y toca dónde va. Tocar un mueble puesto lo quita.' : ''; return casasAlDia(); }

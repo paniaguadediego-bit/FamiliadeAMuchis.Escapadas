@@ -4,7 +4,7 @@
 // Firestore: grupos/{gid}/finca/p0…p24 {cultivo, plantado, quien, riegos: {'AAAA-MM-DD': uid}} y j-{uid} {cosecha: {papa: 3}} (cada uno, lo suyo).
 // Entregas (v200): e-{día en que empezó el encargo} {cultivo, n, quien}: solo se crea, así nadie entrega dos veces. En la despensa queda lo cosechado menos lo entregado.
 // Sin grupo (o si la nube no deja), se juega en el móvil: `esc.finca`. Dibujos: herramientas/finca.py → icons/finca.png.
-const FI_HOJA = /*HOJA*/"brote papa papa_l papa_f millo millo_l millo_f tomate tomate_l tomate_f vina vina_l vina_f platano platano_l platano_f calabaza calabaza_l calabaza_f aguacate aguacate_l aguacate_f strelitzia strelitzia_l strelitzia_f seca mojada hierba hierba2 casa maceta drago faro basilica piramide auditorio torre barca barril pino molino vela almendro charco tajinaste sombrilla chicharro salema sargo cabrilla vieja bocinegro sama medregal mermelada bizcocho arrugadas viejapapas potaje escaldon caldo crema ensalada morena pulpo cholla mora tomillo berros castana almendra tuno seta gramola chimenea telescopio futbolin bartolo pastor candelaria benavente gallina yeray azada regadera cama sofa mesa silla tele cocina nevera estanteria lampara alfombra cesta hamaca surf acuario cuadro ventana timple farolillos"/*FIN*/.split(' ');
+const FI_HOJA = /*HOJA*/"brote papa papa_l papa_f millo millo_l millo_f tomate tomate_l tomate_f vina vina_l vina_f platano platano_l platano_f calabaza calabaza_l calabaza_f aguacate aguacate_l aguacate_f strelitzia strelitzia_l strelitzia_f seca mojada hierba hierba2 casa maceta drago faro basilica piramide auditorio torre barca barril pino molino vela almendro charco tajinaste sombrilla chicharro salema sargo cabrilla vieja bocinegro sama medregal mermelada bizcocho arrugadas viejapapas potaje escaldon caldo crema ensalada bi_lagarto bi_pinzon bi_presa bi_cabra bi_camello bi_cochino morena pulpo cholla mora tomillo berros castana almendra tuno seta gramola chimenea telescopio futbolin bartolo pastor candelaria benavente gallina yeray azada regadera cama sofa mesa silla tele cocina nevera estanteria lampara alfombra cesta hamaca surf acuario cuadro ventana timple farolillos"/*FIN*/.split(' ');
 const FI = 5, FI_T = 64, FI_COLS = 7, FI_FILAS = 11, FI_Y = 3; // parcelas por lado, píxeles por casilla, casillas de la escena y fila donde empieza el huerto
 // dias: cuántos días distintos hay que regarla. Se abre con `c` cosechas entre todos o con `m` municipios visitados.
 const CULTIVOS = { papa: { n: 'Papas', dias: 2, c: 0 }, millo: { n: 'Millo', dias: 3, c: 5 }, tomate: { n: 'Tomates', dias: 3, c: 12 }, vina: { n: 'Viña', dias: 5, c: 25 }, platano: { n: 'Plátanos', dias: 6, c: 40 },
@@ -54,9 +54,9 @@ const fiCol = () => NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('
 function seguirFinca(gid) {
   dejarFinca();
   NUBE.offFinca = NUBE.db.collection('grupos').doc(gid).collection('finca').onSnapshot(q => {
-    const p = {}, c = {}, e = {}, h = {}, m = {};
-    q.forEach(x => { const v = x.data() || {}; if (/^p\d+$/.test(x.id)) { if (Object.hasOwn(CULTIVOS, v.cultivo) && v.riegos && typeof v.riegos === 'object') p[x.id] = v; } else if (x.id.startsWith('j-')) c[x.id.slice(2)] = v.cosecha || {}; else if (x.id.startsWith('e-') && Object.hasOwn(CULTIVOS, v.cultivo) && Number.isFinite(v.n)) e[x.id.slice(2)] = v; else if (x.id.startsWith('h-')) h[x.id.slice(2)] = caLimpia(v); else if (x.id.startsWith('m-')) { const u = x.id.slice(2); if (u === NUBE.user.uid) ofLlega(v); m[u] = ofLimpia(v).gasto; } });
-    NUBE.finca = { p, c, e, h, m }; NUBE.fincaMal = false; if (tab === 'finca') fincaAlDia(); else if (tab === 'grupo') refrescarVista();
+    const p = {}, c = {}, e = {}, h = {}, m = {}, a = {};
+    q.forEach(x => { const v = x.data() || {}; if (/^p\d+$/.test(x.id)) { if (Object.hasOwn(CULTIVOS, v.cultivo) && v.riegos && typeof v.riegos === 'object') p[x.id] = v; } else if (x.id.startsWith('j-')) c[x.id.slice(2)] = v.cosecha || {}; else if (x.id.startsWith('e-') && Object.hasOwn(CULTIVOS, v.cultivo) && Number.isFinite(v.n)) e[x.id.slice(2)] = v; else if (x.id.startsWith('h-')) h[x.id.slice(2)] = caLimpia(v); else if (x.id.startsWith('m-')) { const u = x.id.slice(2); if (u === NUBE.user.uid) ofLlega(v); m[u] = ofLimpia(v).gasto; } else if (x.id.startsWith('a-')) { const u = x.id.slice(2); if (u === NUBE.user.uid) biLlega(v); a[u] = biLimpia(v).bichos; } });
+    NUBE.finca = { p, c, e, h, m, a }; NUBE.fincaMal = false; if (tab === 'finca') fincaAlDia(); else if (tab === 'grupo') refrescarVista();
   }, () => { NUBE.fincaMal = true; if (tab === 'finca') render(); });
 }
 function dejarFinca() { if (NUBE.offFinca) NUBE.offFinca(); NUBE.offFinca = null; NUBE.finca = null; NUBE.fincaMal = false; }
@@ -151,6 +151,7 @@ const fiDibujo = (k, z = 44) => { const i = FI_HOJA.indexOf(k); return `<i class
 const fiNombre = i => { const v = fiDatos().p['p' + i]; if (!v) return `Parcela ${i + 1}: vacía, tocar para plantar`; const e = fiEstado(v); return `Parcela ${i + 1}: ${e.C.n}, ${e.lista ? 'tocar para cosechar' : e.regada ? 'regada hoy' : 'tocar para regar'}`; };
 function fiResumen() { // para el botón de Grupo
   const l = Object.values(fiDatos().p).map(fiEstado), a = l.filter(e => e.lista).length, b = l.filter(e => !e.lista && !e.regada).length, q = fiEncargo();
+  if (biAviso()) return biAviso();
   return !q.hecho && (fiDespensa(fiDatos())[q.k] || 0) >= q.n ? 'Encargo por entregar' : a ? `${a} por cosechar` : b ? `${b} por regar` : l.length ? 'Todo regado hoy' : enGrupo() ? 'Un huerto entre todos' : 'Planta, riega y cosecha';
 }
 function viewFinca() {

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v202';
+const VERSION = 'v203';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -885,7 +885,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') cerrarBusca(); });
 // ---------- 🔍 Buscar en todo (v84): sitios, eventos, películas, planes, festivos, municipios y opciones ----------
 const OPCIONES_BUSCA = [['evhoy', '📅', 'Eventos de hoy', 'que hacer hoy esta noche plan'], ['evfinde', '🎠', 'Eventos de este finde', 'que hacer fin de semana sabado domingo plan'],
   ['guia', '👣', 'Guía de la app', 'ayuda como funciona tutorial instrucciones'], ['mas', '⚙️', 'Letra, tema y ajustes', 'tamaño letra grande modo oscuro claro configuracion perfil'], ['tiempo', '🌤️', 'El tiempo', 'previsión lluvia sol calor viento'], ['favoritos', '💛', 'Tu zona y favoritos', 'municipios áreas pueblos cines teatros cambiar'],
-  ['finca', '🥔', 'La finca', 'juego huerto plantar regar pescar cocinar casas recados'], ['festivos', '🎉', 'Festivos', 'calendario local'], ['diario', '📔', 'Mi diario', 'visitados'], ['resumen', '🖨️', 'Resumen del año', 'pdf imprimir'],
+  ['finca', '🥔', 'La finca', 'juego huerto plantar regar pescar cocinar casas recados animales criar mascota'], ['festivos', '🎉', 'Festivos', 'calendario local'], ['diario', '📔', 'Mi diario', 'visitados'], ['resumen', '🖨️', 'Resumen del año', 'pdf imprimir'],
   ['fotos', '📷', 'Fotos', 'sin conexión descargar mis fotos'], ['copia', '💾', 'Copia de mis marcas y fotos', 'exportar importar'], ['instalar', '📲', 'Instalar en el móvil', 'android iphone'],
   ['datos', '📚', 'Sobre los datos', 'fuentes wikipedia'], ['borrar', '🧹', 'Borrar mis marcas', ''], ['pasaporte', '🛂', 'Pasaporte', 'sellos municipios'],
   ['grupo', '👥', 'Grupo', 'perfil código invitar unirme salir cerrar sesión'], ['mapa', '🗺️', 'Mapa', ''], ['cine', '🎬', 'Cine', 'cartelera películas sesiones'], ['teatro', '🎭', 'Teatro', 'obras espectáculos cultura cartelera']];
