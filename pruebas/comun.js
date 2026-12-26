@@ -66,6 +66,23 @@ async function conGrupo(p) {
     await new Promise(r => setTimeout(r, 150)); render();
   });
 }
+// (v191) Firestore de mentira entero, con grupos que se crean y a los que se entra: __db = lo guardado; __red = false → nada responde.
+const conNube = async (p, uid, nombre) => p.evaluate(async ([uid, nombre]) => {
+  const D = window.__db = window.__db || {}, L = window.__l = window.__l || []; window.__red = true;
+  window.firebase = { auth: undefined, firestore: { FieldValue: { serverTimestamp: () => Date.now(), arrayUnion: x => ({ u: x }), arrayRemove: x => ({ r: x }), delete: () => ({ del: 1 }) } } };
+  const emit = () => setTimeout(() => L.forEach(l => l()), 5), cl = x => JSON.parse(JSON.stringify(x));
+  const espera = f => new Promise((ok, no) => { const t = () => { if (!window.__red) return setTimeout(t, 100); try { ok(f()); } catch (e) { no(e); } }; t(); });
+  const snap = (ruta, id) => ({ id, exists: !!D[ruta + '/' + id], data: () => cl(D[ruta + '/' + id]) });
+  const lista = (ruta, fil) => { const ids = Object.keys(D).filter(k => k.startsWith(ruta + '/') && !k.slice(ruta.length + 1).includes('/')).map(k => k.slice(ruta.length + 1)); const docs = ids.map(i => snap(ruta, i)).filter(d => !fil || fil(d.data())); return { docs, forEach: f => docs.forEach(f) }; };
+  const col = ruta => { const q = fil => ({ get: () => espera(() => lista(ruta, fil)), onSnapshot: f => { const l = () => f(lista(ruta, fil)); L.push(l); setTimeout(l, 5); return () => L.splice(L.indexOf(l), 1); } });
+    return { ...q(), where: (c, op, v) => q(d => (d[c] || []).includes(v)), add: d => { const id = 'x' + Math.random().toString(36).slice(2, 8); D[ruta + '/' + id] = cl(d); emit(); return espera(() => ({ id })); },
+      doc: id => ({ collection: c => col(ruta + '/' + id + '/' + c), get: () => espera(() => snap(ruta, id)), onSnapshot: f => { const l = () => f(snap(ruta, id)); L.push(l); setTimeout(l, 5); return () => L.splice(L.indexOf(l), 1); },
+        set: (d, o) => { D[ruta + '/' + id] = o && o.merge ? { ...(D[ruta + '/' + id] || {}), ...cl(d) } : cl(d); emit(); return espera(() => 0); }, delete: () => { delete D[ruta + '/' + id]; emit(); return espera(() => 0); },
+        update: u => espera(() => { const d = D[ruta + '/' + id]; if (!d) throw Object.assign(new Error('no'), { code: 'permission-denied' });
+          for (const [k0, v] of Object.entries(u)) { const ps = k0.split('.'), k = ps.pop(), o = ps.reduce((a, x) => (a[x] = a[x] || {}), d); if (v && v.del) delete o[k]; else o[k] = v && v.u ? [...new Set([...(o[k] || []), v.u])] : v && v.r ? (o[k] || []).filter(x => x !== v.r) : v; } emit(); }) }) }; };
+  NUBE.db = { collection: col }; NUBE.estado = 'lista'; NUBE.user = { uid, email: 'prueba@ejemplo.org' }; NUBE.perfil = { nombre, emoji: '🌋', color: '#d97706' }; D['perfiles/' + uid] = NUBE.perfil; NUBE.miembros = {}; NUBE.grupo = null; NUBE.misGrupos = [];
+  await buscarGrupo(); render();
+}, [uid, nombre]);
 // Pestaña de abajo si existe (finde, explorar, eventos, grupo); si no, la vista (sitios, mapa, tiempo, cine, teatro, mas).
 const tab = async (p, t) => { if (await p.locator(`#tabs [data-tab="${t}"]`).count()) await p.click(`#tabs [data-tab="${t}"]`); else await p.evaluate(x => ir(x), t); await p.waitForTimeout(300); };
 // (v177) Eventos y Teatro tienen tres vistas: 'dias', 'luego' (por meses) y 'nuevo'. Deja puesta una y, si se pide, los filtros abiertos.
@@ -79,4 +96,4 @@ let fallos = 0; const log = console.log;
 console.log = (...a) => { if (a.includes(false)) fallos++; log(...a); };
 const ok = (n, c, det) => { if (!c) fallos++; log(c ? '✅' : '❌', n, c || det === undefined ? '' : JSON.stringify(det)); };
 process.on('exit', () => { if (fallos) { log(`❌ ${fallos} comprobaciones fallidas`); process.exitCode = 1; } });
-module.exports = { ok, abrir, conGrupo, tab, captura, vista, seccion };
+module.exports = { ok, abrir, conGrupo, conNube, tab, captura, vista, seccion };

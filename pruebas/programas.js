@@ -55,7 +55,7 @@ const { abrir, conGrupo, tab, ok, captura } = require('./comun');
   await p.evaluate(id => { planVisto = id; pintarPlanVisto(); }, pl[0]); await p.locator('.plan-hoja [data-plan="b-abrir"]').first().click(); await p.waitForTimeout(400);
   ok('plan B en un móvil bajo: «Guardar» se ve', await p.evaluate(() => { const r = document.querySelector('.plan-hoja [data-plan="b-guardar"]').getBoundingClientRect(); return r.top > 0 && r.bottom <= innerHeight; })); await captura(p, 'programas_planb');
   await p.evaluate(() => { planVisto = null; pintarPlanVisto(); }); await p.clock.setFixedTime(new Date('2027-01-10T12:00:00')); // un domingo
-  ok('un domingo, proponer desde una ficha no trae el sábado pasado', await p.evaluate(() => /id="pl-fecha" value="([^"]+)"/.exec(formPlanHTML({ sitioId: 'teide' }))[1] === hoyISO()));
+  ok('un domingo, proponer desde una ficha: sin día puesto, tampoco el sábado pasado', await p.evaluate(() => /id="pl-fecha" value="([^"]*)"/.exec(formPlanHTML({ sitioId: 'teide' }))[1] === ''));
   ok('sin errores: ' + errores, !errores.length); await cerrar();
   process.exit();
 })().catch(e => { console.error('❌ Error', e.message); process.exit(1); });

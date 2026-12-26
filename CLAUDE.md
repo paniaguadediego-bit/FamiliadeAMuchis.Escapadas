@@ -90,7 +90,7 @@ La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_N
 - TODAS antes de publicar: `pruebas/*.js` (menos `comun.js`), en partes en paralelo, y `python3 pruebas/lectores.py`. Un `❌` o un error es fallo.
 - `node pruebas/coherencia.js`: las 3 versiones iguales, los nombres que citan estos documentos existen y toda foto tiene autor y licencia.
 - `node pruebas/humo.js` (todas las pestañas, con y sin grupo falso) y uno por función (el nombre lo dice). `comun.js`: `ok(nombre, condición)` (un `false` impreso también es fallo; sin internet), `abrir`,
-  `conGrupo` (Firestore falso), `tab`, `captura`.
+  `conGrupo` (Firestore falso), `conNube` (sin grupo: para crear y unirse), `tab`, `captura`.
 - Agentes de OpenCode (para ahorrar; mirar antes con `opencode --version` si están instalados): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con
   `herramientas/lanzar_agente.sh <agente> <tema> [modelo]` tras escribir `tareas/<agente>_<tema>.md`; revisar su entrega.

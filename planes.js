@@ -50,6 +50,13 @@ function faltaCampo(id, tx) {
   c.setAttribute('aria-describedby', 'pl-falta'); c.setAttribute('aria-invalid', 'true'); c.focus();
   c.addEventListener('input', () => { const x = document.getElementById('pl-falta'); if (x) x.remove(); c.removeAttribute('aria-invalid'); }, { once: true });
 }
+// (v191) Recién propuesto para otro finde, el plan quedaba abajo, fuera de la vista: se lleva hasta él.
+function ensenarPlan(d) {
+  if (tab !== 'finde' || planForm) return;
+  const p = (NUBE.planes || []).find(x => x.propone === NUBE.user.uid && x.sitioId === d.sitioId && x.destino === d.destino && x.fecha === d.fecha);
+  const b = p && document.querySelector(`.pl-agenda [data-verplan="${CSS.escape(p.id)}"], .ag-plan [data-verplan="${CSS.escape(p.id)}"]`); if (!b) return;
+  b.closest('.ag-plan').scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true });
+}
 async function proponerPlan(d) {
   if (d.fecha && d.fecha < hoyISO()) return alert('Ese día ya ha pasado.');
   if (d.hasta && d.hasta < d.fecha) return alert('La vuelta es antes que la ida.');
@@ -68,6 +75,7 @@ async function proponerPlan(d) {
   const opciones = [...new Set([d.fecha, ...(d.opciones || [])].filter(f => /^\d{4}-\d{2}-\d{2}$/.test(f || '') && f >= hoyISO()))].sort().slice(0, 3);
   if (opciones.length > 1) d.fecha = opciones[0];
   const hasta = dias ? masDias(d.fecha, dias) : ''; // (v176) la vuelta va con la ida: antes, con otra fecha más temprana, el plan duraba hasta la vuelta de la primera
+  setTimeout(() => ensenarPlan({ sitioId, destino, fecha: d.fecha }), 500);
   try {
     await colPlanes().add({ ...(opciones.length > 1 ? { opciones, votos: {} } : {}), sitioId, destino, isla, fecha: d.fecha, hasta, nota: String(d.nota || '').trim().slice(0, 300),
       propone: NUBE.user.uid, apuntados: [NUBE.user.uid], creado: firebase.firestore.FieldValue.serverTimestamp(), ...(planB ? { planB } : {}) });
@@ -202,7 +210,7 @@ function planHTML(p, { conSitio = true, compacto = false } = {}) {
 function formPlanHTML(f) {
   const s = f.sitioId && sitio(f.sitioId), v = s && esEvento(s) ? tab === 'eventos' && evSec === 'dias' && diaCartel() !== 'finde' && proximaVez(s, diaCartel()) || proximaVez(s) : null; // (v150) un evento se propone para su día, no para el sábado
   const desdeHoy = x => x > hoyISO() ? x : hoyISO(); // en domingo, «este sábado» ya ha pasado
-  const sab = f.suelto ? calSel || '' : desdeHoy(f.carrusel === 'a' && f.sabado ? f.sabado : v ? v[0] : f.sabado || proximoSabado()), unDia = v && v[0] === v[1];
+  const sab = f.suelto ? calSel || '' : !v && !f.sabado && f.carrusel !== 'a' ? '' : /* (v191) desde la ficha de un sitio, sin día puesto */ desdeHoy(f.carrusel === 'a' && f.sabado ? f.sabado : v ? v[0] : f.sabado || proximoSabado()), unDia = v && v[0] === v[1];
   return `<div class="card plan-form" id="plan-form">${f.suelto ? '<h2>Proponer un plan</h2>' : ''}
     ${s ? `<b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b>` : `${Object.values(ISLAS).filter(i => i.activa).length > 1 ? `<label class="muted" for="pl-isla">Isla</label>
       <select id="pl-isla">${Object.entries(ISLAS).filter(([, i]) => i.activa).map(([k, i]) => `<option value="${k}">${i.ic} ${esc(i.nombre)}</option>`).join('')}</select>` : ''}
@@ -331,7 +339,8 @@ document.addEventListener('change', e => { // la vuelta no puede ser antes que l
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-plan]'); if (!b) return;
   const a = b.dataset.plan, id = b.dataset.id, val = k => (document.getElementById(k) || {}).value || '';
-  if (a === 'abrir') { borrarBorrador(/^pl-/); planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado, carrusel: b.dataset.carrusel, suelto: !b.dataset.sabado }; render(); verPlanForm(); }
+  if (a === 'abrir') { if (tab === 'grupo') ir('finde'); borrarBorrador(/^pl-/); // (v191) «Proponer uno», en Grupo: directo al formulario
+    planForm = b.dataset.sitio ? { sitioId: b.dataset.sitio, sabado: b.dataset.sabado, carrusel: b.dataset.carrusel } : { sabado: b.dataset.sabado, carrusel: b.dataset.carrusel, suelto: !b.dataset.sabado }; render(); verPlanForm(); }
   else if (a === 'cerrar') { planForm = null; borrarBorrador(/^pl-/); render(); }
   else if (a === 'crear') proponerPlan({ sitioId: planForm && planForm.sitioId, destino: val('pl-destino'), isla: val('pl-isla') || 'tenerife', fecha: val('pl-fecha'), opciones: [val('pl-op2'), val('pl-op3')], hasta: val('pl-hasta'), nota: val('pl-nota'), planB: val('pl-b') });
   else if (a === 'si' || a === 'no') apuntarse(id, a === 'si');

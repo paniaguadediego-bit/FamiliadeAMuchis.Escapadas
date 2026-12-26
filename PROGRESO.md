@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v191 · Proponer un plan y el grupo, probados de principio a fin (2026-12-26)
+- Crear grupo o unirse sin red: lo dice (los botones se quedaban apagados, sin explicación); salir del grupo sin red ya no se queda esperando.
+- Al proponer, la pantalla va hasta el plan. «Proponer uno», en Grupo, abre el formulario. Desde la ficha de un sitio, sin día puesto.
+- Plan en votación: «dom 3 o lun 4 ene» en vez de un solo día. El nombre del grupo ya no viene escrito.
+- Prueba nueva: `grupo_entero.js` (Firestore de mentira con altas y bajas).
+
 ## v190 · Lo que confundía a un usuario nuevo (2026-12-26)
 - Auditoría entrando como ocho personas que estrenan la app. Corregido:
 - 14 eventos de esta Navidad salían un año tarde por un error de canarias.events (casi todos, de la plaza de Valle de Guerra). Comprobado con otra fuente y corregido en el lector (`ANIO_DE_MAS`); los nuevos que caigan a casi un año avisan (`DUDA_ANIO`).

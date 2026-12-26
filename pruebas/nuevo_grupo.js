@@ -11,7 +11,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   // Grupo
   di('todos los del grupo, con su nombre', /Yo.*Ana.*Leo/s.test(await p.textContent('.gr-ps')) && await p.locator('.gr-p').count() === 3);
   di('código e invitar a la vista', /PRUE-BA23/.test(await p.textContent('.gr-inv')) && await ev(() => document.querySelector('[data-nube="compartir"]').getBoundingClientRect().bottom < innerHeight - 70));
-  di('sin planes: lleva a proponer', /Proponer/.test(await p.locator('.ex-tit [data-tab="finde"]').textContent()));
+  di('sin planes: lleva a proponer', /Proponer/.test(await p.locator('.ex-tit [data-plan="abrir"]').textContent()));
   await ev(async () => { const s = proximoSabado(); await colPlanes().add({ destino: 'Tarde', fecha: masDias(s, 7), propone: 'u2', apuntados: ['u2'] }); await colPlanes().add({ destino: 'Pronto', fecha: s, propone: 'u2', apuntados: ['u2'] });
     __store.marcas = { u2_teide: { uid: 'u2', sitioId: 'teide', estado: 'quiero', estrellas: 0, nota: '', actualizado: Date.now() }, u3_masca: { uid: 'u3', sitioId: 'masca', estado: 'fuimos', estrellas: 5, nota: '', actualizado: Date.now() } }; __emit('marcas'); }); await pausa(500);
   di('el próximo plan es el más cercano', await p.locator('.ag-plan').count() === 1 && /Pronto/.test(await p.textContent('.ag-plan')) && /Ver los 2/.test(await p.textContent('.ex-tit [data-tab="finde"]')));

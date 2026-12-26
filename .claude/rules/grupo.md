@@ -21,5 +21,5 @@ paths:
 - Reglas en `firebase/firestore.rules`: las publica GitHub Actions al cambiar en `main` (secreto `FIREBASE_REGLAS_KEY`, que
   NUNCA va al repo ni al chat). Tras cambiarlas, comprobar que la ejecución acaba en verde.
 - Tocar un plan en la agenda abre su ventana (`planVisto`, `pintarPlanVisto`, `[data-verplan]`): votar, comentar, plan B, cancelar. Va la primera de `<body>`.
-- Planes: proponer (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
+- Planes: proponer (al enviarlo, la pantalla va hasta él: `ensenarPlan`; crear grupo o unirse, con `entrarEn`, avisa sin red) (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
   vísperas 🌆 y puentes; aviso «🌧️ El tiempo pinta mal» con plan B o ideas.

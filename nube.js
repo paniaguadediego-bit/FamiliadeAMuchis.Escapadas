@@ -158,31 +158,34 @@ async function cargarMiembros() {
     catch { NUBE.miembros[id] = { nombre: '…', emoji: '👤' }; }
   }));
 }
-async function crearGrupo(nombre) {
-  nombre = String(nombre || '').trim().slice(0, 60) || (NUBE.grupo ? 'Grupo nuevo' : 'Familia de A Muchis');
-  const gid = nuevoCodigo();
-  NUBE.ocupado = true; repintarNube();
-  try {
-    await NUBE.db.collection('grupos').doc(gid).set({ nombre, codigoInvitacion: gid, miembros: [NUBE.user.uid], creadoPor: NUBE.user.uid, creado: firebase.firestore.FieldValue.serverTimestamp() });
-    NUBE.msg = ''; NUBE.abrirOtro = false; cambiarGrupo(gid);
-  } catch (e) { NUBE.msg = 'No se pudo crear el grupo (' + (e.code || e.message) + '). ¿Están publicadas las reglas?'; }
+// (v191) Sin red, Firestore no falla: espera sin decir nada y los botones se quedaban apagados. Ahora se dice, y si va lento se deja de esperar.
+const SIN_RED = 'Sin conexión: para crear un grupo o unirte hace falta internet. Lo que has escrito se queda aquí.';
+async function entrarEn(gid, escritura, malo) {
+  NUBE.msg = ''; NUBE.ocupado = true; repintarNube();
+  const ya = escritura.then(() => { NUBE.msg = ''; NUBE.abrirOtro = false; borrarBorrador(/^(codigo|nombre-grupo)$/); cambiarGrupo(gid); });
+  try { await conLimite(ya, 12000); }
+  catch (e) { NUBE.msg = e && e.message === 'tiempo' ? 'La conexión va muy lenta. El grupo aparecerá solo en cuanto responda.' : malo(e); }
   NUBE.ocupado = false; repintarNube();
+}
+async function crearGrupo(nombre) {
+  if (!navigator.onLine) return avisoNube(SIN_RED);
+  nombre = String(nombre || '').trim().slice(0, 60) || 'Mi grupo';
+  const gid = nuevoCodigo();
+  await entrarEn(gid, NUBE.db.collection('grupos').doc(gid).set({ nombre, codigoInvitacion: gid, miembros: [NUBE.user.uid], creadoPor: NUBE.user.uid, creado: firebase.firestore.FieldValue.serverTimestamp() }),
+    e => 'No se pudo crear el grupo (' + (e.code || e.message) + '). Prueba otra vez.');
 }
 async function unirseGrupo(texto) {
   const gid = limpiarCodigo(texto);
   if (gid.length !== 8) return avisoNube('El código tiene 8 letras y números (por ejemplo ABCD-2345).');
   if ((NUBE.misGrupos || []).some(g => g.id === gid)) { NUBE.msg = ''; return cambiarGrupo(gid); } // ya estás: solo cambiar
-  NUBE.ocupado = true; repintarNube();
-  try {
-    await NUBE.db.collection('grupos').doc(gid).update({ miembros: firebase.firestore.FieldValue.arrayUnion(NUBE.user.uid) });
-    NUBE.msg = ''; NUBE.abrirOtro = false; cambiarGrupo(gid);
-  } catch (e) { NUBE.msg = e.code === 'unavailable' ? 'Sin conexión: prueba cuando tengas internet.' : 'Ese código no existe. Revísalo con quien te lo pasó.'; }
-  NUBE.ocupado = false; repintarNube();
+  if (!navigator.onLine) return avisoNube(SIN_RED);
+  await entrarEn(gid, NUBE.db.collection('grupos').doc(gid).update({ miembros: firebase.firestore.FieldValue.arrayUnion(NUBE.user.uid) }),
+    e => e.code === 'unavailable' ? SIN_RED : 'Ese código no existe. Revísalo con quien te lo pasó.');
 }
 async function salirGrupo() {
   if (!NUBE.grupo || !await confirmar({ ic: '👋', titulo: `¿Seguro que quieres salir de «${NUBE.grupo.nombre}»?`, texto: 'Dejarás de ver sus planes y marcas. Podrás volver con el código del grupo.', si: 'Sí, salir', peligro: true })) return;
   const gid = NUBE.grupo.id;
-  try { await NUBE.db.collection('grupos').doc(gid).update({ miembros: firebase.firestore.FieldValue.arrayRemove(NUBE.user.uid) }); } catch {}
+  try { await conLimite(NUBE.db.collection('grupos').doc(gid).update({ miembros: firebase.firestore.FieldValue.arrayRemove(NUBE.user.uid) }), navigator.onLine ? 8000 : 300); } catch {} // (v191) sin red se envía al volver
   if (NUBE.offGrupo) { NUBE.offGrupo(); NUBE.offGrupo = null; }
   dejarMarcas(); NUBE.grupo = null; try { localStorage.removeItem(K_GRUPO); } catch {}
   const otro = (NUBE.misGrupos || []).find(x => x.id !== gid);
@@ -343,7 +346,7 @@ function viewNube() {
       <input id="codigo" aria-label="Código del grupo" placeholder="ABCD-2345" autocapitalize="characters" autocomplete="off" maxlength="12">
       <button data-nube="unirse" ${NUBE.ocupado ? 'disabled' : ''}>Unirme con código</button></div>
     <div class="card"><p>¿Eres el primero? Crea el grupo y pasa el código a los demás.</p>
-      <input id="nombre-grupo" value="Familia de A Muchis" maxlength="60">
+      <input id="nombre-grupo" aria-label="Nombre del grupo" placeholder="Nombre del grupo (p. ej. Los primos)" maxlength="60">
       <button class="sec" data-nube="crear" ${NUBE.ocupado ? 'disabled' : ''}>Crear grupo</button></div>`;
   const g = NUBE.grupo, ms = (g.miembros || []).map(id => [id, NUBE.miembros[id]]);
   const mis = NUBE.misGrupos || [];

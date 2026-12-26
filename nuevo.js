@@ -129,9 +129,12 @@ function agendaDiaHTML(f, k, conForm) {
       return `<div class="ag-ev ct-${catDe(s)}"><button class="ag-cartel" data-irficha="${esc(s.id)}"><span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${esc(muniCorto(s.municipio))}</span>${miniFicha(s)}</span></button>${g ? ya ? `<button class="ag-va" data-verplan="${esc(ya.id)}" aria-haspopup="dialog">Ya es un plan</button>` : `<button class="ag-va" data-plan="abrir" data-sitio="${esc(s.id)}" data-sabado="${f}" data-carrusel="a" aria-label="Proponer ${esc(s.nombre)} al grupo">¿Vamos?</button>` : ''}</div>`; }).join('')}
       ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${lista.filter(([s]) => !CULTURA.includes(catDe(s))).length || total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada en tu zona este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
 }
+// (v191) En votación: «dom 3 o lun 4 ene» (ponía «Día por decidir» y, debajo, un solo día).
+const fechasVoto = p => { const l = p.opciones.filter(f => f >= hoyISO()), mes = f => new Date(f + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+  return l.map((f, i) => diaCorto(f).replace(/[.,]/g, '') + (i === l.length - 1 || mes(f) !== mes(l[i + 1]) ? ' ' + mes(f) : '')).join(', ').replace(/, ([^,]*)$/, ' o $1'); };
 function planCartelHTML(p) {
   const s = p.sitioId && sitio(p.sitioId), van = p.apuntados || [], voy = van.includes(NUBE.user.uid), nc = ((NUBE.coment || {})[p.id] || []).length, vot = enVotacion(p), foto = s ? fotoImg(s.id) : '';
-  return `<div class="ag-plan"><button class="ag-plan-t" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${foto ? `<span class="ag-plan-f">${foto}</span>` : ''}<span class="ag-plan-x"><span class="ag-van">${vot ? 'Día por decidir' : van.length === 1 ? 'Va 1' : `Van ${van.length}`}</span><b>${esc(s ? s.nombre : p.destino || 'Plan')}</b><small>${esc([fechaPlan(p), s && muniCorto(s.municipio)].filter(Boolean).join(' · '))}</small>${p.nota ? `<small>«${esc(p.nota)}»</small>` : ''}</span></button>
+  return `<div class="ag-plan"><button class="ag-plan-t" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${foto ? `<span class="ag-plan-f">${foto}</span>` : ''}<span class="ag-plan-x"><span class="ag-van">${vot ? 'Día por decidir' : van.length === 1 ? 'Va 1' : `Van ${van.length}`}</span><b>${esc(s ? s.nombre : p.destino || 'Plan')}</b><small>${esc([vot ? fechasVoto(p) : fechaPlan(p), s && muniCorto(s.municipio)].filter(Boolean).join(' · '))}</small>${p.nota ? `<small>«${esc(p.nota)}»</small>` : ''}</span></button>
     <div class="ag-plan-p"><span class="ag-caras">${van.slice(0, 6).map(u => carita(perfilDe(u))).join('')}</span><button class="ag-com" data-verplan="${esc(p.id)}" aria-haspopup="dialog">${vot ? '🗳️ Votar' : `💬 ${nc || 'Comentar'}`}</button><button class="${voy ? 'voy' : 'ir'}" data-plan="${voy ? 'no' : 'si'}" data-id="${esc(p.id)}" aria-pressed="${voy}">${voy ? '✓ Voy' : 'Me apunto'}</button></div></div>`;
 }
 document.addEventListener('click', e => {
@@ -205,7 +208,7 @@ function grupoNuevoHTML({ yo, aviso, g, ms, mis, otros }) {
   return `${aviso}${mis.length > 1 ? selectorGruposHTML('en-grupo') : ''}
     <section class="gr-h"><h2>${esc(grupoIc(g))} ${esc(g.nombre)}</h2><div class="gr-ps">${caras}</div>
       <div class="gr-inv"><span><small>${solo ? 'Aún no hay nadie más. Pásales este código' : 'Código para invitar'}</small><b class="codigo">${esc(codigoBonito(g.id))}</b></span><button data-nube="compartir">Invitar</button></div></section>
-    <div class="ex-tit"><h2>${ps.length ? 'Próximo plan' : 'Sin planes todavía'}</h2><button data-tab="finde">${ps.length > 1 ? `Ver los ${ps.length}` : ps.length ? 'Ver en Planes' : 'Proponer uno'}</button></div>
+    <div class="ex-tit"><h2>${ps.length ? 'Próximo plan' : 'Sin planes todavía'}</h2><button ${ps.length ? 'data-tab="finde"' : 'data-plan="abrir"'}>${ps.length > 1 ? `Ver los ${ps.length}` : ps.length ? 'Ver en Planes' : 'Proponer uno'}</button></div>
     ${ps.length ? planCartelHTML(ps[0]) : ''}
     ${ganasNuevoHTML()}${pasaporteNuevoHTML()}
     ${(n => n && n < SITIOS.length ? `<button class="gr-nadie" data-nadie><b>${n}</b><span>sitios donde no ha ido nadie del grupo</span><i aria-hidden="true">›</i></button>` : '')(SITIOS.filter(s => nadieFue(s.id)).length)}
