@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2026-12-25",
-"actualizado": "2026-12-25T17:47Z",
+"fecha": "2026-12-26",
+"actualizado": "2026-12-26T05:41Z",
 "cines": [
 {
 "id": "E0627",
@@ -18,7 +18,7 @@
 ],
 "sesiones": [
 {
-"h": "19:10",
+"h": "19:20",
 "v": "Doblada"
 }
 ],
@@ -36,6 +36,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "14:50",
+"v": "Doblada"
+},
 {
 "h": "16:00",
 "v": "Doblada"
@@ -77,7 +81,7 @@
 ],
 "sesiones": [
 {
-"h": "19:20",
+"h": "19:30",
 "v": "Doblada"
 }
 ],
@@ -91,24 +95,22 @@
 }
 },
 {
-"titulo": "Ahora los suegros son ellos",
+"titulo": "Angry Birds 3: La película",
 "generos": [
+"Animación",
+"Aventura",
 "Comedia"
 ],
 "sesiones": [
 {
-"h": "16:00",
+"h": "14:45",
 "v": "Doblada"
 }
 ],
-"original": "Focker In-Law",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
-"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
-"notas": {
-"prensa": 2.8,
-"usuarios": 2.8
-}
+"original": "The Angry Birds Movie 3",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/36/21/3621ee85532eae4d962caa459d8a80a1.jpg",
+"sinopsis": "Red, Chuck, Bomb, Matilda y su equipo deben unirse para enfrentar a un enemigo imparable que amenaza la paz de Piggy Island. En una aventura llena de acción y humor, descubren la fuerza de la amistad y el trabajo en equipo."
 },
 {
 "titulo": "Charlie, el Superperro",
@@ -119,7 +121,7 @@
 ],
 "sesiones": [
 {
-"h": "16:05",
+"h": "14:45",
 "v": "Doblada"
 }
 ],
@@ -136,6 +138,10 @@
 "Ciencia ficción"
 ],
 "sesiones": [
+{
+"h": "15:00",
+"v": "Doblada"
+},
 {
 "h": "16:10",
 "v": "VOSE"
@@ -175,7 +181,11 @@
 ],
 "sesiones": [
 {
-"h": "16:45",
+"h": "14:45",
+"v": "Doblada"
+},
+{
+"h": "16:55",
 "v": "Doblada"
 }
 ],
@@ -197,7 +207,7 @@
 ],
 "sesiones": [
 {
-"h": "21:40",
+"h": "21:50",
 "v": "Doblada"
 }
 ],
@@ -218,6 +228,10 @@
 "Fantasía"
 ],
 "sesiones": [
+{
+"h": "14:45",
+"v": "Doblada"
+},
 {
 "h": "22:30",
 "v": "Doblada"
@@ -240,11 +254,15 @@
 ],
 "sesiones": [
 {
+"h": "15:10",
+"v": "Doblada"
+},
+{
 "h": "16:15",
 "v": "Doblada"
 },
 {
-"h": "16:40",
+"h": "16:45",
 "v": "VOSE"
 },
 {
@@ -286,7 +304,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -314,11 +332,7 @@
 "v": "Doblada"
 },
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "19:00",
+"h": "18:00",
 "v": "Doblada"
 }
 ],
@@ -345,23 +359,19 @@
 "v": "Doblada"
 },
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
 "h": "16:45",
 "v": "Doblada"
 },
 {
-"h": "17:30",
+"h": "18:10",
 "v": "Doblada"
 },
 {
-"h": "18:30",
+"h": "20:45",
 "v": "Doblada"
 },
 {
-"h": "20:30",
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -381,7 +391,7 @@
 ],
 "sesiones": [
 {
-"h": "19:00",
+"h": "18:00",
 "v": "Doblada"
 }
 ],
@@ -406,11 +416,7 @@
 "v": "Doblada"
 },
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
-"h": "19:00",
+"h": "18:30",
 "v": "Doblada"
 }
 ],
@@ -427,7 +433,7 @@
 ],
 "sesiones": [
 {
-"h": "21:15",
+"h": "21:00",
 "v": "Doblada"
 }
 ],
@@ -466,7 +472,7 @@
 ],
 "sesiones": [
 {
-"h": "19:15",
+"h": "20:00",
 "v": "Doblada"
 }
 ],
@@ -529,7 +535,7 @@
 "v": "Doblada"
 },
 {
-"h": "18:30",
+"h": "19:00",
 "v": "Doblada"
 },
 {
@@ -537,11 +543,7 @@
 "v": "Doblada"
 },
 {
-"h": "20:30",
-"v": "Doblada"
-},
-{
-"h": "21:15",
+"h": "20:45",
 "v": "Doblada"
 }
 ],
@@ -568,10 +570,6 @@
 },
 {
 "h": "15:45",
-"v": "Doblada"
-},
-{
-"h": "16:45",
 "v": "Doblada"
 }
 ],
@@ -601,10 +599,6 @@
 "v": "Doblada"
 },
 {
-"h": "17:00",
-"v": "Doblada"
-},
-{
 "h": "17:45",
 "v": "Doblada"
 }
@@ -627,7 +621,7 @@
 ],
 "sesiones": [
 {
-"h": "19:30",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -655,10 +649,6 @@
 {
 "h": "15:30",
 "v": "Doblada"
-},
-{
-"h": "16:30",
-"v": "Doblada"
 }
 ],
 "original": "Hvis Ingen Går I Fella",
@@ -684,10 +674,6 @@
 },
 {
 "h": "16:15",
-"v": "Doblada"
-},
-{
-"h": "16:30",
 "v": "Doblada"
 }
 ],
@@ -745,11 +731,11 @@
 "v": "Doblada"
 },
 {
-"h": "17:15",
+"h": "17:40",
 "v": "Doblada"
 },
 {
-"h": "17:40",
+"h": "18:30",
 "v": "Doblada"
 },
 {
@@ -757,11 +743,15 @@
 "v": "Doblada"
 },
 {
-"h": "20:15",
+"h": "20:00",
 "v": "Doblada"
 },
 {
-"h": "21:30",
+"h": "20:40",
+"v": "Doblada"
+},
+{
+"h": "21:15",
 "v": "Doblada"
 }
 ],
@@ -771,7 +761,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -1013,10 +1003,6 @@
 "v": "Doblada"
 },
 {
-"h": "16:10",
-"v": "Doblada"
-},
-{
 "h": "16:50",
 "v": "VOSE"
 },
@@ -1030,10 +1016,6 @@
 },
 {
 "h": "18:20",
-"v": "Doblada"
-},
-{
-"h": "19:20",
 "v": "Doblada"
 },
 {
@@ -1059,7 +1041,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -1088,7 +1070,15 @@
 "v": "VOSE"
 },
 {
+"h": "13:10",
+"v": "Doblada"
+},
+{
 "h": "14:20",
+"v": "VOSE"
+},
+{
+"h": "15:20",
 "v": "Doblada"
 },
 {
@@ -1100,8 +1090,8 @@
 "v": "VOSE"
 },
 {
-"h": "18:00",
-"v": "VOSE"
+"h": "17:35",
+"v": "Doblada"
 },
 {
 "h": "19:05",
@@ -1131,10 +1121,6 @@
 {
 "h": "11:00",
 "v": "Doblada"
-},
-{
-"h": "20:30",
-"v": "Doblada"
 }
 ],
 "edad": "Película no recomendada a menores de 18",
@@ -1149,15 +1135,7 @@
 ],
 "sesiones": [
 {
-"h": "13:25",
-"v": "Doblada"
-},
-{
-"h": "18:50",
-"v": "Doblada"
-},
-{
-"h": "21:40",
+"h": "19:50",
 "v": "Doblada"
 }
 ],
@@ -1180,10 +1158,6 @@
 "sesiones": [
 {
 "h": "12:30",
-"v": "Doblada"
-},
-{
-"h": "16:50",
 "v": "Doblada"
 }
 ],
@@ -1226,19 +1200,7 @@
 "v": "Doblada"
 },
 {
-"h": "13:20",
-"v": "Doblada"
-},
-{
-"h": "15:10",
-"v": "Doblada"
-},
-{
 "h": "15:15",
-"v": "VOSE"
-},
-{
-"h": "15:20",
 "v": "VOSE"
 },
 {
@@ -1314,10 +1276,6 @@
 ],
 "sesiones": [
 {
-"h": "11:00",
-"v": "Doblada"
-},
-{
 "h": "14:00",
 "v": "Doblada"
 }
@@ -1343,11 +1301,7 @@
 "v": "Doblada"
 },
 {
-"h": "14:00",
-"v": "Doblada"
-},
-{
-"h": "20:40",
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1358,6 +1312,28 @@
 "notas": {
 "prensa": 2.8,
 "usuarios": 3.9
+}
+},
+{
+"titulo": "Oro sin ley",
+"generos": [
+"Acción",
+"Aventura",
+"Suspense"
+],
+"sesiones": [
+{
+"h": "18:50",
+"v": "Doblada"
+}
+],
+"original": "The Weight",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/e2/a1/e2a1ece44d39b965389a64c4618907e1.jpg",
+"sinopsis": "En Oregón 1933, un padre viudo es separado de su hija y enviado a un brutal campo de trabajo donde la supervivencia es un desafío. Al involucrarse en un arriesgado contrabando de oro tendrá que enfrentarse a traiciones y peligros mientras lucha por reunirse con ella.",
+"notas": {
+"prensa": 2.9,
+"usuarios": 3.1
 }
 },
 {
@@ -1391,7 +1367,7 @@
 ],
 "sesiones": [
 {
-"h": "18:35",
+"h": "21:45",
 "v": "Doblada"
 }
 ],
@@ -1416,23 +1392,7 @@
 "v": "Doblada"
 },
 {
-"h": "10:30",
-"v": "VOSE"
-},
-{
-"h": "10:45",
-"v": "Doblada"
-},
-{
 "h": "12:45",
-"v": "Doblada"
-},
-{
-"h": "13:20",
-"v": "VOSE"
-},
-{
-"h": "14:10",
 "v": "Doblada"
 },
 {
@@ -1448,18 +1408,6 @@
 "v": "Doblada"
 },
 {
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "16:00",
-"v": "VOSE"
-},
-{
-"h": "16:50",
-"v": "Doblada"
-},
-{
 "h": "17:00",
 "v": "Doblada"
 },
@@ -1468,15 +1416,11 @@
 "v": "Doblada"
 },
 {
-"h": "18:50",
-"v": "Doblada"
-},
-{
-"h": "18:50",
+"h": "19:30",
 "v": "VOSE"
 },
 {
-"h": "19:30",
+"h": "19:50",
 "v": "Doblada"
 },
 {
@@ -1490,7 +1434,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -1610,7 +1554,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
