@@ -35,11 +35,31 @@ async function minis(w, h, tema, letra, grupo) {
     if (!i || i === n - 1) { await p.waitForTimeout(350); await P.captura(p, `mini_${w}_${id}${i + 1}`); };
     if (grupo) { await p.click('[data-gm="lleva"]'); await p.waitForTimeout(700); const f = await ev(() => { const d = guDestino(), t = document.querySelector('.gu-tira').getBoundingClientRect(), r = d && d.getBoundingClientRect(); return { sel: guPaso().sel, tab, hay: !!d, ve: !!d && (!!d.closest('#tabs') || r.top < t.top - 10 && r.bottom > 0), aro: !document.querySelector('.gu-aro').hidden }; }); if (!f.hay || !f.ve || !f.aro) mal.push(f);
       if (!i) await P.captura(p, `mini_lleva_${id}`); await p.click('[data-gu="vuelve"]'); if (!await ev(([id, i]) => tab === 'guia' && gmi && gmi.p.id === id && gmi.i === i, [id, i])) mal.push('vuelve ' + id + i); }
-    await p.click('[data-gm="sigue"]'); }
+    await p.click('[data-gm="sigue"]');
+    if (i === n - 1) { if (!await ev(id => tab === 'guia' && !gmi && !gu && document.activeElement.dataset.gumini === id && /Vista/.test(document.activeElement.textContent), id)) mal.push('no vuelve al menú ' + id); const s = total[total.findIndex(x => x[0] === id) + 1]; if (s) await p.click(`[data-gumini="${s[0]}"]`); } }
   di('cada zona, encendida ella sola y bien dibujada' + (grupo ? ', y «Llévame» la señala de verdad' : ''), !mal.length, mal);
-  di('al acabar, a practicar', await p.locator('.gu-tira').count() === 1 && await ev(() => gu.r.id === 'vuelta' && guDatos().m.length === 5)); await p.keyboard.press('Escape');
+  di('las cinco, vistas', await ev(() => guDatos().m.length === 5));
   await ev(() => abrirMini('explorar')); await p.click('[data-gmz="2"]'); di('tocar una zona del dibujo la enciende', await ev(() => gmi.i === 2)); await p.click('#tabs [data-tab="finde"]'); await ev(() => ir('guia')); di('al volver, la página entera', await p.locator('.gm-l').count() === 1);
   di('no marca nada', await ev(() => !Object.keys(load('esc.marcas', {})).length)); di('sin errores', !errores.length, errores); await cerrar();
+}
+// (v182) Salir devuelve a donde estabas, con todo como estaba: por cualquier puerta y desde varias pantallas.
+async function salidas() {
+  const { p, errores, cerrar } = await P.abrir(), ev = (f, x) => p.evaluate(f, x); p.setDefaultTimeout(8000); await p.setViewportSize({ width: 412, height: 800 }); await p.waitForFunction(() => AGENDAS_LISTAS);
+  const foto = () => ev(() => { const f = guFoto(); delete f.y; delete f.vueltaA; return JSON.stringify([f, [...document.querySelectorAll('.ficha[open]')].map(x => x.id)]); }), DESDE = {
+    eventos: () => { ir('eventos'); evSec = 'dias'; evVer = isoMas(hoyISO(), 2); ponerCats(['musica', 'fiestas', 'otros']); render(); },
+    explorar: () => { ir('sitios'); fTipo = 'playa'; orden = 'nombre'; save('esc.orden', orden); abiertas.add('charco-laja'); render(); },
+    planes: () => { ir('finde'); calSel = masDias(hoyISO(), 1); lmPon(new Set(['sur'])); render(); },
+    tuyo: () => { ir('eventos'); ir('mas'); } };
+  const haz = async id => { await p.evaluate(id => { ir('guia'); }, id); await p.click(`.gu-r [data-guia="${id}"]`); for (let i = 0; i < await ev(() => gu.r.pasos.length); i++) { await p.waitForFunction(i => gu && gu.i === i, i); await p.waitForTimeout(450); await p.click('[data-gu="sigue"]'); } await p.waitForFunction(() => gu && !guPaso()); };
+  for (const [k, f] of Object.entries(DESDE)) { await p.evaluate(f); await ev(() => scrollTo(0, 300)); await p.waitForTimeout(250); const a = await foto(), y = await ev(() => scrollY), mal = [];
+    const igual = async n => { await p.waitForTimeout(1000); const b = await foto(), y2 = await ev(() => scrollY); if (a !== b || Math.abs(y - y2) > 40 || await ev(() => !!gu || !!gmi || !!guDe || !!document.querySelector('.gu-tira'))) mal.push([n, y, y2, a === b ? '' : [a, b]]); };
+    if (k === 'eventos' || k === 'explorar') { await haz(k === 'eventos' ? 'finde' : 'sitios'); await p.click('[data-gu="menu"]'); if (!await ev(() => tab === 'guia' && !gu && !abiertas.has('teide') && document.querySelector('.gm-l'))) mal.push('menú'); await p.click('[data-gusale]'); await igual('recorrido, menú y salir'); }
+    if (k === 'planes') { await haz('vuelta'); await p.click('[data-gu="fin"]'); await igual('recorrido y salir'); }
+    await ev(() => ir('guia')); await p.click('[data-guia="sitios"]'); await p.waitForTimeout(450); await p.click('[data-gu="sigue"]'); await p.waitForFunction(() => gu.i === 1); await p.click('[data-gu="fin"]'); await igual('salir a medias');
+    await ev(() => ir('guia')); await p.click('[data-gumini="ficha"]'); await p.click('[data-gm="lleva"]'); await p.waitForTimeout(500); await p.click('[data-gu="fin"]'); await igual('Llévame y salir');
+    await ev(() => ir('guia')); await p.click('[data-gumini="eventos"]'); await p.goBack(); await p.waitForTimeout(200); if (!await ev(() => tab === 'guia' && !gmi)) mal.push('atrás: al menú'); await p.goBack(); await igual('atrás del móvil');
+    ok(`Salir de la guía desde ${k}: todo como estaba`, !mal.length, mal); }
+  ok('Salidas sin errores', !errores.length, errores); await cerrar();
 }
 async function dudas() {
   const { p, errores, cerrar } = await P.abrir(), ev = (f, x) => p.evaluate(f, x); p.setDefaultTimeout(8000);
@@ -54,4 +74,4 @@ async function dudas() {
   await P.conGrupo(p); await ev(() => { empezarGuia('grupo'); guIr(3); }); await p.waitForTimeout(500); ok('Con grupo, señala «Invitar»', await ev(() => guDestino() && guDestino().dataset.nube === 'compartir'));
   ok('Dudas sin errores', !errores.length, errores); await cerrar();
 }
-Promise.all([recorridos(412, 800, 'light', 'compacta', true), recorridos(360, 640, 'dark', 'grande', false), minis(412, 800, 'light', 'compacta', true), minis(360, 640, 'dark', 'grande', false), dudas()]).then(() => process.exit(), e => { console.error('❌ Error', e.message); process.exit(1); });
+Promise.all([recorridos(412, 800, 'light', 'compacta', true), recorridos(360, 640, 'dark', 'grande', false), minis(412, 800, 'light', 'compacta', true), minis(360, 640, 'dark', 'grande', false), salidas(), dudas()]).then(() => process.exit(), e => { console.error('❌ Error', e.message); process.exit(1); });

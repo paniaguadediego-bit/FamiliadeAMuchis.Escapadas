@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v182 · La guía no deja rastro y cada pantalla acaba en el menú (2026-12-25)
+- Pedido del usuario. Al acabar una miniatura (Planes, Explorar…) se vuelve al menú de la guía, con esa marcada como «✓ Vista», para elegir la siguiente.
+- Al salir de la guía, por donde sea («Salir», Escape o «atrás» del móvil), se vuelve a la pantalla de antes y a su misma altura. Fichas, filtros, zona, día, orden y mapa quedan como estaban. Lo que marques de verdad no se toca.
+- Al terminar «Practica tocando»: «Salir» o «Menú de la guía»; todo lo abierto se cierra. Prueba: `salidas` en `pruebas/guia.js`.
+
 ## v181 · 📱 La guía enseña cada pantalla en miniatura (2026-12-25)
 - Pedido del usuario: la forma de enseñar de MIO-Check. Cinco pantallas (Planes, Explorar, la ficha de un sitio, Eventos y Grupo) dibujadas en un móvil pequeño, con una zona encendida y numerada, el resto apagado y dos frases. Se puede tocar cualquier zona del dibujo.
 - «Llévame» abre la pantalla de verdad con esa misma zona señalada y un botón para volver a donde ibas. Los cuatro recorridos siguen, ahora como «Practica tocando».

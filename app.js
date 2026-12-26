@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v181';
+const VERSION = 'v182';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -177,6 +177,7 @@ if (!VISTAS[tab]) tab = 'finde';
 let vueltaA = null;
 function ir(t) {
   if (t === 'explorar') t = 'sitios';
+  guPasa(t); // (v182) la guía apunta dónde estabas
   if (t === 'cine' || t === 'teatro') { culSec = t; save('esc.cultura', t); t = 'cultura'; } // (v98) dos pestañas, una vista
   if (!irFicha) evFoco = null; // (v145)
   if (t === 'mas' && tab !== 'mas') vueltaA = { t: tab, y: scrollY }; // (v169) de dónde venías al abrir lo tuyo
@@ -190,6 +191,7 @@ function ir(t) {
 addEventListener('popstate', () => {
   if (location.hash || tab === 'finde') return; // los enlaces #f= / #d= los atiende abrirEnlace
   if (typeof cerrarBusca === 'function') cerrarBusca();
+  if (guAtras()) { if (tab !== 'finde') history.pushState({ escTab: 1 }, ''); return; }
   if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') { volverDeMas(); history.pushState({ escTab: 1 }, ''); return; } // atrás desde lo tuyo: a donde estabas
   tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render();
 });

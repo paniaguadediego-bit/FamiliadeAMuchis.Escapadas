@@ -90,13 +90,13 @@ const GUIA_PANT = [
 let gmi = null; // { p: pantalla, i: zona encendida }
 document.addEventListener('click', e => { if (e.target.closest('[data-tab]')) gmi = null; }, true); // salir por la barra: la próxima vez, la página entera
 function miniHTML() {
-  const { p, i } = gmi, z = p.zonas[i], n = p.zonas.length, sig = GUIA_PANT[GUIA_PANT.indexOf(p) + 1];
+  const { p, i } = gmi, z = p.zonas[i], n = p.zonas.length;
   const nav = `<span class="mv-nav">${[['finde', 'Planes'], ['explorar', 'Explorar'], ['eventos', 'Eventos'], ['grupo', 'Grupo']].map(([k, t]) => `<span class="${k === p.on ? 'on' : ''}">${icN(k)}${t}</span>`).join('')}</span>`;
   const zona = (x, j) => `<button class="mv-z${x.nav ? ' mv-znav' : x.m ? ' mv-m' : ''}${j === i ? ' on' : ''}" data-gmz="${j}" aria-label="${j + 1}: ${esc(x.t)}"${j === i ? ' aria-current="step"' : ''}>${x.nav ? nav : x.h}<i class="mv-num" aria-hidden="true">${j + 1}</i></button>`;
   return `<section class="gmi" aria-label="${esc(p.t)}"><div class="gm-cab"><span class="gm-ic gu-${p.c}">${icN(p.ic)}</span><h2 tabindex="-1">${esc(p.t)}</h2><button data-gm="cierra">‹ Guía</button></div><p class="gm-s">${esc(p.s)}</p>
     <div class="mv" role="group" aria-label="Dibujo de la pantalla, con datos de ejemplo"><small class="mv-ej">Ejemplo</small>${p.zonas.map(zona).join('')}${p.zonas.some(x => x.nav) ? '' : `<div class="mv-pie" aria-hidden="true">${nav}</div>`}</div>
     <div class="gm-ab"><div class="gm-tx" aria-live="polite"><b>${esc(z.t)}</b><p>${esc(z.x)}</p></div>
-    <div class="gm-pie"><button data-gm="atras" aria-label="Anterior">←</button><button class="gm-si" data-gm="sigue">${i < n - 1 ? `Siguiente · ${i + 1} de ${n}` : sig ? `Ahora, ${esc(sig.t)}` : 'Practicar tocando'}</button><button data-gm="lleva">Llévame</button></div></div></section>`;
+    <div class="gm-pie"><button data-gm="atras" aria-label="Anterior">←</button><button class="gm-si" data-gm="sigue">${i < n - 1 ? `Siguiente · ${i + 1} de ${n}` : '✓ Listo, al menú'}</button><button data-gm="lleva">Llévame</button></div></div></section>`;
 }
 // La zona encendida, siempre a la vista encima del texto (en móviles bajos o con letra grande, el dibujo no cabe entero).
 function miniVe() { const z = document.querySelector('.mv-z.on'), a = document.querySelector('.gm-ab'); if (!z || !a) return; const r = z.getBoundingClientRect(), f = a.getBoundingClientRect().top - 10, c = document.getElementById('top').getBoundingClientRect().bottom + 14; if (r.bottom > f) scrollBy(0, r.bottom - f); else if (r.top < c) scrollBy(0, r.top - c); }
@@ -105,20 +105,45 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-gumini]'); if (a) { if (typeof bvCapa === 'function' && bvCapa()) cerrarBienvenida(); abrirMini(a.dataset.gumini); return; }
   if (!gmi) return; const pon = (i, q) => { gmi.i = i; render(); const b = document.querySelector(q); if (b) b.focus({ preventScroll: true }); miniVe(); };
   const z = e.target.closest('[data-gmz]'); if (z) return pon(+z.dataset.gmz, `[data-gmz="${z.dataset.gmz}"]`);
-  const b = e.target.closest('[data-gm]'); if (!b) return; const { p, i } = gmi, k = GUIA_PANT.indexOf(p), q = `[data-gm="${b.dataset.gm}"]`;
-  if (b.dataset.gm === 'cierra') { gmi = null; render(); scrollTo(0, 0); }
-  else if (b.dataset.gm === 'atras') { if (i) pon(i - 1, q); else if (k) abrirMini(GUIA_PANT[k - 1].id, GUIA_PANT[k - 1].zonas.length - 1); else { gmi = null; render(); scrollTo(0, 0); } }
+  const b = e.target.closest('[data-gm]'); if (!b) return; const { p, i } = gmi, q = `[data-gm="${b.dataset.gm}"]`;
+  if (b.dataset.gm === 'cierra') guMenu();
+  else if (b.dataset.gm === 'atras') { if (i) pon(i - 1, q); else guMenu(); }
   else if (b.dataset.gm === 'lleva') { const x = p.zonas[i]; gmi = null; arrancarGuia({ mini: { id: p.id, i }, pasos: [{ v: p.v, prep: p.prep, sel: x.sel, t: x.t, x: x.x }] }); }
   else if (i < p.zonas.length - 1) pon(i + 1, q);
-  else { guGuarda({ m: [...new Set([...(guDatos().m || []), p.id])] }); const s = GUIA_PANT[k + 1]; if (s) abrirMini(s.id); else { gmi = null; empezarGuia('vuelta'); } }
+  else { guGuarda({ m: [...new Set([...(guDatos().m || []), p.id])] }); guMenu(); } // (v182, pedido del usuario) al menú, a elegir la siguiente
 });
+
+// ---------- entrar y salir sin dejar rastro (v182, pedido del usuario) ----------
+// Al entrar se apunta dónde estabas y cómo tenías las pantallas; al salir vuelve todo igual. Lo que marques de verdad (🔖 ✅ ⭐) no se toca.
+let guDe = null;
+const GU_SETS = () => [abiertas, muniAbiertos, peliAbiertas, evAbiertas, evCerradas, mpTipos, mpMunis, comentAbiertos];
+const GU_CLAVES = ['esc.orden', 'esc.evcats', 'esc.mptipos', 'esc.mpmodo', 'esc.mpmunis', 'esc.cultura', 'esc.cine', 'esc.cineorden'];
+const guFoto = () => ({ tab, y: scrollY, vueltaA, sets: GU_SETS().map(s => [...s]), ls: GU_CLAVES.map(k => localStorage.getItem(k)), mp: { z: MP.z, c: MP.c, sel: MP.sel }, cats: evCats && [...evCats],
+  v: [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, loMio, loMioDia, zonasMias, lmAbre, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] });
+function guLimpia() {
+  const d = guDe; if (!d) return; irFicha = null;
+  GU_SETS().forEach((s, i) => { s.clear(); d.sets[i].forEach(x => s.add(x)); }); GU_CLAVES.forEach((k, i) => { if (d.ls[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, d.ls[i]); });
+  Object.assign(MP, d.mp); evCats = d.cats && new Set(d.cats);
+  [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, loMio, loMioDia, zonasMias, lmAbre, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] = d.v;
+}
+// La llama `ir` antes de cambiar de vista.
+function guPasa(t) { if (t === 'guia') { if (!guDe) guDe = guFoto(); } else if (tab === 'guia' && !gu) guDe = null; }
+function guMenu() { salirGuia(); guLimpia(); const era = gmi && gmi.p.id; gmi = null; if (tab === 'guia') render(); else ir('guia'); scrollTo(0, 0); const b = era && document.querySelector(`[data-gumini="${era}"]`); if (b) b.focus({ preventScroll: true }); }
+function guSale() {
+  const d = guDe; salirGuia(); guLimpia(); gmi = null; guDe = null;
+  const foco = d && d.v[15]; ir(d ? d.tab : 'finde'); if (!d) return;
+  vueltaA = d.vueltaA; if (foco) { evFoco = foco; render(); }
+  const t0 = Date.now(), pon = () => { if (tab === d.tab && !gu && dedoMovido < t0) scrollTo(0, d.y); }; pon(); [60, 200].forEach(ms => setTimeout(pon, ms)); // el navegador, al volver atrás en el historial, mueve la página después
+}
+// «Atrás» del móvil: de una miniatura al menú; del menú o de un recorrido, a donde estabas.
+function guAtras() { if (!gu && tab !== 'guia') return false; if (!gu && gmi) guMenu(); else guSale(); return true; }
 
 // ---------- la página de la guía ----------
 const guDatos = () => ({ h: [], ...load('esc.guia', {}) });
 function viewGuia() {
   if (gmi) return miniHTML();
   const h = guDatos().h, m = guDatos().m || [];
-  return `<button class="enlace volver-mas" data-tab="finde">‹ Planes</button>
+  return `<button class="enlace volver-mas" data-gusale>‹ Salir de la guía</button>
     <h2>Conoce las pantallas</h2><p class="gu-lema">Míralas en un dibujo, sin tocar nada de verdad.</p>
     <div class="gm-l">${GUIA_PANT.map(p => `<button class="gu-${p.c}" data-gumini="${p.id}">${icN(p.ic)}<b>${esc(p.t)}</b><small>${m.includes(p.id) ? '✓ Vista' : `${p.zonas.length} cosas`}</small></button>`).join('')}</div>
     <h2>Practica tocando</h2><p class="gu-lema">Elige qué te trae por aquí. Es la app de verdad, y se puede dejar cuando quieras.</p>
@@ -146,6 +171,7 @@ function empezarGuia(id) {
 }
 function arrancarGuia(r) {
   if (typeof cerrarBusca === 'function') cerrarBusca();
+  if (!guDe) guDe = guFoto();
   gu = { r, i: 0 }; document.documentElement.classList.add('con-guia');
   if (!document.querySelector('.gu-tira')) { const d = document.createElement('div'); d.innerHTML = '<div class="gu-aro" hidden></div><section class="gu-tira" role="region" aria-label="Guía" tabindex="-1"></section>'; document.body.append(...d.children); requestAnimationFrame(guSigue); }
   guIr(0); document.querySelector('.gu-tira').focus({ preventScroll: true });
@@ -164,9 +190,8 @@ function guIr(i) {
 }
 function guPinta() {
   const c = document.querySelector('.gu-tira'), p = guPaso(), n = gu.r.pasos.length; if (!c) return;
-  if (!p) { const q = GUIA_REC.find(r => !guDatos().h.includes(r.id));
-    c.innerHTML = `<div class="gu-tx" aria-live="polite"><b>¡Hecho! Ya puedes moverte sin mí</b><p>La guía sigue arriba a la derecha, por si la necesitas.</p></div><div class="gu-pie">${q ? `<button class="gu-otro" data-guia="${q.id}">${esc(q.t)}</button>` : ''}<button class="gu-si" data-gu="fin">Terminar</button></div>`; return; }
-  if (gu.r.mini) { c.innerHTML = `<div class="gu-tx" aria-live="polite"><b>${esc(p.t)}</b><p>${esc(p.x)}</p></div><div class="gu-pie"><button data-gu="fin">Me quedo aquí</button><button class="gu-si" data-gu="vuelve">‹ Volver a la guía</button></div>`; return; }
+  if (!p) { c.innerHTML = `<div class="gu-tx" aria-live="polite"><b>¡Hecho! Ya puedes moverte sin mí</b><p>La guía sigue arriba a la derecha, por si la necesitas.</p></div><div class="gu-pie"><button data-gu="fin">Salir</button><button class="gu-si" data-gu="menu">‹ Menú de la guía</button></div>`; return; }
+  if (gu.r.mini) { c.innerHTML = `<div class="gu-tx" aria-live="polite"><b>${esc(p.t)}</b><p>${esc(p.x)}</p></div><div class="gu-pie"><button data-gu="fin">Salir</button><button class="gu-si" data-gu="vuelve">‹ Volver a la guía</button></div>`; return; }
   c.innerHTML = `<div class="gu-cab"><span class="gu-pt" role="img" aria-label="Paso ${gu.i + 1} de ${n}">${gu.r.pasos.map((_, j) => `<i class="${j <= gu.i ? 'on' : ''}"></i>`).join('')}</span><button data-gu="fin">Salir</button></div>
     <div class="gu-tx" aria-live="polite"><b>${esc(p.t)}</b><p>${esc(p.x)}</p></div>${p.demo ? guDemo(p.demo) : ''}
     <div class="gu-pie">${gu.i ? '<button data-gu="atras" aria-label="Paso anterior">←</button>' : ''}<button class="gu-si" data-gu="sigue">${p.toca && guDestino() ? 'Hazlo por mí' : gu.i === n - 1 ? 'Acabar' : 'Siguiente'}</button></div>`;
@@ -195,14 +220,16 @@ document.addEventListener('click', e => { // en captura: antes de que la app rep
 }, true);
 document.addEventListener('click', e => {
   const r = e.target.closest('[data-guia]'); if (r) { if (typeof bvCapa === 'function' && bvCapa()) cerrarBienvenida(); empezarGuia(r.dataset.guia); if (tab === 'finde') render(); return; }
+  if (e.target.closest('[data-gusale]')) { guSale(); return; }
   if (e.target.closest('[data-guno]')) { guGuarda({ no: 1 }); render(); return; }
   const l = e.target.closest('[data-gulleva]'); if (l) { const [i, j] = l.dataset.gulleva.split('.'); GUIA_DUDAS[i][1][j][2](); return; }
   if (!gu) return;
   if (e.target.closest('[data-gusi]')) { gu.si = !gu.si; guPinta(); return; }
   const b = e.target.closest('[data-gu]'); if (!b) return;
-  if (b.dataset.gu === 'vuelve') { const { id, i } = gu.r.mini; salirGuia(); abrirMini(id, i); }
-  else if (b.dataset.gu === 'fin') { if (guPaso()) guGuarda({ no: 1 }); salirGuia(); if (tab === 'finde') render(); }
+  if (b.dataset.gu === 'vuelve') { const { id, i } = gu.r.mini; salirGuia(); guLimpia(); abrirMini(id, i); }
+  else if (b.dataset.gu === 'menu') guMenu();
+  else if (b.dataset.gu === 'fin') { if (guPaso()) guGuarda({ no: 1 }); guSale(); }
   else if (b.dataset.gu === 'atras') guIr(gu.i - 1);
   else { const p = guPaso(), d = p.toca && guDestino(); if (d) d.click(); else guIr(gu.i + 1); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && gu && !(typeof bvCapa === 'function' && bvCapa())) salirGuia(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && gu && !(typeof bvCapa === 'function' && bvCapa())) guSale(); });
