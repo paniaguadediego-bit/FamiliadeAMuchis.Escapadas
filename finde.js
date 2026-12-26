@@ -275,7 +275,7 @@ function ganasHTML() {
   const ganas = [...quiero, ...grupoQuiere];
   return `<section class="pl-sec pl-ganas"><h2>🔖 Con ganas de ir</h2>
     ${ganas.length ? `<div class="ev-carrusel ganas">${ganas.map(s => `<div class="ev-tarjeta"><button class="ev-ban banner-plano" data-irficha="${esc(s.id)}" style="${varsMuni(s.municipio)}">${fotoImg(s.id, 'banner-foto')}
-      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta c-idea">${marca(s.id).estado === 'quiero' ? '🔖 Tú' : `🔖 ${otrosEn(s.id).quiero.map(([u]) => esc(perfilDe(u).emoji)).join('')}`}</span><b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b><small>${esc(s.municipio)}</small></span></span></button></div>`).join('')}</div>`
+      <span class="banner-tx"><span class="banner-n"><span class="ev-cuenta c-idea">${marca(s.id).estado === 'quiero' ? '🔖 Tú' : `🔖 ${otrosEn(s.id).quiero.map(([u]) => iconoDe(perfilDe(u))).join('')}`}</span><b>${tipoIc(s.tipo)} ${esc(s.nombre)}</b><small>${esc(s.municipio)}</small></span></span></button></div>`).join('')}</div>`
       : '<p class="muted mini-nota">Todavía nada: en Explorar, toca «Quiero ir» en una ficha.</p>'}
     ${Object.values(load('esc.marcas', {})).some(m => m && m.estado) ? cuentaHTML() : ''}</section>`;
 }

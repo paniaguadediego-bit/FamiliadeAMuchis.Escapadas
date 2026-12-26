@@ -7,8 +7,7 @@ const K_GRUPO = 'esc.grupo';
 // (v87) Icono de cada grupo (lo elige cualquiera del grupo; va en la cabecera junto a tu emoji).
 const ICONOS_GRUPO = ['👨‍👩‍👧‍👦', '👫', '🏠', '🌋', '🌴', '🏖️', '⛰️', '🥾', '🍷', '🎉', '🚗', '⚽', '🐢', '🦜', '🌻', '⭐'];
 const grupoIc = g => (g && g.icono) || '👥';
-const EMOJIS = ['😀', '😎', '🤠', '🥳', '🤓', '😺', '🐶', '🦊', '🐼', '🐢', '🦜', '🐬', '🌋', '🌴', '🌻', '⛰️'];
-const COLORES = ['#0b6e4f', '#1f5fbf', '#c0392b', '#d97706', '#7c3aed', '#db2777', '#0f766e', '#475569'];
+const COLORES = ['#0b6e4f', '#1f5fbf', '#c0392b', '#d97706', '#7c3aed', '#db2777', '#0f766e', '#475569'], NOM_COLOR = ['verde', 'azul', 'rojo', 'naranja', 'morado', 'rosa', 'turquesa', 'gris'];
 const NUBE = { estado: 'apagada', user: null, perfil: null, editarPerfil: false, grupo: null, miembros: {}, msg: '', ocupado: false,
   marcasGrupo: {}, recientes: [], sincronizado: false, planes: [] };
 const nubeConfigurada = () => !!(window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey);
@@ -76,7 +75,7 @@ async function cargarPerfil() {
     NUBE.msg = e && e.message === 'tiempo' && !navigator.onLine ? 'Sin conexión: tu perfil se guardará al volver.'
       : 'No se pudo leer la base de datos (' + ((e && (e.code || e.message)) || '?') + '). ¿Está creada Firestore y publicadas las reglas?';
   }
-  NUBE.perfil = { nombre: (u.displayName || '').split(' ')[0].slice(0, 40), emoji: EMOJIS[0], color: COLORES[0] };
+  NUBE.perfil = { nombre: (u.displayName || '').split(' ')[0].slice(0, 40), emoji: 'av-moreno', color: COLORES[0] };
   NUBE.editarPerfil = true; // primera vez: que elija nombre y emoji
 }
 async function guardarPerfil(nombre, emoji, color) {
@@ -316,7 +315,7 @@ function grupoEnFicha(id) {
   if (!enGrupo()) return '';
   const o = otrosEn(id), linea = (ic, txt, l) => l.length ? `<div class="gl"><span class="gl-t">${ic} ${txt}</span>${l.map(([u, m]) =>
     `<span class="gm" title="${esc(perfilDe(u).nombre)}">${carita(perfilDe(u))}<span>${esc(perfilDe(u).nombre)}${m.estrellas ? ` <small>${'⭐'.repeat(m.estrellas)}</small>` : ''}</span></span>`).join('')}</div>` : '';
-  const notas = [...o.fuimos, ...o.quiero].filter(([, m]) => m.nota).map(([u, m]) => `<div class="gnota">${esc(perfilDe(u).emoji)} «${esc(m.nota)}»</div>`).join('');
+  const notas = [...o.fuimos, ...o.quiero].filter(([, m]) => m.nota).map(([u, m]) => `<div class="gnota">${iconoDe(perfilDe(u))} «${esc(m.nota)}»</div>`).join('');
   const h = linea('✅', 'Visitado por', o.fuimos) + linea('🔖', 'Quieren ir', o.quiero) + notas;
   return h ? `<div class="grupo-ficha">${h}</div>` : ''; // (v78) si nadie lo ha marcado, nada
 }
@@ -324,7 +323,7 @@ function grupoEnFicha(id) {
 function caritasMini(id) {
   if (!enGrupo()) return '';
   const f = otrosEn(id).fuimos; if (!f.length) return '';
-  return `<span class="cmini" title="Visitado por: ${esc(f.map(([u]) => perfilDe(u).nombre).join(', '))}">${f.slice(0, 3).map(([u]) => esc(perfilDe(u).emoji)).join('')}${f.length > 3 ? `<small>+${f.length - 3}</small>` : ''}</span>`;
+  return `<span class="cmini" title="Visitado por: ${esc(f.map(([u]) => perfilDe(u).nombre).join(', '))}">${f.slice(0, 3).map(([u]) => iconoDe(perfilDe(u))).join('')}${f.length > 3 ? `<small>+${f.length - 3}</small>` : ''}</span>`;
 }
 // Pestaña Grupo: quién lleva más, últimas marcas y lo que nadie ha hecho.
 // (v54) Sin «Quién lleva más» ni «Últimas marcas» (pedido del usuario): queda el aviso de planes y «Nadie ha ido todavía».
@@ -332,7 +331,7 @@ document.addEventListener('toggle', e => { if (e.target.dataset && 'ajustesg' in
 document.addEventListener('click', e => { if (e.target.closest('[data-nadie]')) { fTipo = fEst = fZona = ''; q = ''; fGrupo = 'nadie'; ir('sitios'); } });
 
 // ---------- pestaña 👥 Grupo ----------
-const carita = (p, uid) => `<span class="carita" style="--cc:${esc((p && p.color) || '#475569')}" title="${esc((p && p.nombre) || '')}">${esc((p && p.emoji) || '👤')}</span>`;
+const carita = (p, uid) => `<span class="carita" style="--cc:${esc((p && p.color) || '#475569')}" title="${esc((p && p.nombre) || '')}">${iconoDe(p)}</span>`;
 const VENTAJAS_GRUPO = `<ul class="ventajas"><li>✅ Ver quién ha visitado cada sitio y quién quiere ir 🔖</li><li>📅 Proponer planes y apuntarte con un toque</li>
   <li>👍 Decir qué días puedes (findes, festivos y vísperas)</li><li>➕ Añadir guachinches, restaurantes y eventos que conozcáis</li></ul>`;
 ['online', 'offline'].forEach(x => addEventListener(x, () => { if (NUBE.estado !== 'lista') repintarNube(); })); // (v190)
@@ -344,20 +343,20 @@ function viewNube() {
   if (NUBE.estado !== 'lista' && !navigator.onLine) return '<div class="vacio"><div class="grande">👥</div><p class="big">Sin conexión</p><p class="muted">El grupo aparecerá solo cuando vuelva internet. Lo demás funciona igual, y tus marcas se guardan en el móvil.</p></div>';
   if (NUBE.estado !== 'lista') return '<div class="vacio"><div class="grande">⏳</div>Conectando…<p class="muted">Mientras tanto, lo demás ya funciona. Si tarda, mira si tienes conexión.</p></div>';
   if (!NUBE.user && invitacion()) return `${aviso}${invitacionHTML()}<div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>
-    <p class="muted">El grupo ve tu nombre, tu emoji y lo que marques; tu correo no se enseña a nadie.</p>`;
+    <p class="muted">El grupo ve tu nombre, tu icono y lo que marques; tu correo no se enseña a nadie.</p>`;
   if (!NUBE.user) return `<div class="vacio"><div class="grande">👥</div><p class="big">Escapadas en grupo</p>
     <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para crear tu grupo o unirte al de tu gente con su enlace o su código.</p></div>
     <div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>
     ${aviso}<button data-nube="entrar">Entrar con Google</button>
-    <p class="muted">El grupo ve tu nombre, tu emoji y lo que marques; tu correo no se enseña a nadie.</p>`;
+    <p class="muted">El grupo ve tu nombre, tu icono y lo que marques; tu correo no se enseña a nadie.</p>`;
   if (!NUBE.perfil) return '<div class="vacio"><div class="grande">⏳</div>Cargando tu perfil…</div>' + aviso;
   const p = NUBE.perfil;
   if (NUBE.editarPerfil) return `<h2>🙂 Tu perfil</h2>${aviso}
     <div class="card"><label class="muted" for="pf-nombre">Nombre que verá el grupo</label>
       <input id="pf-nombre" maxlength="40" value="${esc(p.nombre || '')}" autocomplete="nickname">
-      <p class="muted">Tu emoji</p><div class="elige">${EMOJIS.map(e => `<button class="${p.emoji === e ? 'on' : ''}" data-pfemoji="${e}">${e}</button>`).join('')}</div>
-      <p class="muted">Tu color</p><div class="elige">${COLORES.map(c => `<button class="color ${p.color === c ? 'on' : ''}" data-pfcolor="${c}" style="background:${c}" aria-label="Color"></button>`).join('')}</div>
-      <button data-nube="perfil">Guardar</button></div>`;
+      <div class="pf-asi">${carita(p)}<span><b>Así te verán</b><small>El color es el aro que rodea tu icono: ayuda a distinguiros en planes y listas.</small></span></div>
+      <h4>Color de tu aro</h4><div class="elige">${COLORES.map((c, i) => `<button class="color ${p.color === c ? 'on' : ''}" data-pfcolor="${c}" style="background:${c}" aria-label="Color ${NOM_COLOR[i]}" aria-pressed="${p.color === c}"></button>`).join('')}</div>
+      ${elegirAvatarHTML(p.emoji)}<div class="pf-pie"><button data-nube="perfil">Guardar</button></div></div>`;
   const yo = `<div class="card row yo">${carita(p)}<div style="flex:1"><b>${esc(p.nombre)}</b><div class="muted">${esc(NUBE.user.email || '')}</div></div><button class="sec mini" data-nube="editar">✏️</button></div>`;
   if (!NUBE.grupo) return `${yo}${aviso}${invitacionHTML()}
     <h2>👥 Grupo</h2>

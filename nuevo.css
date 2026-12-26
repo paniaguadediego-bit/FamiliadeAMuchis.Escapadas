@@ -400,3 +400,14 @@ html[data-nuevo] body :is(input:not([type="checkbox"]):not([type="radio"]), sele
 [data-nuevo] [data-cinecuerpo] .chips { justify-content: flex-start; } [data-nuevo] .ag-fuentes > summary { display: flex; align-items: center; min-height: 42px; }
 [data-nuevo] .pl-votar > summary { display: flex; align-items: center; min-height: 42px; } [data-nuevo] .plan-form .row > button { min-height: 44px; }
 @media (max-width: 300px) { [data-nuevo] .ficha-pie { flex-wrap: wrap; } [data-nuevo] .ficha-pie .fuente { flex: 1 1 100%; } [data-nuevo] .ficha-pie .pie-ic { flex: 0 1 auto; flex-wrap: wrap; margin-left: auto; } }
+
+/* (v195) iconos de perfil en pixel art */
+.av { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -.4em; background: url(icons/avatares.png) no-repeat; image-rendering: pixelated; border-radius: 50%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.carita, #menubtn.con-cara > span { position: relative; } .carita .av, #menubtn.con-cara .av { position: absolute; inset: 0; width: auto; height: auto; }
+#menubtn.con-cara { padding: 3px; } #menubtn.con-cara > span { width: 100%; height: 100%; display: grid; place-items: center; }
+.pf-asi { display: flex; align-items: center; gap: 12px; margin: 14px 0; } .pf-asi .carita { width: 4.6rem; height: 4.6rem; font-size: 2.2rem; border-width: 4px; } .pf-asi small { display: block; margin-top: 2px; color: var(--muted); font-size: .88rem; }
+.av-elige { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 8px; margin: 6px 0 14px; }
+[data-nuevo] #view .av-elige button { width: 100%; min-height: 0; margin: 0; padding: 4px 4px 6px; border: 2px solid transparent; border-radius: 14px; background: var(--bloque); color: var(--fg); }
+[data-nuevo] #view .av-elige button.on { border-color: var(--pri); box-shadow: 0 0 0 2px var(--pri); }
+.av-elige .av { display: block; width: 64px; max-width: 100%; height: auto; aspect-ratio: 1; margin: 0 auto; border-radius: 0; } .av-elige small { display: block; font-size: .72rem; line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
+.pf-pie { position: sticky; bottom: var(--nav-h, 60px); z-index: 2; padding: 8px 0; background: var(--card); } .pf-pie button { margin: 0; }

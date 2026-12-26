@@ -1,0 +1,15 @@
+'use strict';
+// 🙂 Iconos de perfil en pixel art (v195, pedido del usuario): caras, animales, personajes y trajes tradicionales. Los dibuja herramientas/avatares.py
+// en icons/avatares.png (8 por fila). En el perfil se guarda 'av-<clave>' en el campo `emoji` (máximo 16 letras: lo exigen las reglas); quien tenga
+// un emoji de antes lo conserva hasta que elija otro.
+const AVATARES = /*LISTA*/[["Caras", [["rubia", "Rubia", 0], ["moreno", "Moreno", 1], ["rizos", "Con rizos", 2], ["pelirroja", "Pelirroja", 3], ["gafas", "Con gafas", 4], ["barba", "Con barba", 5], ["canas", "Con canas", 6], ["gorra", "Con gorra", 7], ["flor", "Con una flor", 8], ["pinchos", "Pelo de punta", 9]]], ["Animales", [["perro", "Perro", 10], ["gato", "Gato", 11], ["zorro", "Zorro", 12], ["panda", "Panda", 13], ["conejo", "Conejo", 14], ["buho", "Búho", 15], ["tortuga", "Tortuga", 16], ["loro", "Loro", 17], ["delfin", "Delfín", 18], ["lagarto", "Lagarto", 19], ["camello", "Camello", 20], ["cabra", "Cabra", 21]]], ["Personajes", [["caballera", "Caballera", 22], ["maga", "Hechicera", 23], ["arquera", "Arquera", 24], ["ninja", "Ninja", 25], ["pirata", "Pirata", 26], ["senderista", "Senderista", 27], ["surfista", "Surfista", 28], ["luchadora", "Luchadora canaria", 29]]], ["Trajes tradicionales", [["tenerife", "Tenerife", 30], ["tenerife2", "Tenerife, con manta esperancera", 31], ["grancanaria", "Gran Canaria", 32], ["lapalma", "La Palma", 33], ["lapalma2", "La Palma, con chaleco rojo", 34], ["lagomera", "La Gomera", 35], ["elhierro", "El Hierro", 36], ["lanzarote", "Lanzarote", 37], ["fuerteventura", "Fuerteventura", 38], ["lagraciosa", "La Graciosa", 39], ["fallera", "Valencia, fallera", 40], ["galicia", "Galicia", 41]]]]/*FIN*/; // [grupo, [[clave, nombre, puesto en la hoja]]]
+const AV = {}; for (const [g, l] of AVATARES) for (const [k, n, i] of l) AV['av-' + k] = { n, i, cara: g === 'Caras' };
+const AV_FILAS = Math.ceil(Object.keys(AV).length / 8);
+// En redondo se acerca a la cabeza (a 26 px, de cuerpo entero no se distinguiría); `entero` enseña la figura completa.
+function avHTML(id, entero) {
+  const a = AV[id], z = entero ? 1 : a.cara ? 1.02 : 1.5, c = a.i % 8, f = Math.floor(a.i / 8), pc = (o, t) => (o / (1 - t) * 100).toFixed(3) + '%';
+  return `<i class="av" role="img" aria-label="${esc(a.n)}" style="background-size:${800 * z}% ${AV_FILAS * 100 * z}%;background-position:${pc(-(c * z + (z - 1) / 2), 8 * z)} ${pc(-(f * z + (z > 1.1 ? .015 * z : 0)), AV_FILAS * z)}"></i>`;
+}
+// El icono de una persona, sea dibujo o emoji. Todo lo que venga del grupo pasa por aquí.
+const iconoDe = (p, entero) => { const e = (p && p.emoji) || '👤'; return Object.hasOwn(AV, e) ? avHTML(e, entero) : esc(e.startsWith('av-') ? '👤' : e); };
+const elegirAvatarHTML = act => AVATARES.map(([g, l]) => `<h4>${g}</h4><div class="av-elige">${l.map(([k, n]) => `<button class="${act === 'av-' + k ? 'on' : ''}" data-pfemoji="av-${k}" aria-label="${esc(n)}" aria-pressed="${act === 'av-' + k}">${avHTML('av-' + k, true)}${g[0] === 'T' ? `<small>${esc(n.split(',')[0])}</small>` : ''}</button>`).join('')}</div>`).join('');

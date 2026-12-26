@@ -255,7 +255,7 @@ function loTuyoHTML() {
   const g = enGrupo(), yo = NUBE.user && NUBE.perfil, secs = secsMas(), de = ks => ks.map(k => secs.find(s => s[0] === k)).filter(Boolean), T = load('esc.theme', 'auto'), L = load('esc.letra', 'compacta');
   const elige = (tit, l, act, at) => `<div class="ms-letra"><span>${tit}</span><div role="group" aria-label="${tit}">${l.map(([k, n]) => `<button class="${act === k ? 'on' : ''}" ${at}="${k}" aria-pressed="${act === k}">${esc(n)}</button>`).join('')}</div></div>`;
   return `<button class="enlace volver-mas" data-volver>‹ Volver</button>
-    <button class="lt-yo" ${yo ? 'data-miperfil' : 'data-tab="grupo"'}>${yo ? carita(yo) : '<span class="lt-ic" aria-hidden="true">👥</span>'}<span><b>${esc(yo ? yo.nombre || 'Tú' : 'Entrar con tu gente')}</b><small>${yo ? 'Cambiar nombre, emoji y color' : 'Para compartir marcas y planes'}</small></span><i aria-hidden="true">›</i></button>
+    <button class="lt-yo" ${yo ? 'data-miperfil' : 'data-tab="grupo"'}>${yo ? carita(yo) : '<span class="lt-ic" aria-hidden="true">👥</span>'}<span><b>${esc(yo ? yo.nombre || 'Tú' : 'Entrar con tu gente')}</b><small>${yo ? 'Cambiar nombre, icono y color' : 'Para compartir marcas y planes'}</small></span><i aria-hidden="true">›</i></button>
     ${g ? selectorGruposHTML('en-tuyo') : ''}
     ${seccionesHTML(['guia', 'favoritos'])}
     <div class="ex-tit"><h2>Ajustes</h2></div>${elige('Tema', Object.entries(TEMAS).map(([k, x]) => [k, x[1]]), T, 'data-tema')}${elige('Letra', Object.entries(LETRAS), L, 'data-setletra')}
@@ -285,7 +285,7 @@ function mapaNuevoHTML(tiposHay, munis) {
 // que parecía «guardar», era un filtro. Ahora el filtro se lee y está encima de la lista, y se marca desde la ficha.
 function pintarMenuBtn(p) {
   const m = document.getElementById('menubtn'), h = document.getElementById('title'), gs = NUBE.misGrupos || []; if (!m) return;
-  m.className = p ? 'sec con-cara' : 'sec'; m.style.setProperty('--cc', (p && p.color) || '#475569'); m.innerHTML = p ? `<span>${esc(p.emoji || '👤')}</span>` : icN('opciones');
+  m.className = p ? 'sec con-cara' : 'sec'; m.style.setProperty('--cc', (p && p.color) || '#475569'); m.innerHTML = p ? `<span>${iconoDe(p)}</span>` : icN('opciones');
   m.setAttribute('aria-label', p ? `${p.nombre || 'Tú'}: perfil, favoritos, grupos y opciones` : 'Opciones');
   if (h) { if (p && NUBE.grupo && gs.length > 1) h.dataset.g = `${grupoIc(NUBE.grupo)} ${NUBE.grupo.nombre}`; else delete h.dataset.g; } // con varios grupos, en cuál estás
 }

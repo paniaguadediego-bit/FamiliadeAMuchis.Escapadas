@@ -16,7 +16,7 @@ function datosPasaporte() {
 }
 function pasaporteHTML() {
   const { porMuni, hechos, zonas, reto } = datosPasaporte();
-  const caras = P => [...P.gente].slice(0, 3).map(u => u === 'yo' ? '🙂' : esc(perfilDe(u).emoji)).join('');
+  const caras = P => [...P.gente].slice(0, 3).map(u => u === 'yo' ? '🙂' : iconoDe(perfilDe(u))).join('');
   // (v56) Aspecto de pasaporte: tapa granate con letras doradas, páginas con fondo de seguridad muy suave, municipios como sellos.
   return `<div class="card pasaporte"><div class="pas-tapa"><div><small>PASAPORTE · PASSPORT</small><b>Tenerife</b><span>Islas Canarias</span></div>
       <div class="pas-cuenta"><b>${hechos.length}</b><small>de 31<br>sellos</small></div></div>
@@ -92,11 +92,11 @@ function resumenHTML(año) {
     const c = {};
     for (const ms of Object.values(NUBE.marcasGrupo)) for (const [u, m] of Object.entries(ms)) if (m.estado === 'fuimos' && String(m.fecha || '').startsWith(String(año))) c[u] = (c[u] || 0) + 1;
     const filas = Object.entries(c).sort((a, b) => b[1] - a[1]);
-    if (filas.length) ranking = `<h3>👥 ${esc(NUBE.grupo.nombre)}</h3><table class="r-tabla">${filas.map(([u, n], i) => `<tr><td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ''}</td><td>${esc(perfilDe(u).emoji)} ${esc(perfilDe(u).nombre)}</td><td><b>${n}</b> sitio${n === 1 ? '' : 's'}</td></tr>`).join('')}</table>`;
+    if (filas.length) ranking = `<h3>👥 ${esc(NUBE.grupo.nombre)}</h3><table class="r-tabla">${filas.map(([u, n], i) => `<tr><td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ''}</td><td>${iconoDe(perfilDe(u))} ${esc(perfilDe(u).nombre)}</td><td><b>${n}</b> sitio${n === 1 ? '' : 's'}</td></tr>`).join('')}</table>`;
   }
   const porMes = {}; del.forEach(([s, m]) => { (porMes[+m.fecha.slice(5, 7)] = porMes[+m.fecha.slice(5, 7)] || []).push([s, m]); });
   return `<div class="r-hoja">
-    <div class="r-cab"><img src="icons/icon-192.png" alt=""><div><h1>Escapadas ${año}</h1><div>${quien ? esc(quien.emoji + ' ' + quien.nombre) + ' · ' : ''}Tenerife</div></div></div>
+    <div class="r-cab"><img src="icons/icon-192.png" alt=""><div><h1>Escapadas ${año}</h1><div>${quien ? iconoDe(quien) + ' ' + esc(quien.nombre) + ' · ' : ''}Tenerife</div></div></div>
     <div class="r-cifras"><div><b>${del.length}</b>sitio${del.length === 1 ? '' : 's'}</div><div><b>${munis.size}</b>de 31 municipios</div><div><b>${tipoTop ? tipoIc(tipoTop[0]) : '—'}</b>${tipoTop ? esc(tipoNom(tipoTop[0])) : 'tipo favorito'}</div></div>
     ${mejor ? `<p class="r-mejor">⭐ Lo mejor del año: <b>${esc(mejor[0].nombre)}</b> (${'⭐'.repeat(mejor[1].estrellas)})</p>` : ''}
     ${mapaResumenSVG(del.map(([s]) => s))}

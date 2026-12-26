@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v194';
+const VERSION = 'v195';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -329,7 +329,7 @@ function fichaHTML(s) {
       ${favFichaHTML(s)}
       ${e || m.estrellas || m.ninos || m.nota ? `${e === 'fuimos' || m.estrellas ? `<div class="estrellas" aria-label="Valoración">${[1, 2, 3, 4, 5].map(n => `<button class="${(m.estrellas || 0) >= n ? 'on' : ''}" data-estr="${n}" data-id="${esc(s.id)}" aria-label="${n} estrellas">★</button>`).join('')}</div>` : ''}
       <div class="ficha-extra">${s.tipo !== 'evento' ? `<button class="sec mini ${m.ninos ? 'on' : ''}" data-ninos="${esc(s.id)}" aria-pressed="${!!m.ninos}">🧸 ${m.ninos ? 'Bien con niños ✓' : 'Bien con niños'}</button>` : ''}${m.nota || notasAbiertas.has(s.id) ? '' : `<button class="sec mini" data-notaabrir="${esc(s.id)}">📝 Añadir nota</button>`}</div>
-      ${s.tipo !== 'evento' && enGrupo() && quienNinos(s.id).length ? `<div class="muted mini-nota">🧸 También: ${quienNinos(s.id).map(u => esc(perfilDe(u).emoji + ' ' + perfilDe(u).nombre)).join(', ')}</div>` : ''}
+      ${s.tipo !== 'evento' && enGrupo() && quienNinos(s.id).length ? `<div class="muted mini-nota">🧸 También: ${quienNinos(s.id).map(u => iconoDe(perfilDe(u)) + ' ' + esc(perfilDe(u).nombre)).join(', ')}</div>` : ''}
       ${m.nota || notasAbiertas.has(s.id) ? `<textarea class="nota" aria-label="Nota" maxlength="1000" data-nota="${esc(s.id)}" placeholder="📝 Nota (${enGrupo() ? 'la verá el grupo' : 'solo en este móvil'})">${esc(m.nota || '')}</textarea>` : ''}` : ''}
       ${e === 'fuimos' ? fechaFuimosHTML(s) : m.fecha ? `<div class="muted">Marcado el ${esc(new Date(m.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }))}</div>` : ''}
       ${planesEnFicha(s.id)}

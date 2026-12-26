@@ -144,7 +144,7 @@ function votacionHTML(p) {
   const max = Math.max(...p.opciones.map(f => quien(f).length));
   return `<div class="votacion"><div class="gl-t">🗳️ ¿Qué día os va mejor? <small class="muted">Toca los que te valgan</small></div>${p.opciones.filter(f => f >= hoyISO()).map(f => { const q = quien(f), mio = q.includes(yo);
     return `<div class="voto ${max && q.length === max ? 'lider' : ''}"><button class="mini ${mio ? '' : 'sec'}" data-plan="votar" data-id="${esc(p.id)}" data-f="${f}" aria-pressed="${mio}">${mio ? '✓ ' : ''}${esc(diaCorto(f))} ${esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }))}</button>
-      <span class="voto-n">${q.length}</span><span class="voto-caras">${q.map(u => esc(perfilDe(u).emoji)).join('')}</span>
+      <span class="voto-n">${q.length}</span><span class="voto-caras">${q.map(u => iconoDe(perfilDe(u))).join('')}</span>
       ${p.propone === yo ? `<button class="sec mini" data-plan="fijar" data-id="${esc(p.id)}" data-f="${f}">Fijar</button>` : ''}</div>`; }).join('')}
     <div class="muted mini-nota">${p.propone === yo ? 'Cuando lo tengáis claro, toca «Fijar» en el día elegido.' : `Lo fija ${esc(perfilDe(p.propone).nombre)} cuando lo tengáis claro.`}</div></div>`;
 }
@@ -173,7 +173,7 @@ function seguirComentarios(gid) {
 function comentariosHTML(p) {
   const l = (NUBE.coment || {})[p.id] || [], abierto = comentAbiertos.has(p.id), yo = NUBE.user.uid;
   const hora = t => t ? new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : '';
-  return `<div class="coment"><button class="enlace" data-plan="coment-ver" data-id="${esc(p.id)}">💬 ${l.length ? `${l.length} comentario${l.length > 1 ? 's' : ''}` : 'Comentar'}${l.length && !abierto ? ` · <span class="muted">${esc(perfilDe(l[l.length - 1].uid).emoji)} «${esc(l[l.length - 1].texto.slice(0, 40))}${l[l.length - 1].texto.length > 40 ? '…' : ''}»</span>` : ''}</button>
+  return `<div class="coment"><button class="enlace" data-plan="coment-ver" data-id="${esc(p.id)}">💬 ${l.length ? `${l.length} comentario${l.length > 1 ? 's' : ''}` : 'Comentar'}${l.length && !abierto ? ` · <span class="muted">${iconoDe(perfilDe(l[l.length - 1].uid))} «${esc(l[l.length - 1].texto.slice(0, 40))}${l[l.length - 1].texto.length > 40 ? '…' : ''}»</span>` : ''}</button>
     ${abierto ? `<div class="coment-l">${l.map(c => `<div class="coment-m ${c.uid === yo ? 'mio' : ''}">${carita(perfilDe(c.uid))}<div><b>${esc(c.uid === yo ? 'Tú' : perfilDe(c.uid).nombre)}</b> <small class="muted">${esc(hora(c.creado))}</small>${c.uid === yo ? ` <button class="enlace borrar" data-plan="coment-borrar" data-id="${esc(c.id)}" aria-label="Borrar comentario">✕</button>` : ''}<div>${esc(c.texto)}</div></div></div>`).join('')}
       <div class="coment-n"><input id="cm-${esc(p.id)}" maxlength="300" aria-label="Escribe al grupo…" placeholder="Escribe al grupo…" autocomplete="off"><button class="mini" data-plan="comentar" data-id="${esc(p.id)}">Enviar</button></div></div>` : ''}</div>`;
 }
@@ -194,7 +194,7 @@ function planHTML(p, { conSitio = true, compacto = false } = {}) {
   return `<div class="plan ${foto ? 'con-foto' : ''} ${compacto ? 'compacto' : ''}" style="${s ? varsMuni(s.municipio) : '--h:200'}">
     ${conSitio ? `<div class="plan-cab">${foto}<div class="plan-cab-tx"><div class="plan-f">${enVotacion(p) ? '🗳️ Día por decidir' : '📅 ' + esc(fechaPlan(p))}</div>${titulo}</div></div>` : `<div class="plan-f solo">${enVotacion(p) ? '🗳️ Día por decidir' : '📅 ' + esc(fechaPlan(p))}</div>`}
     <div class="plan-cuerpo">
-      <div class="muted">Propone ${esc(perfilDe(p.propone).emoji)} ${esc(perfilDe(p.propone).nombre)}${p.nota ? ` · «${esc(p.nota)}»` : ''}</div>
+      <div class="muted">Propone ${iconoDe(perfilDe(p.propone))} ${esc(perfilDe(p.propone).nombre)}${p.nota ? ` · «${esc(p.nota)}»` : ''}</div>
       <div class="gl"><span class="gl-t">🙋 Van (${(p.apuntados || []).length})</span>${caras(p.apuntados || [])}</div>
       ${s ? (fueron.length ? `<div class="gl"><span class="gl-t">✅ Ya lo visitaron</span>${caras(fueron)}</div>` : s.tipo === 'evento' ? '' : '<div class="muted">🌱 Nadie del grupo ha ido todavía.</div>') : ''}
       ${votacionHTML(p)}

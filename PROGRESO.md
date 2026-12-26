@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v195 · Iconos de perfil en pixel art (2026-12-26)
+- 42 dibujos propios para elegir: 10 caras, 12 animales, 8 personajes y 12 trajes tradicionales (las 8 islas, fallera y Galicia).
+- Los hace `herramientas/avatares.py`; los trajes siguen descripciones escritas (fuentes en ese archivo): son dibujos inspirados, no reproducciones.
+- «Tu color» ahora es «Color de tu aro», con una muestra de cómo te verán. Quien tenga un emoji lo conserva hasta que elija otro.
+
 ## v194 · Revisada como iPhone y como Android (2026-12-26)
 - Campos de 16 px o más: Safari ya no hace zoom solo al buscar, escribir el código o elegir orden.
 - Botones pequeños agrandados (Quiero ir, 📷 📤 🗺️, desplegar, ajustes del grupo, plan): 42 px o más.

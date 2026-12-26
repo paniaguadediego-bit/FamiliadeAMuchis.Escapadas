@@ -33,7 +33,7 @@ const GUIA_REC = [
     { v: 'grupo', demo: 'ganas', t: 'Cada cual marca lo suyo', x: 'Ana y Leo quieren ir al mismo sitio. Toca tú también «Quiero ir».' },
     { v: 'grupo', demo: 'plan', t: 'Alguien propone y los demás se apuntan', x: 'Se propone desde la ficha de un sitio, con «Proponer plan». Prueba a apuntarte.' },
     { v: 'grupo', sel: '[data-nube="entrar"], [data-nube="crear"], [data-nube="compartir"]', t: 'Para empezar', x: 'Una persona crea el grupo y toca «Invitar». El resto abre el enlace, entra con Google y toca «Unirme».' },
-    { v: 'grupo', t: 'Qué ven de ti', x: 'Tu nombre, tu emoji y lo que marques, con tus notas. Tu correo, no. Tus fotos tampoco: se quedan en tu móvil.' }] }
+    { v: 'grupo', t: 'Qué ven de ti', x: 'Tu nombre, tu icono y lo que marques, con tus notas. Tu correo, no. Tus fotos tampoco: se quedan en tu móvil.' }] }
 ];
 const GUIA_DUDAS = [
   ['La app en el móvil', [
