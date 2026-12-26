@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-25T22:50Z",
+"actualizado": "2026-12-26T06:38Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
@@ -86,22 +86,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
-},
-{
-"id": "rv-lagn-los-cinco-cementerios-de-la-laguna-abriran-durante",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "noticia",
-"titulo": "Los cinco cementerios de La Laguna abrirán durante todos los festivos navideños",
-"url": "https://www.aytolalaguna.es/actualidad/noticias/Los-cinco-cementerios-de-La-Laguna-abriran-durante-todos-los-festivos-navidenos/",
-"desde": "2026-12-25",
-"categoria": "otros",
-"hasta": "2026-12-25",
-"lugar": "",
-"extracto": "Los camposantos municipales prestarán servicio de 8:00 a 17:00 horas el 25 de diciembre y los días 1 y 6 de enero",
-"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Cementerio.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
-"lat": null,
-"lon": null,
-"visto": "2026-12-21"
 },
 {
 "id": "rv-aro-91987",
@@ -536,6 +520,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-05"
+},
+{
+"id": "rv-lagn-los-cinco-cementerios-de-la-laguna-abriran-durante",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "noticia",
+"titulo": "Los cinco cementerios de La Laguna abrirán durante todos los festivos navideños",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/Los-cinco-cementerios-de-La-Laguna-abriran-durante-todos-los-festivos-navidenos/",
+"desde": "2027-01-01",
+"categoria": "otros",
+"hasta": "2027-01-06",
+"lugar": "",
+"extracto": "Los camposantos municipales prestarán servicio de 8:00 a 17:00 horas el 25 de diciembre y los días 1 y 6 de enero",
+"foto": "https://www.aytolalaguna.es/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Cementerio.jpeg?__scale=w:480,h:300,t:2,c:transparent,q:100",
+"lat": null,
+"lon": null,
+"visto": "2026-12-21"
 },
 {
 "id": "rv-can-48055",
