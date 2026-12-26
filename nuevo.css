@@ -141,7 +141,7 @@
 .gr-p .carita { width: 3.6rem; height: 3.6rem; font-size: 1.9rem; background: #ffffff; display: grid; place-items: center; } .gr-p small { font-size: .8rem; font-weight: 600; text-decoration: underline; }
 /* (v193) lo que se abre por enlace no queda debajo del título pegado de su semana */
 details.ev-sem [id^="f-"] { scroll-margin-top: calc(var(--cab-h, 56px) + 4.2rem); }
-.gr-te { background: #ffd400; } .gr-te p { margin: 0 0 12px; font-weight: 600; } .gr-te-b { display: flex; flex-wrap: wrap; gap: 8px; } [data-nuevo] #view .gr-te-b button { width: auto; min-height: 46px; margin: 0; padding: 0 18px; border: 0; border-radius: 13px; background: var(--ink); color: #ffffff; font-weight: 800; } [data-nuevo] #view .gr-te-b .sec { background: none; color: var(--ink); text-decoration: underline; }
+.gr-te { background: #ffd400; } .gr-te p { margin: 0 0 12px; font-weight: 600; } .gr-te .gr-te-i { margin: 12px 0 0; font-size: .88rem; } .gr-te-b { display: flex; flex-wrap: wrap; gap: 8px; } [data-nuevo] #view .gr-te-b button { width: auto; min-height: 46px; margin: 0; padding: 0 18px; border: 0; border-radius: 13px; background: var(--ink); color: #ffffff; font-weight: 800; } [data-nuevo] #view .gr-te-b .sec { background: none; color: var(--ink); text-decoration: underline; }
 .gr-inv { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--ink); color: #ffffff; }
 .gr-inv small { display: block; font-size: .82rem; } .gr-inv .codigo { display: block; margin: 0; padding: 0; border: 0; background: none; color: #ffffff; font-size: 1.25rem; letter-spacing: .06em; text-align: left; }
 .gr-inv button { flex: none; width: auto; min-height: 46px; margin: 0; padding: 0 18px; border: 0; border-radius: 13px; background: #ffd400; color: var(--ink); font-weight: 800; }
@@ -386,3 +386,17 @@ details.ev-sem [id^="f-"] { scroll-margin-top: calc(var(--cab-h, 56px) + 4.2rem)
 .mv-zn > span { background: #ffd400; color: #1b1026; }
 @media (max-width: 300px) { .zn-p { padding-left: 0; } .zn-l .zn-m { font-size: .8rem; padding-left: 0; } }
 @media (prefers-reduced-motion: no-preference) { .zn { animation: zn-sube .22s ease-out; } @keyframes zn-sube { from { transform: translateY(40px); opacity: 0; } } }
+
+/* (v194) iPhone y Android: con menos de 16 px, Safari hace zoom solo al tocar un campo; y nada que se toque, de menos de 40 px */
+html[data-nuevo] body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: max(16px, 1rem); }
+[data-nuevo] :is(.marcas button, .t-findes .chip, .ajustes-g > summary, .otro-grupo > summary, .plegar-todo button, .sf-no) { min-height: 42px; }
+[data-nuevo] :is(.ajustes-g > summary, .otro-grupo > summary) { display: flex; align-items: center; }
+[data-nuevo] .otro-grupo button { min-height: 44px; }
+[data-nuevo] .ic-b { width: 42px; height: 42px; flex: none; }
+[data-nuevo] .sf-no { min-width: 42px; }
+[data-nuevo] [data-cinecuerpo] .chips { flex-wrap: wrap; } [data-nuevo] [data-cinecuerpo] .chips .orden-sel { flex: 1 1 13rem; }
+.mp-t { -webkit-user-select: none; }
+:root[data-nuevo][data-theme="dark"] { color-scheme: dark; } :root[data-nuevo][data-theme="light"] { color-scheme: light; } :root[data-nuevo]:not([data-theme="dark"]):not([data-theme="light"]) { color-scheme: light dark; }
+[data-nuevo] [data-cinecuerpo] .chips { justify-content: flex-start; } [data-nuevo] .ag-fuentes > summary { display: flex; align-items: center; min-height: 42px; }
+[data-nuevo] .pl-votar > summary { display: flex; align-items: center; min-height: 42px; } [data-nuevo] .plan-form .row > button { min-height: 44px; }
+@media (max-width: 300px) { [data-nuevo] .ficha-pie { flex-wrap: wrap; } [data-nuevo] .ficha-pie .fuente { flex: 1 1 100%; } [data-nuevo] .ficha-pie .pie-ic { flex: 0 1 auto; flex-wrap: wrap; margin-left: auto; } }

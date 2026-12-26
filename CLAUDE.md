@@ -84,6 +84,8 @@ La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_N
 - Nada que se desplace en vertical dentro de la página: atrapa el dedo al bajar (la rueda que tenía Planes, queja del usuario). Lo que se desliza, de lado (`data-lado`).
 - Service worker: una respuesta `opaque` puede ser un error; de Wikimedia y OSM se pide con CORS y solo se guarda si `r.ok` (`guardarSiVale`).
 - La app instalada se queda abierta días: lo que dependa de la fecha se pone al día al volver (`revisarDia`, v193).
+- Campos con letra ≥ 16 px (Safari hace zoom solo) y `color-scheme` según el tema: `pruebas/moviles.js` (v194).
+- En iPhone, la app instalada no comparte datos con Safari, y Safari borra lo guardado tras 7 días sin usarla.
 - Al subir versión, mirar que cambien las 3 (el CACHE de sw.js se quedó atrás una vez).
 - Ventanas y menús fijos: probarlos con letra grande y en móvil bajo (360×640); deben acabar encima de la barra (`--nav-h`) y llegar a su última opción.
 - Al limpiar CSS, comparar capturas antes/después (una clase que parecía sin uso pintaba el mapa del Tiempo; en la v170, `:is(summary, .x)` se llevó las franjas).

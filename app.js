@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v193';
+const VERSION = 'v194';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -774,7 +774,7 @@ const secsMas = () => [ // (v169) se reparten entre Planes, Grupo y lo tuyo (`SE
     ['copia', '💾', 'Copia de mis marcas y fotos', () => `<div class="card"><p class="muted">Tus marcas y tus fotos viven en este móvil. Guarda una copia (lleva las dos cosas) por si cambias de móvil o borras datos del navegador.</p>
       <div class="row"><button class="sec" data-exportar>⬇️ Exportar</button><button class="sec" data-importar>⬆️ Importar</button></div></div>`],
     ['instalar', '📲', 'Instalar en el móvil', () => `<div class="card">${instalarBtnHTML()}<ol class="pasos"><li><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».</li>
-      <li><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio». Hazlo antes de marcar sitios: la app instalada empieza de cero.</li>
+      <li><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio». Hazlo antes de marcar sitios: la app instalada empieza de cero. Sin instalar, Safari puede borrar tus marcas si pasas una semana sin abrirla.</li>
       <li>Ábrela una vez con conexión: desde entonces funciona sin ella (las calles del mapa, solo las zonas que hayas visto).</li></ol></div>`],
     ['datos', '📚', 'Sobre los datos', () => `<div class="card"><p>Cada sitio lleva su fuente. Lo marcado con <span class="ver">⚠️ VERIFICAR</span> está pendiente de comprobar (coordenadas, horarios, precios o accesos): confírmalo antes de ir.</p>
       <p class="muted">Mapa © colaboradores de OpenStreetMap.</p></div>`],
@@ -845,6 +845,7 @@ for (const x of ['visibilitychange', 'pageshow', 'focus']) addEventListener(x, r
 
 // (v193) Instalar con un toque donde el navegador lo ofrece (Chrome en Android); en iPhone, los pasos.
 let instalarEv = null;
+const esIphone = () => /iPhone|iPad/.test(navigator.userAgent);
 const yaInstalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const instalarBtnHTML = () => instalarEv ? '<button data-instalar>📲 Instalar ahora</button>' : '';
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalarEv = e; if (bvPaso === 3 && document.querySelector('.bv')) pintarBienvenida(); });

@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v194 · Revisada como iPhone y como Android (2026-12-26)
+- Campos de 16 px o más: Safari ya no hace zoom solo al buscar, escribir el código o elegir orden.
+- Botones pequeños agrandados (Quiero ir, 📷 📤 🗺️, desplegar, ajustes del grupo, plan): 42 px o más.
+- Modo oscuro: el calendario y las listas del móvil siguen el tema. Cine: el orden de las películas ya no sale cortado.
+- iPhone: la invitación avisa de instalar primero y da el código; «Instalar» explica que Safari puede borrar lo no instalado.
+- Prueba nueva: `moviles.js`. Safari de verdad sigue sin probar (aquí solo hay Chromium).
+
 ## v193 · Repaso antes de compartirla con amistades (2026-12-26)
 - La app abierta en segundo plano no cambiaba de día: seguían «Hoy», los eventos y la palabra de la semana anteriores. Ahora se pone al día al volver.
 - WhatsApp enseña una tarjeta con dibujo y texto al pegar el enlace (`og:`, `icons/compartir.png`).

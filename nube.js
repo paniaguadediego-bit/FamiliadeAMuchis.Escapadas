@@ -115,7 +115,7 @@ function invitacionHTML() {
   const i = invitacion(); if (!i) return '';
   const n = i.nombre ? `«${esc(i.nombre)}»` : 'un grupo', bot = !NUBE.user ? '<button data-nube="entrar">Entrar con Google</button>' : `<button data-nube="aceptar" ${NUBE.ocupado ? 'disabled' : ''}>Unirme</button>`;
   return `<section class="gr-h gr-te"><h2>Te invitan a ${n}</h2><p>${NUBE.user ? 'Verás sus planes y lo que quiere hacer cada persona, y verán lo que marques.' : 'Entra con tu cuenta de Google y después toca «Unirme».'}</p>
-    <div class="gr-te-b">${bot}<button class="sec" data-nube="noinvita">Ahora no</button></div></section>`;
+    <div class="gr-te-b">${bot}<button class="sec" data-nube="noinvita">Ahora no</button></div>${esIphone() && !yaInstalada() ? `<p class="gr-te-i">¿La quieres en tu pantalla de inicio? Instálala primero y, ya en ella, ve a Grupo y escribe el código <b>${codigoBonito(i.id)}</b>.</p>` : ''}</section>`;
 }
 async function buscarGrupo() {
   try {
