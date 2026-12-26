@@ -202,7 +202,7 @@
 .pn .portada-bot button:nth-child(2) { --c: #ff7a59; } .pn .portada-bot button:nth-child(3) { --c: #cdb0f2; grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; min-height: 52px; }
 .pn .portada-bot i { display: none; } .pn .portada-bot b { font-size: 2.1rem; font-weight: 900; font-stretch: 75%; line-height: 1; color: inherit; } .pn .portada-bot small { font-size: .8rem; font-weight: 600; color: inherit; opacity: 1; }
 .pn .portada-bot button:nth-child(3) b { flex: none; font-size: 1.35rem; } .pn .portada-bot button:nth-child(3) small { font-size: .98rem; }
-[data-nuevo] .palabra-c { border: 0; border-radius: 20px; background: var(--bloque); box-shadow: none; }
+[data-nuevo] .pn-cab .palabra-c { margin: -4px 0 12px; } [data-nuevo] .palabra-c { border: 0; border-radius: 20px; background: var(--bloque); box-shadow: none; }
 @media (max-width: 300px) { .pn { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 7rem auto auto; } .pn .portada-h { grid-area: 1 / 1 / 2 / 3; } .pn .portada-bot button:nth-child(-n+2) { min-height: 5rem; } }
 
 /* Franjas de las semanas, ¡Nuevo! y avisos: un color liso, sin textura, sombra ni línea al lado */

@@ -1,5 +1,8 @@
 # PROGRESO
 
+## v187 · La palabra canaria, más arriba (2026-12-26)
+- Pedido del usuario: en Planes, la palabra canaria de la semana va justo debajo del tiempo y el próximo festivo (antes, debajo del mosaico).
+
 ## v186 · Proponer un plan, sin día puesto (2026-12-26)
 - El botón «Proponer un plan» de Planes daba por hecho el próximo sábado y metía el formulario dentro de ese día (en sábado, en «Hoy»). Ahora sale suelto, encima de los días, y con el día vacío.
 - Tocar un día de la tira lo pone en el formulario. Sin día no se propone, y se dice junto al campo. El botón «Plan» de cada día sigue igual.

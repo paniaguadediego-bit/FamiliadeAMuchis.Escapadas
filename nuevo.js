@@ -310,7 +310,7 @@ function portadaChips(z, t) {
 }
 // Portada en mosaico: la foto limpia (solo el nombre del sitio) y los tres datos en bloques de color al lado y debajo.
 function portadaNuevaHTML({ saludo, fecha, z, t, s0, fotos }) {
-  return `<div class="pn-cab"><h2 class="portada-hola">${esc(saludo)}</h2><div class="portada-l"><span>${esc(fecha)}</span></div>${guInvita()}${portadaChips(z, t)}</div>
+  return `<div class="pn-cab"><h2 class="portada-hola">${esc(saludo)}</h2><div class="portada-l"><span>${esc(fecha)}</span></div>${guInvita()}${portadaChips(z, t)}${palabraHTML()}</div>
     <div class="pn"><div class="portada-h" data-pase>${fotos}${s0 ? `<button class="pf-ir" data-irficha="${esc(s0.id)}" aria-label="Ver ${esc(s0.nombre)}"></button><div class="portada-tx"><div class="pf-nom" aria-hidden="true"><b data-pfnom>${esc(s0.nombre)}</b><span class="pf-cred">Foto: Wikimedia Commons</span></div></div>` : ''}</div>${portadaBotones()}</div>`;
 }
 // Teatro: carteles por semana, cada día de la semana con su color; el primero de la semana más cercana, a lo ancho y con su foto.

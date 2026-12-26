@@ -42,7 +42,7 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
 ## Pestañas
 - **Planes** (`viewFindeS5`) = portada + `agendaHTML`. Portada: `portadaHTML` reúne los datos y `portadaNuevaHTML` pinta el mosaico `.pn` (foto que abre su ficha, tiempo de
   la zona favorita con `zonaPortada`, y `portadaBotones`: hoy, este finde, próximo plan; cuentan con `listaEventos`, igual que Eventos). Fotos de una en una y solo ya cargadas
-  (`pfPide`/`pfPon`, con `PF_BASE` de repuesto). Debajo, 📖 palabra canaria (`palabraHTML`; `palabras.js`, cada una con su `lunes`; dic. 2026 + 52 de 2027, luego se repiten;
+  (`pfPide`/`pfPon`, con `PF_BASE` de repuesto). Entre el tiempo y el festivo y la foto, 📖 palabra canaria (`palabraHTML`; `palabras.js`, cada una con su `lunes`; dic. 2026 + 52 de 2027, luego se repiten;
   la genera `herramientas/palabras_acl.py`).
   Agenda: días de `agendaDias` (sin elegir, hoy y el finde con su puente; al tocar uno, `calSel`, `[data-agsel]`, SOLO ese día), `agendaDiaHTML`, planes con
   `planCartelHTML` y «¿Vamos?» (`data-carrusel="a"`: el formulario sale en ese día y con esa fecha). `ladoX` recuerda lo deslizado de lado.

@@ -211,7 +211,7 @@ function portadaHTML() {
   // (v60) Pase de fotos de la isla en fundido (Wikimedia Commons, las de sus fichas). (v159) Solo se enseña la que ya ha cargado.
   if (portadaId !== PF_BASE && !PF_OK.has(portadaId)) portadaId = PF_BASE;
   const s0 = sitio(portadaId), fotos = pfImg(portadaId, true);
-  return portadaNuevaHTML({ saludo: saludo + nombre, fecha: mayus(fecha), z, t, s0, fotos }) + palabraHTML();
+  return portadaNuevaHTML({ saludo: saludo + nombre, fecha: mayus(fecha), z, t, s0, fotos });
 }
 function palabraHTML() {
   const w = palabraSemana(); if (!w) return '';
