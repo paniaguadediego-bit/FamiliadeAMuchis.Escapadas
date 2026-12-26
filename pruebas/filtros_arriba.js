@@ -21,7 +21,7 @@ const P = require('./comun'), { ok } = P;
   // Abrir uno por enlace o buscador desde otra vista
   await ev(() => { const b = document.createElement('button'); b.dataset.irficha = 't-lejos'; document.body.append(b); b.click(); b.remove(); }); await p.waitForTimeout(900); di('abrir uno lejano desde el buscador lo enseña', await p.locator('#f-t-lejos[open]').isVisible());
   // Teatro
-  await P.tab(p, 'teatro'); di('Teatro, estos días: solo lo cercano', await hay('t-obra') === 1 && await hay('t-obra2') === 0 && await bien()); await toca('[data-evsec="luego"]'); await toca(`[data-evmes="${await mes(40)}"]`); di('y más adelante, el resto', await hay('t-obra2') === 1 && await p.locator('.ficha.fila').evaluateAll(l => l.every(f => catDe(sitio(f.dataset.ficha)) === 'teatro')));
+  await P.tab(p, 'teatro'); await toca('[data-plegar="0"]'); di('Teatro, estos días: solo lo cercano', await hay('t-obra') === 1 && await hay('t-obra2') === 0 && await bien()); await toca('[data-evsec="luego"]'); await toca(`[data-evmes="${await mes(40)}"]`); di('y más adelante, el resto', await hay('t-obra2') === 1 && await p.locator('.ficha.fila').evaluateAll(l => l.every(f => catDe(sitio(f.dataset.ficha)) === 'teatro')));
   // Filtros de Eventos
   await P.tab(p, 'eventos'); await toca('[data-evfiltros]'); await toca('[data-evcat="musica"]'); di('tocar un tipo deja solo ese', await ev(() => [...leerCats()].join() === 'musica')); await toca('[data-evcat="expo"]'); di('otro se suma', await ev(() => leerCats().size === 2)); di('panel a lo ancho', await bien()); await P.captura(p, `vistas_filtros_ev_${w}`);
   await toca('[data-evcats="todas"]'); di('Todo', await ev(() => leerCats().size === catsEventos().length));

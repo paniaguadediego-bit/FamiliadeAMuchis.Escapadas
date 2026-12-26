@@ -375,12 +375,13 @@ function viewCultura() {
   const lista = eventosEntre(ra, rb).filter(([s]) => catDe(s) === culSec && pasaFav(s));
   const sab = proximoSabado(), semanas = {}, siguen = lista.filter(([, f]) => sigueAbierto(f, ra));
   lista.filter(([, f]) => !sigueAbierto(f, ra)).forEach(([s, f]) => { const ini = f[0] < ra ? ra : f[0], sb = sabadoDe(ini); (semanas[sb] = semanas[sb] || []).push([s, f]); });
+  // (v189, pedido del usuario) De entrada, abierto solo «Este finde y estos días».
   teatroGrande(semanas[Object.keys(semanas).sort()[0]] || []);
   const titulo = sb => sb === sab ? 'Este finde y estos días' : sb === isoMas(sab, 7) ? 'La semana que viene' : `Semana del finde ${+sb.slice(8)}-${+isoMas(sb, 1).slice(8)} de ${new Date(sb + 'T12:00').toLocaleDateString('es-ES', { month: 'long' })}`;
   return nov + focoHTML(lista) + `<p class="muted cuenta-lista">${lista.length} ${lista.length === 1 ? 'obra' : 'obras'} en las próximas 2 semanas</p>
     <div class="cine-lista cul-fondo">
     <div class="fila-lista">${lista.length > 1 ? '<span class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></span>' : ''}</div>
-    ${lista.length ? Object.keys(semanas).sort().map((sb, i) => { const k = culSec + ':' + sb; return semHTML(k, sb === sab ? 'sem-hoy' : 'sem-' + i % 5, titulo(sb), String(semanas[sb].length), semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5), semAbierta(k, i < 2)) + (i ? '' : sigueHTML('teatro:sigue', siguen)); }).join('') + (Object.keys(semanas).length ? '' : sigueHTML('teatro:sigue', siguen))
+    ${lista.length ? Object.keys(semanas).sort().map((sb, i) => { const k = culSec + ':' + sb; return semHTML(k, sb === sab ? 'sem-hoy' : 'sem-' + i % 5, titulo(sb), String(semanas[sb].length), semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5), semAbierta(k, sb === sab)) + (i ? '' : sigueHTML('teatro:sigue', siguen)); }).join('') + (Object.keys(semanas).length ? '' : sigueHTML('teatro:sigue', siguen))
       : sinFavHTML() || `<div class="card muted">No hay teatro ni espectáculos estas 2 semanas.</div>`}</div>
     ${pieT}`;
 }

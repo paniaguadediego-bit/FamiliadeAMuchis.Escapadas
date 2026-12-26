@@ -1,5 +1,8 @@
 # PROGRESO
 
+## v189 · Teatro, plegado (2026-12-26)
+- Pedido del usuario: en Teatro, «También sigue abierto», «La semana que viene» y «Semana del finde…» salen plegados. Abierto, solo «Este finde y estos días».
+
 ## v188 · Un solo «Más adelante» en Eventos (2026-12-26)
 - Pedido del usuario: fuera el botón «Ver lo que viene más adelante» del final de «Estos días», que repetía el de arriba. También en Teatro, por lo mismo.
 
