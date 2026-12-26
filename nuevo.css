@@ -427,3 +427,8 @@ html[data-nuevo] body :is(input:not([type="checkbox"]):not([type="radio"]), sele
 .fi-alm, .fi-gente { display: flex; flex-wrap: wrap; gap: 8px 16px; } .fi-alm > span, .fi-gente > span { display: inline-flex; align-items: center; gap: 6px; } .fi-gente { margin-top: 12px; }
 .fi-ado { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px 6px; } .fi-ado span { display: grid; justify-items: center; text-align: center; } .fi-ado small { font-size: .74rem; line-height: 1.15; overflow-wrap: anywhere; }
 .fi-como { margin-top: 18px; }
+
+/* (v200) vecinos y encargos de la finca */
+[data-nuevo] #view .fi-boca { position: absolute; right: 3%; top: 1.6%; width: auto; max-width: 62%; min-height: 40px; margin: 0; padding: 7px 12px; border: 2px solid #1b1026; border-radius: 14px; background: #fff; color: #1b1026; font-size: .88rem; font-weight: 700; line-height: 1.2; text-align: left; white-space: normal; }
+.fi-boca::after { content: ''; position: absolute; right: 26px; bottom: -9px; width: 13px; height: 13px; background: #fff; border: solid #1b1026; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fi-enc { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--bloque); } .fi-enc > span { flex: 1; min-width: 0; } .fi-enc small { display: block; color: var(--muted); font-size: .86rem; } [data-nuevo] #view .fi-enc button { width: auto; margin: 0; } [data-nuevo] #view .fi-enc button:disabled { opacity: .55; } .fi-alm small { color: var(--muted); }

@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v200 · 🥔 Vecinos y encargos en la finca (2026-12-26)
+- Cuatro vecinos por turnos, con bocadillo (tocarlo cambia el dicho): Cho Bartolo, Cha Candelaria, el pastor y Pepe Benavente (homenaje).
+- Encargos cada 5 días, con el siguiente anunciado; despensa; animales y verbena según las entregas; compartir una foto de la finca.
+- Pedidos por el usuario y no retratados: Tatatito (particular), el padre Báez y el señor de «me lo cargo al hombro» (fallecidos; la frase salió de un duelo). Quedan los dichos en vecinos inventados.
+
 ## v199 · 🥔 La finca del grupo (2026-12-26)
 - Juego en Grupo → La finca: 25 parcelas para todos, a ritmo de días. Plantar, regar y cosechar con un toque; tu personaje va hasta allí y se ve quién ha pasado hoy.
 - 8 cultivos: 5 se abren cosechando y 3 visitando municipios. Cada municipio visitado trae un adorno (drago de Icod, pirámide de Güímar…).

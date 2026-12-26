@@ -127,6 +127,12 @@ service cloud.firestore {
             && request.resource.data.keys().hasOnly(['cosecha', 'actualizado'])
             && request.resource.data.cosecha is map && request.resource.data.cosecha.size() <= 8
             && request.resource.data.actualizado is number));
+        // Entregas de encargos (v200): e-{día}. Se crean una vez y no se cambian.
+        allow create: if esMiembro(gid) && fid.matches('^e-[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['cultivo', 'n', 'quien', 'creado'])
+          && request.resource.data.cultivo in ['papa', 'millo', 'tomate', 'vina', 'platano', 'calabaza', 'aguacate', 'strelitzia']
+          && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 4
+          && request.resource.data.quien == yo() && request.resource.data.creado is number;
         allow delete: if esMiembro(gid) && fid.matches('^p([0-9]|1[0-9]|2[0-4])$');
       }
 

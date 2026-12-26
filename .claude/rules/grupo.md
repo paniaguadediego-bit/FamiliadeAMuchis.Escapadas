@@ -29,3 +29,5 @@ paths:
 - 🥔 La finca (v199): `grupos/{gid}/finca/p0…p24` {cultivo, plantado, quien, riegos: {día: uid}} (las toca cualquiera) y `j-{uid}` {cosecha} (solo la suya).
   Un riego por día y parcela; crece al día siguiente; nada se seca. Semillas por cosechas de todos (`c`) o municipios visitados (`m`); un adorno por municipio.
   Regar = `update` de solo ese día, para no pisar cambios de otra persona. Sin grupo o sin permiso, `esc.finca` en el móvil. Cultivo nuevo: también en las reglas. Prueba: `pruebas/finca.js`.
+  Encargos (v200): cada 5 días un vecino pide algo (`fiEncargo`, igual para todo el grupo); entregar crea `e-{día}` {cultivo, n, quien, creado} una sola vez; despensa = cosechado − entregado; animales por entregas (`FI_LOGROS`).
+  Vecinos inventados. No retratar a particulares ni a personas fallecidas, ni atribuir a nadie real frases que no consten (Pepe Benavente, artista público: solo el título de su programa).

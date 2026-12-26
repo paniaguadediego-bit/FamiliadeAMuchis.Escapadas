@@ -97,6 +97,20 @@ def tajinaste(L): [hoja(L, 32, 58, a, b, '#8fae7a') for a, b in ((-20, -8), (20,
 def sombrilla(L): L.ova(32, 56, 24, 5, '#ecd49a'); tallo(L, 32, 18, 56, '#f7f1e6', 4); L.pol([(6, 30), (14, 16), (32, 8), (50, 16), (58, 30)], '#f28a1e'); L.pol([(22, 30), (26, 12), (32, 8), (38, 12), (42, 30)], '#f7f1e6')
 AD = dict(maceta=maceta, drago=drago, faro=faro, basilica=basilica, piramide=piramide, auditorio=auditorio, torre=torre, barca=barca, barril=barril, pino=pino, molino=molino, vela=vela, almendro=almendro, charco=charco, tajinaste=tajinaste, sombrilla=sombrilla)
 for k, f in AD.items(): D[k] = pieza(f)
+# --- vecinos (v200): inventados, salvo el homenaje a Pepe Benavente, cantante de verbenas. Sin parecido con particulares ---
+P = av.PIEL
+def bartolo(L):  # carga con un saco de papas
+    L.ova(47, 33, 11, 10, '#c9a56a'); L.pol([(44, 21), (52, 20), (51, 26), (45, 26)], '#a8844c'); av.cuerpo(L, P[1], pant='#4a5a7a', camisa='#c0392b', bota='#3a2a22'); av.cabeza(L, P[1], '#4a2c16', cej='#d5d3da', b='risa'); L.pol([(26, 33.5), (38, 33.5), (36, 36), (28, 36)], '#d5d3da')
+    av.sombrero(L, '#2b2430', '#c0392b', ala=15)
+def pastor(L):  # manta esperancera y lata de salto
+    L.pol([(50, 8), (52, 8), (53, 62), (51, 62)], '#8a5a36'); av.cuerpo(L, P[2], pant='#6b5a48', camisa='#f3ead8', bota='#4a2f20'); L.pol([(22, 32), (42, 32), (47, 53), (17, 53)], '#efe3cc'); L.pol([(18, 48), (46, 48), (46.6, 50.5), (17.4, 50.5)], '#2f4f7a'); av.cabeza(L, P[2], '#3a2416', cej='#4a3a30'); av.sombrero(L, '#5a4636', '#2a1c16')
+def candelaria(L):
+    av.cuerpo(L, P[1], falda='#7a4f8a', camisa='#f7f1e6', bota='#2b2430'); av.delantal(L, '#fbf6ee'); av.cabeza(L, P[1], '#4a2c16', cej='#b9b2c0', b='risa'); av.panuelo_cab(L, '#d9a441'); L.ova(48, 47, 8, 6, '#b5854a'); [L.ova(x, 42, 3, 3, c) for x, c in ((44, '#e2402f'), (49, '#f5c33b'), (53, '#6fb54a'))]
+def benavente(L):  # traje de verbena y micrófono
+    av.cuerpo(L, P[1], pant='#26222e', camisa='#2f55b8', bota='#15121a'); L.pol([(29, 32), (35, 32), (32, 41)], '#ffffff'); [L.px(x, y, '#ffe27a', 2, 2) for x, y in ((25, 36), (37, 38), (26, 42), (38, 34))]; av.cabeza(L, P[1], '#4a2c16', cej='#3a2a26', b='risa'); av.flequillo(L, 'raya', '#3a2a26')
+    L.pol([(44, 40), (47, 38), (52, 47), (49, 48)], '#26222e'); L.ova(44, 37, 4, 4, '#c9ced8')
+def gallina(L): L.pol([(14, 34), (6, 26), (10, 44)], '#b5622f'); L.ova(28, 42, 17, 13, '#c9743a'); L.ova(26, 41, 9, 7, '#a8572a'); L.ova(44, 28, 8, 9, '#d98a4c'); L.pol([(39, 21), (42, 14), (45, 19), (48, 14), (50, 22)], '#e2402f'); L.pol([(51, 27), (59, 30), (51, 33)], '#f5c33b'); L.px(46, 25, '#1b1026', 3, 3); [L.px(x, 54, '#f0a030', 2, 7) for x in (24, 32)]
+for f in (bartolo, pastor, candelaria, benavente, gallina): D[f.__name__] = pieza(f)
 if __name__ == '__main__':
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ks = list(D); fil = -(-len(ks) // 8); o = Image.new('RGBA', (512, fil * 64))
     for i, k in enumerate(ks): o.paste(D[k], (i % 8 * 64, i // 8 * 64))

@@ -48,7 +48,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `festivos.js` + `data/festivos.json`: festivos (BOE) y locales (BOC). `islas.js`: islas (solo Tenerife activa) y `MUNI`.
 - `favoritos.js`: 📍 tu zona (un botón y una ventana: `zonaBtnHTML`, `abrirZona`), 💛 teatros y cines, y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
-- `juego.js` + `icons/finca.png`: 🥔 la finca del grupo (`viewFinca`, `tocarParcela`, `CULTIVOS`, `ADORNOS`), dibujos de `herramientas/finca.py`; reglas en `.claude/rules/grupo.md`.
+- `juego.js` + `icons/finca.png`: 🥔 la finca del grupo (`viewFinca`, `tocarParcela`, `CULTIVOS`, `ADORNOS`, `VECINOS`, `fiEncargo`), dibujos de `herramientas/finca.py`; reglas en `.claude/rules/grupo.md`.
 - `misfotos.js`: 📷 tu foto en un sitio, solo en el móvil (IndexedDB `esc-fotos`, `MIS_FOTOS`; nunca a Firestore ni a terceros) y en la copia.
 - `guia.js`: 👣 guía para quien no conoce la app: pantallas en miniatura (`GUIA_PANT`), recorridos sobre la app de verdad (`GUIA_REC`), dudas (`GUIA_DUDAS`), invitación en Planes y enlace `#guia`.
 - `movimiento.js`: entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
