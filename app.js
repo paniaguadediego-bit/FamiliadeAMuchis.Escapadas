@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v191';
+const VERSION = 'v192';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -252,6 +252,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-comp
 function abrirEnlace() {
   const h = decodeURIComponent(location.hash.slice(1)); if (!h || !SITIOS.length) return;
   if (h === 'guia') ir('guia'); // (v179) enlace para mandar la guía a alguien
+  else if (/^g=/.test(h)) recibirInvitacion(h); // (v192) invitación a un grupo
   else if (h.startsWith('f=') && sitio(h.slice(2))) { const b = document.createElement('button'); b.dataset.irficha = h.slice(2); b.hidden = true; document.body.append(b); b.click(); b.remove(); }
   else if (/^d=\d{4}-\d{2}-\d{2}$/.test(h) && typeof calSel !== 'undefined') { calSel = h.slice(2); ir('finde'); setTimeout(() => { const x = document.querySelector('.pl-agenda'); if (x) x.scrollIntoView({ block: 'start' }); }, 300); }
   else if (h.startsWith('f=') && (!AGENDAS_LISTAS || (h.startsWith('f=g-') && grupoEsperado() && !NUBE.propiosListos))) return; // (v145) aún falta por cargar: se reintenta

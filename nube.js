@@ -100,12 +100,30 @@ function nuevoCodigo() {
 const codigoBonito = c => c ? c.slice(0, 4) + '-' + c.slice(4) : '';
 const limpiarCodigo = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
+// (v192) Invitación por enlace: #g=CODIGO~Nombre. Se guarda en el móvil hasta unirse (entrar con Google tarda) y nunca une sin tocar «Unirme».
+const K_INVITA = 'esc.invita', invitacion = () => load(K_INVITA, null), quitarInvitacion = () => { try { localStorage.removeItem(K_INVITA); } catch {} };
+const enlaceGrupo = g => urlApp('g=' + g.id + '~' + encodeURIComponent(g.nombre).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16)));
+function recibirInvitacion(h) {
+  const m = /^g=([^~]*)~?(.*)$/s.exec(h), id = limpiarCodigo(m && m[1]);
+  if (id.length !== 8) { NUBE.msg = 'El enlace de la invitación está incompleto. Pide que te lo manden otra vez.'; return ir('grupo'); }
+  NUBE.msg = '';
+  if ((NUBE.misGrupos || []).some(g => g.id === id)) cambiarGrupo(id); // ya estás dentro
+  else save(K_INVITA, { id, nombre: m[2].trim().slice(0, 60) });
+  ir('grupo');
+}
+function invitacionHTML() {
+  const i = invitacion(); if (!i) return '';
+  const n = i.nombre ? `«${esc(i.nombre)}»` : 'un grupo', bot = !NUBE.user ? '<button data-nube="entrar">Entrar con Google</button>' : `<button data-nube="aceptar" ${NUBE.ocupado ? 'disabled' : ''}>Unirme</button>`;
+  return `<section class="gr-h gr-te"><h2>Te invitan a ${n}</h2><p>${NUBE.user ? 'Verás sus planes y lo que quiere hacer cada persona, y verán lo que marques.' : 'Entra con tu cuenta de Google y después toca «Unirme».'}</p>
+    <div class="gr-te-b">${bot}<button class="sec" data-nube="noinvita">Ahora no</button></div></section>`;
+}
 async function buscarGrupo() {
   try {
     const q = await NUBE.db.collection('grupos').where('miembros', 'array-contains', NUBE.user.uid).get();
     const ids = q.docs.map(d => d.id);
     NUBE.misGrupos = q.docs.map(d => ({ id: d.id, nombre: d.data().nombre || 'Grupo', icono: d.data().icono || '', n: (d.data().miembros || []).length }));
     let gid = null; try { gid = localStorage.getItem(K_GRUPO); } catch {}
+    const inv = invitacion(); if (inv && ids.includes(inv.id)) { gid = inv.id; quitarInvitacion(); } // ya estabas en ese grupo
     if (!ids.includes(gid)) gid = ids[0] || null;
     if (gid) seguirGrupo(gid);
     seguirMisGrupos();
@@ -162,7 +180,7 @@ async function cargarMiembros() {
 const SIN_RED = 'Sin conexión: para crear un grupo o unirte hace falta internet. Lo que has escrito se queda aquí.';
 async function entrarEn(gid, escritura, malo) {
   NUBE.msg = ''; NUBE.ocupado = true; repintarNube();
-  const ya = escritura.then(() => { NUBE.msg = ''; NUBE.abrirOtro = false; borrarBorrador(/^(codigo|nombre-grupo)$/); cambiarGrupo(gid); });
+  const ya = escritura.then(() => { NUBE.msg = ''; NUBE.abrirOtro = false; borrarBorrador(/^(codigo|nombre-grupo)$/); const i = invitacion(); if (i && i.id === gid) quitarInvitacion(); cambiarGrupo(gid); });
   try { await conLimite(ya, 12000); }
   catch (e) { NUBE.msg = e && e.message === 'tiempo' ? 'La conexión va muy lenta. El grupo aparecerá solo en cuanto responda.' : malo(e); }
   NUBE.ocupado = false; repintarNube();
@@ -195,7 +213,7 @@ async function salirGrupo() {
 }
 async function compartirCodigo() {
   const g = NUBE.grupo; if (!g) return;
-  const txt = `Únete a «${g.nombre}» en Escapadas: abre ${location.origin}${location.pathname.replace(/[^/]*$/, '')} → 👥 Grupo → «Unirme con código» y escribe ${codigoBonito(g.id)}`;
+  const txt = `Únete a «${g.nombre}» en Escapadas: ${enlaceGrupo(g)}\nEntra con Google y toca «Unirme». Si te pide un código: ${codigoBonito(g.id)}`;
   try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(txt); alert('Copiado. Pégalo en WhatsApp.'); } catch { prompt('Copia este mensaje:', txt); }
 }
@@ -325,6 +343,8 @@ function viewNube() {
   if (NUBE.estado === 'error') return aviso;
   if (NUBE.estado !== 'lista' && !navigator.onLine) return '<div class="vacio"><div class="grande">👥</div><p class="big">Sin conexión</p><p class="muted">El grupo aparecerá solo cuando vuelva internet. Lo demás funciona igual, y tus marcas se guardan en el móvil.</p></div>';
   if (NUBE.estado !== 'lista') return '<div class="vacio"><div class="grande">⏳</div>Conectando…<p class="muted">Mientras tanto, lo demás ya funciona. Si tarda, mira si tienes conexión.</p></div>';
+  if (!NUBE.user && invitacion()) return `${aviso}${invitacionHTML()}<div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>
+    <p class="muted">El grupo ve tu nombre, tu emoji y lo que marques; tu correo no se enseña a nadie.</p>`;
   if (!NUBE.user) return `<div class="vacio"><div class="grande">👥</div><p class="big">Escapadas en grupo</p>
     <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para crear tu grupo o unirte al de tu gente con su código.</p></div>
     <div class="card"><b>Qué ganas al entrar</b>${VENTAJAS_GRUPO}</div>
@@ -339,7 +359,7 @@ function viewNube() {
       <p class="muted">Tu color</p><div class="elige">${COLORES.map(c => `<button class="color ${p.color === c ? 'on' : ''}" data-pfcolor="${c}" style="background:${c}" aria-label="Color"></button>`).join('')}</div>
       <button data-nube="perfil">Guardar</button></div>`;
   const yo = `<div class="card row yo">${carita(p)}<div style="flex:1"><b>${esc(p.nombre)}</b><div class="muted">${esc(NUBE.user.email || '')}</div></div><button class="sec mini" data-nube="editar">✏️</button></div>`;
-  if (!NUBE.grupo) return `${yo}${aviso}
+  if (!NUBE.grupo) return `${yo}${aviso}${invitacionHTML()}
     <h2>👥 Grupo</h2>
     <div class="card"><b>Qué ganas en un grupo</b>${VENTAJAS_GRUPO}</div>
     <div class="card"><p>¿Alguien te ha pasado un código? Escríbelo aquí:</p>
@@ -359,7 +379,7 @@ function viewNube() {
   // (v150) Los planes, antes del pasaporte; y si aún no hay nadie más en el grupo, el código para invitar también.
   const invitar = `<div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
       <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>`;
-  return grupoNuevoHTML({ yo, aviso, g, ms, mis, otros });
+  return grupoNuevoHTML({ yo, aviso: aviso + invitacionHTML(), g, ms, mis, otros });
 }
 document.addEventListener('click', e => {
   const em = e.target.closest('[data-pfemoji]'), co = e.target.closest('[data-pfcolor]');
@@ -367,6 +387,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-nube]'); if (!b) return;
   const a = b.dataset.nube, val = id => (document.getElementById(id) || {}).value;
   if (a === 'entrar') entrarGoogle();
+  else if (a === 'aceptar') { const i = invitacion(); if (i) unirseGrupo(i.id); }
+  else if (a === 'noinvita') { quitarInvitacion(); NUBE.msg = ''; render(); }
   else if (a === 'salir') salirCuenta();
   else if (a === 'editar') { NUBE.editarPerfil = true; render(); }
   else if (a === 'perfil') guardarPerfil(val('pf-nombre'), NUBE.perfil.emoji, NUBE.perfil.color);

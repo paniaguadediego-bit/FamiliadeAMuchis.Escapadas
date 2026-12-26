@@ -32,7 +32,7 @@ const GUIA_REC = [
     { v: 'grupo', sel: '#tabs [data-tab="grupo"]', t: 'El grupo es opcional', x: 'Todo lo demás funciona sin cuenta. Sirve para no preguntar por WhatsApp «¿y a ti qué te apetece?».' },
     { v: 'grupo', demo: 'ganas', t: 'Cada cual marca lo suyo', x: 'Ana y Leo quieren ir al mismo sitio. Toca tú también «Quiero ir».' },
     { v: 'grupo', demo: 'plan', t: 'Alguien propone y los demás se apuntan', x: 'Se propone desde la ficha de un sitio, con «Proponer plan». Prueba a apuntarte.' },
-    { v: 'grupo', sel: '[data-nube="entrar"], [data-nube="crear"], [data-nube="compartir"]', t: 'Para empezar', x: 'Una persona crea el grupo y pasa el código. El resto entra con Google y lo escribe.' },
+    { v: 'grupo', sel: '[data-nube="entrar"], [data-nube="crear"], [data-nube="compartir"]', t: 'Para empezar', x: 'Una persona crea el grupo y toca «Invitar». El resto abre el enlace, entra con Google y toca «Unirme».' },
     { v: 'grupo', t: 'Qué ven de ti', x: 'Tu nombre, tu emoji y lo que marques, con tus notas. Tu correo, no. Tus fotos tampoco: se quedan en tu móvil.' }] }
 ];
 const GUIA_DUDAS = [
@@ -81,7 +81,7 @@ const GUIA_PANT = [
     { h: `<span class="mv-dias">${mz(['Hoy<b>1</b>', 'Sáb<b>2</b>', 'Dom<b>3</b>', 'Lun<b>4</b>'])}</span>`, sel: '.tira-dias', t: 'Elige el día', x: 'La fila se desliza: hay dos semanas.' },
     { h: `<span class="mv-2 mv-k">${mz(['Concierto en la plaza', 'Romería'])}</span>`, sel: '#view .ficha > summary', t: 'Toca un cartel', x: 'Se abre con el sitio, la fecha y su web, donde están las entradas.' }] },
   { id: 'grupo', v: 'grupo', on: 'grupo', ic: 'grupo', t: 'Grupo', s: 'Para decidir entre todos. Es opcional.', c: 'lila', zonas: [
-    { h: '<span class="mv-cod"><b>👥 Tu gente</b><span class="mv-car"><span>🌋</span><span>🐢</span><span>🦎</span></span><span class="mv-inv">Código <b>Invitar</b></span></span>', sel: '.gr-h, [data-nube="entrar"], [data-nube="crear"]', t: 'Quiénes sois', x: 'Una persona crea el grupo y pasa el código. Se entra con Google; nadie ve tu correo.' },
+    { h: '<span class="mv-cod"><b>👥 Tu gente</b><span class="mv-car"><span>🌋</span><span>🐢</span><span>🦎</span></span><span class="mv-inv">Código <b>Invitar</b></span></span>', sel: '.gr-h, [data-nube="entrar"], [data-nube="crear"]', t: 'Quiénes sois', x: 'Una persona crea el grupo y manda la invitación. Se entra con Google; nadie ve tu correo.' },
     { h: '<span class="mv-plan"><b>Charco de la Laja</b><small>Sábado · van 2</small><i>✓ Voy</i></span>', sel: '.gr-h + .ex-tit', t: 'El próximo plan', x: 'Alguien propone y los demás se apuntan, comentan o votan el día.' },
     { h: '<span class="mv-gan"><b>Con ganas de ir</b><small>Mirador · 🐢 🦎</small></span>', sel: '.gr-gan', t: 'Dónde coincidís', x: 'Lo que cada cual marca con «Quiero ir», junto.' },
     { h: '<span class="mv-pas mv-sello"><b>4</b> de 31 municipios</span>', sel: '.gr-pas, .ms-pasaporte', t: 'Vuestro pasaporte', x: 'Un sello por cada municipio con algún sitio visitado. Funciona también sin grupo.' }] }

@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v192 · La invitación al grupo lleva el código puesto (2026-12-26)
+- «Invitar» manda un enlace (`#g=CÓDIGO~Nombre`): quien lo abre ve «Te invitan a …», entra con Google y toca «Unirme». Sin copiar nada.
+- La invitación se guarda en el móvil hasta unirse o decir «Ahora no»; nunca une sola. El código sigue en el mensaje por si hace falta.
+
 ## v191 · Proponer un plan y el grupo, probados de principio a fin (2026-12-26)
 - Crear grupo o unirse sin red: lo dice (los botones se quedaban apagados, sin explicación); salir del grupo sin red ya no se queda esperando.
 - Al proponer, la pantalla va hasta el plan. «Proponer uno», en Grupo, abre el formulario. Desde la ficha de un sitio, sin día puesto.
