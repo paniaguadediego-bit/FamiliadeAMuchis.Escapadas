@@ -116,14 +116,14 @@ document.addEventListener('click', e => {
 // Al entrar se apunta dónde estabas y cómo tenías las pantallas; al salir vuelve todo igual. Lo que marques de verdad (🔖 ✅ ⭐) y la zona que elijas no se tocan.
 let guDe = null;
 const GU_SETS = () => [abiertas, muniAbiertos, peliAbiertas, evAbiertas, evCerradas, mpTipos, mpMunis, comentAbiertos];
-const GU_CLAVES = ['esc.orden', 'esc.evcats', 'esc.mptipos', 'esc.mpmodo', 'esc.mpmunis', 'esc.cultura', 'esc.cine', 'esc.cineorden'];
+const GU_CLAVES = ['esc.orden', 'esc.evcats', 'esc.mptipos', 'esc.mpmunis', 'esc.cultura', 'esc.cine', 'esc.cineorden'];
 const guFoto = () => ({ tab, y: scrollY, vueltaA, sets: GU_SETS().map(s => [...s]), ls: GU_CLAVES.map(k => localStorage.getItem(k)), mp: { z: MP.z, c: MP.c, sel: MP.sel }, cats: evCats && [...evCats],
-  v: [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] });
+  v: [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, calSel, planForm, planBForm, masSec, mpMunisAbierto, pasAbierto, tZona, escHora] });
 function guLimpia() {
   const d = guDe; if (!d) return; irFicha = null;
   GU_SETS().forEach((s, i) => { s.clear(); d.sets[i].forEach(x => s.add(x)); }); GU_CLAVES.forEach((k, i) => { if (d.ls[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, d.ls[i]); });
   Object.assign(MP, d.mp); evCats = d.cats && new Set(d.cats);
-  [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] = d.v;
+  [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, calSel, planForm, planBForm, masSec, mpMunisAbierto, pasAbierto, tZona, escHora] = d.v;
 }
 // La llama `ir` antes de cambiar de vista.
 function guPasa(t) { if (t === 'guia') { if (!guDe) guDe = guFoto(); } else if (tab === 'guia' && !gu) guDe = null; }

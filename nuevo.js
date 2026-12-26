@@ -84,7 +84,7 @@ const ladoX = {};
 function trasNuevo() {
   const mb = document.getElementById('menubtn'); mb.classList.toggle('abierta', tab === 'mas'); mb.setAttribute('aria-expanded', String(tab === 'mas'));
   document.querySelectorAll('#view [data-lado]').forEach(t => { const k = t.dataset.lado; t.scrollLeft = ladoX[k] || 0; t.addEventListener('scroll', () => { ladoX[k] = t.scrollLeft; }, { passive: true });
-    const b = t.matches('.tira-dias, .cn-tira') && t.querySelector('.on'); if (b && (b.offsetLeft < t.scrollLeft || b.offsetLeft + b.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; });
+    const b = t.matches('.tira-dias, .cn-tira, .mc-fila') && t.querySelector('.on'); if (b && (b.offsetLeft < t.scrollLeft || b.offsetLeft + b.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; });
 }
 const mayus = s => s.replace(/^./, c => c.toUpperCase());
 
@@ -267,14 +267,13 @@ document.addEventListener('click', e => {
 
 // ---------- 🗺️ Mapa (v164): llena la pantalla; cada tipo, con el color que tiene en Explorar ----------
 function mapaNuevoHTML(tiposHay, munis) {
-  const chip = (t, attr, on, n) => `<button class="mc ct-t-${t} ${on ? 'on' : ''}" ${attr}="${t}" aria-pressed="${on}"><i aria-hidden="true"></i>${esc(n)}</button>`;
-  const N = { ...Object.fromEntries(EX_TIPOS), evento: 'Eventos', restaurante: 'Restaurantes' }, filtro = mpModo || mpTipos.size;
+  const N = { ...Object.fromEntries(EX_TIPOS), evento: 'Eventos', restaurante: 'Restaurantes' }, chip = (t, on, n) => `<button class="mc ct-t-${t || 'todo'} ${on ? 'on' : ''}" data-mptipo="${t}" aria-pressed="${on}">${t ? '<i aria-hidden="true"></i>' : ''}${esc(n)}</button>`;
   return `<div class="mc-cab">${selHTML(CARAS_EX, 'mapa', 'Ver los sitios en')}${munis}</div>
-    <div class="mc-fila" data-lado="mapa" role="group" aria-label="Qué ver en el mapa">${filtro ? '<button class="mc todo" data-mptipo="">✕ Quitar</button>' : ''}${Object.keys(MP_MODOS).filter(t => tiposHay.includes(t)).map(t => chip(t, 'data-mpmodo', mpModo === t, N[t])).join('')}${tiposHay.filter(t => !MP_MODOS[t]).map(t => chip(t, 'data-mptipo', !mpModo && mpTipos.has(t), N[t] || tipoNom(t))).join('')}</div>
+    <div class="mc-fila" data-lado="mapa" role="group" aria-label="Qué ver en el mapa">${chip('', !mpTipos.size, 'Todo')}${[...tiposHay].sort((a, b) => MP_DENSOS.includes(b) - MP_DENSOS.includes(a)).map(t => chip(t, mpTipos.has(t), N[t] || tipoNom(t))).join('')}</div>
     <div class="mapa" id="mapa"><div class="mp-vista"><div class="mp-capa"></div></div>
       <div class="mp-bot"><button data-mpz="1" aria-label="Acercar">+</button><button data-mpz="-1" aria-label="Alejar">−</button><button data-mpfit aria-label="Ver toda la isla">⤢</button><button data-mpyo aria-label="Dónde estoy">${icN('cerca')}</button></div>
       <div class="mp-zoom" aria-live="polite"></div><div class="mp-attr">© OpenStreetMap</div><div class="mp-info"></div></div>
-    ${filtro ? '' : '<p class="muted mc-nota">Los senderos y los guachinches salen al elegirlos arriba.</p>'}`;
+    <p class="muted mc-nota"${mpTipos.size ? ' style="visibility:hidden"' : ''}>Los senderos y los guachinches salen al elegirlos arriba.</p>`;
 }
 
 // ---------- cabecera y favoritos (v165) ----------

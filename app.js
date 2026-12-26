@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v183';
+const VERSION = 'v184';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -201,7 +201,7 @@ function pintarTabs() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return;
   // (v180) De la lista de playas al mapa: las mismas playas, no todo otra vez.
-  if (b.dataset.tab === 'mapa' && tab === 'sitios' && fTipo) { ponerModo(MP_MODOS[fTipo] ? fTipo : ''); mpTipos.clear(); if (!MP_MODOS[fTipo]) mpTipos.add(fTipo); save('esc.mptipos', [...mpTipos]); }
+  if (b.dataset.tab === 'mapa' && tab === 'sitios' && fTipo) { mpPon([fTipo]); }
   ir(b.dataset.tab); });
 $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en todo, no solo sitios
 
@@ -559,8 +559,8 @@ document.addEventListener('input', e => {
 // ---------- 🗺️ Mapa propio (sin librerías) ----------
 // Teselas de OpenStreetMap con conexión (se guardan las vistas); sin conexión, la silueta de la isla y los puntos.
 const MPT = 256, MPZ = [9, 16], MPZ_ICONOS = 12; // zoom mínimo y máximo; desde MPZ_ICONOS se ve el icono de cada tipo
-// (v130) Sin Modo pateo ni guachincheo hay muchos menos puntos: los iconos ya desde el zoom 11.
-const mpzIconos = () => mpModo ? MPZ_ICONOS : 11;
+// (v130) Sin senderos ni guachinches hay muchos menos puntos: los iconos ya desde el zoom 11.
+const mpzIconos = () => MP_DENSOS.some(t => mpTipos.has(t)) ? MPZ_ICONOS : 11;
 const mpX = (lon, z) => (lon + 180) / 360 * MPT * 2 ** z;
 const mpY = (lat, z) => { const s = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * MPT * 2 ** z; };
 const mpLon = (x, z) => x / (MPT * 2 ** z) * 360 - 180;
@@ -572,13 +572,19 @@ const ISLA = [[-16.923, 28.342], [-16.84, 28.37], [-16.765, 28.375], [-16.72, 28
   [-16.72, 28.05], [-16.74, 28.08], [-16.82, 28.18], [-16.84, 28.245], [-16.9, 28.3]];
 const MP = { z: null, c: [28.29, -16.6], sel: null, yo: null };
 // Tipos que se ven en el mapa: ninguno elegido = todos; se pueden elegir uno o varios.
-// (v120, pedido del usuario) Senderos y guachinches llenan el mapa: van aparte, en «🥾 Modo pateo» y «🍷 Modo guachincheo»
-// (debajo del mapa). Sin modo, el mapa enseña el resto (con los filtros de arriba); con un modo, solo ese tipo.
-const MP_MODOS = { sendero: ['🥾', 'Modo pateo'], guachinche: ['🍷', 'Modo guachincheo'] };
-const mpTipos = new Set(load('esc.mptipos', []).filter(t => !MP_MODOS[t]));
-let mpModo = MP_MODOS[load('esc.mpmodo', '')] ? load('esc.mpmodo', '') : '';
-const mpVe = t => mpModo ? t === mpModo : !MP_MODOS[t] && (!mpTipos.size || mpTipos.has(t));
-const ponerModo = m => { mpModo = m; save('esc.mpmodo', m); };
+// (v120, pedido del usuario) Senderos y guachinches llenan el mapa: sin nada elegido no salen. (v184) Al elegirlos se suman como los demás tipos.
+const MP_DENSOS = ['sendero', 'guachinche'];
+const mpTipos = new Set([...load('esc.mptipos', []), load('esc.mpmodo', '')].filter(Boolean)); localStorage.removeItem('esc.mpmodo'); // hasta la v183, los dos iban en «modos» aparte
+const mpVe = t => mpTipos.size ? mpTipos.has(t) : !MP_DENSOS.includes(t);
+const mpPon = l => { mpTipos.clear(); l.forEach(t => mpTipos.add(t)); save('esc.mptipos', l); };
+// Al tocar un tipo cambian solo los botones y los puntos: ni la fila se mueve ni el mapa se vuelve a cargar. Si a la vista no queda ninguno, se aleja hasta verlos.
+function mpTocaTipo(k) {
+  mpPon(!k ? [] : mpTipos.has(k) ? [...mpTipos].filter(t => t !== k) : [...mpTipos, k]); MP.sel = null;
+  document.querySelectorAll('[data-mptipo]').forEach(b => { const on = b.dataset.mptipo ? mpTipos.has(b.dataset.mptipo) : !mpTipos.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const n = $('.mc-nota'), el = $('#mapa'); if (n) n.style.visibility = mpTipos.size ? 'hidden' : ''; if (!el) return;
+  const W = el.clientWidth / 2, H = el.clientHeight / 2, z = MP.z, x = mpX(MP.c[1], z), y = mpY(MP.c[0], z);
+  if (puntos().some(s => Math.abs(mpX(s.lon, z) - x) < W && Math.abs(mpY(s.lat, z) - y) < H)) mpDibujar(el); else mpEncuadrar();
+}
 // Municipios que se ven en el mapa (ninguno = todos); al elegirlos, el mapa se encuadra en sus puntos.
 const mpMunis = new Set(load('esc.mpmunis', [])); let mpMunisAbierto = false;
 function mpEncuadrar() {
@@ -605,7 +611,6 @@ function viewMapa() {
   const munis = `<div class="mp-munis"><button class="mp-mu-btn ${mpMunis.size ? 'act' : ''}" data-mpmunis>📍 Municipios${mpMunis.size ? ` (${mpMunis.size})` : ': todos'} ${mpMunisAbierto ? '▴' : '▾'}</button>
     ${mpMunisAbierto ? `<div class="mp-mu-panel">${zonasM.map(([z, Z, ms]) => `<div class="mp-mu-z"><button class="mp-mu-zona" data-mpzona="${z}">${Z.ic} ${esc(Z.nom)}</button>${ms.map(m => `<button class="mp-tipo ${mpMunis.has(m) ? 'on' : ''}" data-mpmuni="${esc(m)}">${esc(m)}</button>`).join('')}</div>`).join('')}
       <div class="mp-mu-pie"><button class="enlace" data-mpmuni="">✕ Todos los municipios</button><button class="mini" data-mpmunis>Ver en el mapa</button></div></div>` : ''}</div>`;
-  const modos = `<div class="mp-modos">${Object.entries(MP_MODOS).filter(([t]) => tiposHay.includes(t)).map(([t, [ic, n]]) => `<button class="mp-modo ${mpModo === t ? 'on' : ''}" data-mpmodo="${t}" aria-pressed="${mpModo === t}"><span>${ic}</span>${n}${mpModo === t ? ' ✓' : ''}</button>`).join('')}</div>`;
   return mapaNuevoHTML(tiposHay, munis); // (v78) solo las primeras veces
 }
 // Los de la agenda solo salen si se elige «Evento» (van al centro de su municipio, aproximados).
@@ -630,9 +635,9 @@ function mpDibujar(el) {
   const ox = mpX(MP.c[1], z) - W / 2, oy = mpY(MP.c[0], z) - H / 2;
   const P = (lat, lon) => [mpX(lon, z) - ox, mpY(lat, z) - oy];
   let h = `<svg class="mp-isla" width="${W}" height="${H}"><path d="M${ISLA.map(([lo, la]) => P(la, lo).map(v => v.toFixed(1)).join(',')).join('L')}Z"/></svg>`;
-  // Trazado del sendero elegido (o de todos los visibles de tipo sendero si solo se ven senderos y hay zoom).
+  // Trazado del sendero elegido (o de todos los visibles de tipo sendero si se han elegido los senderos y hay zoom).
   const trazar = id => { const t = TRAZOS[id]; return t ? `<polyline points="${t.map(([la, lo]) => P(la, lo).map(v => v.toFixed(1)).join(',')).join(' ')}"/>` : ''; };
-  const ids = MP.sel && TRAZOS[MP.sel] ? [MP.sel] : (mpModo === 'sendero' && z >= 12 ? puntos().filter(s => TRAZOS[s.id]).map(s => s.id) : []);
+  const ids = MP.sel && TRAZOS[MP.sel] ? [MP.sel] : (mpTipos.has('sendero') && z >= 12 ? puntos().filter(s => TRAZOS[s.id]).map(s => s.id) : []);
   if (ids.length) h += `<svg class="mp-traza ${MP.sel ? 'sel' : ''}" width="${W}" height="${H}">${ids.map(trazar).join('')}</svg>`;
   for (let tx = Math.floor(ox / MPT) - 1; tx <= Math.floor((ox + W) / MPT) + 1; tx++)
     for (let ty = Math.floor(oy / MPT) - 1; ty <= Math.floor((oy + H) / MPT) + 1; ty++) {
@@ -713,13 +718,12 @@ function mpGestos(el) {
 function mpZoom(el, dz) { MP.z = Math.min(MPZ[1], Math.max(MPZ[0], MP.z + dz)); mpDibujar(el); }
 document.addEventListener('click', e => {
   const el = $('#mapa');
-  const md = e.target.closest('[data-mpmodo]'); if (md) { ponerModo(mpModo === md.dataset.mpmodo ? '' : md.dataset.mpmodo); MP.sel = null; render(); return; }
-  const t = e.target.closest('[data-mptipo]'); if (t) { ponerModo(''); const k = t.dataset.mptipo; if (!k) mpTipos.clear(); else if (mpTipos.has(k)) mpTipos.delete(k); else mpTipos.add(k); save('esc.mptipos', [...mpTipos]); MP.sel = null; render(); return; }
+  const t = e.target.closest('[data-mptipo]'); if (t) { mpTocaTipo(t.dataset.mptipo); return; }
   const v = e.target.closest('[data-vermapa]');
   if (v) { const s = sitio(v.dataset.vermapa); if (s) { MP.sel = s.id; MP.c = [s.lat, s.lon]; MP.z = Math.max(MP.z || 0, 15);
       const t = TRAZOS[s.id]; if (t) { const la = t.map(x => x[0]), lo = t.map(x => x[1]), W = Math.min(innerWidth - 40, 600), H = 380; let z = 16;
         while (z > 10 && (mpX(Math.max(...lo), z) - mpX(Math.min(...lo), z) > W - 60 || mpY(Math.min(...la), z) - mpY(Math.max(...la), z) > H - 60)) z--;
-        MP.c = [(Math.min(...la) + Math.max(...la)) / 2, (Math.min(...lo) + Math.max(...lo)) / 2]; MP.z = z; } if (MP_MODOS[s.tipo]) ponerModo(s.tipo); else if (!mpVe(s.tipo) || s.agenda) { ponerModo(''); mpTipos.clear(); if (s.agenda) mpTipos.add('evento'); save('esc.mptipos', [...mpTipos]); } ir('mapa'); } return; }
+        MP.c = [(Math.min(...la) + Math.max(...la)) / 2, (Math.min(...lo) + Math.max(...lo)) / 2]; MP.z = z; } if (s.agenda) mpPon(['evento']); else if (MP_DENSOS.includes(s.tipo)) mpPon([s.tipo]); else if (!mpVe(s.tipo)) mpPon([]); ir('mapa'); } return; }
   if (!el) return;
   if (e.target.closest('[data-mpz]')) mpZoom(el, +e.target.closest('[data-mpz]').dataset.mpz);
   else if (e.target.closest('[data-mpfit]')) { mpEncajar(el.clientWidth, el.clientHeight); mpDibujar(el); }

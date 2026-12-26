@@ -762,7 +762,7 @@ nav#tabs button { font-size: .56rem; } nav#tabs button.on span { padding: 3px 11
 .ev-cats-g .cat-img { aspect-ratio: 1 / 1; }
 .ev-cats-g button.fm.on:has(.cat-img)::after { top: 2px; right: 2px; width: .8rem; height: .8rem; font-size: .5rem; }
 
-:root { --css-ver: "v183"; }
+:root { --css-ver: "v184"; }
 
 /* v77 · Auditoría: menos fricción y ruido */
 .filtros-mini .fm-tipos .fm-ops { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
@@ -1012,10 +1012,6 @@ details.ficha[open] > summary .cat-esquina { display: none; }
 .palabra-pie a { color: #fde68a; }
 .pf-cred { white-space: nowrap; }
 /* v120 · Mapa: filtros de arriba centrados (sin senderos ni guachinches) y, debajo del mapa, los dos modos, uno bajo otro */
-.mp-modos { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px 0 4px; }
-button.mp-modo { width: min(100%, 17rem); margin: 0; justify-content: center; display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; padding: 8px 14px;
-  border-radius: 999px; background: var(--card); color: var(--fg); border: 1.5px solid var(--line); box-shadow: var(--sombra); }
-button.mp-modo.on { background: var(--pri); color: var(--pri-fg); border-color: var(--pri); }
 /* v124 · Semanas de Eventos y Teatro bien separadas: cada semana con su franja de color, que se queda pegada arriba mientras
    bajas por sus eventos (la empuja la siguiente). Este finde en rojo canario; las demás alternan azul y amarillo oscuro. */
 .ev-sem { --sem: #0768A9; margin: 14px 0 6px; }

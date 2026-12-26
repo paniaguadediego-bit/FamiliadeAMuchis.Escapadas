@@ -22,8 +22,8 @@ const P = require('./comun'), { ok } = P;
   await P.tab(p, 'explorar'); await ev(() => { fTipo = 'sendero'; render(); }); ok('la fila dice km y subida', await ev(() => /km · \+\d+ m ·/.test(subFicha(SITIOS.find(s => s.km)))));
   ok('el municipio cuenta los senderos filtrados', await ev(() => [...document.querySelectorAll('details.muni')].every(d => d.querySelector('.n').textContent.trim() === String(d.querySelectorAll('.ficha').length))));
   await ev(() => { orden = 'cortos'; render(); }); ok('los más cortos, primero', await ev(() => { const k = [...document.querySelectorAll('.ficha')].map(f => sitio(f.dataset.ficha).km || 1e9); return k.length > 50 && k.every((x, i) => !i || k[i - 1] <= x); }));
-  await p.click('.sel [data-tab="mapa"]'); await espera(); ok('al mapa, con senderos', await ev(() => mpModo === 'sendero' && puntos().every(s => s.tipo === 'sendero')));
-  await ev(() => { orden = 'municipio'; ir('sitios'); fTipo = 'playa'; render(); }); await p.click('.sel [data-tab="mapa"]'); await espera(); ok('al mapa, con playas', await ev(() => !mpModo && puntos().length > 5 && puntos().every(s => s.tipo === 'playa')));
+  await p.click('.sel [data-tab="mapa"]'); await espera(); ok('al mapa, con senderos', await ev(() => puntos().every(s => s.tipo === 'sendero')));
+  await ev(() => { orden = 'municipio'; ir('sitios'); fTipo = 'playa'; render(); }); await p.click('.sel [data-tab="mapa"]'); await espera(); ok('al mapa, con playas', await ev(() => puntos().length > 5 && puntos().every(s => s.tipo === 'playa')));
   // Notas de revisión del catálogo, en cristiano
   ok('ninguna ficha enseña notas internas', await ev(() => SITIOS.filter(s => s.verificar).every(s => !/\btexto\b|no consta|^.*comprobar: Sin municipio/i.test(verificarHTML(s)))));
   ok('lo útil se sigue diciendo', await ev(() => /Cómo está el mar/.test(verificarHTML(SITIOS.find(s => /^Cómo está el mar/.test(s.verificar))))));

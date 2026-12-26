@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v184 · Los botones del mapa (2026-12-26)
+- Queja del usuario: Senderos, Guachinches, Playas… no respondían bien. Al tocar uno aparecía «✕ Quitar» delante y la fila saltaba: el toque siguiente caía en otro. Ahora hay un «Todo» fijo y nada se mueve.
+- Senderos y guachinches se suman como los demás (antes eran «modos» que apagaban el resto). Sin nada elegido siguen sin salir, porque llenan el mapa.
+- Si donde está el mapa no hay nada de lo elegido, se aleja hasta verlo. El mapa ya no se vuelve a cargar con cada toque.
+
 ## v183 · Tu zona: un botón y una ventana (2026-12-26)
 - Pedido del usuario: «Mis favoritos / Toda la isla / Otra zona», «Cambiar zona» y cambiar los favoritos era muy lioso. Eligió, con muestra delante, que lo elegido se quede hasta cambiarlo.
 - Planes, Eventos y Teatro llevan el mismo botón («📍 Norte y Sur ▾»), que abre una sola ventana: zonas con casilla y, en cada una, sus pueblos. El botón de cerrar dice cuántos eventos hay esta semana.

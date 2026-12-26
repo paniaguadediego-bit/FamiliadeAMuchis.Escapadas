@@ -53,7 +53,7 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
   fondo (`salaFoto`: Leal, Guimerá, Auditorio; Candlelight, un degradado `velas`). Al abrir una ficha no debe saltar (`fijarFicha`).
   `irHTML`: «🔗 Web y entradas» / «📚 Más información» y «🌐 Cómo llegar», con texto; `verificarHTML`: frase entera.
 - **Mapa** (`viewMapa` → `mapaNuevoHTML`; propio, sin librerías; calles de OSM con conexión): zoom 9-16 (`MPZ`), puntitos y desde el zoom 11 iconos (12 en
-  los modos, `mpzIconos`). Modos 🥾 pateo y 🍷 guachincheo (`MP_MODOS`, `mpModo`): solo ese tipo (pateo con trazados). Panel «📍 Municipios».
+  senderos y guachinches, `mpzIconos`). Tipos: `mpTocaTipo`, se suman; sin ninguno, todo menos senderos y guachinches (`MP_DENSOS`). Senderos, con trazados. Panel «📍 Municipios».
   El color de puntos y filtros sale de la clase `ct-t-<tipo>` de `nuevo.css`, la misma de Explorar.
 - **Eventos y Teatro, tres vistas** (v177, `evSec`, `evSecHTML`): «Estos días» (`dias`: 14 días, `DIAS_CERCA`; en Eventos día a día con `eventosCartelera`, el día es `evVer`,
   `evCerca` = a menos de 15 km, no se guarda), «Más adelante» (`luego`, `luegoHTML`: desde el día 14, un mes cada vez, `evMes`, 40 filas y «Ver más»; cada evento, en el mes en que

@@ -64,7 +64,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 este finde · 💡 idea ·
-🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche y su modo del mapa · 📍 dónde está, tu zona o cerca de mí · 📅 fecha o día ·
+🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche · 📍 dónde está, tu zona o cerca de mí · 📅 fecha o día ·
 🔗 web y entradas · 🕰️ sigue abierto · 📋 lista o programa por días · 📷 foto (la tuya, su crédito y la sección Fotos) · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 👣 guía.
 La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_NUEVO`).
 
