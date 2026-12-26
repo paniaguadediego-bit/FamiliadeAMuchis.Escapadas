@@ -11,7 +11,7 @@ paths:
 ---
 # Catálogo de sitios (`data/sitios.json`) y fotos
 `{id, municipio, nombre, tipo, lat, lon, desc, fuente, url, verificar?, aprox?, matricula?, dificultad?, acceso?, ninos?, destacado?,
-cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea.
+cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea. `circular` lo decide el trazado, no la modalidad del Cabildo (v196).
 - `id` corto, sin tildes, ESTABLE (las marcas van por id). `municipio`: uno de los 31. `desc`: redacción propia, 1-3 frases.
 - `verificar`: SIEMPRE un texto con lo que hay que comprobar (se ve entero en la ficha); si no hay nada, no se pone. `aprox`: punto aproximado.
 - Tipos: `sendero` 🥾, `playa` 🏖️, `mirador` 👀, `pueblo` 🏘️, `museo` 🏛️, `naturaleza` 🌳, `guachinche` 🍷, `restaurante` 🍽️,

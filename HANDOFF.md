@@ -1,10 +1,10 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v195**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v196**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. Un solo diseño y un solo modo. Tarea cerrada: no queda nada a medias.
 
-## Hecho en esta sesión (v170-v195; el detalle y lo anterior, en `PROGRESO.md`)
+## Hecho en esta sesión (v170-v196; el detalle y lo anterior, en `PROGRESO.md`)
 - **v170** 🧹 quitado del todo el diseño de antes (sigue en git, v169): casi todos los `.js`, `styles.css`, `nuevo.css`, `index.html`, pruebas y `.claude/rules/pantallas.md`.
 - **v171** 📷 tu foto en un sitio, solo en tu móvil y sin datos ocultos; va en la copia: `misfotos.js` (nuevo), `app.js`, `nuevo.js`, `pruebas/fotos_mias.js`.
 - **v172** el formulario dice «evento» o «sitio» (`propios.js`); la guagua de El Sauzal al Socorro lo dice en el nombre, no era un duplicado
@@ -17,6 +17,7 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 - **v177** Eventos y Teatro en tres vistas, filtros de Eventos y Explorar rehechos, tiempo y festivo bajo la fecha (`eventos.js`, `nuevo.js`, `app.js`, `nuevo.css`); años de las noticias
   (`noticias_aytos.py`). Pruebas: `pruebas/filtros_arriba.js`, `pruebas/novedades.js`.
 - **v178** El tiempo en pixel art (`escena.js`, `finde.js`), festivos claros (`festivos.js`), Arafo y Fasnia (`noticias_aytos.py`). Prueba: `pruebas/tiempo.js`.
+- **v196** Senderos circulares corregidos, eventos repetidos y anuncios fuera, nombres limpios.
 - **v195** Iconos de perfil en pixel art (caras, animales, personajes y trajes) y color del aro explicado.
 - **v194** Revisada en 7 móviles simulados (iPhone y Android): zoom de Safari, botones pequeños, modo oscuro.
 - **v193** Repaso como persona nueva: cambio de día al volver, tarjeta de WhatsApp, instalar, enlaces a eventos sin tapar.
@@ -45,7 +46,7 @@ Garachico, Los Silos, Buenavista, Santiago del Teide y Guía de Isora. Mirar su 
 - Otras islas: aplazado por el usuario (esqueleto en `islas.js`).
 - Coordenada dudosa de la Ermita de Santa Catalina: sin fuente que la confirme.
 
-## Por probar en el móvil del usuario (nada de v170-v195 se ha visto en un móvil real)
+## Por probar en el móvil del usuario (nada de v170-v196 se ha visto en un móvil real)
 - Si cambia el icono en la app ya instalada (puede tardar días; si no, reinstalar).
 - Poner una foto con la cámara y desde la galería (en las pruebas, solo archivos simulados).
 - Si el teclado tapa algo en el formulario de añadir.
@@ -63,7 +64,7 @@ Garachico, Los Silos, Buenavista, Santiago del Teide y Guía de Isora. Mirar su 
 - Maquetas A/B/C del rediseño (enlace en `IDEAS.md`): no borrarlas.
 
 ## Verificación
-Última pasada (v195): 46 pruebas, lectores y modo avión, bien.
+Última pasada (v196): 46 pruebas, lectores y modo avión, bien.
 ```bash
 node pruebas/coherencia.js            # versiones, documentos y datos (1 segundo)
 ls pruebas/*.js | grep -v comun | xargs -P 4 -I{} sh -c 'timeout 110 node {} >/tmp/s.$$ 2>&1 && ! grep -q "❌" /tmp/s.$$ && echo "ok {}" || { echo "MAL {}"; grep "❌" /tmp/s.$$; }'
@@ -72,4 +73,4 @@ for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/Fam
 ```
 Modo avión: la prueba usada no está en el repo (`comun.js` bloquea el service worker). Con Playwright: abrir con el service worker permitido, recargar, `setOffline(true)`,
 recargar y comprobar que `SITIOS` y las agendas cargan sin errores.
-En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v195.
+En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v196.

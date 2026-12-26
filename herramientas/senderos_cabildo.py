@@ -46,6 +46,28 @@ def simplifica(pts, tol):
     return simplifica(pts[:i + 1], tol)[:-1] + simplifica(pts[i:], tol)
 
 
+def separacion(t):
+    """Kilómetros en línea recta entre el inicio y el final del trazado [[lat, lon], …]."""
+    (a, b), (c, d) = t[0], t[-1]
+    return math.hypot((a - c) * 111.2, (b - d) * 111.2 * math.cos(math.radians(28.3)))
+
+
+def repasa(s, t):
+    """(v196) La modalidad del Cabildo falla en algunos (PR-TF 06.3 «circular» acaba a 1,6 km del inicio): manda el trazado."""
+    km = separacion(t)
+    if s['circular'] and km > .4 and km > s['km'] * .1:
+        s['circular'] = False
+        s['desc'] = s['desc'].replace('Sendero oficial circular desde', 'Sendero oficial desde')
+        s['verificar'] = f"El Cabildo lo da como circular, pero su trazado acaba a {str(round(km, 1)).replace('.', ',')} km del inicio (en línea recta): mira antes cómo volver"
+    elif not s['circular'] and km < .02 and s['km'] >= 1:
+        s['circular'] = True
+    if not s['km']:  # menos de 50 m: el Cabildo no da inicio, final ni medida útil
+        s['desc'] = f"{s['nombre']}: recorrido muy corto de la red de senderos del Cabildo."
+        for k in ('km', 'desnivel'):
+            s.pop(k)
+    return s
+
+
 def main():
     filas = list(csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')))
     geo = json.load(open(sys.argv[2], encoding='utf-8-sig'))['features']
@@ -80,6 +102,7 @@ def main():
                        'fuente': 'Cabildo de Tenerife: red de senderos (datos abiertos, CC BY)', 'url': URL,
                        'circular': circ, 'km': km, 'desnivel': sube, 'matricula': mat})
         trazos[id_] = [[round(p[1], 5), round(p[0], 5)] for p in simplifica([c[:2] for c in cs], 0.00025)]
+        repasa(nuevos[-1], trazos[id_])
     with open(os.path.join(REPO, 'data', 'sitios.json'), 'w') as fh:
         fh.write('[\n' + ',\n'.join('  ' + json.dumps(s, ensure_ascii=False) for s in sitios + nuevos) + '\n]\n')
     with open(os.path.join(REPO, 'data', 'senderos.json'), 'w') as fh:

@@ -54,3 +54,4 @@ paths:
   Fuente nueva: comprobarlo ANTES de la primera lectura, también para el servidor de las fotos.
 - Miniaturas de eventos: en listas, SIEMPRE `fotos/ev/<id>.webp` (160 px, `MINIS`, `fotoSrc(id, true)`), nunca la foto original
   (agotaba la memoria del móvil). La grande solo al abrir la ficha.
+- (v196) `cargarAgenda` limpia nombres (`nombreLimpio`), quita lo que no es un plan (`NO_ES_PLAN`) y junta el mismo evento largo con distinto inicio (`claveLarga`).

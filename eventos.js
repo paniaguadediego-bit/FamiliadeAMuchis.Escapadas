@@ -161,21 +161,38 @@ function mismoEvento(a, b) {
 const CASCO = { 'Güímar': 'piramides-guimar', 'Candelaria': 'basilica-candelaria', 'Icod de los Vinos': 'iglesia-san-marcos', 'La Orotava': 'iglesia-concepcion-orotava',
   'Puerto de la Cruz': 'iglesia-pena-francia', 'Tacoronte': 'iglesia-santa-catalina-tacoronte' };
 const centroMuni = m => { const b = typeof BASE !== 'undefined' ? BASE : []; return b.find(s => s.municipio === m && s.tipo === 'pueblo') || b.find(s => s.id === CASCO[m]) || {}; };
+// (v196) Nombres como llegan de las webs: TODO EN MAYÚSCULAS, ¨comillas¨ raras o letras de adorno (𝐂𝐚𝐦𝐩…).
+const SIGLAS = /^(M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})|PHE|DEKA|TEA|DJ|UD|CD|CB|FC|ULL)$/, MENUDAS = /^(de|del|la|las|el|los|y|e|en|a|al|con|para|por|the|of|and|–|-)$/;
+function nombreLimpio(t) {
+  t = String(t || '').replace(/[\u{1D400}-\u{1D7FF}]+/gu, x => x.normalize('NFKC')).replace(/[¨"“”]([^¨"“”«»]+)[¨"“”]/g, '«$1»').replace(/\s+/g, ' ').trim();
+  if (t.length > 8 && /\p{Lu}{3}/u.test(t) && t === t.toUpperCase()) t = t.split(' ').map((w, i) => SIGLAS.test(w) ? w : i && MENUDAS.test(w.toLowerCase()) ? w.toLowerCase() : w.toLowerCase().replace(/\p{L}/u, c => c.toUpperCase())).join(' ');
+  return t;
+}
+// (v196) Anuncios que traen las agendas y no son un plan al que ir.
+const NO_ES_PLAN = /pase previo para (los )?medios|tu opini[oó]n cuenta|bonos? (de )?comercio|cementerios?\b.*\babr/i;
+// (v196) El mismo evento largo con otro día de inicio en otra web («Navidad en Arona» del 1 y del 26): mismo pueblo, mismas palabras (sin el año ni el pueblo) y fechas que se pisan.
+const claveLarga = e => { const m = new Set(sinTildes(e.municipio || '').split(/[^a-z0-9]+/)); return [...new Set(sinTildes(e.nombre).split(/[^a-z0-9]+/).filter(w => w && !MENUDAS.test(w) && !/^20\d\d$/.test(w) && !m.has(w)))].sort().join(' '); };
 let AGENDA_ALIAS = {}; // id del repetido que no se enseña → id del que sí (enlaces y planes hechos con él siguen funcionando)
 function cargarAgenda(d, clave = 'tenerife') {
   AGENDAS[clave] = d;
   if (clave === 'tenerife') AGENDA_INFO = d && { fuente: d.fuente, actualizado: d.actualizado };
   FOTOS_AG = {}; AGENDA_ALIAS = {}; AGENDA_SITIOS = [];
-  const vistos = new Map(), porDia = {}, norm = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim();
+  const vistos = new Map(), porDia = {}, largos = {}, norm = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim();
   for (const k of Object.keys(FUENTE_AG)) {
     const doc = AGENDAS[k]; if (!doc) continue;
-    for (const e of (doc.eventos || []).filter(e => e.hasta >= hoyISO())) {
+    for (const e of (doc.eventos || []).filter(e => e.hasta >= hoyISO() && !NO_ES_PLAN.test(e.nombre))) {
+      e.nombre = nombreLimpio(e.nombre);
       // Repetido: mismo nombre, día y municipio en cualquier agenda; o «el mismo evento» (mismoEvento) en otra agenda. Dentro de una
       // misma agenda, dos nombres distintos el mismo día son dos eventos (las obras de un mismo festival) (v94).
-      const clv = norm(e.nombre) + '|' + e.desde + '|' + (e.municipio || ''), f = firmaEv(e), dia = porDia[e.desde] || (porDia[e.desde] = []);
-      const ya = vistos.get(clv) || (dia.find(o => o.k !== k && mismoEvento(f, o.f)) || {}).id;
+      const clv = norm(e.nombre) + '|' + e.desde + '|' + (e.municipio || ''), pal = claveLarga(e) + '|' + (e.municipio || ''), f = firmaEv(e), dia = porDia[e.desde] || (porDia[e.desde] = []);
+      const otro = (largos[pal] || []).find(o => o.k !== k && o.desde <= e.hasta && e.desde <= o.hasta);
+      const ya = vistos.get(clv) || (dia.find(o => o.k !== k && mismoEvento(f, o.f)) || {}).id
+        || (otro && otro.id);
       if (ya && e.programa) { const o = AGENDA_SITIOS.find(x => x.id === ya); if (o) { if (!o.programa) o.categoria = e.categoria; o.programa = juntarProg(o.programa, e.programa); } } // su clase, la de quien trae el programa (la Navidad de Tegueste salía en Teatro)
+      if (otro && ya === otro.id && (e.desde < otro.desde && otro.desde > hoyISO() || e.hasta > otro.hasta)) { // otra web da más días: se dice, no se esconde
+        const o = AGENDA_SITIOS.find(x => x.id === ya); if (o && !o.masDias) { o.masDias = true; o.verificar = `Otra agenda (${FUENTE_AG[k][1]}) lo anuncia del ${fechaCorta([e.desde, e.desde])} al ${fechaCorta([e.hasta, e.hasta])}: mira qué días hay`; } }
       if (ya) { AGENDA_ALIAS[e.id] = ya; if (e.foto && !FOTOS_AG[ya]) FOTOS_AG[ya] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url, mini: e.id }; continue; } // (v150) si el repetido trae foto y este no, se aprovecha
+      if (f.propias.length || f.navidad) (largos[pal] || (largos[pal] = [])).push({ id: e.id, k, desde: e.desde, hasta: e.hasta });
       dia.push({ id: e.id, f, k }); vistos.set(clv, e.id);
       if (e.foto) FOTOS_AG[e.id] = { src: e.foto, credito: FUENTE_AG[k][1], enlace: e.url };
       const c = isFinite(e.lat) && e.lat !== null ? e : { ...centroMuni(e.municipio), aprox: true };

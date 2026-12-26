@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v196 · Último repaso antes de compartir (2026-12-26)
+- Senderos: tres salían «circular, vuelve al inicio» y su trazado no vuelve (PR-TF 06.3, PR-TF 53.1, PNT-14); ahora lineales y con ⚠️. Dos al revés (PNT-13, PNT-07.1). Manda el trazado (`repasa` en `herramientas/senderos_cabildo.py`).
+- Eventos: el mismo evento largo con otro día de inicio en otra web sale una vez; si la otra da más días, se dice con ⚠️. Fuera pases de prensa, encuestas y bonos.
+- Nombres sin TODO MAYÚSCULAS, ¨comillas¨ ni letras de adorno (`nombreLimpio`). Prueba nueva: `antes_compartir.js`.
+
 ## v195 · Iconos de perfil en pixel art (2026-12-26)
 - 42 dibujos propios para elegir: 10 caras, 12 animales, 8 personajes y 12 trajes tradicionales (las 8 islas, fallera y Galicia).
 - Los hace `herramientas/avatares.py`; los trajes siguen descripciones escritas (fuentes en ese archivo): son dibujos inspirados, no reproducciones.
