@@ -1,6 +1,6 @@
 {
 "fuente": "tenerife.music",
-"actualizado": "2026-12-26T01:24Z",
+"actualizado": "2026-12-26T06:34Z",
 "eventos": [
 {
 "id": "tm-arrival-20261225",
@@ -13,40 +13,6 @@
 "extracto": "Sesión que se repite: hay más fechas en tenerife.music.",
 "foto": "https://media.tenerife.music/cdn-cgi/image/width=640,format=auto/images/da/dab54b88eb53fa20314484ddb2a329d9fa69a7d2b8973b39e5c01326dcd290e8.webp",
 "url": "https://tenerife.music/events/arrival-20261225",
-"lat": 28.09972,
-"lon": -16.68056,
-"aprox": true,
-"verificar": "Leído de tenerife.music: confirma fecha, hora y entradas",
-"visto": ""
-},
-{
-"id": "tm-desi-santa-sala-el-nido-20261225",
-"nombre": "Desi Santa · Sala El Nido",
-"desde": "2026-12-25",
-"hasta": "2026-12-26",
-"lugar": "Papagayo Beach Club",
-"municipio": "Arona",
-"categoria": "musica",
-"extracto": "",
-"foto": "https://media.tenerife.music/cdn-cgi/image/width=640,format=auto/images/f6/f66eb569b29ffe495a04cfef51de5f35cd3daa1dd4b62fd5bbcccb370681bb30.webp",
-"url": "https://tenerife.music/events/desi-santa-sala-el-nido-20261225",
-"lat": 28.09972,
-"lon": -16.68056,
-"aprox": true,
-"verificar": "Leído de tenerife.music: confirma fecha, hora y entradas",
-"visto": ""
-},
-{
-"id": "tm-la-loka-20261225",
-"nombre": "La Loka",
-"desde": "2026-12-25",
-"hasta": "2026-12-26",
-"lugar": "Papagayo Beach Club",
-"municipio": "Arona",
-"categoria": "musica",
-"extracto": "Sesión que se repite: hay más fechas en tenerife.music.",
-"foto": "https://media.tenerife.music/cdn-cgi/image/width=640,format=auto/images/b8/b8651cbd4748c2e26feddfce96769db36ecfb435aa024bac75756f9dd231d160.webp",
-"url": "https://tenerife.music/events/la-loka-20261225",
 "lat": 28.09972,
 "lon": -16.68056,
 "aprox": true,
@@ -613,6 +579,23 @@
 "aprox": true,
 "verificar": "Leído de tenerife.music: confirma fecha, hora y entradas",
 "visto": ""
+},
+{
+"id": "tm-la-loka-20270101",
+"nombre": "La Loka",
+"desde": "2027-01-01",
+"hasta": "2027-01-02",
+"lugar": "Papagayo Beach Club",
+"municipio": "Arona",
+"categoria": "musica",
+"extracto": "Sesión que se repite: hay más fechas en tenerife.music.",
+"foto": "https://media.tenerife.music/cdn-cgi/image/width=640,format=auto/images/b5/b52df0ba69c85fca9eab4276d910fbb4f3c5d5d7cadfc6637a32c913456faab9.webp",
+"url": "https://tenerife.music/events/la-loka-20270101",
+"lat": 28.09972,
+"lon": -16.68056,
+"aprox": true,
+"verificar": "Leído de tenerife.music: confirma fecha, hora y entradas",
+"visto": "2026-12-26"
 },
 {
 "id": "tm-hija-de-fruta-sala-el-nido-20270102",
