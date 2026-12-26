@@ -40,7 +40,8 @@ async function abrir({ dispositivo = 'Pixel 7', nuevo = false } = {}) { // nuevo
   await p.route(u => /^https?:$/.test(u.protocol) && u.hostname !== '127.0.0.1', r => r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/png', body: PIXEL }) : r.abort()); // (v145) nada de internet: las fotos de las agendas retrasaban la carga
   await p.route(/wikimedia\.org|webtenerife\.com\/-\/media|tile\.openstreetmap\.org/, r => r.fulfill({ contentType: 'image/png', body: PIXEL }));
   await p.route('https://api.open-meteo.com/**', r => r.fulfill({ contentType: 'application/json', body: tiempoFalso() }));
-  await p.goto(url); await p.evaluate(nue => { localStorage.clear(); if (!nue) localStorage.setItem('esc.bienvenida', '"hecha"'); }, nuevo);
+  await p.goto(url); await p.evaluate(nue => { localStorage.clear(); if (!nue) localStorage.setItem('esc.bienvenida', '"hecha"');
+    Storage.prototype.setItem = () => {}; }, nuevo); // (v198) la página que se va ya no guarda nada: si lo hacía antes de recargar, el móvil dejaba de parecer nuevo
   await p.reload();
   await p.waitForFunction(() => typeof SITIOS !== 'undefined' && SITIOS.length > 100, null, { timeout: 15000 });
   await p.waitForTimeout(500);
