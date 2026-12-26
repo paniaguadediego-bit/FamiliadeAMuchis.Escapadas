@@ -52,7 +52,7 @@ function evCabHTML() {
   const cs = leerCats(), quitadas = catsEventos().filter(k => !cs.has(k)).length;
   return eventosSelHTML(`<button class="sel-b ${evFiltros || quitadas ? 'on' : ''}" data-evfiltros aria-expanded="${evFiltros}">Filtros${quitadas ? ` (${cs.size})` : ''}</button>`)
     + (evFiltros ? `<section class="ev-fil" aria-label="Filtros"><h3>¿Qué te apetece?</h3>${catsHTML()}<button class="ev-ninos" data-buscaya="niños">🔍 Buscar planes para ir con niños</button></section>` : '')
-    + evSecHTML('eventos') + loMioLinea();
+    + evSecHTML('eventos') + zonaBtnHTML();
 }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-evfiltros]')) { evFiltros = !evFiltros; render(); return; }
@@ -108,7 +108,7 @@ function agendaHTML() {
   const tit = !calSel ? (dias.length > 1 && diaSemana(hoy) !== 6 && diaSemana(hoy) !== 0 ? 'Hoy y el finde' : 'Este finde') : mayus(diaTxt(calSel).replace(/^(Hoy|Mañana), /, ''));
   const fd = planForm && (planForm.carrusel || !planForm.sitioId) ? planForm.sabado : '', hayForm = fd && g; // dónde va el formulario de proponer
   const vistos = new Set(dias), mas = g && !calSel ? proximosPlanes().filter(p => ![...vistos].some(d => planEntre(p, d, d))).sort((x, y) => diaPlan(x).localeCompare(diaPlan(y))) : [];
-  return `<section class="pl-agenda"><div class="ct-cab"><h2>${esc(tit)}${mej ? `<small>💫 El mejor día: ${esc(nomDia(mej.k))} (${mej.si} pueden)</small>` : ''}</h2>${calSel ? '<button data-agsel="">Hoy y el finde</button>' : ''}</div>${loMioHTML()}${tira}
+  return `<section class="pl-agenda"><div class="ct-cab"><h2>${esc(tit)}${mej ? `<small>💫 El mejor día: ${esc(nomDia(mej.k))} (${mej.si} pueden)</small>` : ''}</h2>${calSel ? '<button data-agsel="">Hoy y el finde</button>' : ''}</div>${invitaHTML()}${zonaBtnHTML()}${tira}
     ${hayForm && !vistos.has(fd) ? formPlanHTML(planForm) : ''}${claves.map((k, i) => agendaDiaHTML(dias[i], k, hayForm && fd === dias[i])).join('')}
     ${mas.length ? `<h2>Más planes</h2>${mas.map(planCartelHTML).join('')}` : ''}</section>`;
 }
@@ -127,7 +127,7 @@ function agendaDiaHTML(f, k, conForm) {
     ${conForm ? formPlanHTML(planForm) : ''}
     ${evs.length ? `<div class="ag-fila" data-lado="d${f}">${evs.slice(0, AG_TOPE).map(([s]) => { const ya = ps.find(p => p.sitioId === s.id);
       return `<div class="ag-ev ct-${catDe(s)}"><button class="ag-cartel" data-irficha="${esc(s.id)}"><span class="ct-nom">${favIc(s)}${esc(s.nombre)}</span><span class="ct-pie"><span class="ct-txt">${esc(muniCorto(s.municipio))}</span>${miniFicha(s)}</span></button>${g ? ya ? `<button class="ag-va" data-verplan="${esc(ya.id)}" aria-haspopup="dialog">Ya es un plan</button>` : `<button class="ag-va" data-plan="abrir" data-sitio="${esc(s.id)}" data-sabado="${f}" data-carrusel="a" aria-label="Proponer ${esc(s.nombre)} al grupo">¿Vamos?</button>` : ''}</div>`; }).join('')}
-      ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${lista.filter(([s]) => !CULTURA.includes(catDe(s))).length || total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada de tus favoritos este día.' : lmVer() instanceof Set ? 'Nada en esa zona este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
+      ${total > AG_TOPE ? `<button class="ag-todo" data-agver="${f}"><b>${lista.filter(([s]) => !CULTURA.includes(catDe(s))).length || total}</b>eventos<span>Ver todo</span></button>` : ''}</div>` : `<p class="muted ag-nada">${evSoloFav() ? 'Nada en tu zona este día.' : 'Sin eventos en la agenda.'}</p>`}</div></div>`;
 }
 function planCartelHTML(p) {
   const s = p.sitioId && sitio(p.sitioId), van = p.apuntados || [], voy = van.includes(NUBE.user.uid), nc = ((NUBE.coment || {})[p.id] || []).length, vot = enVotacion(p), foto = s ? fotoImg(s.id) : '';
@@ -233,11 +233,11 @@ const secItem = (s, sub) => { const [k, ic, n, f] = s, on = masSec === k;
   return `<div class="mas-item ${sub ? 'ms-t ms-' + k : ''} ${on ? 'on' : ''}"><button class="mas-btn" ${f ? `data-massec="${k}" aria-expanded="${on}"` : `data-tab="${k}"`}><span class="mas-ic">${ic}</span><span>${esc(n)}${sub ? `<small>${esc(sub[k] || '')}</small>` : ''}</span><i>${f && on ? '▴' : '›'}</i></button>${on && f ? `<div class="mas-panel">${f()}</div>` : ''}</div>`; };
 function seccionesHTML(ks) {
   const t = tiempoDe(zonaPortada(), hoyISO()), pf = festivosEntre(hoyISO(), masDias(hoyISO(), 120))[0], nv = Object.values(marcas).filter(m => m.estado === 'fuimos').length;
-  const sub = { guia: 'Cada pantalla, explicada', tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Municipios, cines y teatros', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
+  const sub = { guia: 'Cada pantalla, explicada', tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Tu zona, teatros y cines', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
   const l = secsMas().filter(s => ks.includes(s[0]));
   return `<div class="ms-g${l.length % 2 ? ' impar' : ''}">${l.map(s => secItem(s, sub)).join('')}</div>`;
 }
-// Abre una sección esté donde esté (buscador, «Cambiar» de favoritos…) y la deja a la vista.
+// Abre una sección esté donde esté (buscador, dudas de la guía…) y la deja a la vista.
 function abrirSec(k) {
   if (k === 'guia') { ir(k); return; } // tiene página propia
   const v = SECS_PLANES.includes(k) ? 'finde' : SECS_GRUPO.includes(k) ? 'grupo' : 'mas';
@@ -286,59 +286,20 @@ function pintarMenuBtn(p) {
   m.setAttribute('aria-label', p ? `${p.nombre || 'Tú'}: perfil, favoritos, grupos y opciones` : 'Opciones');
   if (h) { if (p && NUBE.grupo && gs.length > 1) h.dataset.g = `${grupoIc(NUBE.grupo)} ${NUBE.grupo.nombre}`; else delete h.dataset.g; } // con varios grupos, en cuál estás
 }
-const hayFavFiltro = () => ['esc.favmunis', 'esc.favareas', 'esc.favteatros'].some(k => load(k, []).length);
-let loMioTras = false; // «Mis favoritos» sin tener ninguno: se eligen y, al acabar, ya filtra
-// (v168, pedido del usuario) De entrada, lo tuyo. «Todo» u «Otra zona» son una excepción: no se guardan, y al día siguiente (o al volver a abrir la app) vuelves a lo tuyo.
-let loMio = null, loMioDia = '', zonasMias = false; // null = de entrada · 'fav' · 'todo' · Set de zonas
-const lmVer = () => loMioDia === hoyISO() ? loMio : null;
-const hayZonaFav = () => ['esc.favmunis', 'esc.favareas'].some(k => load(k, []).length); // con solo teatros favoritos no se filtra de entrada: Eventos saldría casi vacío
-const lmPon = v => { loMio = v; loMioDia = hoyISO(); };
-const ZONAS_LM = [['metro', 'Santa Cruz y La Laguna'], ['norte', 'Norte'], ['sur', 'Sur'], ['este', 'Este'], ['oeste', 'Oeste']];
-const muniEnQuick = (m, k) => k === 'metro' ? AREAS_EXTRA.metro[2].includes(m) : muniEnZona(m, k);
 const juntos = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1];
-// (v177) En Eventos y Teatro, en una línea: lo que se está viendo y «Cambiar zona», que abre el selector entero.
-let lmAbre = false;
-function loMioLinea() {
-  if (loMio !== null && loMioDia !== hoyISO()) { loMio = null; zonasMias = lmAbre = false; }
-  if (lmAbre) return loMioHTML() + '<div class="lm-1 abre"><button class="lm-c" data-lmabre>Listo</button></div>';
-  const v = lmVer(), z = v instanceof Set, on = evSoloFav(), n = z ? juntos(ZONAS_LM.filter(([k]) => v.has(k)).map(x => x[1])) : on ? 'Mis favoritos' : 'Toda la isla';
-  return `<div class="lm-1"><button class="lm-v${on || z ? ' fav' : ''}" data-lmabre>${on && !z ? icN('corazon', true) : ''}<span>${esc(n)}</span></button><button class="lm-c" data-lmabre aria-expanded="false">Cambiar zona</button></div>`;
-}
-document.addEventListener('click', e => { if (e.target.closest('[data-lmabre]')) { lmAbre = !lmAbre; if (!lmAbre) zonasMias = false; render(); } });
-function loMioHTML() {
-  if (loMio !== null && loMioDia !== hoyISO()) { loMio = null; zonasMias = false; } // otro día: lo tuyo, y las zonas recogidas
-  const v = lmVer(), on = evSoloFav(), z = v instanceof Set ? v : null, abre = zonasMias || !!z;
-  const mios = [...favAreas().filter(([k]) => favs().areas.has(k)).map(([, , n]) => n), ...[...favs().munis].map(muniCorto), ...TEATROS.filter(([id]) => load('esc.favteatros', []).includes(id)).map(([, n]) => n)];
-  // (v180) La invitación, solo en Planes, de una en una (primero la de la guía) y si no estás ya eligiendo zona: en Eventos y Teatro tapaba lo que se iba a ver.
-  return (tab === 'finde' && !abre && !guInvita() ? invitaHTML() : '') + `<div class="lm"><div role="group" aria-label="Qué ver"><button data-lomio="1" class="${on && !abre ? 'on' : ''}" aria-pressed="${on && !abre}">${icN('corazon', on && !abre)} Mis favoritos</button><button data-lomio="" class="${!on && !abre ? 'on' : ''}" aria-pressed="${!on && !abre}">Toda la isla</button><button data-lmzonas class="${abre ? 'on' : ''}" aria-expanded="${abre}">Otra zona</button></div></div>
-    ${abre ? `<div class="lm-z" role="group" aria-label="Zonas">${ZONAS_LM.map(([k, n]) => `<button data-lmzona="${k}" class="${z && z.has(k) ? 'on' : ''}" aria-pressed="${!!(z && z.has(k))}">${esc(n)}</button>`).join('')}</div>` : ''}
-    ${abre && !z ? `<p class="lm-q lm-qz">Elige una o varias. Mientras tanto, abajo sigue ${on ? 'lo de tus favoritos' : 'toda la isla'}.</p>` : on && mios.length ? `<p class="lm-q">${esc(mios.length > 3 ? mios.slice(0, 3).join(', ') + ` y ${mios.length - 3} más` : juntos(mios))} <button class="lm-c" data-favir>Cambiar</button></p>` : hayZonaFav() && v !== null ? '<p class="lm-q">Solo por hoy: mañana vuelves a tus favoritos.</p>' : ''}`;
-}
-// Sin favoritos: una tarjeta que los pide. «Ahora no» la aparta 3 días, luego 7 y luego 30.
-let invSel = new Set();
-const invitaToca = () => { const a = load('esc.favaviso', null); return !hayZonaFav() && (!a || hoyISO() >= a.hasta); };
+// (v183) El botón y la ventana de la zona, en favoritos.js. Sin zona elegida, una tarjeta que la pide en Planes: «Ahora no» la aparta 3 días, luego 7 y luego 30.
+const invitaToca = () => { const a = load('esc.favaviso', null); return !hayZona() && (!a || hoyISO() >= a.hasta); };
 function posponerInvita() { const n = (load('esc.favaviso', null) || { n: 0 }).n; save('esc.favaviso', { n: n + 1, hasta: masDias(hoyISO(), [3, 7, 30][Math.min(n, 2)]) }); }
 function invitaHTML() {
-  if (!invitaToca()) return '';
+  if (tab !== 'finde' || guInvita() || !invitaToca()) return '';
   const n = AGENDAS_LISTAS ? eventosEntre(hoyISO(), masDias(hoyISO(), 7)).length : 0;
-  return `<section class="inv" aria-label="Elige tus zonas"><h2>¿Por dónde te mueves?</h2><p>${n > 20 ? `Hay ${n} eventos esta semana en toda la isla. ` : ''}Elige tus zonas y verás solo lo que te pilla cerca. Lo demás seguirá a un toque.</p>
-    <div class="lm-z" role="group" aria-label="Tus zonas">${ZONAS_LM.map(([k, t]) => `<button data-invz="${k}" class="${invSel.has(k) ? 'on' : ''}" aria-pressed="${invSel.has(k)}">${esc(t)}</button>`).join('')}</div>
-    <div class="inv-b">${invSel.size ? '<button class="inv-ok" data-inv="si">Ver lo mío</button>' : '<button data-inv="munis">Elegir municipios</button>'}<button data-inv="no">Ahora no</button></div></section>`;
+  return `<section class="inv" aria-label="Elige tu zona"><h2>¿Por dónde te mueves?</h2><p>${n > 20 ? `Hay ${n} eventos esta semana en toda la isla. ` : ''}Elige tu zona y verás solo lo que te pilla cerca.</p>
+    <div class="inv-b"><button class="inv-ok" data-zona>Elegir mi zona</button><button data-invno>Ahora no</button></div></section>`;
 }
-function favFichaHTML(s) {
-  const fila = (clave, v, n, on) => `<button class="ff ${on ? 'on' : ''}" data-fav="${clave}" data-v="${esc(v)}" aria-pressed="${on}">${icN('corazon', on)}${on ? `${esc(n)}, en tus favoritos` : `Añadir ${esc(n)} a favoritos`}</button>`;
-  const m = s.municipio, t = teatroDe(s), T = t && TEATROS.find(([id]) => id === t);
-  return `<div class="ffs">${T ? fila('esc.favteatros', t, T[1], load('esc.favteatros', []).includes(t)) : ''}${!MUNICIPIOS.includes(m) ? '' : favs().enArea.has(m) && !favs().munis.has(m) ? `<button class="ff on" data-favir>${icN('corazon', true)}${esc(muniCorto(m))}, por una zona favorita</button>` : fila('esc.favmunis', m, muniCorto(m), favs().munis.has(m))}</div>`;
-}
-document.addEventListener('click', e => {
-  const l = e.target.closest('[data-lomio]');
-  if (l) { zonasMias = lmAbre = false; if (l.dataset.lomio && !hayFavFiltro()) { loMioTras = true; abrirBienvenida(); return; } lmPon(l.dataset.lomio ? 'fav' : 'todo'); render(); return; }
-  if (e.target.closest('[data-lmzonas]')) { if (lmVer() instanceof Set) { lmPon(null); zonasMias = false; } else zonasMias = !zonasMias; render(); return; }
-  const lz = e.target.closest('[data-lmzona]'); if (lz) { const k = lz.dataset.lmzona, v = new Set(lmVer() instanceof Set ? lmVer() : []); if (v.has(k)) v.delete(k); else v.add(k); lmPon(v.size ? v : null); zonasMias = true; render(); return; }
-  const iz = e.target.closest('[data-invz]'); if (iz) { const k = iz.dataset.invz; if (invSel.has(k)) invSel.delete(k); else invSel.add(k); render(); return; }
-  const iv = e.target.closest('[data-inv]'); if (iv) { const q = iv.dataset.inv; if (q === 'munis') { loMioTras = true; abrirBienvenida(); return; } if (q === 'si') { save('esc.favareas', [...new Set([...load('esc.favareas', []), ...invSel])]); FAV = null; lmPon(null); } else posponerInvita(); invSel = new Set(); render(); return; }
-  if (e.target.closest('[data-favir]')) abrirSec('favoritos');
-});
+// 💛 en el propio teatro (en la ficha de una de sus obras) y en el propio cine (en la cartelera).
+const favFila = (clave, v, n, on) => `<button class="ff ${on ? 'on' : ''}" data-fav="${clave}" data-v="${esc(v)}" aria-pressed="${on}">${icN('corazon', on)}${on ? `${esc(n)}, en tus favoritos` : `Añadir ${esc(n)} a favoritos`}</button>`;
+function favFichaHTML(s) { const t = teatroDe(s), T = t && TEATROS.find(([id]) => id === t); return T ? `<div class="ffs">${favFila('esc.favteatros', t, T[1], load('esc.favteatros', []).includes(t))}</div>` : ''; }
+document.addEventListener('click', e => { if (e.target.closest('[data-invno]')) { posponerInvita(); render(); } });
 
 // ---------- (v166) Portada, Teatro y Cine ----------
 // (v177, elegido por el usuario) El tiempo de hoy y el próximo festivo, en dos botones bajo la fecha (antes, dos bloques al final de Planes).
@@ -365,5 +326,6 @@ function teatroCarteles({ lista, sigue }) {
 function cineCabNuevoHTML(cines, c, fc) {
   const d = new Date(CINE.fecha + 'T12:00'), tx = mayus(d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
   return `<div class="cn-cab"><h2>${cineHoy() ? 'Hoy en el cine' : 'En el cine'}<small>${esc(tx)}${cineHoy() ? '' : ' · aún no ha llegado la cartelera de hoy'}</small></h2></div>
-    <div class="cn-tira" data-lado="cines" role="tablist" aria-label="Cines">${cines.map(x => `<button class="pantalla-n ${x.id === c.id ? 'on' : ''}" data-cine="${x.id}" role="tab" aria-selected="${x.id === c.id}"><b>${fc.includes(x.id) ? icN('corazon', true) + ' ' : ''}${esc(CINE_CORTO[x.id] || x.nombre)}</b><small>${esc(x.municipio.replace('San Cristóbal de ', '').replace(' de Tenerife', ''))}</small></button>`).join('')}</div>`;
+    <div class="cn-tira" data-lado="cines" role="tablist" aria-label="Cines">${cines.map(x => `<button class="pantalla-n ${x.id === c.id ? 'on' : ''}" data-cine="${x.id}" role="tab" aria-selected="${x.id === c.id}"><b>${fc.includes(x.id) ? icN('corazon', true) + ' ' : ''}${esc(CINE_CORTO[x.id] || x.nombre)}</b><small>${esc(x.municipio.replace('San Cristóbal de ', '').replace(' de Tenerife', ''))}</small></button>`).join('')}</div>
+    ${FAV_CINES.some(([id]) => id === c.id) ? `<div class="ffs">${favFila('esc.favcines', c.id, CINE_CORTO[c.id] || c.nombre, fc.includes(c.id))}</div>` : ''}`;
 }

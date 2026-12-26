@@ -48,7 +48,7 @@ async function salidas() {
   const foto = () => ev(() => { const f = guFoto(); delete f.y; delete f.vueltaA; return JSON.stringify([f, [...document.querySelectorAll('.ficha[open]')].map(x => x.id)]); }), DESDE = {
     eventos: () => { ir('eventos'); evSec = 'dias'; evVer = isoMas(hoyISO(), 2); ponerCats(['musica', 'fiestas', 'otros']); render(); },
     explorar: () => { ir('sitios'); fTipo = 'playa'; orden = 'nombre'; save('esc.orden', orden); abiertas.add('charco-laja'); render(); },
-    planes: () => { ir('finde'); calSel = masDias(hoyISO(), 1); lmPon(new Set(['sur'])); render(); },
+    planes: () => { ir('finde'); calSel = masDias(hoyISO(), 1); zonaGuarda(['sur'], []); render(); },
     tuyo: () => { ir('eventos'); ir('mas'); } };
   const haz = async id => { await p.evaluate(id => { ir('guia'); }, id); await p.click(`.gu-r [data-guia="${id}"]`); for (let i = 0; i < await ev(() => gu.r.pasos.length); i++) { await p.waitForFunction(i => gu && gu.i === i, i); await p.waitForTimeout(450); await p.click('[data-gu="sigue"]'); } await p.waitForFunction(() => gu && !guPaso()); };
   for (const [k, f] of Object.entries(DESDE)) { await p.evaluate(f); await ev(() => scrollTo(0, 300)); await p.waitForTimeout(250); const a = await foto(), y = await ev(() => scrollY), mal = [];
@@ -63,7 +63,7 @@ async function salidas() {
 }
 async function dudas() {
   const { p, errores, cerrar } = await P.abrir(), ev = (f, x) => p.evaluate(f, x); p.setDefaultTimeout(8000);
-  const mal = []; for (const [i, j, k] of await ev(() => GUIA_DUDAS.flatMap(([, l], i) => l.map((d, j) => [i, j, !!d[2]])).filter(x => x[2]))) { await ev(() => { if (document.querySelector('.busca-capa')) cerrarBusca(); ir('guia'); }); await p.locator(`[data-gulleva="${i}.${j}"]`).evaluate(b => { b.closest('details').open = true; b.click(); }); await p.waitForTimeout(120);
+  const mal = []; for (const [i, j, k] of await ev(() => GUIA_DUDAS.flatMap(([, l], i) => l.map((d, j) => [i, j, !!d[2]])).filter(x => x[2]))) { await ev(() => { if (document.querySelector('.busca-capa')) cerrarBusca(); cerrarZona(); ir('guia'); }); await p.locator(`[data-gulleva="${i}.${j}"]`).evaluate(b => { b.closest('details').open = true; b.click(); }); await p.waitForTimeout(120);
     if (await ev(() => tab === 'guia' && !document.querySelector('.busca-capa'))) mal.push([i, j]); }
   ok('Todas las dudas llevan a su sitio', !mal.length, mal); await ev(() => { if (document.querySelector('.busca-capa')) cerrarBusca(); });
   await P.tab(p, 'mas'); await p.click('.mas-btn[data-tab="guia"]'); ok('Se abre desde «Lo tuyo»', await ev(() => tab === 'guia'));

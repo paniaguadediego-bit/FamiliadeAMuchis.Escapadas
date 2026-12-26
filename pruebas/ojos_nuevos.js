@@ -5,7 +5,7 @@ const { abrir, conGrupo, tab, ok } = require('./comun');
   let { p, errores, cerrar } = await abrir({ nuevo: true });
   await p.waitForSelector('.bv-fondo');
   ok('la bienvenida dice para qué es la app', /Descubre Tenerife/.test(await p.textContent('.bv-lema')));
-  const z = await p.$$eval('.bv .fav-abre b', l => l.map(x => x.textContent)); ok('La Laguna sale una sola vez', z.filter(x => /Laguna/.test(x)).length === 1, z);
+  const z = await p.$$eval('.bv .zn-r span', l => l.map(x => x.textContent)); ok('La Laguna sale una sola vez', z.filter(x => /Laguna/.test(x)).length === 1, z);
   await cerrar();
   ({ p, errores, cerrar } = await abrir()); await p.waitForFunction(() => AGENDAS_LISTAS); await p.waitForTimeout(300);
   ok('la barra: cuatro pestañas', (await p.$$eval('#tabs button', l => l.map(b => b.dataset.tab).join())) === 'finde,explorar,eventos,grupo');

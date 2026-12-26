@@ -17,10 +17,6 @@ Pedidas por el usuario (2026-11-20). Se van tachando al hacerlas; cada una se an
 - [ ] Otras islas: activar su catálogo (el esqueleto ya está en islas.js). APLAZADO por el usuario:
       primero afinar Tenerife.
 
-## Un solo selector de zona (2026-12-26, por decidir)
-- [ ] Al usuario le lía «Mis favoritos / Toda la isla / Otra zona», «Cambiar zona» y cómo se cambian los favoritos. Propuesta con muestra: un botón «📍 Norte ▾»
-      igual en Planes, Eventos y Teatro, que abre una sola ventana (zonas con casilla y sus municipios). A: lo elegido se queda. B: lo mismo con «Solo por hoy».
-
 ## Guía con móvil en miniatura (2026-12-25)
 - [x] (v181, junto con los recorridos) Al usuario le gusta cómo enseña MIO-Check: una ficha por pantalla con un móvil dibujado, una zona iluminada y numerada (el resto apagado),
       título y dos frases, «Siguiente · 1 de 4» y «Llévame» a la pantalla de verdad.

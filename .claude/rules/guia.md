@@ -6,7 +6,7 @@ paths:
 # 👣 Guía para quien no conoce la app (v179)
 Inspirada en la de MIO-Check del usuario («Aprende haciendo», «Conoce la app», «Resolver una duda»), pero sobre la app de verdad: aquí tocar no estropea nada.
 - **Miniaturas** (v181): `GUIA_PANT`, una por pantalla. Cada zona lleva su dibujo (`h`, datos de ejemplo), su texto y `sel`, lo mismo en la app de verdad; «Llévame» lo señala (`arrancarGuia` con un solo paso y `mini` para volver). `miniHTML`, `abrirMini(id, i)`, `miniVe` (zona encendida siempre a la vista). Si cambia una pantalla, cambiar su dibujo.
-- **Sin rastro** (v182): al entrar, `guFoto` apunta la vista y el estado de las pantallas (`guDe`); `guLimpia` lo repone al volver al menú (`guMenu`) o al salir (`guSale`, también «atrás» del móvil con `guAtras`). Si se añade un filtro o algo que se abre, sumarlo a `guFoto` y `guLimpia`.
+- **Sin rastro** (v182): al entrar, `guFoto` apunta la vista y el estado de las pantallas (`guDe`); `guLimpia` lo repone al volver al menú (`guMenu`) o al salir (`guSale`, también «atrás» del móvil con `guAtras`). La zona elegida no se repone: es una decisión, como las marcas. Si se añade un filtro o algo que se abre, sumarlo a `guFoto` y `guLimpia`.
 - `GUIA_REC`: recorridos y pasos (qué significa cada campo, al principio de `guia.js`). `GUIA_DUDAS`: dudas con «Llévame». `viewGuia` (vista `guia`), `empezarGuia(id)`, `guIr`, `salirGuia`.
 - La tira (`.gu-tira`) va encima de la barra y no tapa lo señalado (`guCentra`); el aro (`.gu-aro`) lo sigue aunque la página se repinte. Se avanza tocando el botón real o con «Hazlo por mí».
 - Nunca marca, borra ni comparte por la persona: esos botones se señalan sin `toca`. Los de grupo se enseñan con un ejemplo inventado (`guDemo`), que no guarda nada.

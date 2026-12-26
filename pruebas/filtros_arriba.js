@@ -17,7 +17,7 @@ const P = require('./comun'), { ok } = P;
   await P.captura(p, `vistas_luego_${w}`); await toca(`[data-evmes="${await mes(200)}"]`); await todo(); di('a otro mes de un toque', await hay('t-lejos') === 1 && await hay('t-14') === 0);
   await ev(() => scrollTo(0, 9e9)); const sig = p.locator('.ev-luego [data-arriba]'); if (await sig.count()) { await sig.click(); await p.waitForTimeout(250); di('y el siguiente, desde abajo', await ev(() => scrollY === 0)); }
   di('no se pinta todo de golpe', await ev(() => document.querySelectorAll('#view *').length) < 9000, await ev(() => document.querySelectorAll('#view *').length));
-  await ev(() => { lmPon(new Set(['norte'])); evMes = ''; render(); }); await toca(`[data-evmes="${await mes(14)}"]`); await todo(); di('con otra zona, solo la suya', await hay('t-14') === 0 && await p.locator('.ficha.fila').count() > 0 && /Norte/.test(await p.textContent('.lm-v'))); await ev(() => { lmPon('todo'); render(); });
+  await ev(() => { zonaGuarda(['norte'], []); evMes = ''; render(); }); await toca(`[data-evmes="${await mes(14)}"]`); await todo(); di('con otra zona, solo la suya', await hay('t-14') === 0 && await p.locator('.ficha.fila').count() > 0 && /Norte/.test(await p.textContent('.zn-b'))); await ev(() => { zonaGuarda([], []); render(); });
   // Abrir uno por enlace o buscador desde otra vista
   await ev(() => { const b = document.createElement('button'); b.dataset.irficha = 't-lejos'; document.body.append(b); b.click(); b.remove(); }); await p.waitForTimeout(900); di('abrir uno lejano desde el buscador lo enseña', await p.locator('#f-t-lejos[open]').isVisible());
   // Teatro

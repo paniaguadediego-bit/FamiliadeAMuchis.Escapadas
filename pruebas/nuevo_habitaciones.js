@@ -16,7 +16,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   await ev(() => { masSec = ''; ir('eventos'); }); await p.click('.sel [data-tab="teatro"]'); await pausa(); di('Teatro desde el selector', await ev(() => tab === 'cultura' && culSec === 'teatro') && await p.locator('.sel .on').getAttribute('data-tab') === 'teatro' && await p.locator('.ct').count() > 0);
   await p.click('.sel [data-tab="cine"]'); await pausa(); di('Cine desde el selector', await p.locator('.cn-tira').isVisible()); await p.click('.sel [data-tab="eventos"]'); await pausa(); di('y de vuelta a Todo', await p.locator('.tira-dias').isVisible());
   // Filtros
-  await ev(() => { lmPon('todo'); evPorDia('finde'); render(); }); const n0 = await p.locator('.ct').count();
+  await ev(() => { evPorDia('finde'); render(); }); const n0 = await p.locator('.ct').count();
   di('los filtros, guardados', !(await p.locator('.ev-cats').count())); await p.click('[data-evfiltros]'); await pausa(); di('se abren con todos los tipos', await p.locator('.ev-fil [data-evcat]').count() >= 6 && await p.locator('[data-evcats="todas"].on').count() === 1); await captura(p, 'nuevo_filtros');
   await p.click('[data-evcat="musica"]'); await pausa(); di('solo música', await ev(() => [...document.querySelectorAll('.cartelera .ficha')].every(f => catDe(sitio(f.dataset.ficha)) === 'musica')) && await p.locator('.ct').count() < n0 && /\(1\)/.test(await p.textContent('.sel-b')));
   await p.click('[data-evfiltros]'); di('cerrados, se sabe que hay un filtro', /\(1\)/.test(await p.textContent('.sel-b')) && await p.locator('.sel-b.on').count() === 1);

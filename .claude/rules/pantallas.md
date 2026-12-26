@@ -34,10 +34,10 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
 - Letra (`esc.letra`: compacta 14,5 px por defecto, normal, grande; `data-letra`): todo en `rem`.
 - `confirmar({…})` en vez de `confirm()`.
 
-## Favoritos (💛 solo de zonas, municipios, teatros y cines)
-- `loMioHTML` («Mis favoritos | Toda la isla | Otra zona»). De entrada, lo tuyo si hay zonas o municipios (`hayZonaFav`); lo demás va en `loMio` (sin guardar, caduca al
-  cambiar de día, `lmVer`). Filtrar SIEMPRE con `pasaFav(s)`. `invitaHTML`: tarjeta sin favoritos (`esc.favaviso` = {n, hasta}). Zona de un municipio: `muniEnZona` (La Orotava: Norte y Teide).
-  `favFichaHTML` en la ficha y `[data-favir]` abre Lo tuyo → Favoritos.
+## Tu zona (📍) y favoritos (💛 solo de teatros y cines), v183
+- `zonaBtnHTML` (el botón, igual en Planes, Eventos y Teatro) abre `abrirZona`: `zonaFilasHTML` (cinco zonas, `ZONAS_LM`, con sus pueblos; también en la bienvenida). Se guarda al tocar
+  (`zonaGuarda`: `esc.favareas`, `esc.favmunis`) y se queda; vacío = toda la isla (`hayZona`). Filtrar SIEMPRE con `pasaFav(s)` (tu zona más tus teatros 💛). Pueblos de una zona: `muniEnQuick`
+  (sin repetir; para el tiempo, `muniEnZona`). Sin zona, `invitaHTML` la pide en Planes (`esc.favaviso` = {n, hasta}). Corazones: `favFila`, en la ficha de una obra (`favFichaHTML`) y en Cine.
 
 ## Pestañas
 - **Planes** (`viewFindeS5`) = portada + `agendaHTML`. Portada: `portadaHTML` reúne los datos y `portadaNuevaHTML` pinta el mosaico `.pn` (foto que abre su ficha, tiempo de
@@ -59,7 +59,6 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
   `evCerca` = a menos de 15 km, no se guarda), «Más adelante» (`luego`, `luegoHTML`: desde el día 14, un mes cada vez, `evMes`, 40 filas y «Ver más»; cada evento, en el mes en que
   empieza) y «Nuevo» (`nuevo`, `nuevoAnunciadoHTML`: anunciado en 7 días y que empieza dentro de ≥ 3; botón «Entradas» solo si la web vende, `VENDEN`; si no, «Web»). Nunca en Cine.
   Las dos últimas, en filas (`filaDentro`, `enFila`, fecha en `FILA_F`). `anioRaro`: anunciado casi justo un año antes → aviso de año dudoso, sin corregirlo. Desde portada o agenda, `evPorDia`.
-  Tus favoritos, ahí en una línea (`loMioLinea`; en Planes, el selector entero `loMioHTML`).
   «Filtros» (`evFiltros`): solo el tipo (`catsHTML`, `CAT_EV`, `CAT_IMG`; cine y teatro van aparte, `CULTURA`): tocar uno deja solo ese, luego se suman, y ninguno = todos (`ponerCats`).
   Lo ya abierto que dura > 4 días, en «🕰️ También sigue abierto» (`sigueAbierto`, `sigueHTML`; plegado perezoso con `semHTML`/`llenarSem`).
   Franjas (`.ev-sem`, sin fecha): color liso, pegadas a la cabecera (`--cab-h` menos los 14 px de margen que añade `altoCab`).

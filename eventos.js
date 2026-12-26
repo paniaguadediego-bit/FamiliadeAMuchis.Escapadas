@@ -266,12 +266,11 @@ document.addEventListener('click', e => {
 });
 
 // ---------- 🎟️ pestaña Eventos ----------
-const evSoloFav = () => lmVer() === 'fav' || (lmVer() === null && hayZonaFav()); // ¿se está viendo solo lo tuyo?
-const esFav = s => typeof favIc === 'function' && favIc(s) !== '';
-// (v168) Lo que se ve en Planes, Eventos y Teatro: tus favoritos, todo, o la zona que mires hoy (nuevo.js).
-const pasaFav = s => lmVer() instanceof Set ? [...lmVer()].some(k => muniEnQuick(s.municipio, k)) : !evSoloFav() || esFav(s);
-
-const sinFavHTML = () => lmVer() instanceof Set || evSoloFav() ? `<div class="card muted">${evSoloFav() ? 'Nada de tus favoritos' : 'Nada en esa zona'} en estas fechas. <button class="enlace" data-lomio="">Ver toda la isla</button></div>` : '';
+const evSoloFav = () => hayZona(); // ¿se está viendo solo tu zona?
+const esFav = s => !!s && (favMuni(s.municipio) || favTeatro(s));
+// (v183) Lo que se ve en Planes, Eventos y Teatro: tu zona (más tus teatros 💛) o toda la isla. Se elige en una sola ventana (favoritos.js) y se queda.
+const pasaFav = s => !evSoloFav() || esFav(s);
+const sinFavHTML = () => evSoloFav() ? `<div class="card muted">Nada en tu zona (${esc(zonaTxt())}) en estas fechas. <button class="enlace" data-zona>Cambiar zona</button></div>` : '';
 // (v176) Ningún evento en tus pueblos ese día: lo de los pueblos de al lado (del centro de uno al del otro), lo más cercano primero.
 const KM_VECINOS = 15;
 // La Orotava está a 14 km de Güímar en línea recta, pero con la cumbre en medio: no se mezclan el norte y el sur (La Laguna y Tegueste tocan a los dos).
@@ -366,7 +365,7 @@ function viewCultura() {
   if (!culSec) culSec = load('esc.cultura', 'cine');
   if (!CULTURA.includes(culSec)) culSec = 'cine'; // (v93) la música ya no está aquí
   // (v98) Cine y Teatro se eligen en `eventosSelHTML` (la vista interna sigue siendo «cultura» con culSec).
-  const nov = eventosSelHTML() + (culSec === 'teatro' ? evSecHTML('teatro') + loMioLinea() : ''); // (v177) Teatro, con las mismas tres vistas que Todo
+  const nov = eventosSelHTML() + (culSec === 'teatro' ? evSecHTML('teatro') + zonaBtnHTML() : ''); // (v177) Teatro, con las mismas tres vistas que Todo
   if (culSec === 'cine') return nov + carteleraHTML();
   if (!SITIOS.length || !AGENDAS_LISTAS) return nov + '<div class="vacio">⏳ Cargando…</div>';
   for (const k in SEMS) delete SEMS[k];

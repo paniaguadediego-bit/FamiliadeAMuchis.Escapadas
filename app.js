@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v182';
+const VERSION = 'v183';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -191,6 +191,7 @@ function ir(t) {
 addEventListener('popstate', () => {
   if (location.hash || tab === 'finde') return; // los enlaces #f= / #d= los atiende abrirEnlace
   if (typeof cerrarBusca === 'function') cerrarBusca();
+  if (zonaCapa()) { cerrarZona(); history.pushState({ escTab: 1 }, ''); return; }
   if (guAtras()) { if (tab !== 'finde') history.pushState({ escTab: 1 }, ''); return; }
   if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') { volverDeMas(); history.pushState({ escTab: 1 }, ''); return; } // atrás desde lo tuyo: a donde estabas
   tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render();
@@ -422,7 +423,9 @@ const AREAS_EXTRA = { metro: ['🏙️', 'Santa Cruz, La Laguna y Tegueste', ['S
 const muniEnZona = (m, k) => zonaMuni(m) === k || (k === 'norte' && m === 'La Orotava');
 function favs() {
   if (!FAV) { const munis = new Set(load('esc.favmunis', [])), cines = load('esc.favcines', []), areas = new Set(load('esc.favareas', []));
-    const enArea = new Set(MUNICIPIOS.filter(m => [...areas].some(k => muniEnZona(m, k)) || Object.entries(AREAS_EXTRA).some(([k, [, , ms]]) => areas.has(k) && ms.includes(m))));
+    for (const [k, ms] of [['teide', ['La Orotava']], ['laguna', ['San Cristóbal de La Laguna', 'Tegueste']]]) if (areas.delete(k)) ms.forEach(m => munis.add(m)); // (v183) ya no son zonas aparte
+    if (!load('esc.zonas183', false)) { if (areas.has('este') && !areas.has('metro')) { munis.add('Santa Cruz de Tenerife'); save('esc.favmunis', [...munis]); } save('esc.zonas183', true); } // antes «Este» traía Santa Cruz: quien la tenía no la pierde
+    const enArea = new Set(MUNICIPIOS.filter(m => [...areas].some(k => muniEnQuick(m, k))));
     FAV = { munis, cines, areas, enArea, zonas: new Set([...munis, ...enArea].map(zonaMuni).filter(Boolean)) }; }
   return FAV;
 }
@@ -435,7 +438,7 @@ const TEATROS = [['leal', 'Teatro Leal', /teatro leal|obispo rey redondo/i], ['g
 const teatroDe = s => { if (!s || s.tipo !== 'evento') return ''; if (String(s.id).startsWith('au-')) return 'auditorio';
   const t = `${s.lugar || ''} ${s.nombre || ''} ${(s.desc || '').slice(0, 220)}`; return (TEATROS.find(([, , re]) => re.test(t)) || [])[0] || ''; };
 const favTeatro = s => { const t = teatroDe(s); return !!t && load('esc.favteatros', []).includes(t); };
-const favIc = s => s && (favMuni(s.municipio) || favTeatro(s)) ? '<span class="fav-ic" title="En tus favoritos">💛</span>' : '';
+const favIc = s => s && favTeatro(s) ? '<span class="fav-ic" title="Tu teatro favorito">💛</span>' : '';
 function alternarFav(clave, v) {
   const l = load(clave, []), i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v);
   save(clave, l); FAV = null;
@@ -525,11 +528,11 @@ function viewSitios() {
       return ss.length ? `<details class="muni zona" data-muni="z:${z}" ${filtro || muniAbiertos.has('z:' + z) ? 'open' : ''}><summary class="banner" style="--h:${{ oeste: 25, sur: 40, este: 210, laguna: 345, norte: 130, teide: 8 }[z]}">${fotoImg(({ oeste: 'los-gigantes', sur: 'el-medano', este: 'teresitas', laguna: 'catedral-laguna', norte: 'garachico-caleton', teide: 'teide' })[z], 'banner-foto')}<span class="banner-tx"><span class="banner-ic">${Z.ic}</span><span class="banner-n"><b>${esc(Z.nom)}</b><small>${ss.length} sitios</small></span></span></summary><div class="fichas">${ss.map(fichaHTML).join('')}</div></details>` : ''; }).join('');
   }
   if (orden !== 'municipio') return cab + `<div class="lista-plana">${lista.map(fichaHTML).join('')}</div>`;
-  const grupos = MUNICIPIOS.map(m => [m, lista.filter(s => s.municipio === m)]).filter(g => g[1].length).sort((x, y) => favMuni(y[0]) - favMuni(x[0])); // 💛 primero
+  const grupos = MUNICIPIOS.map(m => [m, lista.filter(s => s.municipio === m)]).filter(g => g[1].length).sort((x, y) => favMuni(y[0]) - favMuni(x[0])); // tu zona, primero
   return cab + `<div id="lista">${grupos.map(([m, ss]) => `<details class="muni" data-muni="${esc(m)}" ${filtro || muniAbiertos.has(m) ? 'open' : ''}>
       <summary class="banner" style="${varsMuni(m)}">${portadaDe(m) ? fotoImg(portadaDe(m), 'banner-foto') : ''}<span class="banner-tx"><span class="banner-ic">${muniTema(m).ic}</span>
         <span class="banner-n"><b>${esc(m)}</b><small>${esc(muniTema(m).lema)}</small></span>
-        <span class="n">${filtro ? (v => (v ? `${v} ✅ · ` : '') + ss.length)(ss.filter(s => marca(s.id).estado === 'fuimos').length) : cuentaTicks(ss)}</span>${favMuni(m) ? `<span class="fav-ban" title="En tus favoritos (se cambian en tu botón de arriba)">💛</span>` : ''}</span></summary>
+        <span class="n">${filtro ? (v => (v ? `${v} ✅ · ` : '') + ss.length)(ss.filter(s => marca(s.id).estado === 'fuimos').length) : cuentaTicks(ss)}</span>${favMuni(m) ? `<span class="fav-ban" title="En tu zona">📍</span>` : ''}</span></summary>
       <div class="fichas">${ss.map(fichaHTML).join('')}</div></details>`).join('')}</div>`;
 }
 // (v116, pedido del usuario) El «N ✅ · total» de cada municipio no cuenta fiestas/eventos ni senderos (siguen en la lista).
@@ -837,7 +840,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') cerrarBusca(); });
 
 // ---------- 🔍 Buscar en todo (v84): sitios, eventos, películas, planes, festivos, municipios y opciones ----------
 const OPCIONES_BUSCA = [['evhoy', '📅', 'Eventos de hoy', 'que hacer hoy esta noche plan'], ['evfinde', '🎠', 'Eventos de este finde', 'que hacer fin de semana sabado domingo plan'],
-  ['guia', '👣', 'Guía de la app', 'ayuda como funciona tutorial instrucciones'], ['mas', '⚙️', 'Letra, tema y ajustes', 'tamaño letra grande modo oscuro claro configuracion perfil'], ['tiempo', '🌤️', 'El tiempo', 'previsión lluvia sol calor viento'], ['favoritos', '💛', 'Favoritos', 'municipios áreas cines'],
+  ['guia', '👣', 'Guía de la app', 'ayuda como funciona tutorial instrucciones'], ['mas', '⚙️', 'Letra, tema y ajustes', 'tamaño letra grande modo oscuro claro configuracion perfil'], ['tiempo', '🌤️', 'El tiempo', 'previsión lluvia sol calor viento'], ['favoritos', '💛', 'Tu zona y favoritos', 'municipios áreas pueblos cines teatros cambiar'],
   ['festivos', '🎉', 'Festivos', 'calendario local'], ['diario', '📔', 'Mi diario', 'visitados'], ['resumen', '🖨️', 'Resumen del año', 'pdf imprimir'],
   ['fotos', '📷', 'Fotos', 'sin conexión descargar mis fotos'], ['copia', '💾', 'Copia de mis marcas y fotos', 'exportar importar'], ['instalar', '📲', 'Instalar en el móvil', 'android iphone'],
   ['datos', '📚', 'Sobre los datos', 'fuentes wikipedia'], ['borrar', '🧹', 'Borrar mis marcas', ''], ['pasaporte', '🛂', 'Pasaporte', 'sellos municipios'],

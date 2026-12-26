@@ -34,7 +34,7 @@ const { abrir, conGrupo, tab, ok, captura } = require('./comun');
   for (const [w, h, letra] of [[412, 915, ''], [360, 640, 'grande']]) {
     await p.setViewportSize({ width: w, height: h }); await p.evaluate(l => { document.documentElement.dataset.letra = l; }, letra);
     await p.locator('.ag-prop').first().click(); await p.waitForTimeout(800);
-    ok(`«Proponer» a ${w} px queda justo bajo la cabecera`, await p.evaluate(() => { const y = document.querySelector('.plan-form').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom; return y >= 0 && y < 60; }));
+    ok(`«Proponer» a ${w} px queda justo bajo la cabecera`, await p.evaluate(() => { const y = document.querySelector('.plan-form').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom; const f = document.querySelector('.plan-form').getBoundingClientRect(), fin = scrollY + innerHeight >= document.documentElement.scrollHeight - 2; return y >= 0 && (y < 60 || fin && f.bottom <= document.querySelector('#tabs').getBoundingClientRect().top); })); // en sábado o domingo la página es corta: vale al final, si se ve entero
     const cort = await p.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); return [...document.querySelectorAll('.plan-form input[placeholder]')].filter(i => { const e = getComputedStyle(i); c.font = `${e.fontWeight} ${e.fontSize} ${e.fontFamily}`; return c.measureText(i.placeholder).width > i.clientWidth - parseFloat(e.paddingLeft) - parseFloat(e.paddingRight); }).map(i => i.id); });
     ok(`los textos de ayuda caben a ${w} px`, !cort.length, cort); await captura(p, 'programas_form_' + w);
     if (w === 412) await p.click('.plan-form [data-plan="cerrar"]');

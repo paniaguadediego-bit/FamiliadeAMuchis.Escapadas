@@ -15,8 +15,7 @@ const GUIA_REC = [
     { v: 'sitios', prep: () => guClic('[data-exvolver]'), sel: '.ct-t-sendero[data-filtro]', t: 'Elige por lo que te apetece', x: 'Cada color es un tipo de sitio. Arriba puedes verlos en el mapa.' },
     { v: 'sitios', sel: '#menubtn', t: 'Y aquí, lo tuyo', x: 'Letra más grande, modo oscuro, tus zonas y esta guía, cuando la necesites.' }] },
   { id: 'finde', ic: '🎠', t: '¿Qué hago este finde?', s: 'Tu zona, un plan y el tiempo', c: 'amarillo', pasos: [
-    { v: 'finde', prep: () => { if (typeof lmVer === 'function' && lmVer() instanceof Set) { lmPon(null); render(); } if (zonasMias) { zonasMias = false; render(); } }, sel: '[data-lmzonas]', toca: 1, t: 'Primero, por dónde', x: 'Toca «Otra zona» y verás solo lo que queda cerca.' },
-    { v: 'finde', sel: '[data-lmzona]', caja: 1, t: 'Elige una zona, o varias', x: 'Vale solo para hoy. Con «Toda la isla» vuelves a verlo todo.' },
+    { v: 'finde', sel: '[data-zona]:not(.inv-ok)', t: 'Primero, por dónde', x: 'Este botón dice qué zona estás viendo. Tócalo para elegir otra, varias o solo algunos pueblos. Se queda hasta que la cambies.' },
     { v: 'finde', sel: '.ag-cartel', toca: 1, t: 'Abre un cartel', x: 'Hay más deslizando la fila hacia la izquierda.' },
     { v: 'eventos', sel: '.ficha[open] [data-compartir]', t: 'Mándaselo a alguien', x: 'Se envía un enlace por WhatsApp o por donde quieras. Se abre sin instalar nada.' },
     { v: 'finde', sel: '.portada-t', toca: 1, t: 'Y antes de salir, el cielo', x: 'Aquí puede llover en el norte y hacer sol en el sur.' },
@@ -43,7 +42,7 @@ const GUIA_DUDAS = [
     ['¿Funciona sin cobertura?', 'Sí, después de abrirla una vez con conexión. Si vas al monte, descarga antes las fotos.', () => abrirSec('fotos')],
     ['Cambio de móvil', 'Guarda una copia en el viejo y ábrela en el nuevo. Con grupo, tus marcas vuelven al entrar.', () => abrirSec('copia')]]],
   ['Encontrar cosas', [
-    ['Quiero ver solo lo de mi zona', 'Elige tus zonas o municipios en Favoritos.', () => abrirSec('favoritos')],
+    ['Quiero ver solo lo de mi zona', 'Toca el botón 📍 de Planes, Eventos o Teatro y elige zonas o pueblos.', () => { ir('finde'); abrirZona(); }],
     ['Estoy de visita y no conozco los pueblos', 'Empieza por el mapa: enseña qué hay cerca de donde duermes.', () => ir('mapa')],
     ['Busco algo concreto', 'La lupa de arriba busca en sitios, eventos y pueblos.', () => abrirBusca()],
     ['¿Dónde está lo que he marcado?', 'En Grupo, aunque no tengas grupo: «con ganas de ir», pasaporte y diario.', () => ir('grupo')]]],
@@ -63,7 +62,7 @@ const GUIA_PANT = [
   { id: 'planes', v: 'finde', on: 'finde', ic: 'finde', t: 'Planes', s: 'La portada: qué hay hoy y qué hacer este finde.', c: 'coral', zonas: [
     { h: `<span class="mv-2">${mz(['<small>Hoy en tu zona</small><b>⛅ 23°</b>', '<small>Próximo festivo</small><b>🎉 vie 1</b>'])}</span>`, sel: '.pch', t: 'El cielo y el próximo festivo', x: 'Toca el tiempo y verás las seis zonas de la isla, hora a hora.' },
     { h: `<span class="mv-2 mv-n">${mz(['<b>12</b>eventos hoy', '<b>40</b>este finde'])}</span>`, sel: '[data-pverev="finde"]', t: 'Mira cuánto hay', x: 'Lo de hoy y lo de este finde. Toca un número y sale la lista.' },
-    { h: `<span class="mv-pas">${mz(['Favoritos', 'Toda la isla', 'Otra zona'])}</span>`, sel: '.lm', t: 'Quédate con lo que te pilla cerca', x: '«Otra zona» vale solo por hoy. Tus favoritos se recuerdan.' },
+    { h: `<span class="mv-pas mv-zn">${mz(['📍 Norte y Sur ▾'])}</span>`, sel: '[data-zona]:not(.inv-ok)', t: 'Quédate con lo que te pilla cerca', x: 'Elige una zona, varias o solo algunos pueblos. Se queda hasta que la cambies.' },
     { h: `<span class="mv-dias">${mz(['Hoy<b>1</b>', 'Sáb<b>2</b>', 'Dom<b>3</b>', 'Lun<b>4</b>'])}</span><span class="mv-2 mv-k">${mz(['Concierto en la plaza', 'Mercadillo'])}</span>`, sel: '.ag-tira', t: 'O elige otro día', x: 'Debajo salen los carteles de ese día. Con grupo, también vuestros planes.' },
     { nav: 1, sel: '#tabs', t: 'Cuatro botones, y ya está', x: 'Planes para hoy, Explorar para sitios, Eventos para la agenda y Grupo para tu gente.' }] },
   { id: 'explorar', v: 'sitios', on: 'explorar', ic: 'explorar', t: 'Explorar', s: 'Los sitios de la isla: playas, rutas, guachinches…', c: 'verde', prep: () => guClic('[data-exvolver]'), zonas: [
@@ -114,17 +113,17 @@ document.addEventListener('click', e => {
 });
 
 // ---------- entrar y salir sin dejar rastro (v182, pedido del usuario) ----------
-// Al entrar se apunta dónde estabas y cómo tenías las pantallas; al salir vuelve todo igual. Lo que marques de verdad (🔖 ✅ ⭐) no se toca.
+// Al entrar se apunta dónde estabas y cómo tenías las pantallas; al salir vuelve todo igual. Lo que marques de verdad (🔖 ✅ ⭐) y la zona que elijas no se tocan.
 let guDe = null;
 const GU_SETS = () => [abiertas, muniAbiertos, peliAbiertas, evAbiertas, evCerradas, mpTipos, mpMunis, comentAbiertos];
 const GU_CLAVES = ['esc.orden', 'esc.evcats', 'esc.mptipos', 'esc.mpmodo', 'esc.mpmunis', 'esc.cultura', 'esc.cine', 'esc.cineorden'];
 const guFoto = () => ({ tab, y: scrollY, vueltaA, sets: GU_SETS().map(s => [...s]), ls: GU_CLAVES.map(k => localStorage.getItem(k)), mp: { z: MP.z, c: MP.c, sel: MP.sel }, cats: evCats && [...evCats],
-  v: [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, loMio, loMioDia, zonasMias, lmAbre, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] });
+  v: [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] });
 function guLimpia() {
   const d = guDe; if (!d) return; irFicha = null;
   GU_SETS().forEach((s, i) => { s.clear(); d.sets[i].forEach(x => s.add(x)); }); GU_CLAVES.forEach((k, i) => { if (d.ls[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, d.ls[i]); });
   Object.assign(MP, d.mp); evCats = d.cats && new Set(d.cats);
-  [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, loMio, loMioDia, zonasMias, lmAbre, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] = d.v;
+  [q, fTipo, fEst, fGrupo, fZona, fNinos, fCol, orden, exFiltros, evSec, evFiltros, evVer, evCerca, evMes, evMesTodo, evFoco, culSec, cineSel, cineVO, cineOrden, calSel, planForm, planBForm, masSec, mpModo, mpMunisAbierto, pasAbierto, tZona, escHora] = d.v;
 }
 // La llama `ir` antes de cambiar de vista.
 function guPasa(t) { if (t === 'guia') { if (!guDe) guDe = guFoto(); } else if (tab === 'guia' && !gu) guDe = null; }

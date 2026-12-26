@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v183 · Tu zona: un botón y una ventana (2026-12-26)
+- Pedido del usuario: «Mis favoritos / Toda la isla / Otra zona», «Cambiar zona» y cambiar los favoritos era muy lioso. Eligió, con muestra delante, que lo elegido se quede hasta cambiarlo.
+- Planes, Eventos y Teatro llevan el mismo botón («📍 Norte y Sur ▾»), que abre una sola ventana: zonas con casilla y, en cada una, sus pueblos. El botón de cerrar dice cuántos eventos hay esta semana.
+- Quitados: el selector de tres botones, «Cambiar zona», lo de «solo por hoy», la rejilla de fotos de zonas, las pastillas, «Elegir paso a paso» y el corazón de municipio en las fichas.
+- 💛 es solo para teatros y cines, y se marca en la ficha de una obra o en la cartelera del cine. En Explorar, tus pueblos llevan 📍 y siguen saliendo primero.
+- Lo que cada persona tenía se conserva. «Teide» y «La Laguna» pasan a sus pueblos, y quien tenía «Este» mantiene Santa Cruz (desde ahora solo está en «Santa Cruz y La Laguna»).
+- Bienvenida, tarjeta de Planes, guía y dudas usan la misma ventana o las mismas filas. Prueba: `pruebas/nuevo_favoritos.js`.
+
 ## v182 · La guía no deja rastro y cada pantalla acaba en el menú (2026-12-25)
 - Pedido del usuario. Al acabar una miniatura (Planes, Explorar…) se vuelve al menú de la guía, con esa marcada como «✓ Vista», para elegir la siguiente.
 - Al salir de la guía, por donde sea («Salir», Escape o «atrás» del móvil), se vuelve a la pantalla de antes y a su misma altura. Fichas, filtros, zona, día, orden y mapa quedan como estaban. Lo que marques de verdad no se toca.

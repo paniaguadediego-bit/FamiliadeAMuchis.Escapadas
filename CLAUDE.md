@@ -44,14 +44,14 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `escena.js`: 🌄 el tiempo de hoy en pixel art (`ESCENA.pintar`, `escenaHTML`, `montarEscena`), traído de la app de casa del usuario; `finde.js` pone zonas, días por horas y finde (`viewTiempo`).
 - `propios.js`: sitios del grupo (`mezclarSitios()` → `SITIOS`). `diario.js`: diario, Resumen del año (PDF por Imprimir), pasaporte.
 - `festivos.js` + `data/festivos.json`: festivos (BOE) y locales (BOC). `islas.js`: islas (solo Tenerife activa) y `MUNI`.
-- `favoritos.js`: 💛 menú de favoritos con fotos y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
+- `favoritos.js`: 📍 tu zona (un botón y una ventana: `zonaBtnHTML`, `abrirZona`), 💛 teatros y cines, y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
 - `misfotos.js`: 📷 tu foto en un sitio, solo en el móvil (IndexedDB `esc-fotos`, `MIS_FOTOS`; nunca a Firestore ni a terceros) y en la copia.
 - `guia.js`: 👣 guía para quien no conoce la app: pantallas en miniatura (`GUIA_PANT`), recorridos sobre la app de verdad (`GUIA_REC`), dudas (`GUIA_DUDAS`), invitación en Planes y enlace `#guia`.
 - `movimiento.js`: entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
 - `nuevo.js` + `nuevo.css`: 🎨 las pantallas (nació como «diseño nuevo»; único desde la v170): colores, iconos dibujados (`icN`), cartelera
   de Eventos, agenda de Planes (`agendaHTML`), Explorar (`explorarHTML`) sendero con su trazado (`senderoHTML`),
-  Grupo (`grupoNuevoHTML`), secciones repartidas (`seccionesHTML`, `abrirSec`), tu cara (`loTuyoHTML`), Mapa (`mapaNuevoHTML`), portada (`portadaNuevaHTML`), Teatro (`teatroCarteles`), Cine (`cineCabNuevoHTML`) y favoritos (`loMioHTML`, `favFichaHTML`).
+  Grupo (`grupoNuevoHTML`), secciones repartidas (`seccionesHTML`, `abrirSec`), tu cara (`loTuyoHTML`), Mapa (`mapaNuevoHTML`), portada (`portadaNuevaHTML`), Teatro (`teatroCarteles`), Cine (`cineCabNuevoHTML`) y corazones (`favFichaHTML`, `favFila`).
   Su CSS cuelga de `[data-nuevo]`, fijo en `<html>`, para ganar a `styles.css`. Letra Archivo en `fuentes/` (licencia OFL al lado). Maquetas en `IDEAS.md`.
 - `palabras.js`: 📖 palabra canaria de la semana (generado). `firebase/firestore.rules` (+ `firebase.json`).
 - `data/`: `sitios.json` (catálogo), `fotos.json`, `senderos.json`, `agenda*.json`, `revision.json`, `cine.json`, `miniaturas.json`.
@@ -64,7 +64,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 este finde · 💡 idea ·
-🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche y su modo del mapa · 📍 dónde está o cerca de mí · 📅 fecha o día ·
+🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche y su modo del mapa · 📍 dónde está, tu zona o cerca de mí · 📅 fecha o día ·
 🔗 web y entradas · 🕰️ sigue abierto · 📋 lista o programa por días · 📷 foto (la tuya, su crédito y la sección Fotos) · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 👣 guía.
 La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_NUEVO`).
 
@@ -94,7 +94,7 @@ La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_N
 - Agentes de OpenCode (para ahorrar; mirar antes con `opencode --version` si están instalados): `AGENTS.md` (sus reglas) y `.opencode/agents/`
   (explorador, editor, versionador, probador, investigador, vigia; ninguno hace push ni toca `vendor/`). Se lanzan con
   `herramientas/lanzar_agente.sh <agente> <tema> [modelo]` tras escribir `tareas/<agente>_<tema>.md`; revisar su entrega.
-- Decisiones del usuario vigentes: un solo diseño, con «cuatro habitaciones» y un solo modo (v169; el de antes, quitado en la v170); favoritos solo de zonas, teatros y cines (no de sitios o eventos sueltos); solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
+- Decisiones del usuario vigentes: un solo diseño, con «cuatro habitaciones» y un solo modo (v169; el de antes, quitado en la v170); la zona elegida se queda hasta cambiarla (v183); favoritos solo de teatros y cines (no de sitios o eventos sueltos); solo Tenerife por ahora (el esqueleto de otras islas queda en `islas.js`); avisos al
   móvil descartados por ahora; Sorpréndeme y ¿Qué hay? quitados (v149; en git); Trivial descartado.
 
 ## Forma de las respuestas

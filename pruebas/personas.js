@@ -6,8 +6,7 @@ const P = require('./comun'), { ok } = P;
   // Una invitación cada vez, y nunca en Eventos ni Teatro
   ok('en Planes, primero la de la guía y sin la de zonas', await p.locator('.gu-inv').count() === 1 && await p.locator('.inv').count() === 0);
   await p.click('[data-guno]'); await espera(); ok('al quitarla, la de zonas', await p.locator('.gu-inv').count() === 0 && await p.locator('.inv').isVisible());
-  await p.click('[data-lmzonas]'); await espera(); ok('eligiendo zona no hay dos selectores', await p.locator('.inv').count() === 0 && await p.locator('.lm-z').count() === 1);
-  await ev(() => { zonasMias = false; loMio = null; render(); });
+  await p.click('.inv [data-zona]'); await espera(); ok('la tarjeta abre la ventana de siempre', await p.locator('.zn').count() === 1); await p.keyboard.press('Escape'); await espera(); ok('cerrarla sin elegir no la da por contestada', await p.locator('.inv').count() === 1);
   for (const t of ['eventos', 'teatro']) { await P.tab(p, t); ok(`${t}: sin la tarjeta de zonas delante`, await p.locator('.inv').count() === 0); }
   // Buscador
   const busca = async t => { if (!await p.locator('.busca-capa').count()) await p.click('#buscabtn'); await p.fill('#busca-q', t); await espera(200); return p.innerText('.busca-res'); };
