@@ -22,7 +22,7 @@ const { abrir, conGrupo, ok, captura } = require('./comun');
   await p.click('[data-evfiltros]'); di('cerrados, se sabe que hay un filtro', /\(1\)/.test(await p.textContent('.sel-b')) && await p.locator('.sel-b.on').count() === 1);
   await p.click('[data-evfiltros]'); await p.click('[data-evcats="todas"]'); await pausa(); di('vuelve todo', await p.locator('.ct').count() === n0);
   // Más adelante, por meses
-  await p.locator('.ev-luego [data-evsec="luego"]').click(); await pausa(); di('más adelante, desde el final de la página', await ev(() => evSec === 'luego' && scrollY === 0) && await p.locator('[data-evmes]').count() > 2 && await bien()); await p.click('[data-evsec="dias"]'); await pausa(); di('y vuelta a los días', await p.locator('.tira-dias button').count() === 14);
+  di('«Más adelante», solo arriba (v188)', await p.locator('[data-evsec="luego"]').count() === 1 && await p.locator('.ev-luego').count() === 0); await p.click('.ev-sec [data-evsec="luego"]'); await pausa(); di('más adelante, desde arriba', await ev(() => evSec === 'luego' && scrollY === 0) && await p.locator('[data-evmes]').count() > 2 && await bien()); await p.click('[data-evsec="dias"]'); await pausa(); di('y vuelta a los días', await p.locator('.tira-dias button').count() === 14);
   // La portada y la agenda abren ese día aunque hubiera filtros o semanas
   await ev(() => { ponerCats(['musica']); evSec = 'luego'; ir('finde'); }); await pausa(); await p.click('[data-pverev="finde"]'); await pausa(); di('la portada abre el finde entero, sin filtros', await ev(() => evSec === 'dias' && diaCartel() === 'finde' && leerCats().size === catsEventos().length));
   // Tiempo y festivos, en Planes

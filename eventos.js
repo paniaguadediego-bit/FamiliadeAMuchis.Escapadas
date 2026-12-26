@@ -381,7 +381,7 @@ function viewCultura() {
     <div class="cine-lista cul-fondo">
     <div class="fila-lista">${lista.length > 1 ? '<span class="plegar-todo"><button class="enlace" data-plegar="0">▾ Desplegar todo</button><button class="enlace" data-plegar="1">▴ Plegar todo</button></span>' : ''}</div>
     ${lista.length ? Object.keys(semanas).sort().map((sb, i) => { const k = culSec + ':' + sb; return semHTML(k, sb === sab ? 'sem-hoy' : 'sem-' + i % 5, titulo(sb), String(semanas[sb].length), semanas[sb], sb === sab ? isoMas(sab, -1) : isoMas(sb, -5), semAbierta(k, i < 2)) + (i ? '' : sigueHTML('teatro:sigue', siguen)); }).join('') + (Object.keys(semanas).length ? '' : sigueHTML('teatro:sigue', siguen))
-      : sinFavHTML() || `<div class="card muted">No hay teatro ni espectáculos estas 2 semanas.</div>`}</div>${irLuegoHTML()}
+      : sinFavHTML() || `<div class="card muted">No hay teatro ni espectáculos estas 2 semanas.</div>`}</div>
     ${pieT}`;
 }
 

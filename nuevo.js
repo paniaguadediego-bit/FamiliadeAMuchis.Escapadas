@@ -40,7 +40,6 @@ function cartelHTML(s, est) {
 const diaCartel = () => evVer === 'finde' ? 'finde' : /^\d{4}-/.test(evVer) && evVer >= hoyISO() ? evVer : hoyISO();
 const cartelesHTML = l => l.length ? `<div class="cartelera">${l.map(([s]) => fichaHTML(s)).join('')}</div>` : '';
 let evSec = 'dias', evFiltros = false; // (v177) 'dias' (2 semanas, día a día) · 'luego' (por meses) · 'nuevo' (recién anunciado); vale para Todo y Teatro
-const irLuegoHTML = () => '<div class="ev-luego"><button data-evsec="luego">Ver lo que viene más adelante</button></div>';
 const evSecHTML = area => `<div class="ev-sec" role="group" aria-label="Cuándo">${[['dias', 'Estos días'], ['luego', 'Más adelante'], ['nuevo', 'Nuevo']].map(([k, n]) => `<button data-evsec="${k}" class="${evSec === k ? 'on' : ''}" aria-pressed="${evSec === k}">${n}${k === 'nuevo' && evSec !== k && novNuevas(area) ? '<i class="sel-p" aria-label="con novedades"></i>' : ''}</button>`).join('')}</div>`;
 const evPorDia = v => { evVer = v; evSec = 'dias'; ponerCats(catsEventos()); }; // desde la portada o la agenda: ese día, con todo
 const selHTML = (l, actual, et) => `<div class="sel" role="group" aria-label="${et}">${l.map(([k, n, p]) => `<button data-tab="${k}" class="${k === actual ? 'on' : ''}" aria-pressed="${k === actual}">${n}${p ? '<i class="sel-p" aria-label="con novedades"></i>' : ''}</button>`).join('')}</div>`;
@@ -75,7 +74,7 @@ function eventosCartelera(sab) {
     + (evCerca ? `<p class="muted ct-nota">${casa() ? `A menos de ${KM_CERCA} km. Si no se sabe el sitio exacto, cuenta el centro del municipio.` : 'Buscando dónde estás…'}</p>` : '')
     + focoHTML(lista) + cuerpo + (n ? '' : !todo ? '<div class="card muted">Nada con los filtros que has puesto. <button class="enlace" data-evcats="todas">Ver todo tipo de eventos</button></div>' : sinFavHTML() || `<div class="card muted">Nada ${evCerca ? 'cerca de ti ' : ''}${d === hoy ? 'hoy' : 'ese día'}${siguen.length ? ', salvo lo que sigue abierto' : ''}. Prueba con otro día.</div>`)
     + (obras ? `<button class="ct-obras" data-tab="teatro"><span aria-hidden="true">🎭</span><span>Y ${obras} ${obras === 1 ? 'obra o concierto de teatro' : 'obras y conciertos de teatro'}</span><b>Ver ›</b></button>` : '')
-    + sigueHTML('sigue', siguen, !n) + (n ? '' : vecinosHTML(a, z, cs)) + (evCerca ? '' : sinFechaHTML()) + irLuegoHTML() + (enGrupo() ? propioBotonHTML('evento') : '');
+    + sigueHTML('sigue', siguen, !n) + (n ? '' : vecinosHTML(a, z, cs)) + (evCerca ? '' : sinFechaHTML()) + (enGrupo() ? propioBotonHTML('evento') : '');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-evdia]'); if (!b) return; const k = b.dataset.evdia;
   evVer = k === 'finde' && evVer === 'finde' ? '' : k; evFoco = null; render(); });
