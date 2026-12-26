@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v199 · 🥔 La finca del grupo (2026-12-26)
+- Juego en Grupo → La finca: 25 parcelas para todos, a ritmo de días. Plantar, regar y cosechar con un toque; tu personaje va hasta allí y se ve quién ha pasado hoy.
+- 8 cultivos: 5 se abren cosechando y 3 visitando municipios. Cada municipio visitado trae un adorno (drago de Icod, pirámide de Güímar…).
+- Sin grupo se juega en el móvil. Reglas nuevas de Firestore (`finca`). Dibujos propios (`herramientas/finca.py`). Prueba nueva: `finca.js`.
+
 ## v198 · Atrás dos veces para salir (2026-12-26)
 - En Planes, el primer «atrás» avisa («Pulsa atrás otra vez para salir») y el segundo, en 2,5 s, sale.
 - Atrás cierra antes lo que esté abierto: preguntas, zona, plan, buscador y resumen. Prueba nueva: `atras.js`.

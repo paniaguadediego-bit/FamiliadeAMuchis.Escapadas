@@ -414,3 +414,16 @@ html[data-nuevo] body :is(input:not([type="checkbox"]):not([type="radio"]), sele
 
 /* (v198) atrás en Planes: el primer toque avisa */
 .sale-av { position: fixed; z-index: 1500; left: 50%; bottom: calc(var(--nav-h, 60px) + 14px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 999px; background: #1b1026; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / .25), 0 6px 20px rgb(0 0 0 / .3); font-weight: 600; text-align: center; pointer-events: none; }
+
+/* (v199) 🥔 la finca */
+.fi-cab h2 { margin: 4px 0 2px; } .fi-msg { min-height: 2.6em; margin: 6px 0 8px; font-weight: 600; }
+.fi-esc { position: relative; max-width: 480px; margin: 0 auto; border-radius: 18px; overflow: hidden; background: #7dbb55; } .fi-esc canvas { display: block; width: 100%; height: auto; }
+.fi-huerto { position: absolute; left: 14.2857%; width: 71.4286%; top: 27.2727%; height: 45.4545%; display: grid; grid-template: repeat(5, 1fr) / repeat(5, 1fr); }
+[data-nuevo] #view .fi-huerto button { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; touch-action: manipulation; } [data-nuevo] #view .fi-huerto button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; box-shadow: inset 0 0 0 1px #1b1026; } [data-nuevo] #view .fi-huerto button:active { background: rgb(255 255 255 / .22); }
+.fi-bajo h3 { margin: 20px 0 8px; } .fi-bajo h3 small { color: var(--muted); font-weight: 600; } .fi-d { display: block; flex: none; background: url(icons/finca.png) no-repeat; image-rendering: pixelated; }
+.fi-sem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 480px; margin: 0 auto 10px; font-weight: 600; }
+[data-nuevo] #view .fi-sem button { width: auto; min-height: 0; margin: 0; padding: 4px; border: 2px solid transparent; border-radius: 12px; background: var(--bloque); } [data-nuevo] #view .fi-sem button.on { border-color: var(--pri); box-shadow: 0 0 0 1px var(--pri); }
+.fi-prox { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; } .fi-prox span { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 4px; border: 2px dashed var(--line); border-radius: 14px; text-align: center; font-size: .84rem; line-height: 1.2; } .fi-prox small { color: var(--muted); font-size: .76rem; } .fi-prox .fi-d { filter: grayscale(1) opacity(.5); }
+.fi-alm, .fi-gente { display: flex; flex-wrap: wrap; gap: 8px 16px; } .fi-alm > span, .fi-gente > span { display: inline-flex; align-items: center; gap: 6px; } .fi-gente { margin-top: 12px; }
+.fi-ado { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px 6px; } .fi-ado span { display: grid; justify-items: center; text-align: center; } .fi-ado small { font-size: .74rem; line-height: 1.15; overflow-wrap: anywhere; }
+.fi-como { margin-top: 18px; }

@@ -113,6 +113,23 @@ service cloud.firestore {
         allow delete: if esMiembro(gid) && resource.data.uid == yo();
       }
 
+      // 🥔 La finca (v199): 25 parcelas (p0…p24) que toca cualquiera del grupo, y lo cosechado por cada uno (j-{uid}), que solo escribe él.
+      match /finca/{fid} {
+        allow read: if esMiembro(gid);
+        allow create, update: if esMiembro(gid) && (
+          (fid.matches('^p([0-9]|1[0-9]|2[0-4])$')
+            && request.resource.data.keys().hasOnly(['cultivo', 'plantado', 'quien', 'riegos'])
+            && request.resource.data.cultivo in ['papa', 'millo', 'tomate', 'vina', 'platano', 'calabaza', 'aguacate', 'strelitzia']
+            && request.resource.data.plantado is string && request.resource.data.plantado.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+            && request.resource.data.quien is string && request.resource.data.quien.size() <= 128
+            && request.resource.data.riegos is map && request.resource.data.riegos.size() <= 12)
+          || (fid == 'j-' + yo()
+            && request.resource.data.keys().hasOnly(['cosecha', 'actualizado'])
+            && request.resource.data.cosecha is map && request.resource.data.cosecha.size() <= 8
+            && request.resource.data.actualizado is number));
+        allow delete: if esMiembro(gid) && fid.matches('^p([0-9]|1[0-9]|2[0-4])$');
+      }
+
       // Disponibilidad: cada uno dice qué días puede (si) y cuáles no (no): 'AAAA-MM-DD' o 'AAAA-MM-DDT' (viernes tarde).
       // (Antes: nopuedo = lista de sábados.) Lo ve el grupo; cada uno escribe el suyo.
       match /disponibilidad/{uid} {

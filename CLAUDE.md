@@ -35,7 +35,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 
 ## Archivos
 - `index.html` · `styles.css` · `sw.js` · `manifest.json` · `icons/` (el Teide, elegido en la v175; los PNG salen de `icon.svg` y, a sangre, de `icon-maskable.svg`; `icons/cat/*.webp` = dibujos del usuario).
-- Orden de carga: firebase-config, islas, festivos, avatares, nube, eventos, planes, propios, palabras, escena, finde, diario, favoritos, movimiento, nuevo, misfotos, guia, app.
+- Orden de carga: firebase-config, islas, festivos, avatares, nube, eventos, planes, propios, palabras, escena, finde, diario, favoritos, movimiento, nuevo, juego, misfotos, guia, app.
   Los anteriores a `app.js` no usan `load`/`save`/`SITIOS` al cargar, solo dentro de funciones.
 - `app.js`: núcleo (pestañas y navegación, Explorar, fichas, marcas, Mapa, secciones (`secsMas`), buscador, instalar).
 - `icons/compartir.png`: la tarjeta que enseña WhatsApp (`og:` de `index.html`).
@@ -48,6 +48,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 - `festivos.js` + `data/festivos.json`: festivos (BOE) y locales (BOC). `islas.js`: islas (solo Tenerife activa) y `MUNI`.
 - `favoritos.js`: 📍 tu zona (un botón y una ventana: `zonaBtnHTML`, `abrirZona`), 💛 teatros y cines, y ventana de bienvenida (`abrirBienvenida`, `esc.bienvenida` pendiente|hecha; solo móviles nuevos,
   detectados en `app.js` antes del primer `save`). `favs()`, `alternarFav` y `TEATROS` siguen en `app.js`.
+- `juego.js` + `icons/finca.png`: 🥔 la finca del grupo (`viewFinca`, `tocarParcela`, `CULTIVOS`, `ADORNOS`), dibujos de `herramientas/finca.py`; reglas en `.claude/rules/grupo.md`.
 - `misfotos.js`: 📷 tu foto en un sitio, solo en el móvil (IndexedDB `esc-fotos`, `MIS_FOTOS`; nunca a Firestore ni a terceros) y en la copia.
 - `guia.js`: 👣 guía para quien no conoce la app: pantallas en miniatura (`GUIA_PANT`), recorridos sobre la app de verdad (`GUIA_REC`), dudas (`GUIA_DUDAS`), invitación en Planes y enlace `#guia`.
 - `movimiento.js`: entrada por el lado (`sentidoVista`), tarjetas que suben (`alAparecer`), iconos que saltan (`saltar`).
@@ -66,7 +67,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 Marcas: 🔖 Quiero ir · ✅ Visitado (dato `fuimos`) · ✖️ No · ⭐ valoración · 📝 nota · 🧸 bien con niños.
 🌐 Google Maps · 🔍 buscar · ⚠️ VERIFICAR · 📚 fuente · 📤 compartir · 🗣️ versión original · 💛 favorito (🤍 no) ·
 📰 aviso de ayuntamiento (y «Anunciados sin fecha») · 📖 palabra canaria · 🅱️ plan B · 💫 mejor día · 🗳️ votar fechas · 🎠 este finde · 💡 idea ·
-🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥾 sendero, pateo y km · 🍷 guachinche · 📍 dónde está, tu zona o cerca de mí · 📅 fecha o día ·
+🔎 zoom del mapa · 🕐 media jornada · 👍 puedo · 🙅 no puedo · 🎉 festivo · 🌆 víspera · 🛂 pasaporte · 🥔 la finca (juego) · 🥾 sendero, pateo y km · 🍷 guachinche · 📍 dónde está, tu zona o cerca de mí · 📅 fecha o día ·
 🔗 web y entradas · 🕰️ sigue abierto · 📋 lista o programa por días · 📷 foto (la tuya, su crédito y la sección Fotos) · 🔁 circular · ⛰️ desnivel · 🏞️ orden por zona · 👣 guía · 📲 instalar.
 La barra y la cabecera llevan los mismos significados con iconos de trazo (`IC_NUEVO`).
 

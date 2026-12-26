@@ -3,6 +3,7 @@ paths:
   - "nube.js"
   - "planes.js"
   - "propios.js"
+  - "juego.js"
   - "firebase/**"
   - "firebase-config.js"
   - "firebase.json"
@@ -25,3 +26,6 @@ paths:
 - Invitar (v192): enlace `#g=CÓDIGO~Nombre` (`enlaceGrupo`, `recibirInvitacion`); queda en `esc.invita` hasta unirse y siempre pide tocar «Unirme» (`invitacionHTML`). El nombre viene del enlace: se escapa.
 - Planes: proponer (al enviarlo, la pantalla va hasta él: `ensenarPlan`; crear grupo o unirse, con `entrarEn`, avisa sin red) (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
   vísperas 🌆 y puentes; aviso «🌧️ El tiempo pinta mal» con plan B o ideas.
+- 🥔 La finca (v199): `grupos/{gid}/finca/p0…p24` {cultivo, plantado, quien, riegos: {día: uid}} (las toca cualquiera) y `j-{uid}` {cosecha} (solo la suya).
+  Un riego por día y parcela; crece al día siguiente; nada se seca. Semillas por cosechas de todos (`c`) o municipios visitados (`m`); un adorno por municipio.
+  Regar = `update` de solo ese día, para no pisar cambios de otra persona. Sin grupo o sin permiso, `esc.finca` en el móvil. Cultivo nuevo: también en las reglas. Prueba: `pruebas/finca.js`.

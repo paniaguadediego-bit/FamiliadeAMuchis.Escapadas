@@ -232,18 +232,18 @@ document.addEventListener('click', e => { if (e.target.closest('[data-pasabre]')
 
 // ---------- Lo que antes era ☰ Más (v169, «cuatro habitaciones»): cada cosa, en su sitio ----------
 // El tiempo y los festivos, en Planes (dos botones de la portada, `portadaChips`); el diario, el resumen (y el pasaporte sin grupo), en Grupo; favoritos y ajustes, en «Lo tuyo» (tu cara).
-const SECS_PLANES = ['tiempo', 'festivos'], SECS_GRUPO = ['pasaporte', 'diario', 'resumen'], SECS_AJUSTES = ['fotos', 'copia', 'instalar', 'datos'];
+const SECS_PLANES = ['tiempo', 'festivos'], SECS_GRUPO = ['finca', 'pasaporte', 'diario', 'resumen'], SECS_AJUSTES = ['fotos', 'copia', 'instalar', 'datos'];
 const secItem = (s, sub) => { const [k, ic, n, f] = s, on = masSec === k;
   return `<div class="mas-item ${sub ? 'ms-t ms-' + k : ''} ${on ? 'on' : ''}"><button class="mas-btn" ${f ? `data-massec="${k}" aria-expanded="${on}"` : `data-tab="${k}"`}><span class="mas-ic">${ic}</span><span>${esc(n)}${sub ? `<small>${esc(sub[k] || '')}</small>` : ''}</span><i>${f && on ? '▴' : '›'}</i></button>${on && f ? `<div class="mas-panel">${f()}</div>` : ''}</div>`; };
 function seccionesHTML(ks) {
   const t = tiempoDe(zonaPortada(), hoyISO()), pf = festivosEntre(hoyISO(), masDias(hoyISO(), 120))[0], nv = Object.values(marcas).filter(m => m.estado === 'fuimos').length;
-  const sub = { guia: 'Cada pantalla, explicada', tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Tu zona, teatros y cines', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
+  const sub = { finca: fiResumen(), guia: 'Cada pantalla, explicada', tiempo: t ? `${cielo(t.c)[0]} ${Math.round(t.max)}° hoy` : '6 zonas de la isla', teatro: 'Obras y conciertos', cine: 'Cartelera', favoritos: 'Tu zona, teatros y cines', festivos: pf ? `${+pf[0].slice(8)} ${new Date(pf[0] + 'T12:00').toLocaleDateString('es-ES', { month: 'short' })}: ${pf[1]}` : 'De la isla y locales', diario: nv ? `${nv} ${nv === 1 ? 'sitio visitado' : 'sitios visitados'}` : 'Lo que vayas visitando', resumen: 'Para guardar en PDF', pasaporte: 'Tus municipios' };
   const l = secsMas().filter(s => ks.includes(s[0]));
   return `<div class="ms-g${l.length % 2 ? ' impar' : ''}">${l.map(s => secItem(s, sub)).join('')}</div>`;
 }
 // Abre una sección esté donde esté (buscador, dudas de la guía…) y la deja a la vista.
 function abrirSec(k) {
-  if (k === 'guia') { ir(k); return; } // tiene página propia
+  if (k === 'guia' || k === 'finca') { ir(k); return; } // tiene página propia
   const v = SECS_PLANES.includes(k) ? 'finde' : SECS_GRUPO.includes(k) ? 'grupo' : 'mas';
   masSec = k; ir(v);
   let y = null; // (v180) se repite por si lo de encima cambia de alto (el grupo al conectar), salvo que ya te hayas movido

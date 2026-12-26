@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v198';
+const VERSION = 'v199';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -169,8 +169,8 @@ applyLetra();
 // ---------- pestañas ----------
 // (v169) Cuatro habitaciones; lo tuyo y los ajustes, en tu cara (vista `mas`). Vistas internas: finde, tiempo, eventos, cultura, sitios, mapa, grupo, mas.
 const TABS = [['finde', 'Planes'], ['explorar', 'Explorar'], ['eventos', 'Eventos'], ['grupo', 'Grupo']];
-const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', guia: 'Guía', mas: 'Más' };
-const CASA_DE = { sitios: 'explorar', mapa: 'explorar', cultura: 'eventos', tiempo: 'finde', guia: '', mas: '' }; // (v169) qué botón de la barra se marca en cada vista
+const VISTAS = { finde: 'Escapadas', eventos: 'Eventos', cultura: 'Cine', cine: 'Cine', teatro: 'Teatro', tiempo: 'Tiempo', sitios: 'Explorar', mapa: 'Mapa', grupo: 'Grupo', finca: 'La finca', guia: 'Guía', mas: 'Más' };
+const CASA_DE = { sitios: 'explorar', mapa: 'explorar', cultura: 'eventos', tiempo: 'finde', finca: 'grupo', guia: '', mas: '' }; // (v169) qué botón de la barra se marca en cada vista
 const pestañaDe = t => CASA_DE[t] ?? t; // (v98) Cine y Teatro = vista «cultura»
 let tab = load('esc.tab', 'finde');
 if (!VISTAS[tab]) tab = 'finde';
@@ -192,7 +192,7 @@ function ponerGuarda() { clearTimeout(salidaT); salidaT = 0; const a = document.
 function atrasDentro() { // true: había algo que hacer dentro de la app
   const c = document.querySelector('.confirma-fondo:not(.plan-capa)'), r = document.querySelector('#resumen [data-resumencerrar]');
   if (c) c.click(); else if (r) r.click(); else if (zonaCapa()) cerrarZona(); else if (planVisto) cerrarPlanVisto(); else if (document.querySelector('.busca-capa')) cerrarBusca();
-  else if (guAtras()) ; else if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') volverDeMas(); // desde lo tuyo: a donde estabas
+  else if (tab === 'finca') ir('grupo'); else if (guAtras()) ; else if (tab === 'mas' && vueltaA && vueltaA.t !== 'finde') volverDeMas(); // desde lo tuyo: a donde estabas
   else if (tab !== 'finde') { tab = 'finde'; save('esc.tab', 'finde'); window.scrollTo(0, 0); render(); }
   else return false;
   return true;
@@ -228,7 +228,7 @@ function render() {
   // (v90) Al cambiar de pestaña (no al repintar dentro de ella), la vista entra con un fundido corto y las tarjetas en cascada.
   if (v.dataset.vista !== tab) { v.dataset.dir = sentidoVista(v.dataset.vista, tab); v.dataset.vista = tab; v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); clearTimeout(v._entra); v._entra = setTimeout(() => v.classList.remove('entra'), 700); }
   v.innerHTML = tab === 'finde' ? viewFinde() : tab === 'tiempo' ? viewTiempo() : tab === 'eventos' ? viewEventos() : tab === 'cultura' ? viewCultura() : tab === 'sitios' ? viewSitios() : tab === 'mapa' ? viewMapa()
-    : tab === 'grupo' ? viewGrupo() : tab === 'guia' ? viewGuia() : viewMas();
+    : tab === 'grupo' ? viewGrupo() : tab === 'finca' ? viewFinca() : tab === 'guia' ? viewGuia() : viewMas();
   if (typeof ponerBorrador === 'function') ponerBorrador(); // (v145) lo que se estaba escribiendo no se pierde al repintar
   if (typeof planVisto !== 'undefined' && planVisto) pintarPlanVisto(); // (v152) la ventana del plan, al día
   if (tab === 'mapa') pintarMapa();
@@ -778,6 +778,7 @@ const secsMas = () => [ // (v169) se reparten entre Planes, Grupo y lo tuyo (`SE
     ['favoritos', '💛', 'Favoritos', () => favoritosHTML()],
     ['festivos', '🎉', 'Festivos', () => festivosHTML()],
     ['diario', '📔', 'Mi diario', () => diarioHTML()],
+    ['finca', '🥔', 'La finca', null], // (v199) el juego del grupo: abre su página
     ['resumen', '🖨️', 'Resumen del año', () => resumenBotonesHTML()],
     ['fotos', '📷', 'Fotos', () => `<div class="card"><p>${(n => n ? `Has puesto <b>${n}</b> ${n === 1 ? 'foto tuya' : 'fotos tuyas'}.` : 'Puedes poner tu foto en cualquier sitio: abre su ficha y toca 📷.')(Object.keys(MIS_FOTOS).length)} Las tuyas se quedan solo en este móvil y no las ve el grupo.</p>
       <p class="muted">Las demás fotos que ves también se quedan en el móvil. Para tenerlas todas antes de ir a una zona sin cobertura (unos 45 MB, mejor con wifi):</p>
@@ -884,7 +885,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') cerrarBusca(); });
 // ---------- 🔍 Buscar en todo (v84): sitios, eventos, películas, planes, festivos, municipios y opciones ----------
 const OPCIONES_BUSCA = [['evhoy', '📅', 'Eventos de hoy', 'que hacer hoy esta noche plan'], ['evfinde', '🎠', 'Eventos de este finde', 'que hacer fin de semana sabado domingo plan'],
   ['guia', '👣', 'Guía de la app', 'ayuda como funciona tutorial instrucciones'], ['mas', '⚙️', 'Letra, tema y ajustes', 'tamaño letra grande modo oscuro claro configuracion perfil'], ['tiempo', '🌤️', 'El tiempo', 'previsión lluvia sol calor viento'], ['favoritos', '💛', 'Tu zona y favoritos', 'municipios áreas pueblos cines teatros cambiar'],
-  ['festivos', '🎉', 'Festivos', 'calendario local'], ['diario', '📔', 'Mi diario', 'visitados'], ['resumen', '🖨️', 'Resumen del año', 'pdf imprimir'],
+  ['finca', '🥔', 'La finca', 'juego huerto plantar regar'], ['festivos', '🎉', 'Festivos', 'calendario local'], ['diario', '📔', 'Mi diario', 'visitados'], ['resumen', '🖨️', 'Resumen del año', 'pdf imprimir'],
   ['fotos', '📷', 'Fotos', 'sin conexión descargar mis fotos'], ['copia', '💾', 'Copia de mis marcas y fotos', 'exportar importar'], ['instalar', '📲', 'Instalar en el móvil', 'android iphone'],
   ['datos', '📚', 'Sobre los datos', 'fuentes wikipedia'], ['borrar', '🧹', 'Borrar mis marcas', ''], ['pasaporte', '🛂', 'Pasaporte', 'sellos municipios'],
   ['grupo', '👥', 'Grupo', 'perfil código invitar unirme salir cerrar sesión'], ['mapa', '🗺️', 'Mapa', ''], ['cine', '🎬', 'Cine', 'cartelera películas sesiones'], ['teatro', '🎭', 'Teatro', 'obras espectáculos cultura cartelera']];

@@ -1,0 +1,108 @@
+"""Dibujos de 🥔 la finca (v199): cultivos, suelo, casa y un adorno por municipio. Originales, con el pincel de avatares.py (64x64 por pieza).
+Uso: python3 herramientas/finca.py [previa.png]  →  icons/finca.png (hoja de 8 columnas) y el orden FI_HOJA de juego.js"""
+import json, os, sys
+import numpy as np
+from PIL import Image
+import avatares as av
+L_ = av.Lienzo
+V, V2, V3, TR, MAD, PIE = '#4f9a3c', '#6fb54a', '#2f7a3a', '#8a5a36', '#9a6a3f', '#b9b2a6'
+D = {}
+def pieza(f, borde=True):
+    L = L_(); f(L); return L.fin() if borde else Image.fromarray(L.img, 'RGBA')
+def hoja(L, x, y, a, b, col=V):  # hoja con punta, de (x, y) hacia (x+a, y+b)
+    nx, ny = -b * .22, a * .22; L.pol([(x, y), (x + a * .5 + nx, y + b * .5 + ny), (x + a, y + b), (x + a * .5 - nx, y + b * .5 - ny)], col)
+def mata(L, cx=32, cy=44, r=13, col=V):
+    for dx, dy, k in ((-9, 2, .7), (9, 2, .7), (0, -5, .85), (0, 4, .8)): L.ova(cx + dx * r / 13, cy + dy * r / 13, r * k, r * k * .8, col)
+def tallo(L, x, y0, y1, col=V3, w=3): L.pol([(x - w / 2, y0), (x + w / 2, y0), (x + w / 2, y1), (x - w / 2, y1)], col)
+def brote(L):
+    for x in (18, 32, 46): tallo(L, x, 44, 52); hoja(L, x, 46, -7, -6, V2); hoja(L, x, 46, 7, -6, V2)
+def papa(L, l):
+    mata(L, r=15); [L.ova(x, y, 2, 2, '#f2ecff') for x, y in ((24, 36), (38, 34), (33, 42))]
+    if l: L.ova(18, 54, 7, 5, '#c9995c'); L.ova(33, 56, 7, 5, '#d8ab6c'); L.ova(47, 54, 6, 5, '#c9995c')
+def millo(L, l):
+    for x in (20, 43):
+        tallo(L, x, 12, 56, w=4); [hoja(L, x, y, s * 13, -9, V2 if s > 0 else V) for y, s in ((46, 1), (40, -1), (30, 1), (25, -1))]; hoja(L, x, 14, 0, -10, '#d9b45a')
+        if l: L.ova(x + 5, 32, 5, 9, '#f5c33b'); hoja(L, x + 2, 43, 9, -9, V2)
+def tomate(L, l):
+    tallo(L, 32, 10, 58, MAD, 4); mata(L, 32, 34, 17); mata(L, 32, 22, 10, V2)
+    if l: [L.ova(x, y, 5, 5, '#e2402f') for x, y in ((20, 38), (33, 44), (45, 36), (30, 28), (40, 24))]
+def vina(L, l):
+    for x in (10, 54): tallo(L, x, 16, 58, MAD, 4)
+    L.pol([(6, 18), (58, 18), (58, 22), (6, 22)], MAD); tallo(L, 32, 22, 58, TR, 4); [L.ova(x, y, 9, 7, c) for x, y, c in ((15, 22, V), (27, 18, V2), (39, 21, V), (50, 19, V2))]
+    if l:
+        for cx in (19, 36, 49): [L.ova(cx + dx, 30 + dy, 3.4, 3.4, '#7a3f9e') for dx, dy in ((-4, 0), (0, 0), (4, 0), (-2, 5), (2, 5), (0, 10))]
+def platano(L, l):
+    L.pol([(27, 58), (37, 58), (35, 24), (29, 24)], '#a8b35a')
+    for a, b in ((-24, -2), (24, -2), (-19, -14), (19, -14), (-22, 11), (22, 11), (0, -18)): hoja(L, 32, 25, a, b, V2 if b < 0 else V)
+    if l:
+        for i in range(3): [L.ova(41 + dx, 33 + i * 6, 2.8, 4.4, '#f5d033') for dx in (-4, 0, 4)]
+        L.ova(41, 53, 3.5, 5, '#8c3a6b')
+def calabaza(L, l):
+    [L.ova(x, y, 9, 6, c) for x, y, c in ((14, 46, V), (28, 40, V2), (44, 44, V), (52, 50, V2), (20, 53, V))]
+    if l: L.ova(24, 47, 8, 10, '#e2791f'); L.ova(44, 47, 8, 10, '#e2791f'); L.ova(34, 47, 9, 11, '#f08c2b'); tallo(L, 34, 31, 37, V3, 4)
+    else: L.ova(36, 38, 4, 4, '#f5c33b')
+def aguacate(L, l):
+    L.pol([(29, 58), (36, 58), (34, 34), (30, 34)], TR); mata(L, 32, 26, 20, V3); mata(L, 28, 18, 9, V)
+    if l: [(L.ova(x, y, 4.2, 6, '#33502b'), L.ova(x - 1, y - 2, 1.4, 1.8, '#7fae5a', borde=False)) for x, y in ((17, 34), (32, 38), (46, 33), (38, 24))]
+def strelitzia(L, l):
+    for a, b in ((-18, -26), (18, -26), (-9, -34), (9, -34), (-22, -14), (22, -14)): hoja(L, 32, 57, a, b, V3 if abs(a) > 15 else V)
+    if l:
+        for x, y, s in ((18, 22, -1), (44, 16, 1), (33, 30, 1)):
+            hoja(L, x, y, s * 13, 2, '#5d8a4a'); [hoja(L, x, y, s * a, b, '#f28a1e') for a, b in ((2, -13), (7, -12), (11, -8))]; hoja(L, x, y, s * 12, -4, '#2c52b8')
+C = dict(papa=papa, millo=millo, tomate=tomate, vina=vina, platano=platano, calabaza=calabaza, aguacate=aguacate, strelitzia=strelitzia)
+def fr(L, k):
+    if k == 'papa': L.ova(24, 38, 16, 12, '#c9995c'); L.ova(41, 28, 14, 11, '#d8ab6c'); [L.px(x, y, '#8a6236', 2, 2) for x, y in ((20, 36), (30, 42), (38, 26), (46, 31))]
+    if k == 'millo': L.ova(32, 28, 11, 23, '#f5c33b'); [L.px(x, y, '#d39a1f', 2, 2) for x in (25, 30, 35, 39) for y in range(12, 44, 5)]; hoja(L, 32, 58, -18, -30, V); hoja(L, 32, 58, 18, -30, V2)
+    if k == 'tomate': L.ova(32, 36, 21, 19, '#e2402f'); [hoja(L, 32, 19, a, b, V) for a, b in ((-12, 3), (12, 3), (-6, 9), (6, 9), (0, -9))]
+    if k == 'vina': tallo(L, 32, 6, 18, TR, 4); [L.ova(x, y, 7, 7, '#7a3f9e') for x, y in ((18, 24), (32, 22), (46, 24), (25, 35), (39, 35), (32, 47))]; hoja(L, 33, 12, 17, -4, V)
+    if k == 'platano':
+        for dx, c in ((0, '#e3b920'), (8, '#f5d033'), (16, '#ffe05a')): L.pol([(16 + dx, 10), (22 + dx, 10), (25 + dx, 28), (35 + dx * .8, 44), (31 + dx * .8, 51), (17 + dx, 38), (12 + dx, 22)], c)
+        L.pol([(15, 6), (40, 6), (38, 13), (16, 13)], TR)
+    if k == 'calabaza': L.ova(17, 37, 13, 17, '#d96f1a'); L.ova(47, 37, 13, 17, '#d96f1a'); L.ova(32, 37, 14, 19, '#f08c2b'); tallo(L, 32, 9, 20, V3, 6)
+    if k == 'aguacate': L.pol([(32, 7), (41, 15), (49, 36), (45, 52), (32, 58), (19, 52), (15, 36), (23, 15)], '#33502b'); L.ova(32, 37, 13, 17, '#d7e08a'); L.ova(32, 42, 7.5, 7.5, '#8a5a36')
+    if k == 'strelitzia': tallo(L, 20, 34, 60, V3, 5); hoja(L, 14, 36, 42, 4, '#5d8a4a'); [hoja(L, 20, 34, a, b, '#f28a1e') for a, b in ((-2, -28), (11, -27), (23, -20))]; hoja(L, 20, 34, 33, -9, '#2c52b8')
+D['brote'] = pieza(brote)
+for k, f in C.items():
+    D[k] = pieza(lambda L: f(L, False)); D[k + '_l'] = pieza(lambda L: f(L, True)); D[k + '_f'] = pieza(lambda L: fr(L, k))
+def suelo(col, surco, seed, n=60):
+    r = np.random.RandomState(seed); R = av.rampa(col); a = np.zeros((64, 64, 4), np.uint8); a[..., :3] = R[2]; a[..., 3] = 255
+    for _ in range(n): x, y = r.randint(0, 62, 2); a[y:y + 2, x:x + 2, :3] = R[r.choice([1, 3])]
+    if surco:
+        for y in range(8, 64, 14): a[y:y + 3, 3:61, :3] = R[1]; a[y + 3:y + 5, 3:61, :3] = R[3]
+        for b in (slice(0, 2), slice(62, 64)): a[b, :, :3] = R[0]; a[:, b, :3] = R[0]
+    return Image.fromarray(a, 'RGBA')
+D['seca'], D['mojada'], D['hierba'], D['hierba2'] = suelo('#a8703f', 1, 1), suelo('#6b4226', 1, 1), suelo('#7dbb55', 0, 2, 22), suelo('#7dbb55', 0, 5, 34)
+def casa(L):
+    L.pol([(6, 26), (58, 26), (58, 60), (6, 60)], '#f7f1e6'); L.pol([(2, 28), (10, 12), (54, 12), (62, 28)], '#c4572f'); [L.px(x, 14, '#93391d', 2, 13) for x in range(12, 54, 7)]
+    L.pol([(26, 40), (38, 40), (38, 60), (26, 60)], '#2f6b4a'); [(L.pol([(x, 36), (x + 9, 36), (x + 9, 47), (x, 47)], '#2f6b4a'), L.px(x + 3, 38, '#bfe3f2', 4, 7)) for x in (11, 44)]; L.px(6, 57, '#b9b2a6', 20, 3); L.px(38, 57, '#b9b2a6', 20, 3)
+D['casa'] = pieza(casa)
+# --- adornos: algo propio de cada municipio; los que no tienen, una maceta de geranios ---
+def maceta(L):
+    [L.ova(x, y, 6, 5, c) for x, y, c in ((23, 28, V), (40, 28, V), (32, 24, V2))]; [L.ova(x, y, 4, 4, '#e2405f') for x, y in ((21, 22), (32, 16), (42, 22), (30, 27))]; L.pol([(18, 34), (46, 34), (42, 56), (22, 56)], '#c4572f'); L.pol([(16, 32), (48, 32), (48, 38), (16, 38)], '#d86a3f')
+def drago(L):
+    L.pol([(27, 60), (38, 60), (36, 34), (29, 34)], '#a08a72'); [L.pol([(30, 38), (35, 38), (x + 2, 24), (x - 2, 24)], '#a08a72') for x in (14, 24, 40, 50)]; [L.ova(x, y, 11, 6, c) for x, y, c in ((13, 22, V3), (50, 22, V3), (24, 16, V), (41, 16, V), (32, 12, V2))]
+def faro(L): L.pol([(24, 58), (40, 58), (37, 20), (27, 20)], '#f7f1e6'); [L.pol([(25, y), (39, y), (38.5, y - 6), (25.5, y - 6)], '#d6402f') for y in (52, 38)]; L.pol([(27, 20), (37, 20), (37, 11), (27, 11)], '#ffe27a'); L.pol([(24, 11), (40, 11), (32, 3)], '#d6402f')
+def basilica(L): L.pol([(12, 30), (44, 30), (44, 58), (12, 58)], '#f3e6cc'); L.pol([(10, 31), (46, 31), (28, 18)], '#c4572f'); L.pol([(42, 14), (54, 14), (54, 58), (42, 58)], '#ead9b6'); L.pol([(40, 15), (56, 15), (48, 3)], '#c4572f'); L.pol([(23, 44), (33, 44), (33, 58), (23, 58)], TR); L.ova(28, 36, 3.5, 3.5, '#5f8fb8'); L.px(46, 20, '#5a4030', 5, 8)
+def piramide(L): [L.pol([(4 + i * 8, 58 - i * 9), (60 - i * 8, 58 - i * 9), (58 - i * 8, 49 - i * 9), (6 + i * 8, 49 - i * 9)], c) for i, c in enumerate(('#6b5a52', '#7a675d', '#6b5a52', '#7a675d'))]; L.pol([(28, 58), (36, 58), (34, 22), (30, 22)], '#9b887c')
+def auditorio(L): L.pol([(6, 58), (58, 58), (52, 44), (14, 44)], '#e7ecef'); L.ova(30, 42, 15, 12, '#f7fafb'); L.pol([(44, 58), (54, 56), (52, 34), (42, 16), (20, 6), (10, 14), (28, 15), (40, 28)], '#ffffff')
+def torre(L): L.pol([(22, 60), (42, 60), (42, 16), (22, 16)], '#8d8378'); [L.pol([(20, y), (44, y), (44, y + 3), (20, y + 3)], '#b9b2a6') for y in (16, 30, 44)]; [L.px(x, y, '#2b2230', 4, 7) for x in (26, 34) for y in (21, 35)]; L.pol([(24, 16), (40, 16), (38, 9), (26, 9)], '#6b5a52'); L.ova(32, 7, 5, 4, '#6b5a52')
+def barca(L): L.pol([(4, 38), (60, 38), (50, 54), (14, 54)], '#2c6fbf'); L.pol([(3, 36), (61, 36), (60, 41), (4, 41)], '#f5d033'); tallo(L, 30, 12, 37, MAD, 4); L.pol([(33, 14), (52, 33), (33, 33)], '#f7f1e6')
+def barril(L): L.ova(32, 38, 19, 21, '#9a5b32'); [L.pol([(13, y), (51, y), (51, y + 4), (13, y + 4)], '#5a5560') for y in (26, 47)]; L.ova(32, 38, 4, 4, '#4a2a18')
+def pino(L): L.pol([(28, 60), (37, 60), (35, 30), (30, 30)], TR); [L.pol([(32 - w, y), (32 + w, y), (32, y - 19)], c) for w, y, c in ((20, 48, V3), (17, 36, V), (13, 24, V3))]
+def molino(L): L.pol([(30, 60), (35, 60), (33.5, 22), (31.5, 22)], '#e7ecef'); [hoja(L, 32, 21, a, b, '#f7fafb') for a, b in ((0, -19), (17, 11), (-17, 11))]; L.ova(32, 21, 3.5, 3.5, '#c9d2d8')
+def vela(L): L.pol([(10, 52), (54, 52), (48, 58), (16, 58)], '#f5d033'); L.pol([(26, 52), (29, 52), (31, 5), (28, 5)], '#5a5560'); L.pol([(31, 7), (50, 26), (47, 44), (30, 46)], '#e2405f'); L.pol([(31, 24), (50, 26), (49, 33), (30, 33)], '#2c6fbf')
+def almendro(L): L.pol([(28, 60), (36, 60), (34, 32), (30, 32)], '#6b4a3a'); mata(L, 32, 26, 20, '#f6b7cf'); [L.ova(x, y, 3, 3, '#fff0f6') for x, y in ((20, 24), (30, 14), (43, 22), (33, 32), (47, 33))]
+def charco(L): [L.ova(x, y, r, r * .8, '#4c4450') for x, y, r in ((12, 44, 9), (52, 44, 9), (20, 32, 9), (42, 31, 10), (31, 29, 8), (22, 54, 8), (42, 54, 8))]; L.ova(32, 44, 16, 8, '#38a7c9'); L.px(24, 41, '#c9f1fa', 8, 2); L.px(34, 46, '#c9f1fa', 6, 2)
+def tajinaste(L): [hoja(L, 32, 58, a, b, '#8fae7a') for a, b in ((-20, -8), (20, -8), (-14, -15), (14, -15))]; L.pol([(24, 54), (40, 54), (35, 14), (32, 4), (29, 14)], '#d8324a'); [L.px(x, y, '#ff8d97', 2, 2) for x, y in ((29, 46), (34, 40), (30, 33), (33, 26), (31, 18), (35, 49))]
+def sombrilla(L): L.ova(32, 56, 24, 5, '#ecd49a'); tallo(L, 32, 18, 56, '#f7f1e6', 4); L.pol([(6, 30), (14, 16), (32, 8), (50, 16), (58, 30)], '#f28a1e'); L.pol([(22, 30), (26, 12), (32, 8), (38, 12), (42, 30)], '#f7f1e6')
+AD = dict(maceta=maceta, drago=drago, faro=faro, basilica=basilica, piramide=piramide, auditorio=auditorio, torre=torre, barca=barca, barril=barril, pino=pino, molino=molino, vela=vela, almendro=almendro, charco=charco, tajinaste=tajinaste, sombrilla=sombrilla)
+for k, f in AD.items(): D[k] = pieza(f)
+if __name__ == '__main__':
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ks = list(D); fil = -(-len(ks) // 8); o = Image.new('RGBA', (512, fil * 64))
+    for i, k in enumerate(ks): o.paste(D[k], (i % 8 * 64, i // 8 * 64))
+    o.quantize(200, method=Image.Quantize.FASTOCTREE).save(os.path.join(raiz, 'icons', 'finca.png'), optimize=True)
+    p = os.path.join(raiz, 'juego.js')
+    if os.path.exists(p):
+        t = open(p, encoding='utf-8').read(); a, b = '/*HOJA*/', '/*FIN*/'; open(p, 'w', encoding='utf-8').write(t[:t.index(a) + len(a)] + json.dumps(' '.join(ks)) + t[t.index(b):])
+    if len(sys.argv) > 1: f = Image.new('RGBA', o.size, '#7dbb55'); f.alpha_composite(o); f.resize((1024, fil * 128), 0).convert('RGB').save(sys.argv[1])
+    print(len(ks), 'dibujos,', fil, 'filas,', os.path.getsize(os.path.join(raiz, 'icons', 'finca.png')) // 1024, 'KB')
