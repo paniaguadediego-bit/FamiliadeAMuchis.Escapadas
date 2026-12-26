@@ -1,5 +1,8 @@
 # PROGRESO
 
+## v204 · Nombres de animales enteros (2026-12-26)
+- Sin nombre propio, «Lagarto gigante» y «Camello canario» salían cortados: el límite pasa de 14 a 16 letras.
+
 ## v203 · 🥔 Criar animales (2026-12-26)
 - Seis animales canarios para criar: lagarto gigante, pinzón azul, presa canario, cabra, camello y cochino negro. El primero es gratis; los demás, con perras.
 - Comida, mimos y limpieza bajan con las horas; un día con las tres cosas los hace crecer (cría, joven, grande, leyenda). Descuidados enferman, no mueren.

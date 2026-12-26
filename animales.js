@@ -20,7 +20,7 @@ const biN = (x, a, b, d) => Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d
 function biLimpia(d) {
   const r = { bichos: {}, actualizado: biN(d && d.actualizado, 0, 1e15, 0) };
   for (const [e, b] of Object.entries((d && d.bichos) || {})) if (Object.hasOwn(ESPECIES, e) && b && typeof b === 'object') { const p = b.p || {}, y = b.hoy || {};
-    r.bichos[e] = { n: String(b.n || ESPECIES[e].n).slice(0, 14), dias: Math.floor(biN(b.dias, 0, 9999, 0)), h: biN(b.h, 0, 100, 70), m: biN(b.m, 0, 100, 70), l: biN(b.l, 0, 100, 70), t: biN(b.t, 0, 1e15, Date.now()), malo: !!b.malo, p: Object.fromEntries(Object.keys(BI_STATS).map(k => [k, Math.floor(biN(p[k], 0, 9999, 0))])),
+    r.bichos[e] = { n: String(b.n || ESPECIES[e].n).slice(0, 16), dias: Math.floor(biN(b.dias, 0, 9999, 0)), h: biN(b.h, 0, 100, 70), m: biN(b.m, 0, 100, 70), l: biN(b.l, 0, 100, 70), t: biN(b.t, 0, 1e15, Date.now()), malo: !!b.malo, p: Object.fromEntries(Object.keys(BI_STATS).map(k => [k, Math.floor(biN(p[k], 0, 9999, 0))])),
       hoy: { d: typeof y.d === 'string' ? y.d.slice(0, 10) : '', h: !!y.h, m: !!y.m, l: !!y.l, e: biN(y.e, 0, 3, 0), b: biN(y.b, 0, 3, 0), ok: !!y.ok } }; }
   return r;
 }
@@ -65,7 +65,7 @@ function biBajoHTML() {
 }
 const biGofio = '<i class="bi-gofio" aria-hidden="true"></i>';
 const biComoHTML = () => '<details class="fi-como"><summary>Cómo se crían</summary><p>Dale de comer, acarícialo y límpialo el mismo día: eso cuenta como un día cuidado, y así crece. Si pasa unos tres días sin comer, enferma y deja de crecer hasta que le des una tisana. Nunca se muere.</p><p>Cada animal entrena tres veces al día. De noche duermen en tu casa.</p></details>';
-function biFormaHTML() { const i = document.querySelector('[data-binom]'), nuevo = !biD()[biForma], v = i ? i.value : nuevo ? '' : biD()[biForma].n; return `<form class="ca-forma bi-forma" data-biguarda>${biCara(biForma, 84)}<label>Nombre <input data-binom name="n" maxlength="14" autocomplete="off" value="${esc(v)}" placeholder="${ESPECIES[biForma].n}"></label><div class="fila-btn"><button type="submit">${nuevo ? 'Adoptar' : 'Guardar'}</button><button type="button" class="sec" data-binoforma>Cancelar</button></div></form>`; }
+function biFormaHTML() { const i = document.querySelector('[data-binom]'), nuevo = !biD()[biForma], v = i ? i.value : nuevo ? '' : biD()[biForma].n; return `<form class="ca-forma bi-forma" data-biguarda>${biCara(biForma, 84)}<label>Nombre <input data-binom name="n" maxlength="16" autocomplete="off" value="${esc(v)}" placeholder="${ESPECIES[biForma].n}"></label><div class="fila-btn"><button type="submit">${nuevo ? 'Adoptar' : 'Guardar'}</button><button type="button" class="sec" data-binoforma>Cancelar</button></div></form>`; }
 const biFrase = () => { const b = biD()[biSel]; if (!b) return 'Elige con quién empiezas. Podrás tener los seis.'; const a = biAhora(b); return a.malo ? `${b.n} no se encuentra bien.` : a.h < 25 ? `${b.n} tiene hambre.` : a.m < 25 ? `${b.n} quiere mimos.` : a.l < 25 ? `${b.n} necesita un baño.` : `${b.n} está a gusto.`; };
 function biMandoHTML() { // los botones del entreno, justo debajo de la escena
   if (!biE) return ''; if (biE.fin) return `<button data-bifin>Seguir</button>`; return biE.q === 'agilidad' ? '<div class="bi-lados"><button data-bigolpe="-1">‹ Izquierda</button><button data-bigolpe="1">Derecha ›</button></div>' : `<button class="of-boton ya" data-bigolpe="0">${biE.q === 'fuerza' ? '¡Ya!' : '¡Cubrirse!'}</button>`;
@@ -138,7 +138,7 @@ document.addEventListener('click', ev => {
   }
 });
 document.addEventListener('submit', ev => {
-  const f = ev.target.closest('[data-biguarda]'); if (!f) return; ev.preventDefault(); const D = biD(), e = biForma, n = (new FormData(f).get('n') || '').trim().slice(0, 14) || (D[e] ? D[e].n : ESPECIES[e].n), pr = BI_PRECIO[Object.keys(D).length]; biForma = '';
+  const f = ev.target.closest('[data-biguarda]'); if (!f) return; ev.preventDefault(); const D = biD(), e = biForma, n = (new FormData(f).get('n') || '').trim().slice(0, 16) || (D[e] ? D[e].n : ESPECIES[e].n), pr = BI_PRECIO[Object.keys(D).length]; biForma = '';
   if (D[e]) { D[e].n = n; biGuarda(); return ofDi(`Ahora se llama ${n}.`); } if (ofD().perras < pr) return ofAlDia(); if (pr) { ofD().perras -= pr; ofGuarda(); }
   D[e] = biLimpia({ bichos: { [e]: { n, h: 55, m: 55, l: 55, t: Date.now() } } }).bichos[e]; biSel = e; biGuarda(); ofDi(`🎉 ${n} ya es de la familia.`);
 });

@@ -3,6 +3,7 @@ const { ok, abrir, conGrupo, captura } = require('./comun');
 (async () => {
   const { p, errores, cerrar } = await abrir({ dispositivo: 'iPhone 13' }); p.setDefaultTimeout(6000); const ev = (f, x) => p.evaluate(f, x), pausa = (t = 200) => p.waitForTimeout(t), msg = () => p.textContent('.of-msg');
   await p.waitForFunction(() => AGENDAS_LISTAS); ok('dibujos, comidas favoritas y clases existen', await ev(() => Object.entries(ESPECIES).every(([k, e]) => FI_HOJA.includes('bi_' + k) && COSAS[e.gusta] && BI_GANA[e.c]) && Object.keys(ESPECIES).length === 6));
+  ok('el nombre de cada especie cabe entero', await ev(() => Object.entries(ESPECIES).every(([k, e]) => biLimpia({ bichos: { [k]: { n: e.n } } }).bichos[k].n === e.n)));
   ok('ninguna especie es muy superior', await ev(() => { const s = Object.values(ESPECIES).map(e => e.b.vida / 3 + e.b.fuerza + e.b.defensa + e.b.agilidad); return Math.max(...s) - Math.min(...s) < 6; }));
   await ev(() => ir('finca')); await p.click('[data-fisitio="animales"]'); await pausa(); ok('el primero es gratis', /gratis/.test(await p.textContent('.of-bajo')) && await p.locator('[data-biadopta]:enabled').count() === 6); await captura(p, 'bichos_elige');
   await p.click('[data-biadopta="cabra"]'); await p.fill('[data-binom]', '<i>Pepa'); await ev(() => ofAlDia()); ok('si llega algo no se pierde el nombre', await p.inputValue('[data-binom]') === '<i>Pepa'); await p.click('[data-biguarda] [type="submit"]'); await pausa();
