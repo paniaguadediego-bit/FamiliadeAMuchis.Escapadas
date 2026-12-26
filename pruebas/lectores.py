@@ -111,6 +111,11 @@ def pags(u): VISTO.append(u); return {base: '<a href="/es/tenerife/march-2027/">
 ot.get, ot.PAUSA = pags, 0
 ok('canarias.events: portada y meses, sin repetir', ot.de_portada([(base + 'event/a1-uno/', '2026-12-01T00:00:00')], '2026-12-22') == [(base + 'event/a1-uno/', '2026-12-01T00:00:00'), (base + 'event/b2-dos/', '2026-12')])
 # (v172) La guagua de un ayuntamiento a la fiesta de otro municipio lo dice en el nombre; la fiesta misma, no.
+_e = lambda i, d, n='Cabalgata de Reyes': {'id': 'ce-' + i, 'nombre': n, 'desde': d, 'hasta': d, 'lugar': 'Plaza de Valle de Guerra', 'extracto': '', 'url': 'u', 'verificar': 'x'}
+_a = ot.corregir_anio(_e('6e0964f4-x', '2028-01-05'), '2026-12-26')
+ok('año de más: corregido, y no se corrige dos veces', _a['desde'] == '2027-01-05' and 'verificar' not in _a and ot.corregir_anio(_a, '2026-12-26')['desde'] == '2027-01-05')
+ok('año de más: si la fuente ya lo arregló, tal cual', ot.corregir_anio(_e('6e0964f4-x', '2027-01-05'), '2026-12-26')['desde'] == '2027-01-05')
+ok('uno nuevo a casi un año avisa, salvo que diga el año', ot.corregir_anio(_e('zzzzzzzz-x', '2027-12-20'), '2026-12-26')['verificar'] == ot.DUDA_ANIO and ot.corregir_anio(_e('zzzzzzzz-x', '2027-12-20', 'Trail 2027'), '2026-12-26')['verificar'] == 'x')
 def guagua(org, desc): return ot.a_evento({'name': 'Bajada de la Virgen', 'startDate': '2027-09-07', 'description': desc, 'location': {'name': 'Plaza', 'address': {'addressLocality': 'Güímar'}}, 'organizer': {'name': org}}, 'ce-', 'https://a.es/x', 'a.es')['nombre']
 ok('guagua desde otro municipio: se dice', guagua('Ilustre Ayuntamiento de El Sauzal', 'Salida en guagua hacia Güímar') == 'Bajada de la Virgen (en guagua desde El Sauzal)')
 ok('si es del mismo municipio o no hay guagua, el nombre tal cual', guagua('Ayuntamiento de Güímar', 'Salida en guagua') == guagua('Ayuntamiento de El Sauzal', 'Fiesta') == 'Bajada de la Virgen')

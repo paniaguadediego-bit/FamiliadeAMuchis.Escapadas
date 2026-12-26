@@ -314,11 +314,13 @@ document.addEventListener('click', e => { if (e.target.closest('[data-nadie]')) 
 const carita = (p, uid) => `<span class="carita" style="--cc:${esc((p && p.color) || '#475569')}" title="${esc((p && p.nombre) || '')}">${esc((p && p.emoji) || '👤')}</span>`;
 const VENTAJAS_GRUPO = `<ul class="ventajas"><li>✅ Ver quién ha visitado cada sitio y quién quiere ir 🔖</li><li>📅 Proponer planes y apuntarte con un toque</li>
   <li>👍 Decir qué días puedes (findes, festivos y vísperas)</li><li>➕ Añadir guachinches, restaurantes y eventos que conozcáis</li></ul>`;
+['online', 'offline'].forEach(x => addEventListener(x, () => { if (NUBE.estado !== 'lista') repintarNube(); })); // (v190)
 function viewNube() {
   const aviso = NUBE.msg ? `<div class="aviso">${esc(NUBE.msg)}</div>` : '';
   if (!nubeConfigurada()) return `<div class="vacio"><div class="grande">👥</div><p class="big">El grupo aún no está conectado</p>
     <p class="muted">Falta enlazar la app con Firebase (la nube de Google donde se compartirán las marcas). Mientras tanto, tus marcas se guardan solo en este móvil.</p></div>`;
   if (NUBE.estado === 'error') return aviso;
+  if (NUBE.estado !== 'lista' && !navigator.onLine) return '<div class="vacio"><div class="grande">👥</div><p class="big">Sin conexión</p><p class="muted">El grupo aparecerá solo cuando vuelva internet. Lo demás funciona igual, y tus marcas se guardan en el móvil.</p></div>';
   if (NUBE.estado !== 'lista') return '<div class="vacio"><div class="grande">⏳</div>Conectando…<p class="muted">Mientras tanto, lo demás ya funciona. Si tarda, mira si tienes conexión.</p></div>';
   if (!NUBE.user) return `<div class="vacio"><div class="grande">👥</div><p class="big">Escapadas en grupo</p>
     <p class="muted">Entra con tu cuenta de Google (una vez en cada móvil) para crear tu grupo o unirte al de tu gente con su código.</p></div>

@@ -270,7 +270,7 @@ const evSoloFav = () => hayZona(); // ¿se está viendo solo tu zona?
 const esFav = s => !!s && (favMuni(s.municipio) || favTeatro(s));
 // (v183) Lo que se ve en Planes, Eventos y Teatro: tu zona (más tus teatros 💛) o toda la isla. Se elige en una sola ventana (favoritos.js) y se queda.
 const pasaFav = s => !evSoloFav() || esFav(s);
-const sinFavHTML = () => evSoloFav() ? `<div class="card muted">Nada en tu zona (${esc(zonaTxt())}) en estas fechas. <button class="enlace" data-zona>Cambiar zona</button></div>` : '';
+const sinFavHTML = (que = 'Nada en tu zona', cuando = ' en estas fechas') => evSoloFav() ? `<div class="card muted">${que} (${esc(zonaTxt())})${cuando}. <button class="enlace" data-zona>Cambiar zona</button></div>` : '';
 // (v176) Ningún evento en tus pueblos ese día: lo de los pueblos de al lado (del centro de uno al del otro), lo más cercano primero.
 const KM_VECINOS = 15;
 // La Orotava está a 14 km de Güímar en línea recta, pero con la cumbre en medio: no se mezclan el norte y el sur (La Laguna y Tegueste tocan a los dos).
@@ -415,7 +415,7 @@ function nuevoAnunciadoHTML(area) {
   const hace = v => { const d = dias(v); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`; }, fav = x => favIc(de(x)) ? 0 : 1;
   const fila = x => { const web = webDe(x.url), s = x.s || { id: x.a.id, nombre: x.nombre, municipio: x.municipio }; FILA_F[s.id] = x.f;
     return `<div class="nv${x.visto > novPrev[area] ? ' sin-ver' : ''}">${x.s ? fichaHTML(x.s) : `<div class="ficha fila"><div class="fila-c">${filaDentro(s)}</div></div>`}${web ? `<a class="nv-w" href="${esc(web)}" target="_blank" rel="noopener" aria-label="${VENDEN.test(web) ? 'Entradas' : 'Web'} de ${esc(x.nombre)}">${VENDEN.test(web) ? 'Entradas' : 'Web'}</a>` : ''}</div>`; };
-  if (!l.length) return sinFavHTML() || '<div class="card muted">Nada nuevo esta semana con esos filtros. Las agendas se leen cada mañana.</div>';
+  if (!l.length) return sinFavHTML('Nada nuevo esta semana en tu zona', '') || '<div class="card muted">Nada nuevo esta semana con esos filtros. Las agendas se leen cada mañana.</div>';
   return `<p class="ev-nota">Lo que se ha publicado en los últimos 7 días. Cada uno lleva a su web: allí se ve si ya hay entradas.${l.some(x => x.visto > novPrev[area]) ? ' En coral, lo que no habías visto.' : ''}</p>`
     + [...new Set(l.map(x => x.visto))].map(v => `<h3 class="ev-gr">Anunciado ${hace(v)}</h3>${l.filter(x => x.visto === v).sort((x, y) => fav(x) - fav(y)).map(fila).join('')}`).join('');
 }
@@ -427,7 +427,7 @@ function luegoHTML(area) {
   for (let a = ini, i = 0; i < 12; i++) { const z = isoMas(isoMas(a.slice(0, 7) + '-01', 31).slice(0, 7) + '-01', -1);
     const l = eventosEntre(a, z).filter(([s, f]) => f[0] >= a && (area === 'teatro' ? catDe(s) === 'teatro' : !CULTURA.includes(catDe(s)) && leerCats().has(catDe(s))) && pasaFav(s)).sort((x, y) => x[1][0].localeCompare(y[1][0]) || x[0].nombre.localeCompare(y[0].nombre, 'es'));
     if (l.length) meses.push([a.slice(0, 7), l]); a = isoMas(z, 1); }
-  if (!meses.length) return sinFavHTML() || '<div class="card muted">Todavía no hay nada anunciado para más adelante con esos filtros.</div>';
+  if (!meses.length) return sinFavHTML('Todavía no hay nada para más adelante en tu zona', '') || '<div class="card muted">Todavía no hay nada anunciado para más adelante con esos filtros.</div>';
   const i = Math.max(0, meses.findIndex(m => m[0] === evMes)), [m, l] = meses[i], nom = k => mayus(new Date(k + '-01T12:00').toLocaleDateString('es-ES', { month: 'long' })), sig = meses[i + 1];
   const ver = evMesTodo ? l : l.slice(0, FILAS_MES); ver.forEach(([s, f]) => { FILA_F[s.id] = f; });
   return `<div class="ev-meses" data-lado="meses" role="group" aria-label="Elige el mes">${meses.map(([k, x]) => `<button class="${k === m ? 'on' : ''}" data-evmes="${k}" aria-pressed="${k === m}">${nom(k)} <small>${x.length}</small></button>`).join('')}</div>

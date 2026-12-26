@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v189';
+const VERSION = 'v190';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -119,7 +119,7 @@ function fotoImg(id, cls = '', mini = false) {
   return `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" decoding="async"${otras.length ? ` data-f="${esc(otras.join(' '))}" data-fid="${esc(id)}"` : ''} onerror="fotoFalla(this)">`;
 }
 function fotoFalla(img) {
-  const l = (img.dataset.f || '').split(' ').filter(Boolean); if (!l.length) return img.remove();
+  const l = (img.dataset.f || '').split(' ').filter(Boolean); if (!l.length) return (img.closest('.ficha-foto, .mp-f-foto') || img).remove(); // (v190) sin foto, sin hueco ni crédito
   img.dataset.f = l.slice(1).join(' '); img.src = l[0];
   const a = apoyoDe(sitio(img.dataset.fid)), c = img.parentElement && img.parentElement.querySelector('.credito'); // ya no es la del evento: que lo diga
   if (a && c && l[0] === a.src.replace(/ /g, '%20')) { if (a.de) c.outerHTML = creditoApoyo(a); else c.remove(); }
@@ -202,6 +202,8 @@ function pintarTabs() {
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return;
   // (v180) De la lista de playas al mapa: las mismas playas, no todo otra vez.
   if (b.dataset.tab === 'mapa' && tab === 'sitios' && fTipo) { mpPon([fTipo]); }
+  if (tab === 'mapa' && b.dataset.tab !== 'mapa') MP.sel = null; // (v190) al volver al mapa, sin la tarjeta de antes tapándolo
+  if (b.closest('.sel') && ['eventos', 'teatro'].includes(b.dataset.tab)) evSec = 'dias'; // (v190) Todo ↔ Teatro: siempre por «Estos días»
   ir(b.dataset.tab); });
 $('#buscabtn').addEventListener('click', () => abrirBusca()); // (v84) busca en todo, no solo sitios
 
@@ -727,7 +729,7 @@ document.addEventListener('click', e => {
         MP.c = [(Math.min(...la) + Math.max(...la)) / 2, (Math.min(...lo) + Math.max(...lo)) / 2]; MP.z = z; } if (s.agenda) mpPon(['evento']); else if (MP_DENSOS.includes(s.tipo)) mpPon([s.tipo]); else if (!mpVe(s.tipo)) mpPon([]); ir('mapa'); } return; }
   if (!el) return;
   if (e.target.closest('[data-mpz]')) mpZoom(el, +e.target.closest('[data-mpz]').dataset.mpz);
-  else if (e.target.closest('[data-mpfit]')) { mpEncajar(el.clientWidth, el.clientHeight); mpDibujar(el); }
+  else if (e.target.closest('[data-mpfit]')) { MP.sel = null; mpEncajar(el.clientWidth, el.clientHeight); mpDibujar(el); }
   else if (e.target.closest('[data-mpcerrar]')) { MP.sel = null; mpDibujar(el); }
   else if (e.target.closest('[data-mpyo]')) {
     if (!navigator.geolocation) return alert('Este móvil no da la ubicación.');
@@ -861,14 +863,14 @@ function abrirBusca() {
 function cerrarBusca() { const c = document.querySelector('.busca-capa'); if (c) c.remove(); document.body.classList.remove('con-capa'); }
 // (v148) Buscar como se habla: sin «para», «de», «en»…, singular o plural, y «niños» = infantil, familia, peques, cuentacuentos.
 // Cada palabra es una lista de alternativas; basta con que aparezca una.
-const BUSCA_VACIAS = new Set('para de del la el los las en con y a un una unos unas por que al donde hay algo'.split(' '));
+const BUSCA_VACIAS = new Set('hacer cuando si para de del la el los las en con y a un una unos unas por que al donde hay algo'.split(' '));
 const BUSCA_SIN = [['nino', 'infantil', 'familia', 'peque', 'cuentacuentos', 'titere'], ['comer', 'guachinche', 'restaurante'], ['caminar', 'sendero', 'ruta'], ['bano', 'playa', 'charco', 'piscina']];
-function palabrasBusca(t) {
+function palabrasBusca(t, literal) {
   const l = sinTildes(t).trim().split(/\s+/).filter(Boolean), utiles = l.filter(w => !BUSCA_VACIAS.has(w));
   return (utiles.length ? utiles : l).map(w => { const r = w.length > 5 && /[^aeiou]es$/.test(w) ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w;
-    return BUSCA_SIN.find(g => g.includes(r) || (r === 'nina' && g[0] === 'nino')) || [r]; });
+    return !literal && BUSCA_SIN.find(g => g.includes(r) || (r === 'nina' && g[0] === 'nino')) || [r]; });
 }
-const tiene = (h, p) => p.some(x => x === 'nino' ? /\bnin[oa]s?\b/.test(h) : x === 'peque' ? /\bpeques?\b/.test(h) : h.includes(x));
+const tiene = (h, p) => p.some(x => x === 'nino' ? /\bnin[oa]s?\b/.test(h) : x === 'peque' ? /\bpeques?\b/.test(h) : x === 'comer' ? /\bcomer\b/.test(h) : h.includes(x));
 // (v180) Erratas: la palabra más parecida de los nombres (una letra cambiada, de más, de menos o dos bailadas; dos si es larga).
 function distLetras(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -888,17 +890,18 @@ function corregirBusca(texto) {
 const buscaNadaHTML = t => `<div class="busca-nada"><p>No hay nada con «${esc(t)}».${/grati|precio|barat|entrada/.test(sinTildes(t)) ? ' La app no recoge precios: míralos en «Web y entradas» de cada evento.' : ''}</p>
   <a class="btn sec" href="https://www.google.com/maps/search/${encodeURIComponent(t + ' Tenerife')}" target="_blank" rel="noopener">🌐 Buscarlo en Google Maps</a><button class="sec" data-buscaop="evhoy">📅 Eventos de hoy</button><button class="sec" data-tab="explorar" data-buscacierra>Ver los sitios por tipo</button></div>`;
 function buscaResHTML(texto, repe) {
-  const pal = palabrasBusca(texto);
+  const pal = palabrasBusca(texto), lit = palabrasBusca(texto, true); // lit = lo escrito, sin sinónimos
   if (!pal.length || sinTildes(texto).trim().length < 2) return '<p class="muted centro">Escribe al menos 2 letras: un pueblo, un sitio, un concierto, una película, un plan del grupo, un festivo…</p>';
   const casa = (...t) => { const h = sinTildes(t.filter(Boolean).join(' ')); return pal.every(p => tiene(h, p)); };
   // Relevancia: todas las palabras en el nombre (y si empieza por ellas, mejor) > en el municipio > solo en la descripción.
   const nota = (nombre, muni) => { const n = sinTildes(nombre), m = sinTildes(muni); return (pal.every(p => tiene(n, p)) ? 4 : 0) + (pal[0].some(x => n.startsWith(x)) ? 2 : 0) + (pal.some(p => tiene(n, p)) ? 1 : 0) + (pal.every(p => tiene(m, p)) ? .5 : 0); };
   const peques = pal.some(p => p[0] === 'nino'); // «niños»: primero lo que se sabe que va bien con ellos
-  const porNota = l => l.map(s => [nota(s.nombre, s.municipio) + (peques && conNinos(s.id) ? 9 : 0), s]).sort((x, y) => y[0] - x[0]).map(x => x[1]);
+  const dice = t => { const h = sinTildes(t || ''); return lit.every(p => tiene(h, p)); }; // (v190) «piscina»: primero lo que dice piscina, luego las playas
+  const porNota = l => l.map(s => [nota(s.nombre, s.municipio) + (dice(s.nombre) ? 8 : dice(s.desc) ? 7 : 0) + (peques && conNinos(s.id) ? 20 : 0), s]).sort((x, y) => y[0] - x[0]).map(x => x[1]);
   const grupos = [], hoy = hoyISO(), MAX = 6;
   const fila = (attrs, ic, tit, sub) => `<button class="busca-fila" ${attrs}><span class="busca-ic">${ic}</span><span><b>${esc(tit)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
   const add = (tit, l) => { if (l.length) grupos.push(`<h3>${tit} <small class="muted">${l.length}</small></h3>${l.slice(0, buscaMas.has(tit) ? 100 : MAX).join('')}${l.length > MAX && !buscaMas.has(tit) ? `<button class="sec busca-mas" data-buscamas="${esc(tit)}">Ver ${l.length - MAX > 94 ? '94' : l.length - MAX} más</button>` : ''}`); };
-  add('Municipios', Object.keys(typeof MUNI !== 'undefined' ? MUNI : {}).filter(m => casa(m, MUNI[m].lema)).map(m => fila(`data-buscamuni="${esc(m)}"`, MUNI[m].ic || '🏘️', m, MUNI[m].lema || '')));
+  add('Municipios', Object.keys(typeof MUNI !== 'undefined' ? MUNI : {}).filter(m => dice(m + ' ' + (MUNI[m].lema || ''))).map(m => fila(`data-buscamuni="${esc(m)}"`, MUNI[m].ic || '🏘️', m, MUNI[m].lema || '')));
   add('Sitios', porNota(SITIOS.filter(s => s.tipo !== 'evento' && casa(s.nombre, s.municipio, tipoNom(s.tipo), s.desc, peques && conNinos(s.id) ? 'niños' : ''))).map(s => fila(`data-irficha="${esc(s.id)}"`, tipoIc(s.tipo), s.nombre, s.km ? subFicha(s) : `${tipoNom(s.tipo)} · ${muniCorto(s.municipio)}`)));
   add('Eventos', SITIOS.filter(s => s.tipo === 'evento' && proximaVez(s) && casa(s.nombre, s.municipio, s.lugar, s.desc)).sort((a, b) => nota(b.nombre, b.municipio) - nota(a.nombre, a.municipio) || proximaVez(a)[0].localeCompare(proximaVez(b)[0]))
     .map(s => fila(`data-irficha="${esc(s.id)}"`, typeof catIc === 'function' ? catIc(s) : '🎟️', s.nombre, `${fechaCorta(proximaVez(s))} · ${muniCorto(s.municipio)}`)));
@@ -911,6 +914,7 @@ function buscaResHTML(texto, repe) {
     .map(p => { const s = p.sitioId && sitio(p.sitioId); return fila(`data-buscaplan="${esc(p.fecha)}"`, '🙋', s ? s.nombre : (p.destino || 'Plan'), `${fechaCorta([p.fecha, p.hasta || p.fecha])}${p.nota ? ' · ' + p.nota : ''}`); }));
   if (typeof festivosEntre === 'function') add('Festivos', festivosEntre(hoy, masDias(hoy, 365)).filter(([f, n]) => casa(n)).map(([f, n]) => fila(`data-buscadia="${f}"`, '🎉', n, fechaCorta([f, f]))));
   add('Opciones', OPCIONES_BUSCA.filter(([, , n, x]) => casa(n, x)).map(([k, ic, n]) => fila(`data-buscaop="${k}"`, ic, n, '')));
+  if (/\blluvia|\bllueve|\bllover|\blloviendo|\bmal tiempo/.test(sinTildes(texto))) grupos.unshift(`<h3>Bajo techo</h3>${[['museos', '🏛️', 'Museos'], ['cine', '🎬', 'Cine'], ['teatro', '🎭', 'Teatro']].map(([k, ic, n]) => fila(`data-buscaop="${k}"`, ic, n, '')).join('')}`); // (v190)
   if (grupos.length) return grupos.join('');
   const otra = !repe && corregirBusca(texto), res = otra && buscaResHTML(otra, true);
   return res && !res.includes('busca-nada') ? `<p class="busca-quiza">¿Querías decir <b>${esc(otra)}</b>?</p>${res}` : buscaNadaHTML(texto);
@@ -931,6 +935,8 @@ document.addEventListener('click', e => {
   if (d) { cerrarBusca(); calSel = d.dataset.buscaplan || d.dataset.buscadia; ir('finde'); setTimeout(() => { const x = document.querySelector('.pl-agenda'); if (x) x.scrollIntoView({ block: 'center' }); }, 80); return; }
   const o = e.target.closest('[data-buscaop]');
   if (o) { cerrarBusca(); const k = o.dataset.buscaop; if (k === 'evhoy' || k === 'evfinde') { evPorDia(k.slice(2)); evCerca = false; evFoco = null; ir('eventos'); return; }
+    if (k === 'museos') { fEst = fGrupo = fZona = fNinos = fCol = ''; q = ''; fTipo = 'museo'; ir('sitios'); return; }
+    if (['cine', 'teatro'].includes(k)) evSec = 'dias';
     if (['tiempo', 'mas', 'grupo', 'mapa', 'cine', 'teatro'].includes(k) || (k === 'pasaporte' && grupoEsperado())) ir(k === 'pasaporte' ? 'grupo' : k); else abrirSec(k); }
 });
 

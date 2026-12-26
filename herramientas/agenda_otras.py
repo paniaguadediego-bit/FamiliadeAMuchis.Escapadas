@@ -94,6 +94,34 @@ def salida_en_guagua(x, muni, texto):
     return f' (en guagua desde {de})' if de and de != muni and re.search(r'salida en guagua', texto, re.I) else ''
 
 
+# (v190) canarias.events publicó con un año de más la Navidad 2026-27: {id: fecha equivocada}. Solo se corrige si sigue poniendo esa fecha.
+# Valle de Guerra: comprobado con otra fuente (teneriffa-news.com: Fin de Año, noche del 31-12-2026 al viernes 1-1-2027, y teatro con verbena,
+# 26-12-2026, del programa «Navidad Valle de Guerra», hasta el 8 de enero). Siam Mall y Hard Rock: misma tanda y mismo error; siguen con VERIFICAR.
+ANIO_DE_MAS = {'4e2a21fb': '2027-12-18', '3e8486eb': '2027-12-19', 'df517be8': '2027-12-19', '2480f3ab': '2027-12-20', '38d8821b': '2027-12-24',
+               '98c4a2b6': '2027-12-26', 'a6c5022e': '2027-12-27', 'c4a710bb': '2027-12-31', '113ecbd6': '2028-01-02', 'c5787d8b': '2028-01-03',
+               '6e0964f4': '2028-01-05', '1e294e13': '2028-01-08', '683604f5': '2027-12-19', '87615697': '2027-12-21'}
+DUDA_ANIO = 'Leído de canarias.events: faltaría casi un año; comprueba en su web que el año sea ese'
+
+
+def corregir_anio(e, hoy):
+    """Un año menos a los de la lista; a los nuevos que caen a 11 meses o más y no dicen el año en el nombre, el aviso."""
+    if not e['id'].startswith('ce-'):
+        return e
+    if ANIO_DE_MAS.get(e['id'][3:11]) == e['desde']:
+        for k in ('desde', 'hasta'):
+            e[k] = f"{int(e[k][:4]) - 1}{e[k][4:]}"
+        if e['lugar'] == 'Plaza de Valle de Guerra':
+            e.pop('verificar', None)
+        if e['id'].startswith('ce-c4a710bb'):  # «00:00» del día 31 se leía como la noche antes
+            e['extracto'] = e['extracto'].replace(' 00:00', ' Después de las campanadas')
+    elif not re.search(r'20\d\d', e['nombre']) and (datetime.date.fromisoformat(e['desde']) - datetime.date.fromisoformat(hoy)).days >= 330:
+        e['verificar'] = DUDA_ANIO
+        print(f"::warning::{e['nombre']} ({e['desde']}): ¿un año de más? {e['url']}")
+    elif e.get('verificar') == DUDA_ANIO:
+        e['verificar'] = 'Leído de canarias.events: confirma fecha, hora y entradas'
+    return e
+
+
 def a_evento(x, prefijo, url, web, musica=False):
     """Bloque schema.org «Event» → evento de la app, o None si no vale."""
     nombre = limpio(x.get('name'), 100)
@@ -230,6 +258,7 @@ def por_fichas(nombre, fuente, prefijo, web, urls, hoy):
     eventos, nuevas, pendientes, fallidas = [], 0, 0, 0
     for u, lm in urls:
         c = cache.get(u)
+        if c: corregir_anio(c, hoy)
         if c and NO_EVENTO.search(c['nombre']):  # (v147) entró antes de afinar NO_EVENTO
             cache.pop(u); ignorar[u] = lm; continue
         if c and c.get('lm') == lm and c['hasta'] >= hoy:
@@ -249,6 +278,7 @@ def por_fichas(nombre, fuente, prefijo, web, urls, hoy):
             continue
         ev = next((b for b in bloques(pag) if str(b.get('@type', '')).endswith('Event')), None)
         e = a_evento(ev, prefijo, u, web) if ev else None
+        if e: corregir_anio(e, hoy)
         if not e or e['hasta'] < hoy:
             ignorar[u] = lm
             continue

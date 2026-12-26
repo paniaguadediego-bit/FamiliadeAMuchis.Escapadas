@@ -9,7 +9,7 @@ const P = require('./comun');
     const nombres = SITIOS.filter(s => s.agenda).map(s => s.nombre.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + '|' + s.cuando.lista[0][0]);
     const nuevos = SITIOS.filter(s => /^(tm|ht|ce)-/.test(s.id));
     return { tm: por('tm-').length, ht: por('ht-').length, ce: por('ce-').length, repetidos: nombres.length - new Set(nombres).size,
-      fuentes: [...new Set(nuevos.map(s => s.fuente))], verificar: nuevos.every(s => s.verificar), todos: SITIOS.filter(s => s.agenda).length };
+      fuentes: [...new Set(nuevos.map(s => s.fuente))], verificar: nuevos.every(s => s.verificar || (s.id.startsWith('ce-') && s.lugar === 'Plaza de Valle de Guerra')) /* (v190) año comprobado con otra fuente */, todos: SITIOS.filter(s => s.agenda).length };
   });
   console.log('Eventos por fuente nueva → tenerife.music:', r.tm, '| hoytenerife:', r.ht, '| canarias.events:', r.ce, '| total agendas:', r.todos);
   console.log('Con ⚠️ VERIFICAR todos:', r.verificar, '| nombre y día repetidos:', r.repetidos, '| fuentes:', r.fuentes.join(' · '));

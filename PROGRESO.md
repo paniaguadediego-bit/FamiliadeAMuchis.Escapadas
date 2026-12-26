@@ -1,5 +1,13 @@
 # PROGRESO
 
+## v190 · Lo que confundía a un usuario nuevo (2026-12-26)
+- Auditoría entrando como ocho personas que estrenan la app. Corregido:
+- 14 eventos de esta Navidad salían un año tarde por un error de canarias.events (casi todos, de la plaza de Valle de Guerra). Comprobado con otra fuente y corregido en el lector (`ANIO_DE_MAS`); los nuevos que caigan a casi un año avisan (`DUDA_ANIO`).
+- Todo ↔ Teatro: siempre por «Estos días»; el aviso de zona vacía ya no habla de fechas en «Nuevo».
+- Buscador: «piscina» y «charco», primero lo que lo dice; «comer» no saca «comercio»; con lluvia, museos, cine y teatro.
+- Mapa: ⤢ y volver de otra pestaña cierran la tarjeta. Foto que no carga: sin hueco ni crédito. Grupo sin red: lo dice.
+- Prueba nueva: `usuario_nuevo.js`.
+
 ## v189 · Teatro, plegado (2026-12-26)
 - Pedido del usuario: en Teatro, «También sigue abierto», «La semana que viene» y «Semana del finde…» salen plegados. Abierto, solo «Este finde y estos días».
 

@@ -27,7 +27,7 @@ paths:
   empleo ni trámites) y tienen fecha: del texto, «este sábado», «este fin de semana», «hasta el N de M».
 - `agenda_otras.py` (también en `eventos.yml`): tenerife.music (música, mes a mes), hoytenerife.app y canarias.events (fichas
   del sitemap, schema.org «Event») → `data/agenda_tenerifemusic|hoytenerife|canariasevents.json`; caché `ignorar` por lastmod y
-  `completo`; todo con VERIFICAR. canarias.events: sitemap + portada y páginas de mes (`de_portada`, v153: el sitemap no las trae todas). Tomaticket NO se lee.
+  `completo`; todo con VERIFICAR. canarias.events (ojo: publicó la Navidad 2026-27 con un año de más; se corrige en `ANIO_DE_MAS`, solo tras comprobarlo con otra fuente, y lo nuevo a 330 días o más avisa): sitemap + portada y páginas de mes (`de_portada`, v153: el sitemap no las trae todas). Tomaticket NO se lee.
   Guagua de un ayuntamiento a la fiesta de otro municipio: lo dice el nombre (`salida_en_guagua`, v172); no es un duplicado de la fiesta (p. ej. la del Socorro).
 - `lagenda.yml` (0:17 UTC, de madrugada): `agenda_lagenda.py` → `data/agenda_lagenda.json`; 10 s entre peticiones (Crawl-delay), ≤ 150 fichas
   nuevas o 40 min por noche, caché `ignorar`/`completo`; ficha leída por su texto (no hay datos estándar).
