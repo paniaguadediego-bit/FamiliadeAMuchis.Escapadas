@@ -1,6 +1,6 @@
 {
 "fuente": "Hoy Tenerife · hoytenerife.app",
-"actualizado": "2026-12-25T06:47Z",
+"actualizado": "2026-12-26T01:24Z",
 "eventos": [
 {
 "id": "ht-materialidad-y-demora-centro-de-arte-l-recova-santa-cruz",
@@ -399,40 +399,22 @@
 "visto": ""
 },
 {
-"id": "ht-concierto-darsena-de-los-llanos-santa-cruz-de-tenerife",
-"nombre": "Concierto",
+"id": "ht-navidad-en-santa-cruz-de-tenerife-santa-cruz-de-tenerife",
+"nombre": "Navidad en Santa Cruz de Tenerife",
 "desde": "2026-12-25",
-"hasta": "2026-12-25",
-"lugar": "Dársena de Los Llanos",
+"hasta": "2027-01-06",
+"lugar": "Santa Cruz de Tenerife",
 "municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "Este concierto de Navidad de Puertos de Tenerife se celebrará el 25 de diciembre de 2026 en la Dársena de Los Llanos, en Santa Cruz de Tenerife. La Orquesta Sinfónica de Tenerife será la protagonista, con música sinfónica en un espacio al…",
-"foto": "https://www.hoytenerife.app/images/planes/594f3d515f07fa828aeda31e798daaa166d8def538ead0097ca415472b09b05f/373e71bbaa7356486a472f3b49e133a2c9d9e28bc695b10b0536b9ad92b7d75d/960x540/jpg/",
-"url": "https://www.hoytenerife.app/planes/concierto-darsena-de-los-llanos-santa-cruz-de-tenerife/",
+"categoria": "feria",
+"extracto": "Programación navideña repartida por los cinco distritos de Santa Cruz de Tenerife, con mercadillos, actividades familiares, propuestas gastronómicas, conciertos, villancicos y acciones de dinamización comercial. Incluye el Fin de Año…",
+"foto": "https://www.hoytenerife.app/images/planes/70f1e15bb879ae98d6b5ef4a3daea89e816e2bfe3e33ae42e2036752f926a0b6/4467c6d8333b3344a05c54b3b7741be1a0e14602ee61f70041bb1716290226f7/480x270/jpg/",
+"url": "https://www.hoytenerife.app/planes/navidad-en-santa-cruz-de-tenerife-santa-cruz-de-tenerife/",
 "lat": 28.4636296,
 "lon": -16.2518467,
 "aprox": false,
 "verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "2026-11-28",
-"visto": ""
-},
-{
-"id": "ht-trash-christmas-2026-lolailo-hombre-bala-el-hombre-bala-",
-"nombre": "TRASH CHRISTMAS 2026 @ Lolailo & Hombre Bala",
-"desde": "2026-12-25",
-"hasta": "2026-12-25",
-"lugar": "El hombre bala",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "TRASH CHRISTMAS 2026 @ Lolailo & Hombre Bala es un plan de temática Dance/Electrónica en la categoría de Conciertos que se celebra en El hombre bala (Santa Cruz De Tenerife). Pulsa sobre el botón de más información o consultar oferta para…",
-"foto": "https://www.hoytenerife.app/images/planes/9b30c3b4d2b534d97c209247f54837b6b9ea0a3f403a5289648a3184825d2894/29d8ae7a692cc0b72a05456bba6c3c6dd9a2bac15a3d22e7a4d1928ddab2e3be/960x540/jpg/",
-"url": "https://www.hoytenerife.app/planes/trash-christmas-2026-lolailo-hombre-bala-el-hombre-bala-santa-cruz-de-tenerife/",
-"lat": 28.4701196,
-"lon": -16.2476103,
-"aprox": false,
-"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
-"lm": "",
-"visto": ""
+"lm": "2026-12-25",
+"visto": "2026-12-26"
 },
 {
 "id": "ht-abian-diaz-en-tenerife-la-matanza-auditorio-municipal-de",
@@ -669,6 +651,24 @@
 "visto": ""
 },
 {
+"id": "ht-olga-cerpa-y-mestisay-teatro-cine-realejos-los-realejos",
+"nombre": "Olga Cerpa y Mestisay",
+"desde": "2026-12-26",
+"hasta": "2026-12-26",
+"lugar": "Teatro Cine Realejos",
+"municipio": "Los Realejos",
+"categoria": "musica",
+"extracto": "Este concierto presenta La costa de los cantares, la propuesta con la que Olga Cerpa y Mestisay regresan y rinden tributo a la conexión histórica entre Canarias y el litoral africano. El disco se inspira en la pesquería artesanal y en los…",
+"foto": "https://www.hoytenerife.app/images/planes/892b90301b2296a47e1962a7c211abff22e7a00fd76b9f58093cfb1c5a353332/1d078d67c18e23d09b681826cef619a3b4f27e29562ca12beabe347608be3c7f/960x540/jpg/",
+"url": "https://www.hoytenerife.app/planes/olga-cerpa-y-mestisay-teatro-cine-realejos-los-realejos/",
+"lat": 28.3879055,
+"lon": -16.5856931,
+"aprox": false,
+"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
+"lm": "2026-12-25",
+"visto": "2026-12-26"
+},
+{
 "id": "ht-pinacos-la-otra-mirada-centro-de-arte-la-recova-santa-cr",
 "nombre": "Pinacos. La otra mirada",
 "desde": "2026-12-26",
@@ -813,6 +813,24 @@
 "visto": ""
 },
 {
+"id": "ht-concierto-de-navidad-de-la-sociedad-musical-filarmonica-",
+"nombre": "Concierto de Navidad de la Sociedad Musical Filarmónica",
+"desde": "2026-12-27",
+"hasta": "2026-12-27",
+"lugar": "Parroquia Matriz de Nuestra Señora de la Concepción",
+"municipio": "Los Realejos",
+"categoria": "teatro",
+"extracto": "La Sociedad Musical Filarmónica de Los Realejos ofrece su tradicional Concierto de Navidad, con Cande Portela como artista invitada. El programa está dedicado a la música de estas fechas. El concierto se celebra en la Parroquia Matriz de…",
+"foto": "https://www.hoytenerife.app/images/planes/0c71bffff75432fffee6065f3379e6adc302f82ada04b9b487b35eb541dcad86/a89476e1ea823a7b786cf6c9de3ca5306a77bad801489cf2397ef802bd5de5a5/960x540/jpg/",
+"url": "https://www.hoytenerife.app/planes/concierto-de-navidad-de-la-sociedad-musical-filarmonica-parroquia-matriz-de-nuestra-senora-de-la-concepcion-los-realejos/",
+"lat": 28.3852127,
+"lon": -16.5841046,
+"aprox": false,
+"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
+"lm": "2026-12-25",
+"visto": "2026-12-26"
+},
+{
 "id": "ht-concierto-de-gospel-auditorio-capitol-tacoronte",
 "nombre": "Concierto de gospel",
 "desde": "2026-12-27",
@@ -919,6 +937,24 @@
 "verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
 "lm": "2026-12-04",
 "visto": ""
+},
+{
+"id": "ht-velada-de-cuentos-teatro-cine-realejos-los-realejos",
+"nombre": "Velada de cuentos",
+"desde": "2026-12-27",
+"hasta": "2026-12-27",
+"lugar": "Teatro Cine Realejos",
+"municipio": "Los Realejos",
+"categoria": "cine",
+"extracto": "Esta sesión de cuentos en el Teatro Cine Realejos, en Los Realejos (Tenerife), presenta historias de castillos, princesas, piratas y viajes a otros mundos, pensadas para disfrutar en familia. Se celebra el 27 de diciembre de 2026 a las…",
+"foto": "https://www.hoytenerife.app/images/planes/183fe5b34009eccca91e427af029c0ccdf659d89f73405271419c80e5c1a826c/9b5b3cbe842d5e91c35bdbacf52059d2f24eee6f63e3c471366214ba842cd022/960x540/jpg/",
+"url": "https://www.hoytenerife.app/planes/velada-de-cuentos-teatro-cine-realejos-los-realejos/",
+"lat": 28.3879055,
+"lon": -16.5856931,
+"aprox": false,
+"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
+"lm": "2026-12-25",
+"visto": "2026-12-26"
 },
 {
 "id": "ht-50-concierto-de-fin-de-ano-sociedad-cultural-liceo-de-ta",
@@ -2341,6 +2377,24 @@
 "verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
 "lm": "2026-12-24",
 "visto": "2026-12-24"
+},
+{
+"id": "ht-i-festival-de-cine-la-trama-express-teatro-cine-realejos",
+"nombre": "I Festival de Cine La Trama Express",
+"desde": "2027-01-09",
+"hasta": "2027-01-09",
+"lugar": "Teatro Cine Realejos",
+"municipio": "Los Realejos",
+"categoria": "cine",
+"extracto": "Este festival de cine, organizado por La Trama, presenta seis cortometrajes de seis cineastas diferentes bajo el lema «Te sigo los pasos». La iniciativa nació de Agustín Hernández, director, actor y docente en La Trama, a partir del…",
+"foto": "https://www.hoytenerife.app/images/planes/08d33027c3f50b2cf4df0b1b66bf8231fa86f6fbf4c6b1c005f9bff39f9e9bcc/77cacbe069ed8a7bd7ddf332d24a33896f220206f144ec2cb045372dc274859e/960x540/jpg/",
+"url": "https://www.hoytenerife.app/planes/i-festival-de-cine-la-trama-express-teatro-cine-realejos-los-realejos/",
+"lat": 28.3879055,
+"lon": -16.5856931,
+"aprox": false,
+"verificar": "Leído de hoytenerife.app: confirma fecha, hora y entradas",
+"lm": "2026-12-25",
+"visto": "2026-12-26"
 },
 {
 "id": "ht-ludanae-haciendo-ruido-asociacion-equipo-para-santa-cruz",
@@ -6194,7 +6248,6 @@
 "https://www.hoytenerife.app/planes/senderismo-por-el-volcan-chinyero-garachico/": "",
 "https://www.hoytenerife.app/planes/alquiler-de-equipo-de-paddle-surf-en-playa-santiago-playa-santiago/": "",
 "https://www.hoytenerife.app/planes/fiestas-de-candelaria-chipude-vallehermoso/": "2026-11-28",
-"https://www.hoytenerife.app/planes/tour-de-los-misterios-y-leyendas-de-candelaria-candelaria/": "",
 "https://www.hoytenerife.app/planes/paddle-surf-y-snorkel-en-la-caleta-la-caleta/": "",
 "https://www.hoytenerife.app/planes/tour-por-el-interior-de-la-gomera-san-sebastian-de-la-gomera/": "",
 "https://www.hoytenerife.app/planes/excursion-a-santa-cruz-la-laguna-y-anaga-desde-el-norte-de-tenerife-puerto-de-la-cruz/": "",
@@ -6271,7 +6324,6 @@
 "https://www.hoytenerife.app/planes/senderismo-por-el-interior-del-parque-rural-de-teno-santiago-del-teide/": "",
 "https://www.hoytenerife.app/planes/excursion-a-siam-park-con-entradas-desde-el-sur-de-tenerife-los-gigantes/": "",
 "https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-basica-piramides-de-guimar-s-a-u-guimar/": "",
-"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/": "",
-"https://www.hoytenerife.app/planes/representacion-del-belen-viviente-a-cargo-del-grupo-de-catequesis-parroquia-de-araya-candelaria/": "2026-12-04"
+"https://www.hoytenerife.app/planes/piramides-de-guimar-entrada-completa-con-audioguia-piramides-de-guimar-s-a-u-guimar/": ""
 }
 }

@@ -1,6 +1,6 @@
 {
 "fuente": "Canarias Events · canarias.events",
-"actualizado": "2026-12-25T06:47Z",
+"actualizado": "2026-12-26T01:25Z",
 "eventos": [
 {
 "id": "ce-b014d72a-ii-bel-n-participativo-del-municipio",
@@ -143,7 +143,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-25T05:16:14",
 "visto": "2026-12-25"
 },
 {
@@ -507,6 +507,24 @@
 "visto": ""
 },
 {
+"id": "ce-da81df53-feria-de-puerto-de-la-cruz",
+"nombre": "Feria de Puerto de la Cruz",
+"desde": "2026-12-21",
+"hasta": "2027-01-10",
+"lugar": "Explanada del muelle",
+"municipio": "Puerto de la Cruz",
+"categoria": "feria",
+"extracto": "Feria con horario de lunes a domingo de 18:00 a 00:00 y festivos de 16:30 a 00:00.",
+"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/WhatsApp-Image-2026-12-21-at-14.57.09-aKDimEETrq55XGutbjL3XY8gSOSHsV.jpeg",
+"url": "https://canarias.events/es/tenerife/event/da81df53-feria-de-puerto-de-la-cruz/",
+"lat": null,
+"lon": null,
+"aprox": false,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12-25T08:01:56",
+"visto": "2026-12-26"
+},
+{
 "id": "ce-87615697-festive-week-of-live-music-and-dj-sessions",
 "nombre": "Semana festiva de música en directo y sesiones de DJ",
 "desde": "2026-12-21",
@@ -721,6 +739,24 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-16T08:48:33",
 "visto": ""
+},
+{
+"id": "ce-393e4386-festival-de-m-sica-antigua-y-barroca-de-puerto-",
+"nombre": "Festival de Música Antigua y Barroca de Puerto de la Cruz",
+"desde": "2026-12-26",
+"hasta": "2026-12-26",
+"lugar": "Iglesia de la Peña de Francia",
+"municipio": "Puerto de la Cruz",
+"categoria": "musica",
+"extracto": "Las Variaciones Goldberg de Bach con Javier Laso al piano.",
+"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/WhatsApp-Image-2026-12-23-at-11.16.55-9Q24UTRFMCpCb16EQDNqOJEVFrJfli.jpeg",
+"url": "https://canarias.events/es/tenerife/event/393e4386-festival-de-m-sica-antigua-y-barroca-de-puerto-de-la-cruz/",
+"lat": null,
+"lon": null,
+"aprox": false,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12-25T08:01:53",
+"visto": "2026-12-26"
 },
 {
 "id": "ce-fefd1b7f-festival-de-navidad-de-troveros-de-asieta",
@@ -1673,6 +1709,24 @@
 "visto": "2026-12-23"
 },
 {
+"id": "ce-05424a3f-nuestros-peques-juegan",
+"nombre": "¡Nuestros peques juegan!",
+"desde": "2027-01-02",
+"hasta": "2027-01-04",
+"lugar": "Plaza de la Iglesia (Colegio Tomás de Iriarte)",
+"municipio": "Puerto de la Cruz",
+"categoria": "ninos",
+"extracto": "Espacio seguro para que niños y niñas jueguen, creen y aprendan mientras las familias compran en el comercio local. - 10:00–13:00 - 16:00–19:30",
+"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/Screenshot-2026-12-22-114908-MBh88TsD44FZUMPzHQ6hglUiRXT4iJ.png",
+"url": "https://canarias.events/es/tenerife/event/05424a3f-nuestros-peques-juegan/",
+"lat": null,
+"lon": null,
+"aprox": false,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12-25T08:01:59",
+"visto": "2026-12-26"
+},
+{
 "id": "ce-c5787d8b-di-vinos-tapas-y-degustaci-n-de-vinos",
 "nombre": "Di Vinos, tapas y degustación de vinos",
 "desde": "2027-01-03",
@@ -1830,7 +1884,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-25T05:16:18",
 "visto": "2026-12-25"
 },
 {
@@ -4526,7 +4580,7 @@
 "https://canarias.events/es/tenerife/event/de5ef413-jos-aguiar-el-orden-frente-a-lo-nuevo/": "2026-12-13T18:35:00",
 "https://canarias.events/es/tenerife/event/625345e2-talleres-corazones-con-huella/": "2026-11-27T08:47:49",
 "https://canarias.events/es/tenerife/event/11fd8ecf-rboles-singulares-de-santa-cruz/": "2026-10-29T09:27:43",
-"https://canarias.events/es/tenerife/event/dca49dc0-conciertos-candlelight/": "2026-10-29T09:27:25",
+"https://canarias.events/es/tenerife/event/dca49dc0-conciertos-candlelight/": "2026-12",
 "https://canarias.events/es/tenerife/event/ab740f29-43rd-canary-islands-international-music-festival/": "2026-12-05T08:44:49",
 "https://canarias.events/es/tenerife/event/5fadc35a-concierto-de-navidad-de-la-acm-princesa-yaiza/": "2026-11-21T20:26:04",
 "https://canarias.events/es/tenerife/event/ec08f6c2-black-heritage-choir/": "2026-11-08T23:21:56",
@@ -4554,8 +4608,6 @@
 "https://canarias.events/es/tenerife/event/3cdd80a9-talleres-gratuitos-por-los-barrios-temporada-2026-2027/": "2026-12",
 "https://canarias.events/es/tenerife/event/3d35c6cb-history-the-show/": "2026-12",
 "https://canarias.events/es/tenerife/event/64c8e998-excursi-n-al-siam-park/": "2026-12",
-"https://canarias.events/es/tenerife/event/7c91e2d5-history-the-show/": "2026-12",
-"https://canarias.events/es/tenerife/event/a954a38b-conciertos-candlelight/": "2026-12",
 "https://canarias.events/es/tenerife/event/b9a4310b-actividad-deportiva-kayak-y-snorkel/": "2026-12",
 "https://canarias.events/es/tenerife/event/c9d3c10a-xxxvi-seminario-orotava-de-historia-de-la-ciencia/": "2026-12",
 "https://canarias.events/es/tenerife/event/e4f13f55-arona-folk-fest-2026-2027/": "2026-12",
@@ -4592,6 +4644,7 @@
 "https://canarias.events/es/tenerife/event/3e8486eb-concierto-de-reggae-eclipse-reggae-y-sistah-vibes/": "2026-12",
 "https://canarias.events/es/tenerife/event/df517be8-mercadillo-de-cer-mica-y-castillos-hinchables/": "2026-12",
 "https://canarias.events/es/tenerife/event/2480f3ab-concierto-de-navidad-de-la-banda-de-ntra-se-ora-de-lourdes/": "2026-12",
-"https://canarias.events/es/tenerife/event/38d8821b-nochebuena/": "2026-12"
+"https://canarias.events/es/tenerife/event/38d8821b-nochebuena/": "2026-12",
+"https://canarias.events/es/tenerife/event/4468a5b1-tenerife-gastron-vida-market-fest/": "2026-12-25T15:37:53"
 }
 }

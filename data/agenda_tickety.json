@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-24T07:38Z",
+"actualizado": "2026-12-26T01:22Z",
 "eventos": [
-{
-"id": "tk-la-ultima-cena-25-de-diciembre",
-"nombre": "La Última Cena - 25 de diciembre",
-"desde": "2026-12-25",
-"hasta": "2026-12-25",
-"lugar": "Parque de El Polvorín",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "25 de diciembre - De 16:00h. a 00:00h. Apertura de puertas: De 16:00h a 18:00h.",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/dfEjQvYvlYb7.jpg",
-"url": "https://tickety.es/event/la-ultima-cena-25-de-diciembre",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": "2026-12-03"
-},
 {
 "id": "tk-troveros-de-asieta-festival-de-navidad-2026-teatro-leal-",
 "nombre": "Troveros de Asieta - Festival de Navidad 2026 - Teatro Leal de La Laguna",
