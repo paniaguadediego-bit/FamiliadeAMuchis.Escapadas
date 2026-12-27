@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-27",
-"actualizado": "2026-12-27T05:31Z",
+"actualizado": "2026-12-27T13:10Z",
 "cines": [
 {
 "id": "E0627",
@@ -28,7 +28,7 @@
 "estreno": true,
 "sinopsis": "Tras el alzamiento de una estrella sobre Belén, el rey Herodes el Grande desata una violenta persecución para eliminar al recién nacido que amenaza su trono. En medio de la mortal amenaza, María y José deberán luchar y arriesgarlo todo para proteger a su hijo y salvaguardar la esperanza.",
 "notas": {
-"usuarios": 3.2
+"usuarios": 3.0
 }
 },
 {
@@ -72,11 +72,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:30",
-"v": "Doblada"
-},
-{
-"h": "22:30",
+"h": "21:25",
 "v": "Doblada"
 }
 ],
@@ -86,7 +82,7 @@
 "estreno": true,
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -110,7 +106,7 @@
 "estreno": true,
 "sinopsis": "Apenas treinta y cuatro días antes de ingresar en prisión, la polémica fundadora de Silicon Valley, Elizabeth Holmes, toma la decisión de permitir que un equipo de cámaras grabe sus últimos momentos de libertad. Lo que se inicia como el retrato de una convicta se transforma pronto en un viaje de 3 años.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.5
 }
 },
 {
@@ -200,7 +196,7 @@
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
 "prensa": 3.5,
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -217,10 +213,6 @@
 },
 {
 "h": "14:35",
-"v": "Doblada"
-},
-{
-"h": "14:45",
 "v": "Doblada"
 },
 {
@@ -265,7 +257,7 @@
 ],
 "sesiones": [
 {
-"h": "21:50",
+"h": "21:45",
 "v": "Doblada"
 }
 ],
@@ -288,14 +280,6 @@
 "sesiones": [
 {
 "h": "14:40",
-"v": "Doblada"
-},
-{
-"h": "14:45",
-"v": "Doblada"
-},
-{
-"h": "22:30",
 "v": "Doblada"
 }
 ],
@@ -372,7 +356,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:45",
+"h": "21:35",
 "v": "Doblada"
 }
 ],
@@ -462,7 +446,7 @@
 "estreno": true,
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -482,7 +466,7 @@
 "estreno": true,
 "sinopsis": "Apenas treinta y cuatro días antes de ingresar en prisión, la polémica fundadora de Silicon Valley, Elizabeth Holmes, toma la decisión de permitir que un equipo de cámaras grabe sus últimos momentos de libertad. Lo que se inicia como el retrato de una convicta se transforma pronto en un viaje de 3 años.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.5
 }
 },
 {
@@ -634,7 +618,7 @@
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
 "prensa": 3.5,
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -926,7 +910,7 @@
 "estreno": true,
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -946,7 +930,7 @@
 "estreno": true,
 "sinopsis": "Apenas treinta y cuatro días antes de ingresar en prisión, la polémica fundadora de Silicon Valley, Elizabeth Holmes, toma la decisión de permitir que un equipo de cámaras grabe sus últimos momentos de libertad. Lo que se inicia como el retrato de una convicta se transforma pronto en un viaje de 3 años.",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.5
 }
 },
 {
@@ -1024,7 +1008,7 @@
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
 "prensa": 3.5,
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
@@ -1211,7 +1195,7 @@
 ],
 "sesiones": [
 {
-"h": "21:40",
+"h": "21:10",
 "v": "Doblada"
 }
 ],
@@ -1234,10 +1218,6 @@
 "sesiones": [
 {
 "h": "12:30",
-"v": "Doblada"
-},
-{
-"h": "16:50",
 "v": "Doblada"
 }
 ],
@@ -1342,6 +1322,10 @@
 {
 "h": "13:25",
 "v": "Doblada"
+},
+{
+"h": "16:45",
+"v": "Doblada"
 }
 ],
 "original": "Disney's Hexed",
@@ -1385,7 +1369,7 @@
 "v": "Doblada"
 },
 {
-"h": "20:40",
+"h": "20:50",
 "v": "Doblada"
 }
 ],
@@ -1429,7 +1413,7 @@
 ],
 "sesiones": [
 {
-"h": "18:35",
+"h": "18:45",
 "v": "Doblada"
 }
 ],
@@ -1543,7 +1527,7 @@
 "estreno": true,
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
-"usuarios": 3.3
+"usuarios": 3.4
 }
 },
 {
@@ -1573,7 +1557,7 @@
 "sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
 "notas": {
 "prensa": 3.5,
-"usuarios": 3.8
+"usuarios": 3.9
 }
 },
 {
