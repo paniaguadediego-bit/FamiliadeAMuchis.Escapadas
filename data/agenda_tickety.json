@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-26T06:32Z",
+"actualizado": "2026-12-27T06:19Z",
 "eventos": [
-{
-"id": "tk-troveros-de-asieta-festival-de-navidad-2026-teatro-leal-",
-"nombre": "Troveros de Asieta - Festival de Navidad 2026 - Teatro Leal de La Laguna",
-"desde": "2026-12-26",
-"hasta": "2026-12-26",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Desde su presentación en Santa Cruz de La Palma, un 29 de diciembre de 1991, Troveros de Asieta ha venido ofreciendo un concierto anual por Navidad, siendo en el año 2000, cuando estos conciertos adquieren el carácter de Festival, al…",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/0WSr4mT5KiSG.jpg",
-"url": "https://tickety.es/event/troveros-de-asieta-festival-de-navidad-2026-teatro-leal-de-la-laguna",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-danza-en-breve-aleksandar-georgiev-fantastic-futures",
 "nombre": "Danza en breve - Aleksandar Georgiev: FANTASTIC FUTURES - Teatro Leal",
@@ -607,22 +591,6 @@
 "url": "https://tickety.es/event/el-consorcio-querida-amaya-teatro-leal-de-la-laguna",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "tk-upfun-by-hotel-bitacora",
-"nombre": "UP!&FUN by Hotel Bitácora",
-"desde": "2027-04-25",
-"hasta": "2027-04-25",
-"lugar": "Hotel Bitácora & UP!",
-"municipio": "Arona",
-"categoria": "musica",
-"extracto": "",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/Wpl1wtZtf75k.jpg",
-"url": "https://tickety.es/event/upfun-by-hotel-bitacora",
-"lat": 28.09972,
-"lon": -16.68056,
 "aprox": true,
 "visto": ""
 },
