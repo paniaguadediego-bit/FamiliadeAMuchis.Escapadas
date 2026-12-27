@@ -1,13 +1,11 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2026-12-26T06:07Z",
+"actualizado": "2026-12-27T05:57Z",
 "completo": true,
 "ignorar": [
-"https://lagenda.org/programacion/27-festival-de-navidad-troveros-de-asieta-tenerife-leal-teatro-diciembre-2026-44744",
 "https://lagenda.org/programacion/27-festival-de-navidad-troveros-de-asieta-tenerife-leal-teatro-diciembre-2026-44745",
 "https://lagenda.org/programacion/air-43fimc-tenerife-2027-44869",
 "https://lagenda.org/programacion/alguien-recordara-al-gallotia-auritae-cultura-tenerife-2026-41121",
-"https://lagenda.org/programacion/alicia-en-el-pais-de-las-maravillas-teatro-tenerife-2026-diciembre-44714",
 "https://lagenda.org/programacion/ausencia-activa-tenerife-arte-octubre-2026-enero-2027-mapfre-canarias-43838",
 "https://lagenda.org/programacion/ay-bendito-arte-tenerife-puerto-rico-2026-octubre-44047",
 "https://lagenda.org/programacion/cajon-desastre-adri-rod-tejina-tenerife-enero-2027-44729",
@@ -36,7 +34,6 @@
 "https://lagenda.org/programacion/murales-en-los-cristianos-tenerife-enero-2026-40394",
 "https://lagenda.org/programacion/navidad-en-la-matanza-de-acentejo-2026-tenerife-diciembre-44953",
 "https://lagenda.org/programacion/orlando-temporada-2026-2027-opera-de-tenerife-enero-44787",
-"https://lagenda.org/programacion/otono-en-distrito-joven-santa-cruz-2026-tenerife-43840",
 "https://lagenda.org/programacion/pedro-gonzalez-el-nacimiento-de-una-pintura-arte-tenerife-2026-2027-44630",
 "https://lagenda.org/programacion/sentire-ana-lilia-martin-cultura-arte-tenerife-2026-44515",
 "https://lagenda.org/programacion/sinfonica-de-tenerife-43fimc-tenerife-2027-44866",
@@ -60,12 +57,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"21:00",
-"Representación del auto sacramental de la Anunciación, el nacimiento de Jesús, la adoración de los pastores y los Reyes Magos. A continuación, recepción de los Reyes Magos y…"
-]
-],
 "2026-12-27": [
 [
 "10:00",
@@ -148,12 +139,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"20:30",
-"Concierto de Disney de Los Cantadores, plaza de la Candelaria"
-]
-],
 "2026-12-27": [
 [
 "11:00",
@@ -220,12 +205,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"20:00",
-"'Garaje Malasaña', comedia musical de los años 80, Auditorio de Adeje"
-]
-],
 "2026-12-27": [
 [
 "19:00",
@@ -300,12 +279,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"20:00",
-"'Garaje Malasaña', comedia musical de los años 80, Auditorio de Adeje"
-]
-],
 "2026-12-27": [
 [
 "19:00",
@@ -380,12 +353,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"20:00",
-"Concierto de Navidad con Cristina Ramos y Jadel, plaza del Charco"
-]
-],
 "2027-01-05": [
 [
 "19:00",
@@ -434,44 +401,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"09:00",
-"V Memorial Iñaki Guerra Esteban, torneo solidario de fútbol, campo de fútbol Bruno Alberto Sabina"
-],
-[
-"09:00",
-"Música en vivo con Fernando Lugo, Mercado de la Producción Local, Centro Comercial Punta Larga"
-],
-[
-"10:00",
-"Mercadillo de Navidad, Centro Comercial Punta Larga"
-],
-[
-"11:00",
-"'¡Menuda magia!', Carolina Purpurina, Centro Comercial Punta Larga"
-],
-[
-"16:00",
-"XIII San Silvestre de Candelaria, avenida Marítima"
-],
-[
-"17:00",
-"Viaje a la Navidad en familia con gafas de realidad virtual, calle La Arena"
-],
-[
-"18:00",
-"Actuación del payaso Cañita Show, Centro Comercial Punta Larga"
-],
-[
-"19:00",
-"Concierto de Navidad 'Voces para la esperanza', Coral Villa de Candelaria, basílica de Candelaria"
-],
-[
-"20:00",
-"Concierto familiar 'Aladdín', Banda de Música Las Candelas, Moisés Évora y Compañía Teatral Valentín Fariña, Espacio Cultural Cine Viejo"
-]
-],
 "2026-12-27": [
 [
 "11:00",
@@ -599,36 +528,6 @@
 "aprox": false
 },
 {
-"id": "lg-44691",
-"nombre": "Navidad Fundación CajaCanarias 2026",
-"desde": "2026-12-01",
-"hasta": "2026-12-26",
-"lugar": "Espacio Cultural CajaCanarias Garachico",
-"municipio": "Garachico",
-"categoria": "feria",
-"extracto": "La Fundación CajaCanarias celebra la Navidad en Santa Cruz de Tenerife con espectáculos familiares, talleres creativos, cine infantil, humor y música coral. La programación incluye una exposición… 1, 2, 5, 10, 11, 12, 18, 19, 22 y 26 de diciembre",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-cajacanarias-2026.jpg",
-"url": "https://lagenda.org/programacion/navidad-fundacion-cajacanarias-2026-tenerife-diciembre-44691",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
-"programa": {
-"2026-12-26": [
-[
-"12:00",
-"Proyección de 'Polar Express', ciclo navideño de Filmoteca CajaCanarias"
-],
-[
-"19:00",
-"'Medio totufo', espectáculo de humor con Darío López"
-]
-]
-},
-"visto": "",
-"lat": 28.37111,
-"lon": -16.77141,
-"aprox": true
-},
-{
 "id": "lg-44957",
 "nombre": "Navidad en Guía de Isora 2026-2027",
 "desde": "2026-12-03",
@@ -642,24 +541,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Chirche."
-],
-[
-"11:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Aripe."
-],
-[
-"19:00",
-"Cine de Navidad, plaza de Acojeja."
-],
-[
-"20:00",
-"Especial de Navidad, Orquesta Sabrosa, plaza del Llano, Alcalá."
-]
-],
 "2026-12-27": [
 [
 "10:30",
@@ -826,20 +707,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"16:30",
-"Cabalgata y recogida de cartas por los pajes reales de los Reyes Magos de Oriente, desde la urbanización Francisco Afonso Carrillo hasta la plaza de Fátima"
-],
-[
-"20:30",
-"Concierto de Navidad del Coro Miguel Castillo y entrega del Pentagrama de Honor, Espacio Cultural Los Ángeles (ECLA)"
-],
-[
-"",
-"Sigue: carrusel de la Navidad (hasta el 27 de diciembre)"
-]
-],
 "2026-12-27": [
 [
 "17:00",
@@ -900,12 +767,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"09:00",
-"8.º Torneo solidario de voleibol 'Villa de La Orotava', Pabellón Municipal Quiquirá"
-]
-],
 "2026-12-27": [
 [
 "10:30",
@@ -1070,12 +931,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"17:00",
-"Pequenavidad, juegos, talleres y actividades infantiles, plaza de la AAVV Montes Afonso, Santa Clara."
-]
-],
 "2026-12-27": [
 [
 "11:00",
@@ -1124,16 +979,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30",
-"'Campeonato Gaming', cuatro torneos simultáneos de videojuegos y entrega de premios, Casa de la Juventud Lázaro Siliuto."
-],
-[
-"",
-"'Distrito Joven Te Informa', Distrito Suroeste."
-]
-],
 "2026-12-30": [
 [
 "18:00",
@@ -1216,16 +1061,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"19:00",
-"Festival de Villancicos 'Con sabor a Navidad', Alisios del Sur, Viñático de San Isidro, Guaydil, Aires de Abona, Sentir Sureño y grupo de teatro Thynisara, Auditorio del SIEC, San…"
-],
-[
-"19:00",
-"'Roller Disco', exhibiciones de patinaje, DJ Linkar, animaciones y bailes, plaza Roja de El Médano."
-]
-],
 "2026-12-27": [
 [
 "10:00",
@@ -1320,24 +1155,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"08:00",
-"11.º Torneo de Navidad 3x3, Club Baloncesto Guancha, Pabellón Plus Ultra."
-],
-[
-"09:00",
-"Torneo de fútbol 'Un gol por la Navidad', trofeo Juan Felipe Rodríguez Jorge, con recogida solidaria de juguetes, Estadio Municipal Montefrío."
-],
-[
-"11:00",
-"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de El Farrobo."
-],
-[
-"17:00",
-"Visita de personajes Disney navideños, calles comerciales."
-]
-],
 "2026-12-27": [
 [
 "11:00",
@@ -1544,16 +1361,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"19:30",
-"Misa de la Natividad, plaza de La Padilla"
-],
-[
-"20:00",
-"Encuentro de villancicos con Ilusión Canaria, Tercera Edad de Tegueste, El Divino de Tegueste, La Sandunga, Pedro Álvarez y Parranda El Abuelo, parroquia de San Marcos"
-]
-],
 "2026-12-27": [
 [
 "10:00",
@@ -1753,32 +1560,6 @@
 "aprox": true
 },
 {
-"id": "lg-45018",
-"nombre": "Navidad en Vilaflor de Chasna 2026 2027",
-"desde": "2026-12-05",
-"hasta": "2026-12-26",
-"lugar": "Municipio de Vilaflor",
-"municipio": "Vilaflor de Chasna",
-"categoria": "feria",
-"extracto": "Vilaflor de Chasna celebra la Navidad en 2026 con un mercado de invierno, propuestas literarias, conciertos de música navideña y góspel, actividades infantiles y la tradicional representación de Las… Varios espacios de Vilaflor de Chasna",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/mercado-de-invierno-de-vilaflor-de-chasna-2026.jpg",
-"url": "https://lagenda.org/programacion/navidad-en-vilaflor-de-chasna-2026-2027-tenerife-diciembre-enero-45018",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
-"programa": {
-"2026-12-26": [
-[
-"19:00",
-"Concierto de góspel, Shine Voices."
-]
-]
-},
-"visto": "",
-"lat": 28.16,
-"lon": -16.6372,
-"aprox": true
-},
-{
 "id": "lg-44704",
 "nombre": "Navidad en el Bosque de Las Nieves Adeje - 2026",
 "desde": "2026-12-05",
@@ -1792,12 +1573,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30",
-"'Muévete y disfruta', sesión de barre con Relevé Club y desayuno saludable"
-]
-],
 "2026-12-27": [
 [
 "10:00",
@@ -1824,12 +1599,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30",
-"Taller de manualidades navideñas y pintacaras navideño, Mercado del Agricultor de Arona."
-]
-],
 "2026-12-28": [
 [
 "16:00",
@@ -1884,12 +1653,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30",
-"Taller de manualidades navideñas y pintacaras navideño, Mercado del Agricultor de Arona."
-]
-],
 "2026-12-28": [
 [
 "16:00",
@@ -1938,60 +1701,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:00",
-"Ludoparque de Navidad, plaza de San Agustín."
-],
-[
-"11:00",
-"Pentafonías Brass, Zona Comercial Abierta de La Cruz Santa."
-],
-[
-"12:30",
-"Pentafonías Brass, Zona Comercial Abierta de Realejo Alto."
-],
-[
-"17:00",
-"'La senda de la Natividad', ruta para familias con inscripción previa, plaza de la Iglesia de Realejo Bajo."
-],
-[
-"17:00",
-"Dinamización comercial, zonas comerciales abiertas de Toscal Longuera y San Agustín."
-],
-[
-"17:00",
-"Visita del embajador de los Reyes Magos, Cruz del Peral."
-],
-[
-"17:30",
-"Visita del embajador de los Reyes Magos, El Horno."
-],
-[
-"18:00",
-"Visita del embajador de los Reyes Magos, Las Toscas."
-],
-[
-"18:30",
-"Visita del embajador de los Reyes Magos, El Mocán."
-],
-[
-"19:00",
-"Visita del embajador de los Reyes Magos, La Piñera."
-],
-[
-"19:00",
-"The Vid Band, Zona Comercial Abierta de Toscal Longuera."
-],
-[
-"19:30",
-"Visita del embajador de los Reyes Magos, La Cruz Santa."
-],
-[
-"20:30",
-"Concierto de Olga Cerpa y Mestisay, Teatro Cine Realejos."
-]
-],
 "2026-12-27": [
 [
 "10:00",
@@ -2250,16 +1959,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"12:00",
-"'Polina - Polvo de estrellas', Auditorio Capitol."
-],
-[
-"20:00",
-"Concierto 'Tacoronte suena a Navidad', Aarón Rodríguez, Auditorio Capitol."
-]
-],
 "2026-12-27": [
 [
 "11:00",
@@ -2346,16 +2045,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30",
-"Visita del Paje Real, talleres y castillos hinchables, Goma-Nube, plaza de San Juan Degollado."
-],
-[
-"21:00",
-"Entrega del Premio Añavingo 2026, Centro Cultural y Recreo."
-]
-],
 "2026-12-31": [
 [
 "23:00",
@@ -2418,12 +2107,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"17:30",
-"Actuación de Güicho Estévez, Plaza Luis de León Huerta."
-]
-],
 "2026-12-27": [
 [
 "17:30",
@@ -2544,24 +2227,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30",
-"Castillo hinchable y animación infantil, Zona Comercial Abierta del casco."
-],
-[
-"16:00",
-"Actividades infantiles de Navidad, Plan Corresponsables, Plaza de San José."
-],
-[
-"19:00",
-"Concierto extraordinario de Navidad, Asociación Musical Nueva Unión de Los Silos, calle Plaza de la Luz."
-],
-[
-"",
-"Maratón de fútbol sala, Pabellón José Luis Rodríguez Cabrera."
-]
-],
 "2026-12-27": [
 [
 "10:30",
@@ -2666,12 +2331,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"10:30 y 15:30",
-"Zona de ocio infantil y ruleta de la suerte, IES Santa Úrsula, Cuesta de la Villa."
-]
-],
 "2026-12-30": [
 [
 "19:30",
@@ -2730,16 +2389,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"20:00",
-"Concierto de Back to the 80's"
-],
-[
-"22:00",
-"Concierto de Café Quijano"
-]
-],
 "2026-12-27": [
 [
 "21:30",
@@ -2822,20 +2471,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"18:30",
-"Musical de la escuela MASFLOW"
-],
-[
-"20:00",
-"Concierto de Back to the 80's"
-],
-[
-"22:00",
-"Concierto de Café Quijano"
-]
-],
 "2026-12-27": [
 [
 "18:30",
@@ -3096,12 +2731,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"16:30",
-"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
-]
-],
 "2026-12-28": [
 [
 "10:00",
@@ -3192,28 +2821,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-26": [
-[
-"09:00",
-"Torneo de Navidad Solidario de Fútbol Base, Peña Barcelonista Los Culegas de Garachico, Campo de Fútbol Municipal de La Caleta."
-],
-[
-"16:00",
-"Parque infantil 'Navilandia' y espectáculo familiar 'Corazón de caramelo', Komba Producciones, Glorieta de San Francisco."
-],
-[
-"16:00",
-"Entrega de cartas al embajador de los Reyes Magos de Oriente, juegos y animación infantil, Plaza de Genovés."
-],
-[
-"18:00",
-"Pasacalle navideño, Asociación Cultural Menceyes de Daute, juegos y animación infantil, calles y Polideportivo de El Guincho."
-],
-[
-"19:00",
-"Entrega de cartas al embajador de los Reyes Magos de Oriente, Plaza de la Libertad."
-]
-],
 "2026-12-27": [
 [
 "16:00",
@@ -3428,23 +3035,6 @@
 "visto": "",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-44828",
-"nombre": "'Garaje Malasaña'",
-"desde": "2026-12-26",
-"hasta": "2026-12-26",
-"lugar": "Auditorio de Adeje",
-"municipio": "Adeje",
-"categoria": "otros",
-"extracto": "Cía. Gaviera 20:00. 12 euros",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/garaje-malasana.jpg",
-"url": "https://lagenda.org/programacion/garaje-malasana-teatro-musical-tenerife-diciembre-2026-adeje-44828",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": 28.10139,
-"lon": -16.75528,
 "aprox": true
 },
 {
