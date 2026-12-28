@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-27T06:19Z",
+"actualizado": "2026-12-28T07:14Z",
 "eventos": [
-{
-"id": "tk-danza-en-breve-aleksandar-georgiev-fantastic-futures",
-"nombre": "Danza en breve - Aleksandar Georgiev: FANTASTIC FUTURES - Teatro Leal",
-"desde": "2026-12-27",
-"hasta": "2026-12-27",
-"lugar": "Teatro Leal",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "teatro",
-"extracto": "Danza en breve - Aleksandar Georgiev: FANTASTIC FUTURES - Teatro Leal",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/GlDBQBgkxXg4.jpg",
-"url": "https://tickety.es/event/danza-en-breve-aleksandar-georgiev-fantastic-futures",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"visto": "2026-12-01"
-},
 {
 "id": "tk-feel-the-talent-teatro-leal-de-la-laguna",
 "nombre": "Feel the talent - Teatro Leal de La Laguna",
