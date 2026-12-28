@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-28",
-"actualizado": "2026-12-28T16:31Z",
+"actualizado": "2026-12-28T21:30Z",
 "cines": [
 {
 "id": "E0627",
@@ -521,10 +521,6 @@
 "v": "Doblada"
 },
 {
-"h": "19:30",
-"v": "Doblada"
-},
-{
 "h": "20:45",
 "v": "Doblada"
 }
@@ -706,10 +702,6 @@
 "v": "Doblada"
 },
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
 "h": "17:30",
 "v": "Doblada"
 },
@@ -802,10 +794,6 @@
 ],
 "sesiones": [
 {
-"h": "14:50",
-"v": "Doblada"
-},
-{
 "h": "16:00",
 "v": "Doblada"
 },
@@ -826,6 +814,10 @@
 "v": "Doblada"
 },
 {
+"h": "19:50",
+"v": "VOSE"
+},
+{
 "h": "20:35",
 "v": "Doblada"
 },
@@ -841,6 +833,30 @@
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
 "usuarios": 3.4
+}
+},
+{
+"titulo": "Puedes verlo todo",
+"generos": [
+"Documental"
+],
+"sesiones": [
+{
+"h": "19:30",
+"v": "VOSE"
+},
+{
+"h": "20:00",
+"v": "Doblada"
+}
+],
+"original": "You Can See Everything",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/5a/8c/5a8c0ea7b69982e4a4f75a04a545bbfc.jpg",
+"estreno": true,
+"sinopsis": "Apenas treinta y cuatro días antes de ingresar en prisión, la polémica fundadora de Silicon Valley, Elizabeth Holmes, toma la decisión de permitir que un equipo de cámaras grabe sus últimos momentos de libertad. Lo que se inicia como el retrato de una convicta se transforma pronto en un viaje de 3 años.",
+"notas": {
+"usuarios": 3.6
 }
 },
 {
@@ -932,10 +948,6 @@
 ],
 "sesiones": [
 {
-"h": "14:45",
-"v": "Doblada"
-},
-{
 "h": "16:40",
 "v": "Doblada"
 }
@@ -947,6 +959,25 @@
 "notas": {
 "prensa": 3.0,
 "usuarios": 2.8
+}
+},
+{
+"titulo": "La Bola Negra",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "20:00",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
+"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
+"notas": {
+"prensa": 3.7,
+"usuarios": 4.0
 }
 },
 {
@@ -1018,6 +1049,10 @@
 },
 {
 "h": "18:20",
+"v": "Doblada"
+},
+{
+"h": "19:30",
 "v": "Doblada"
 },
 {
@@ -1109,6 +1144,10 @@
 ],
 "sesiones": [
 {
+"h": "18:00",
+"v": "Doblada"
+},
+{
 "h": "20:30",
 "v": "Doblada"
 }
@@ -1195,6 +1234,10 @@
 },
 {
 "h": "15:10",
+"v": "VOSE"
+},
+{
+"h": "15:20",
 "v": "VOSE"
 },
 {
