@@ -1,6 +1,6 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2026-12-28T06:56Z",
+"actualizado": "2026-12-29T07:20Z",
 "completo": true,
 "ignorar": [
 "https://lagenda.org/programacion/27-festival-de-navidad-troveros-de-asieta-tenerife-leal-teatro-diciembre-2026-44745",
@@ -10,7 +10,6 @@
 "https://lagenda.org/programacion/ay-bendito-arte-tenerife-puerto-rico-2026-octubre-44047",
 "https://lagenda.org/programacion/bsn-clavelitos-tenerife-concierto-2026-45122",
 "https://lagenda.org/programacion/cajon-desastre-adri-rod-tejina-tenerife-enero-2027-44729",
-"https://lagenda.org/programacion/canarios-en-las-dos-orillas-leal-tenerife-2026-45101",
 "https://lagenda.org/programacion/carlos-varela-concierto-tenerife-enero-2027-45104",
 "https://lagenda.org/programacion/carlos-varela-concierto-tenerife-enero-2027-45106",
 "https://lagenda.org/programacion/chamber-orchestra-europe-43fimc-tenerife-2027-44864",
@@ -27,9 +26,11 @@
 "https://lagenda.org/programacion/esteban-vicente-umbrales-de-luz-tenerife-arte-2026-44282",
 "https://lagenda.org/programacion/estopati-buho-club-la-laguna-2027-enero-tributo-estopa-44808",
 "https://lagenda.org/programacion/father-tereza-nvotova-cine-tea-tenerife-2026-diciembre-45075",
+"https://lagenda.org/programacion/finde-en-costa-magica-enero-1-tenerife-2027-45124",
 "https://lagenda.org/programacion/flamenco-asere-festival-flamenco-romi-2027-enero-tenerife-45105",
 "https://lagenda.org/programacion/grito-hovik-humor-tenerife-enero-2027-45108",
 "https://lagenda.org/programacion/iv-venezuela-habla-gaiteando-tenerife-leal-teatro-diciembre-2026-44746",
+"https://lagenda.org/programacion/jamming-enero-2027-tenerife-teatro-45109",
 "https://lagenda.org/programacion/jazz-calo-quartet-43fimc-tenerife-2027-44867",
 "https://lagenda.org/programacion/julia-fischer-quartett-43fimc-tenerife-2027-44865",
 "https://lagenda.org/programacion/karaoke-con-angel-truss-tenerife-la-bowie-2026-45100",
@@ -204,16 +205,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"18:00",
-"'Gatoluna', teatro infantil de la compañía Contando Ando, Auditorio de Adeje"
-],
-[
-"19:30",
-"Cantos de Años Nuevos, Asociación Cultural Imoque, calles de Tijoco Alto y La Concepción"
-]
-],
 "2026-12-29": [
 [
 "20:00",
@@ -272,16 +263,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"18:00",
-"'Gatoluna', teatro infantil de la compañía Contando Ando, Auditorio de Adeje"
-],
-[
-"19:30",
-"Cantos de Años Nuevos, Asociación Cultural Imoque, calles de Tijoco Alto y La Concepción"
-]
-],
 "2026-12-29": [
 [
 "20:00",
@@ -514,24 +495,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"10:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Chiguergue."
-],
-[
-"11:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Chío."
-],
-[
-"17:30",
-"Pasacalle navideño, Agrupación Musical Isorana, Chío."
-],
-[
-"19:00",
-"Cine de Navidad, plaza de Alcalá."
-]
-],
 "2026-12-29": [
 [
 "10:30",
@@ -658,16 +621,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"17:00",
-"Fin de Año Infantil, feria con talleres, castillos hinchables y juegos infantiles, carpa de San Pedro"
-],
-[
-"19:00",
-"Espectáculo y uvas de la suerte, plaza de San Pedro"
-]
-],
 "2026-12-31": [
 [
 "12:00",
@@ -708,20 +661,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"12:00",
-"Naviteca, taller 'Siente y expresa la música también en Navidad', Ali Wakhanda, Biblioteca Municipal de La Orotava"
-],
-[
-"18:30",
-"Pasacalle navideño, Parranda Villera, zona comercial abierta"
-],
-[
-"20:30",
-"50.º Concierto de Fin de Año, Agrupación Musical Orotava, Liceo de Taoro"
-]
-],
 "2026-12-29": [
 [
 "12:00",
@@ -866,12 +805,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"11:00",
-"Pequenavidad, juegos, talleres y actividades infantiles, plaza de paseos peatonales, César Casariego."
-]
-],
 "2027-01-02": [
 [
 "11:00",
@@ -934,16 +867,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"16:00",
-"Parque Infantil y Juvenil de El Sauzal, castillos hinchables, talleres, música, deportes y espectáculo infantil navideño, sala La Pirámide, junto al Mercado Municipal."
-],
-[
-"19:00",
-"Visita de los pajes de los Reyes Magos con el buzón mágico, sala La Pirámide."
-]
-],
 "2026-12-30": [
 [
 "16:00",
@@ -1066,16 +989,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"09:00",
-"Visita al Parque Infantil y Juvenil de Tenerife (PIT), salida desde la plaza de las Ferias. Inscripciones en la Concejalía de Juventud."
-],
-[
-"11:00",
-"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de Las Cucharas."
-]
-],
 "2026-12-29": [
 [
 "11:00",
@@ -1258,12 +1171,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"10:00 y 16:00",
-"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
-]
-],
 "2026-12-29": [
 [
 "10:00 y 16:00",
@@ -1436,12 +1343,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"16:00",
-"'Ruta de los Deseos', Polideportivo de La Florida."
-]
-],
 "2026-12-29": [
 [
 "16:00",
@@ -1490,12 +1391,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"16:00",
-"'Ruta de los Deseos', Polideportivo de La Florida."
-]
-],
 "2026-12-29": [
 [
 "16:00",
@@ -1538,48 +1433,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"10:00",
-"Ludoparque de Navidad, plaza de San Agustín."
-],
-[
-"17:00",
-"Dinamización comercial, zonas comerciales abiertas de Icod el Alto y La Cruz Santa."
-],
-[
-"17:00",
-"Visita del embajador de los Reyes Magos, Realejo Bajo."
-],
-[
-"17:30",
-"Visita del embajador de los Reyes Magos, Tigaiga."
-],
-[
-"17:30",
-"Pentafonías Brass, Zona Comercial Abierta de La Cruz Santa."
-],
-[
-"18:00",
-"Visita del embajador de los Reyes Magos, Camino Nuevo."
-],
-[
-"18:30",
-"Visita del embajador de los Reyes Magos, Tanque Arriba."
-],
-[
-"19:00",
-"Pentafonías Brass, Zona Comercial Abierta de Realejo Alto."
-],
-[
-"19:30",
-"Visita del embajador de los Reyes Magos, Icod el Alto."
-],
-[
-"20:30",
-"Acto conmemorativo del nacimiento de José de Viera y Clavijo, Sociedad Círculo Viera y Clavijo."
-]
-],
 "2026-12-29": [
 [
 "17:00",
@@ -1876,12 +1729,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"17:30",
-"Espectáculo Magic Show, Plaza Luis de León Huerta."
-]
-],
 "2026-12-29": [
 [
 "17:30",
@@ -1990,12 +1837,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"16:00",
-"Actividades infantiles de Navidad y entrega de cartas al paje real de los Reyes Magos, Centro Cultural de Erjos."
-]
-],
 "2026-12-29": [
 [
 "16:00",
@@ -2218,16 +2059,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"19:00",
-"Actuación del grupo coreográfico Black City Miss"
-],
-[
-"19:30",
-"Micro abierto de humor, con Tony Tobio como maestro de ceremonias, en colaboración con El Gallinero"
-]
-],
 "2026-12-29": [
 [
 "19:00",
@@ -2382,12 +2213,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"17:00",
-"'Tu barrio en Navidad', talleres, castillos hinchables y visita de los pajes reales, Plaza de Rina y Francis, Las Zocas."
-]
-],
 "2026-12-29": [
 [
 "17:00",
@@ -2444,12 +2269,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-25",
 "programa": {
-"2026-12-28": [
-[
-"10:00",
-"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
-]
-],
 "2026-12-29": [
 [
 "10:00",
@@ -2733,91 +2552,6 @@
 ]
 ]
 },
-"visto": "",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-45120",
-"nombre": "'El Conjuro de Malleya'",
-"desde": "2026-12-28",
-"hasta": "2026-12-28",
-"lugar": "Auditorio de Adeje",
-"municipio": "Adeje",
-"categoria": "otros",
-"extracto": "Títeres Tragaluz lleva al municipio de Adeje una de sus clásicos; 'El Conjuro de Malleya' 18:00",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/malleya.jpg",
-"url": "https://lagenda.org/programacion/el-conjuro-de-malleya-teatro-tenerife-2026-45120",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "2026-12-28",
-"lat": 28.10139,
-"lon": -16.75528,
-"aprox": true
-},
-{
-"id": "lg-44818",
-"nombre": "'Gatoluna'",
-"desde": "2026-12-28",
-"hasta": "2026-12-28",
-"lugar": "Auditorio de Adeje",
-"municipio": "Adeje",
-"categoria": "otros",
-"extracto": "Contando Ando & Co 18:00. 8 euros",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/gatoluna.jpg",
-"url": "https://lagenda.org/programacion/gatoluna-contando-ando-co-teatro-infantil-tenerife-diciembre-2026-adeje-44818",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": 28.10139,
-"lon": -16.75528,
-"aprox": true
-},
-{
-"id": "lg-44921",
-"nombre": "Los Sulivanes",
-"desde": "2026-12-28",
-"hasta": "2026-12-28",
-"lugar": "Municipio de San Cristóbal de La Laguna",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Regresan Los Sulivanes con un concierto en el salón de actos de la nueva sede de Cajarural, frente a la iglesia de la Catedral. Pop de nueva generación fusionado con rock alternativo y grungetón… 20:00. nueva sede de Cajarural, frente a la iglesia de la Catedral. Entradas en taquilla y en Café Siete de La Laguna",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/lnos-sulivanes.jpg",
-"url": "https://lagenda.org/programacion/los-sulivanes-tenerife-concierto-2026-44921",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-44988",
-"nombre": "Lunes de Tirinto con Dragculona y Fiestravesti",
-"desde": "2026-12-28",
-"hasta": "2026-12-28",
-"lugar": "",
-"municipio": "El Sauzal",
-"categoria": "otros",
-"extracto": "Humor y drag para acabar el año en medianías cerca de El Guachinche Al NAtural de El Sauzal. Este evento no tiene ningún sentido, está puesto únicamente para testear copias Guachinche Al Natural TEnerife desde las 20:30",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/cenital-lentejuelas.jpg",
-"url": "https://lagenda.org/programacion/lunes-de-tirinto-con-dragculona-y-fiestravesti-orotava-tenerife-2026-diciembre-44988",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": 28.47917,
-"lon": -16.43694,
-"aprox": true
-},
-{
-"id": "lg-44978",
-"nombre": "Orilla Mística",
-"desde": "2026-12-28",
-"hasta": "2026-12-28",
-"lugar": "Municipio de San Cristóbal de La Laguna",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "otros",
-"extracto": "Amanecer norteño de dificultad alta. El paseo ofrece una guía interpretativa y una playlist de sonido costero y furgonetero. Este evento no es real es un test de copia. Entre las playas de La Barranquilla y El Apio desde las 07:30 a las 12:00.",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/costa-norte.jpg",
-"url": "https://lagenda.org/programacion/orilla-mistica-djs-tenerife-2026-diciembre-44978",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "visto": "",
 "lat": 28.48749,
 "lon": -16.31466,
