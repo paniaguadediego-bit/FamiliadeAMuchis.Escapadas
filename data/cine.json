@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-29",
-"actualizado": "2026-12-29T14:58Z",
+"actualizado": "2026-12-29T18:50Z",
 "cines": [
 {
 "id": "E0627",
@@ -521,6 +521,10 @@
 "v": "Doblada"
 },
 {
+"h": "19:30",
+"v": "Doblada"
+},
+{
 "h": "20:45",
 "v": "Doblada"
 }
@@ -699,6 +703,10 @@
 "sesiones": [
 {
 "h": "15:30",
+"v": "Doblada"
+},
+{
+"h": "16:30",
 "v": "Doblada"
 },
 {
@@ -1092,10 +1100,6 @@
 "sesiones": [
 {
 "h": "10:30",
-"v": "Doblada"
-},
-{
-"h": "10:30",
 "v": "VOSE"
 },
 {
@@ -1178,10 +1182,6 @@
 ],
 "sesiones": [
 {
-"h": "12:25",
-"v": "Doblada"
-},
-{
 "h": "12:30",
 "v": "Doblada"
 }
@@ -1249,38 +1249,12 @@
 }
 },
 {
-"titulo": "El gato con sombrero",
-"generos": [
-"Animación",
-"Aventura",
-"Comedia"
-],
-"sesiones": [
-{
-"h": "13:10",
-"v": "Doblada"
-}
-],
-"original": "The Cat In The Hat",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
-"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.3
-}
-},
-{
 "titulo": "En el corazón de la bestia",
 "generos": [
 "Acción",
 "Aventura"
 ],
 "sesiones": [
-{
-"h": "13:20",
-"v": "Doblada"
-},
 {
 "h": "13:25",
 "v": "Doblada"
@@ -1444,10 +1418,6 @@
 ],
 "sesiones": [
 {
-"h": "10:40",
-"v": "Doblada"
-},
-{
 "h": "10:45",
 "v": "Doblada"
 },
@@ -1498,7 +1468,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.5
+"usuarios": 3.6
 }
 }
 ]
@@ -1538,6 +1508,28 @@
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
 "usuarios": 3.4
+}
+},
+{
+"titulo": "Dune: Parte tres",
+"generos": [
+"Acción",
+"Aventura",
+"Ciencia ficción"
+],
+"sesiones": [
+{
+"h": "16:00",
+"v": "Doblada"
+}
+],
+"original": "Dune: Part Three",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
+"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.9
 }
 },
 {
@@ -1592,7 +1584,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
