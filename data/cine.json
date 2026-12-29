@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
 "fecha": "2026-12-29",
-"actualizado": "2026-12-29T06:57Z",
+"actualizado": "2026-12-29T14:58Z",
 "cines": [
 {
 "id": "E0627",
@@ -73,18 +73,10 @@
 },
 {
 "h": "19:50",
-"v": "Doblada"
-},
-{
-"h": "19:50",
 "v": "VOSE"
 },
 {
 "h": "21:25",
-"v": "Doblada"
-},
-{
-"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -103,10 +95,6 @@
 "Documental"
 ],
 "sesiones": [
-{
-"h": "19:30",
-"v": "Doblada"
-},
 {
 "h": "19:30",
 "v": "VOSE"
@@ -329,7 +317,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -533,10 +521,6 @@
 "v": "Doblada"
 },
 {
-"h": "19:30",
-"v": "Doblada"
-},
-{
 "h": "20:45",
 "v": "Doblada"
 }
@@ -718,10 +702,6 @@
 "v": "Doblada"
 },
 {
-"h": "16:30",
-"v": "Doblada"
-},
-{
 "h": "17:30",
 "v": "Doblada"
 },
@@ -752,7 +732,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -835,7 +815,7 @@
 },
 {
 "h": "19:50",
-"v": "Doblada"
+"v": "VOSE"
 },
 {
 "h": "20:35",
@@ -853,6 +833,26 @@
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
 "usuarios": 3.4
+}
+},
+{
+"titulo": "Puedes verlo todo",
+"generos": [
+"Documental"
+],
+"sesiones": [
+{
+"h": "19:30",
+"v": "VOSE"
+}
+],
+"original": "You Can See Everything",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/5a/8c/5a8c0ea7b69982e4a4f75a04a545bbfc.jpg",
+"estreno": true,
+"sinopsis": "Apenas treinta y cuatro días antes de ingresar en prisión, la polémica fundadora de Silicon Valley, Elizabeth Holmes, toma la decisión de permitir que un equipo de cámaras grabe sus últimos momentos de libertad. Lo que se inicia como el retrato de una convicta se transforma pronto en un viaje de 3 años.",
+"notas": {
+"usuarios": 3.6
 }
 },
 {
@@ -962,6 +962,25 @@
 }
 },
 {
+"titulo": "La Bola Negra",
+"generos": [
+"Drama"
+],
+"sesiones": [
+{
+"h": "20:00",
+"v": "Doblada"
+}
+],
+"edad": "Película no recomendada a menores de 16",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
+"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
+"notas": {
+"prensa": 3.7,
+"usuarios": 4.0
+}
+},
+{
 "titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
 "generos": [
 "Acción",
@@ -1051,7 +1070,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -1071,6 +1090,10 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "10:30",
+"v": "Doblada"
+},
 {
 "h": "10:30",
 "v": "VOSE"
@@ -1155,6 +1178,10 @@
 ],
 "sesiones": [
 {
+"h": "12:25",
+"v": "Doblada"
+},
+{
 "h": "12:30",
 "v": "Doblada"
 }
@@ -1222,12 +1249,38 @@
 }
 },
 {
+"titulo": "El gato con sombrero",
+"generos": [
+"Animación",
+"Aventura",
+"Comedia"
+],
+"sesiones": [
+{
+"h": "13:10",
+"v": "Doblada"
+}
+],
+"original": "The Cat In The Hat",
+"edad": "Todos los publicos",
+"cartel": "https://es.web.img2.acsta.net/c_160_213/img/fa/8f/fa8f7e075c00d52913e851c6e38cc266.jpg",
+"sinopsis": "Sally y Conrad Walden pasan un día solos hasta que aparece El Gato con Sombrero, un excéntrico personaje que les propone divertirse rompiendo sus rutinas. Sin embargo, su visita desata un caos inesperado que pondrá a prueba su comportamiento y responsabilidad.",
+"notas": {
+"prensa": 3.5,
+"usuarios": 3.3
+}
+},
+{
 "titulo": "En el corazón de la bestia",
 "generos": [
 "Acción",
 "Aventura"
 ],
 "sesiones": [
+{
+"h": "13:20",
+"v": "Doblada"
+},
 {
 "h": "13:25",
 "v": "Doblada"
@@ -1391,6 +1444,10 @@
 ],
 "sesiones": [
 {
+"h": "10:40",
+"v": "Doblada"
+},
+{
 "h": "10:45",
 "v": "Doblada"
 },
@@ -1441,7 +1498,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.6
+"usuarios": 3.5
 }
 }
 ]
@@ -1481,32 +1538,6 @@
 "sinopsis": "Tercera entrega de la saga protagonizada por Dwayne Johnson, Karen Gillan, Jack Black y Kevin Hart. Y a la vez, cuarta entrega de la franquicia Jumanji, que se inició con el filme encabezado por el difunto Robin Williams en 1995. El videojuego, que da nombre a la película, vuelve a meter en problemas al joven grupo de protagonistas en esta ...",
 "notas": {
 "usuarios": 3.4
-}
-},
-{
-"titulo": "Dune: Parte tres",
-"generos": [
-"Acción",
-"Aventura",
-"Ciencia ficción"
-],
-"sesiones": [
-{
-"h": "16:00",
-"v": "Doblada"
-},
-{
-"h": "19:30",
-"v": "Doblada"
-}
-],
-"original": "Dune: Part Three",
-"edad": "Película no recomendada a menores de 12",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f9/f3/f9f35cd49f66a0600c780e2b099d849e.jpg",
-"sinopsis": "Diecisiete años después de ascender al trono y desatar una devastadora guerra santa por toda la galaxia, Paul Atreides debe enfrentar una conspiración que busca derrocarlo. Facciones como las Bene Gesserit, la Cofradía Espacial y la princesa Irulan se alían en la sombra para arrebatarle el control del imperio.",
-"notas": {
-"prensa": 3.5,
-"usuarios": 3.9
 }
 },
 {
