@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-29T07:47Z",
+"actualizado": "2026-12-30T07:15Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
@@ -86,54 +86,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-11-28"
-},
-{
-"id": "rv-aro-91956",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "La Ruta de los Deseos en Guaza",
-"url": "https://www.arona.org/Agenda?id=91956",
-"desde": "2026-12-29",
-"categoria": "teatro",
-"hasta": "2026-12-29",
-"lugar": "Plaza Madrigal",
-"extracto": "La magia de la Navidad recorre los barrios de Arona con «La Ruta de los Deseos», una iniciativa del Ayuntamiento de Arona, a través del Área de Fiestas, que invita a los más pequeños y a sus familias a disfrutar de estas fechas tan…",
-"foto": "https://www.arona.org/Portals/0/agenda/91956_00000.jpg",
-"lat": 28.048754,
-"lon": -16.677615,
-"visto": "2026-12-03"
-},
-{
-"id": "rv-oro-al-calor-de-los-cuentos",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "«Al calor de los cuentos»",
-"url": "https://www.laorotava.es/es/agenda/al-calor-de-los-cuentos",
-"desde": "2026-12-29",
-"categoria": "otros",
-"hasta": "2026-12-29",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.laorotava.es/sites/default/files/agenda/WhatsApp-Image-2026-12-10-at-10.30.46-%282%29.jpeg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-11"
-},
-{
-"id": "rv-lag-feel-the-talent-00001",
-"municipio": "San Cristóbal de La Laguna",
-"clase": "agenda",
-"titulo": "FEEL THE TALENT",
-"url": "https://www.aytolalaguna.es/actualidad/eventos/FEEL-THE-TALENT-00001/",
-"desde": "2026-12-29",
-"categoria": "otros",
-"hasta": "2026-12-29",
-"lugar": "Teatro Leal",
-"extracto": "",
-"foto": "http://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/10/talent.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-21"
 },
 {
 "id": "rv-aro-91957",
@@ -230,6 +182,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-27"
+},
+{
+"id": "rv-ade-26212",
+"municipio": "Adeje",
+"clase": "agenda",
+"titulo": "Fin de Año",
+"url": "https://www.adeje.es/evento/26212",
+"desde": "2026-12-31",
+"categoria": "otros",
+"hasta": "2026-12-31",
+"lugar": "",
+"extracto": "",
+"foto": "https://www.adeje.es/website/contenido/default/E26212.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-30"
 },
 {
 "id": "rv-aro-91815",
@@ -457,6 +425,22 @@
 "visto": "2026-12-11"
 },
 {
+"id": "rv-ade-26216",
+"municipio": "Adeje",
+"clase": "agenda",
+"titulo": "Llegada de SSMM los Reyes Magos de Oriente en Helicóptero y acto de recibimiento",
+"url": "https://www.adeje.es/evento/26216",
+"desde": "2027-01-05",
+"categoria": "otros",
+"hasta": "2027-01-05",
+"lugar": "",
+"extracto": "",
+"foto": "https://www.adeje.es/website/contenido/default/E26216.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-30"
+},
+{
 "id": "rv-aron-94787",
 "municipio": "Arona",
 "clase": "noticia",
@@ -665,6 +649,22 @@
 "visto": "2026-12-29"
 },
 {
+"id": "rv-lag-malbert-00001",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "agenda",
+"titulo": "Malbert",
+"url": "https://www.aytolalaguna.es/actualidad/eventos/Malbert-00001/",
+"desde": "2027-01-09",
+"categoria": "otros",
+"hasta": "2027-01-09",
+"lugar": "Teatro Unión Tejina",
+"extracto": "",
+"foto": "http://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/malbert-imprenta.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-30"
+},
+{
 "id": "rv-aro-91902",
 "municipio": "Arona",
 "clase": "agenda",
@@ -743,22 +743,6 @@
 "lat": 28.10092,
 "lon": -16.679362,
 "visto": "2026-12-22"
-},
-{
-"id": "rv-ade-27269",
-"municipio": "Adeje",
-"clase": "agenda",
-"titulo": "Jornadas de Prevención de Adicciones: Salud y Bienestar",
-"url": "https://www.adeje.es/evento/27269",
-"desde": "2027-01-29",
-"categoria": "otros",
-"hasta": "2027-01-29",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.adeje.es/website/contenido/default/E27269.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-21"
 },
 {
 "id": "rv-aro-92018",
@@ -1032,6 +1016,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-24"
+},
+{
+"id": "rv-lagn-el-teatro-leal-acoge-la-cuarta-edicion-de-venezuel",
+"municipio": "San Cristóbal de La Laguna",
+"clase": "noticia",
+"titulo": "El Teatro Leal acoge la cuarta edición de ‘Venezuela habla gaiteando’",
+"url": "https://www.aytolalaguna.es/actualidad/noticias/El-Teatro-Leal-acoge-la-cuarta-edicion-de-Venezuela-habla-gaiteando/",
+"desde": "",
+"categoria": "teatro",
+"hasta": "",
+"lugar": "",
+"extracto": "Bajo el lema ‘Unidos ahora más que nunca’, el concierto rinde tributo a los temas clásicos de gaita zuliana",
+"foto": "https://www.aytolalaguna.es/CDN/files/actualidad/noticias/.galleries/IMAGENES-Noticias/2026/12/Cartel-Venezuela.jpg_1055712919.jpg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-30"
 },
 {
 "id": "rv-lagn-el-teatro-leal-acoge-familienqo-el-cante-de-las-fa",
