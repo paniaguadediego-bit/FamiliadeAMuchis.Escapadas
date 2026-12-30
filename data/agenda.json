@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-29T07:29Z",
+"actualizado": "2026-12-30T06:55Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -15,22 +15,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/mientras-seamos-salvajes/",
 "lat": 28.56154,
 "lon": -16.21826,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-oleflamenco-show",
-"nombre": "Olé Flamenco Show",
-"desde": "2026-12-03",
-"hasta": "2026-12-29",
-"lugar": "Calle Fernando López Arvelo, Hotel GF Victoria – Showroom Las Olas, Costa Adeje",
-"municipio": "Adeje",
-"categoria": "teatro",
-"extracto": "Olé Flamenco Show continúa durante diciembre en el Hotel GF Victoria, de Costa Adeje, con una propuesta creada y dirigida por el bailador malagueño Fran Chafino. El",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/ole-flamenco_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/oleflamenco-show/",
-"lat": 28.16028,
-"lon": -16.76694,
 "aprox": true,
 "visto": ""
 },
