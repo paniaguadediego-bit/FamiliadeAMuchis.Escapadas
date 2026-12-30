@@ -1,9 +1,8 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2026-12-29T07:20Z",
+"actualizado": "2026-12-30T06:52Z",
 "completo": true,
 "ignorar": [
-"https://lagenda.org/programacion/27-festival-de-navidad-troveros-de-asieta-tenerife-leal-teatro-diciembre-2026-44745",
 "https://lagenda.org/programacion/air-43fimc-tenerife-2027-44869",
 "https://lagenda.org/programacion/alguien-recordara-al-gallotia-auritae-cultura-tenerife-2026-41121",
 "https://lagenda.org/programacion/ausencia-activa-tenerife-arte-octubre-2026-enero-2027-mapfre-canarias-43838",
@@ -25,7 +24,6 @@
 "https://lagenda.org/programacion/estancias-imaginadas-iii-lm-arte-coleccion-tenerife-enero-2026-40499",
 "https://lagenda.org/programacion/esteban-vicente-umbrales-de-luz-tenerife-arte-2026-44282",
 "https://lagenda.org/programacion/estopati-buho-club-la-laguna-2027-enero-tributo-estopa-44808",
-"https://lagenda.org/programacion/father-tereza-nvotova-cine-tea-tenerife-2026-diciembre-45075",
 "https://lagenda.org/programacion/finde-en-costa-magica-enero-1-tenerife-2027-45124",
 "https://lagenda.org/programacion/flamenco-asere-festival-flamenco-romi-2027-enero-tenerife-45105",
 "https://lagenda.org/programacion/grito-hovik-humor-tenerife-enero-2027-45108",
@@ -33,22 +31,26 @@
 "https://lagenda.org/programacion/jamming-enero-2027-tenerife-teatro-45109",
 "https://lagenda.org/programacion/jazz-calo-quartet-43fimc-tenerife-2027-44867",
 "https://lagenda.org/programacion/julia-fischer-quartett-43fimc-tenerife-2027-44865",
-"https://lagenda.org/programacion/karaoke-con-angel-truss-tenerife-la-bowie-2026-45100",
 "https://lagenda.org/programacion/la-herencia-de-tia-prudencia-enero-teatro-tenerife-44708",
+"https://lagenda.org/programacion/la-libertad-doble-cine-tea-tenerife-2027-enero-45138",
 "https://lagenda.org/programacion/la-primera-del-ano-en-la-bowie-tenerife-2026-2027-44835",
 "https://lagenda.org/programacion/libros-pizarra-y-tiza-tenerife-arte-2026-44437",
 "https://lagenda.org/programacion/los-enamorados-de-goldoni-teatro-tenerife-zalatta-2027-enero-45112",
 "https://lagenda.org/programacion/los-restos-que-nos-quedan-laura-santana-arte-tenerife-2026-2027-44631",
 "https://lagenda.org/programacion/ludanae-presenta-haciendo-ruido-tenerife-enero-2027-45098",
 "https://lagenda.org/programacion/magua-savia-y-lava-gara-acosta-tegueste-45039",
+"https://lagenda.org/programacion/manual-de-la-perfecta-viajera-teatro-tenerife-zalatta-2027-enero-45113",
 "https://lagenda.org/programacion/mariposas-negras-en-concierto-43fimc-tenerife-2027-44868",
 "https://lagenda.org/programacion/mira-tu-pa-eso-tenerife-enero-2027-tejina-dario-lopez-44728",
 "https://lagenda.org/programacion/murales-en-los-cristianos-tenerife-enero-2026-40394",
 "https://lagenda.org/programacion/navidad-en-la-matanza-de-acentejo-2026-tenerife-diciembre-44953",
 "https://lagenda.org/programacion/orlando-temporada-2026-2027-opera-de-tenerife-enero-44787",
 "https://lagenda.org/programacion/pedro-gonzalez-el-nacimiento-de-una-pintura-arte-tenerife-2026-2027-44630",
+"https://lagenda.org/programacion/percusion-ritmo-con-senas-tenerife-2027-enero-tejina-45128",
+"https://lagenda.org/programacion/poetry-slam-enero-2027-45096",
 "https://lagenda.org/programacion/presentacion-murga-infantil-los-bambas-tenerife-enero-2027-45103",
 "https://lagenda.org/programacion/recepcion-de-los-reyes-magos-en-la-cuesta-tenerife-2027-45118",
+"https://lagenda.org/programacion/santero-y-los-muchachos-concierto-enero-tenerife-2027-44890",
 "https://lagenda.org/programacion/seccion-online-del-iv-festival-de-artes-escenicas-el-patio-2027-enero-febrero-45117",
 "https://lagenda.org/programacion/sentire-ana-lilia-martin-cultura-arte-tenerife-2026-44515",
 "https://lagenda.org/programacion/sinfonica-de-tenerife-43fimc-tenerife-2027-44866",
@@ -56,7 +58,8 @@
 "https://lagenda.org/programacion/todo-es-comienzo-joyeria-arte-tenerife-2026-angeles-marco-44765",
 "https://lagenda.org/programacion/ventanas-desde-dentro-expo-arte-tenerife-2026-44607",
 "https://lagenda.org/programacion/xxi-concierto-solidario-beneficio-de-la-aecc-tenerife-enero-2027-45107",
-"https://lagenda.org/programacion/y-tu-tienes-pueblo-tenerife-enero-2027-tejina-fran-pati-44727"
+"https://lagenda.org/programacion/y-tu-tienes-pueblo-tenerife-enero-2027-tejina-fran-pati-44727",
+"https://lagenda.org/programacion/yexza-lara-pablo-selnik-enero-2027-tenerife-44846"
 ],
 "eventos": [
 {
@@ -71,7 +74,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-el-tanque.2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-el-tanque-2026-tenerife-44870",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-31": [
 [
@@ -143,7 +146,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/santa-cruz-la-ciudad-de-la-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/programa-fiestas-santa-cruz-la-ciudad-de-la-navidad-2026-tenerife-diciembre-44652",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-30": [
 [
@@ -203,14 +206,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-adeje-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-adeje-2026-2027-44702",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"20:00",
-"Tributo a Manolo Escobar, Auditorio de Adeje"
-]
-],
 "2026-12-31": [
 [
 "23:00",
@@ -261,14 +258,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-adeje-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-adeje-2026-2027-tenerife-noviembre-diciembre-enero-44703",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"20:00",
-"Tributo a Manolo Escobar, Auditorio de Adeje"
-]
-],
 "2026-12-31": [
 [
 "23:00",
@@ -319,7 +310,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-puerto-de-la-cruz-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-puerto-de-la-cruz-2026-tenerife-noviembre-diciembre-y-enero-2027-44701",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2027-01-05": [
 [
@@ -349,7 +340,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/rita-belenes-orotava-2026.jpg",
 "url": "https://lagenda.org/programacion/xix-ruta-de-belenes-de-la-orotava-tenerife-diciembre-2026-enero-2027-44881",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "visto": "",
 "lat": null,
 "lon": null,
@@ -367,14 +358,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/candelaria-navidad-2026_0.jpg",
 "url": "https://lagenda.org/programacion/navidad-2026-en-candelaria-tenerife-un-mar-de-estrellas-44871",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"16:30",
-"Viaje a la Navidad en familia con gafas de realidad virtual, rambla de Los Menceyes, pabellón de deportes"
-]
-],
 "2026-12-30": [
 [
 "09:00",
@@ -493,26 +478,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/guia-isora-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-guia-de-isora-2026-2027-tenerife-diciembre-enero-44957",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"10:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Acojeja."
-],
-[
-"11:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Piedra Hincada."
-],
-[
-"19:00",
-"Gran Fiesta de Fin de Año Infantil, música, cotillón y actividades familiares, Guía casco."
-],
-[
-"19:00",
-"Cine de Navidad, plaza de Playa de San Juan."
-]
-],
 "2026-12-30": [
 [
 "10:30",
@@ -619,7 +586,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-guimar-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-guimar-2026-tenerife-diciembre-enero-2027-44872",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-31": [
 [
@@ -659,18 +626,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-en-la-orotava-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-orotava-2026-tenerife-diciembre-enero-2027-44874",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"12:00",
-"Naviteca, sesión de narración oral 'Al calor de los cuentos', Silvia Torrents, Biblioteca Municipal de La Orotava"
-],
-[
-"17:00",
-"'Casi, casi finalizamos el año', talleres infantiles, castillos hinchables, música, chocolatada y pasacalle con la Fanfarria Peña El Casco, plaza de la iglesia de La Perdoma y…"
-]
-],
 "2026-12-30": [
 [
 "12:00",
@@ -803,7 +760,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/ofra-costa-sur-navidad-tenrife-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-ofra-costa-sur-2026-2027-santa-cruz-de-tenerife-44934",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2027-01-02": [
 [
@@ -839,7 +796,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/distrito-joven-santa-cruz-2026-tenerife-navidad.jpg",
 "url": "https://lagenda.org/programacion/distrito-joven-navidad-2026-en-santa-cruz-de-tenerife-diciembre-44935",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-30": [
 [
@@ -865,7 +822,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-sauzal2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-el-sauzal-2026-2027-tenerife-diciembre-enero-44956",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-30": [
 [
@@ -911,18 +868,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/granadilla-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-granadilla-2026-2027-tenerife-programa-festivo-diciembre-enero-44930",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"11:00",
-"'Barrios con magia', visita del paje de los Reyes Magos, recogida de cartas, taller infantil y espectáculo navideño, plaza de El Desierto."
-],
-[
-"18:00",
-"'Barrios con magia', visita del paje de los Reyes Magos, recogida de cartas, taller infantil y espectáculo navideño, plaza de la Iglesia de Chimiche."
-]
-],
 "2026-12-31": [
 [
 "22:00",
@@ -987,14 +934,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-la-guancha-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-guancha-2026-tenerife-diciembre-enero-2027-44943",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"11:00",
-"Talleres, juegos hinchables, animación y visita del paje de los Reyes Magos, plaza de Santo Domingo."
-]
-],
 "2026-12-30": [
 [
 "17:00",
@@ -1067,14 +1008,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-la-vicotria-acentejo-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-victoria-de-acentejo-2026-2027-tenerife-diciembre-44937",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"",
-"Visita al Loro Parque para jóvenes, Casa de la Juventud y del Arte. Plazas limitadas."
-]
-],
 "2026-12-30": [
 [
 "16:30",
@@ -1137,7 +1072,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/images/una-villa-de-navidad-san-juan-de-la-rambla-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-san-juan-de-la-rambla-2026-2027-tenerife-diciembre-enero-44888",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-31": [
 [
@@ -1169,22 +1104,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-tegueste-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-tegueste-2026-programa-eventos-diciembre-enero-44759",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"10:00 y 16:00",
-"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
-],
-[
-"16:00",
-"Dinamización infantil con castillos hinchables, plaza de El Socorro"
-],
-[
-"17:00",
-"Recogida de cartas para los Reyes Magos, con la Asociación de Reyes Magos El Socorro, plaza de El Socorro"
-]
-],
 "2026-12-30": [
 [
 "10:00 y 16:00",
@@ -1305,7 +1226,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/images/20261202_cajacanarias_belen_lego_sc_07.jpg",
 "url": "https://lagenda.org/programacion/belen-de-r-lego-2026-fundacion-cajacanarias-tenerife-diciembre-44916",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -1323,7 +1244,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/insert_images/belen-garachico.jpg",
 "url": "https://lagenda.org/programacion/el-mar-de-galilea-belen-fundacion-cajacanarias-garachico-tenerife-diciembre-44917",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "visto": "",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -1341,14 +1262,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arona-la-magia-de-encontrarnos.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arona-2026-2027-tenerife-diciembre-enero-44991",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"16:00",
-"'Ruta de los Deseos', Plaza del Madrigal, Guaza."
-]
-],
 "2026-12-30": [
 [
 "16:00",
@@ -1389,14 +1304,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arona-la-magia-de-encontrarnos.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arona-2026-2027-tenerife-diciembre-enero-44992",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"16:00",
-"'Ruta de los Deseos', Plaza del Madrigal, Guaza."
-]
-],
 "2026-12-30": [
 [
 "16:00",
@@ -1431,34 +1340,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-realejos-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-los-realejos-2026-2027-tenerife-diciembre-enero-45000",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"17:00",
-"Visita del embajador de los Reyes Magos, Placeres."
-],
-[
-"17:30",
-"Visita del embajador de los Reyes Magos, Las Llanadas."
-],
-[
-"18:00",
-"Visita del embajador de los Reyes Magos, La Ferruja."
-],
-[
-"18:00",
-"Cuentacuentos infantil, Teatro Cine Realejos."
-],
-[
-"18:30",
-"Visita del embajador de los Reyes Magos, Palo Blanco."
-],
-[
-"19:30",
-"Visita del embajador de los Reyes Magos, Realejo Alto."
-]
-],
 "2026-12-30": [
 [
 "17:00",
@@ -1589,7 +1472,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-tacoronte-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-tacoronte-2026-2027-tenerife-diciembre-enero-45001",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-30": [
 [
@@ -1665,7 +1548,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arafo-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arafo-2026-2027-tenerife-diciembre-enero-45002",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-31": [
 [
@@ -1727,14 +1610,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-icod-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-icod-de-los-vinos-2026-2027-tenerife-diciembre-45013",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"17:30",
-"Espectáculo 'La muñeca violinista gigante', Plaza Luis de León Huerta."
-]
-],
 "2026-12-30": [
 [
 "16:00",
@@ -1835,14 +1712,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-los-silos-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-los-silos-2026-2027-tenerife-diciembre-enero-44999",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"16:00",
-"Actividades infantiles de Navidad y entrega de cartas al paje real de los Reyes Magos, Centro Cultural de Tierra del Trigo."
-]
-],
 "2026-12-30": [
 [
 "16:00",
@@ -1923,7 +1794,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-santa-ursula-2026-2027.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-santa-ursula-2026-2027-tenerife-diciembre-enero-45004",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-30": [
 [
@@ -1981,14 +1852,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/gastonavidad-market-2026.jpg",
 "url": "https://lagenda.org/programacion/conciertos-gastronavidad-market-santa-cruz-2026-2027-44681",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"21:00",
-"Concierto de Beatriz López"
-]
-],
 "2027-01-01": [
 [
 "20:30",
@@ -2057,30 +1922,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/gastonavidad-market-2026.jpg",
 "url": "https://lagenda.org/programacion/gastronavidad-market-santa-cruz-2026-2027-44682",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"19:00",
-"Actuación del grupo coreográfico Golden Fusion"
-],
-[
-"19:15",
-"Actuación de la Escuela de Baile Orbital Mambo"
-],
-[
-"19:30",
-"Actuación del grupo coreográfico Ibaute"
-],
-[
-"19:45",
-"Actuación de Wonder Dance Center"
-],
-[
-"21:00",
-"Concierto de Beatriz López"
-]
-],
 "2026-12-30": [
 [
 "19:45",
@@ -2185,7 +2028,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-en-el-rosario-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-el-rosario-2026-2027-tenerife-diciembre-enero-45016",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2027-01-05": [
 [
@@ -2211,14 +2054,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/san-miguel-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-san-miguel-de-abona-2026-2027-tenerife-diciembre-enero-45017",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"17:00",
-"'Tu barrio en Navidad', talleres, castillos hinchables y visita de los pajes reales, Plaza del Centro Cultural, Guargacho."
-]
-],
 "2026-12-30": [
 [
 "17:00",
@@ -2267,22 +2104,8 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-santiago-del-teide-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-santiago-del-teide-2026-2027-tenerife-45015",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
-"2026-12-29": [
-[
-"10:00",
-"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
-],
-[
-"11:00",
-"Paseo saludable navideño en familia, celebración de Fin de Año familiar y desayuno saludable, desde el Centro de Salud de Tamaimo hasta la Plaza Abelardo González."
-],
-[
-"18:00",
-"Fiesta de Fin de Año del Mayor, Plaza Buganvilla, Los Gigantes."
-]
-],
 "2026-12-30": [
 [
 "10:00",
@@ -2351,7 +2174,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/garachico-navidad-2026-tenerife.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-garachico-2026-tenerife-diciembre-enero-45014",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-31": [
 [
@@ -2481,7 +2304,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/navidad-arico.2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-arico-2026-2027-tenerife-diciembre-enero-45005",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2026-12-31": [
 [
@@ -2533,18 +2356,34 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/la-laguna-tu-hogar-navidad-2026.jpg",
 "url": "https://lagenda.org/programacion/navidad-en-la-laguna-2026-2027-tenerife-diciembre-enero-45011",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "programa": {
 "2027-01-02": [
 [
-"",
-"Actuación de Abubukaka, Plaza de la Navidad, Plaza del Cristo."
+"20:30",
+"Actuación de Darío López y Kike Pérez. Plaza de la Navidad, Plaza del Cristo."
+]
+],
+"2027-01-03": [
+[
+"20:30",
+"Concierto de Leire Martínez. Plaza de la Navidad, Plaza del Cristo."
+]
+],
+"2027-01-04": [
+[
+"18:00",
+"Espectáculo 'El Relojero de los sueños' de Habemus Teatro. Plaza de la Navidad, Plaza del Cristo."
 ]
 ],
 "2027-01-05": [
 [
 "10:00",
 "Recibimiento de Sus Majestades los Reyes Magos de Oriente, Ayuntamiento de La Laguna. A continuación, comitiva hasta la torre de La Concepción, entrega de las llaves mágicas del…"
+],
+[
+"17:00",
+"La Plaza de la Navidad en Víspera de Reyes. Plaza del Cristo"
 ],
 [
 "18:30",
@@ -2555,40 +2394,6 @@
 "visto": "",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-45119",
-"nombre": "'Mel i Fluo. Salvajemente cósmica'",
-"desde": "2026-12-29",
-"hasta": "2026-12-29",
-"lugar": "Librería Lemus",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "otros",
-"extracto": "La escritora Melania Guijarro Valentín protagoniza una jornada de firma de ejemplares de su libro 'Mel i Fluo. Salvajemente cósmica' en la Librería Lemus. Un encuentro con los lectores para compartir… 17:00 - Librería Lemus, La Laguna.",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/mel-i-fluo.jpg",
-"url": "https://lagenda.org/programacion/mel-i-fluo-salvajemente-cosmica-presentacion-tenerife-2026-diciembre-la-laguna-45119",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "2026-12-28",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-45086",
-"nombre": "La Sirenota",
-"desde": "2026-12-29",
-"hasta": "2026-12-29",
-"lugar": "Municipio de Santa Cruz",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "La Sirenota presenta su concierto de fin de etapa en esta enésima invención del increíble Festival Marino Rompemelano una de las más interesantes citas de la semana navideña en un evento cargado de… Plaza del Botánico junto a la Parroquia de Nuestra Señora.",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/leonmariner.jpg",
-"url": "https://lagenda.org/programacion/la-sirenota-concierto-tenerife-2027-diciembre-45086",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "2026-12-23",
-"lat": 28.5685,
-"lon": -16.15798,
 "aprox": true
 },
 {
@@ -2790,7 +2595,7 @@
 "foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/carnaval-tenerife.png",
 "url": "https://lagenda.org/programacion/programa-del-carnaval-de-santa-cruz-de-tenerife-2027-42808",
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-25",
+"leido": "2026-12-30",
 "visto": "2026-12-23",
 "lat": 28.5685,
 "lon": -16.15798,
@@ -2811,6 +2616,40 @@
 "visto": "2026-12-24",
 "lat": 28.47917,
 "lon": -16.43694,
+"aprox": true
+},
+{
+"id": "lg-45082",
+"nombre": "Gara Durán",
+"desde": "2027-01-29",
+"hasta": "2027-01-29",
+"lugar": "Espacio Cultural CajaCanarias Santa Cruz",
+"municipio": "Santa Cruz de Tenerife",
+"categoria": "musica",
+"extracto": "La cantante, compositora y productora madrileña, vinculada familiarmente a Tenerife, presenta en directo su primer álbum, 'Gara'. Acompañada por su banda, la artista explora un universo emocional en… 20:00 - Gara Durán. Espacio Cultural CajaCanarias, Santa Cruz.",
+"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/gara-duran.jpg",
+"url": "https://lagenda.org/programacion/gara-duran-concierto-tenerife-enero-2027-45082",
+"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"visto": "2026-12-30",
+"lat": 28.5685,
+"lon": -16.15798,
+"aprox": true
+},
+{
+"id": "lg-44816",
+"nombre": "Paco Díaz Qtet plays Charlie Parker",
+"desde": "2027-01-29",
+"hasta": "2027-01-29",
+"lugar": "Auditorio de Adeje",
+"municipio": "Adeje",
+"categoria": "otros",
+"extracto": "Paco Díaz Quartet presenta un proyecto dedicado a la obra de Charlie 'Bird' Parker, figura clave en la evolución del jazz moderno. El ensemble cuenta con los talentos de Iván Rojas, Ruimán Martín y… 20:00. 12 euros.",
+"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/paco-diaz.jpg",
+"url": "https://lagenda.org/programacion/paco-diaz-qtet-plays-charlie-parker-concierto-tenerife-diciembre-2026-adeje-44816",
+"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"visto": "2026-12-30",
+"lat": 28.10139,
+"lon": -16.75528,
 "aprox": true
 }
 ]
