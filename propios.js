@@ -28,7 +28,7 @@ function dejarPropios() { if (NUBE.offPropios) { NUBE.offPropios(); NUBE.offProp
 // ---------- ubicación ----------
 // Coordenadas de un enlace de Google Maps (…/@28.41,-16.54,17z · ?q=28.41,-16.54 · !3d28.41!4d-16.54) o «28.41, -16.54».
 function coordsDeTexto(t) {
-  t = decodeURIComponent(String(t || ''));
+  t = String(t || ''); try { t = decodeURIComponent(t); } catch { t = t.replace(/%2C/gi, ',').replace(/%20/g, ' '); } // (v206) un «%» suelto no es un enlace mal copiado
   const pats = [/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/, /@(-?\d+\.\d+),\s*(-?\d+\.\d+)/, /[?&](?:q|ll|query|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/, /^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/];
   for (const p of pats) { const m = t.match(p); if (m) { const la = +m[1], lo = +m[2]; if (la > 27 && la < 30 && lo > -19 && lo < -13) return [+la.toFixed(5), +lo.toFixed(5)]; } }
   return null;

@@ -27,6 +27,7 @@ paths:
 - Tocar un plan en la agenda abre su ventana (`planVisto`, `pintarPlanVisto`, `[data-verplan]`): votar, comentar, plan B, cancelar. Va la primera de `<body>`.
 - Icono de cada persona (v195): `av-<clave>` en el campo `emoji` del perfil (máximo 16 letras, lo exigen las reglas) o un emoji de antes; se pinta siempre con `iconoDe(persona)`, nunca con `esc(emoji)`. El color es el aro de `carita`.
 - Invitar (v192): enlace `#g=CÓDIGO~Nombre` (`enlaceGrupo`, `recibirInvitacion`); queda en `esc.invita` hasta unirse y siempre pide tocar «Unirme» (`invitacionHTML`). El nombre viene del enlace: se escapa.
+- Lo que llega de Firestore no se da por bueno (v206): los planes pasan por `planLimpio` y todo se pinta con `esc`. Prueba: `pruebas/datos_raros.js`.
 - Planes: proponer (al enviarlo, la pantalla va hasta él: `ensenarPlan`; crear grupo o unirse, con `entrarEn`, avisa sin red) (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
   vísperas 🌆 y puentes; aviso «🌧️ El tiempo pinta mal» con plan B o ideas.
 - 🥔 La finca (v199): `grupos/{gid}/finca/p0…p24` {cultivo, plantado, quien, riegos: {día: uid}} (las toca cualquiera) y `j-{uid}` {cosecha} (solo la suya).

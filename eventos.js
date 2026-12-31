@@ -123,7 +123,7 @@ const EN_ES = { phantom: 'fantasma', tribute: 'tributo', classics: 'clasicos', b
 // Palabras que dicen de qué clase es, no cuál es: solas no bastan, y si las dos dicen clases distintas (taller y cabalgata), no es el mismo.
 const CLASE_EV = { taller: 1, talleres: 1, concierto: 2, conciertos: 2, tributo: 2, recital: 2, musica: 2, cabalgata: 3, procesion: 3, llegada: 3, romeria: 3, carrera: 4, trail: 4,
   cuentacuentos: 5, exposicion: 6, espectaculo: 7, teatro: 7, feria: 8, mercado: 8 };
-const GENERICAS = new Set('navidad navideno festival fiesta fiestas presentacion entradas agotadas popular infantil familiar gira tour majestades mm ss programa actividades carnaval'.split(' '));
+const GENERICAS = new Set('navidad navideno festival fiesta fiestas presentacion entradas agotadas popular infantil familiar gira tour majestades mm ss programa actividades carnaval sesion'.split(' '));
 const LUGAR_VACIO = new Set('calle avda avenida plaza sala salon centro cultural municipal casa cultura biblioteca publica espacio parque recinto club cine edificio ayuntamiento zona varios varias municipio auditorium sinfonica camara'.split(' '));
 const ROMANO = /^(?=[ivxl]{2,}$)x{0,3}(xl|l?x{0,3})(ix|iv|v?i{0,3})$/;
 const palabrasEv = t => sinTildes(t).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(w => EN_ES[w] || w);
@@ -133,6 +133,9 @@ function firmaEv(e) {
   const lug = palabrasEv((e.lugar || '').replace(/obispo rey redondo/i, 'Leal'));
   return { todas, clases: new Set(todas.map(w => CLASE_EV[w]).filter(Boolean)), propias: todas.filter(w => !CLASE_EV[w] && !GENERICAS.has(w) && !muni.has(w)),
     lugar: lug.filter(w => w.length > 3 && (w === 'leal' || !VACIAS.has(w)) && !LUGAR_VACIO.has(w) && !muni.has(w)), muni: e.municipio || '', cat: e.categoria, hasta: e.hasta,
+    // (v206) «Inauguración del Carnaval» = «Ceremonia de apertura del Carnaval»; «Programa del Carnaval» = «Carnaval». El acto y el Carnaval entero no se juntan.
+    carnaval: !todas.includes('carnaval') ? '' : todas.every(w => ['carnaval', 'inauguracion', 'apertura', 'ceremonia'].includes(w) || muni.has(w)) && todas.some(w => ['inauguracion', 'apertura'].includes(w)) ? 'apertura'
+      : (new Date(e.hasta) - new Date(e.desde)) > 6 * 864e5 && todas.every(w => ['carnaval', 'programa'].includes(w) || muni.has(w)) ? 'entero' : '',
     navidad: (new Date(e.hasta) - new Date(e.desde)) > 6 * 864e5 && todas.every(w => ['navidad', 'programa', 'feria'].includes(w) || muni.has(w)) && todas.includes('navidad') };
 }
 // Igual, una empieza por la otra («elabora»/«elaborar») o una letra distinta en palabras largas («Familienqo»/«Familiengo»).
@@ -143,6 +146,7 @@ function mismoEvento(a, b) {
   // En otro municipio, solo si el nombre es el mismo artista u obra (a veces una agenda se equivoca de municipio).
   if (a.muni && b.muni && a.muni !== b.muni) return a.propias.length === b.propias.length && a.propias.every(w => b.propias.includes(w))
     && (a.propias.length >= 4 || (a.propias.length >= 2 && ['musica', 'teatro'].includes(a.cat) && ['musica', 'teatro'].includes(b.cat)));
+  if (a.carnaval && a.carnaval === b.carnaval && a.muni && a.muni === b.muni) return true;
   if (a.navidad && b.navidad) return true; // «Navidad en Adeje» y «Navidad en Adeje 2026 - 2027»: el programa del municipio
   if (a.clases.size && b.clases.size && ![...a.clases].some(c => b.clases.has(c))) return false;
   // Una palabra-código en común (letras y números: «K42») = el mismo («K42 Anaga Marathon» y «La K42 Canarias Anaga Maratón…») (v136).

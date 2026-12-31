@@ -42,7 +42,7 @@ paths:
 - Al subir datos: `git pull --rebase -X theirs` con 3 intentos y se rehace `miniaturas.json`. Fuente nueva → su primera lectura con `visto: ''` (no ¡Nuevo!).
 - En la app: `cargarAgenda(d, fuente)` junta las agendas (`FUENTE_AG`) quitando repetidos: mismo nombre, día y municipio; y entre
   agendas distintas, `mismoEvento` (firma sin genéricas ni ordinales, inglés → español, mismo municipio y día, sitio compatible).
-  Probar cambios con `pruebas/repetidos.js`. `AGENDA_ALIAS`: id del repetido → el que se enseña (`sitio()` lo resuelve).
+  Carnaval (v206): su apertura por un lado y el Carnaval entero por otro (`carnaval` en `firmaEv`). Probar cambios con `pruebas/repetidos.js`. `AGENDA_ALIAS`: id del repetido → el que se enseña (`sitio()` lo resuelve).
   Avisos de ayuntamientos con fecha → eventos (`aplicarRevision`, `REV_NO` filtra); sin fecha → caja plegada
   «📰 Anunciados sin fecha» al final de Eventos (`sinFechaHTML`: `SF_SI`/`SF_NO`/`SF_PASADO`, ≤ 45 días, ✖️ `data-sfno`). Sin coordenadas → centro del
   municipio (`aprox`): fuera de Explorar; en el mapa solo con el tipo Evento.

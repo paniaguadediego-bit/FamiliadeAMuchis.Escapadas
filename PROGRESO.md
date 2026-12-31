@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v206 · Auditoría: datos raros y eventos repetidos (2026-12-31)
+- Votar fechas: lo que llega del grupo se revisa antes de pintarlo (`planLimpio`) y las reglas de Firestore solo admiten fechas de verdad y votos en lista. Antes, una app manipulada de alguien del grupo podía ejecutar código en los demás móviles.
+- Pegar una ubicación con un «%» suelto ya no da error.
+- Repetidos: la apertura del Carnaval y su programa salen una vez cada uno (eran 4 fichas, son 2) y «Jazz in the Hall» del 14 de enero, una.
+- Pruebas: nueva `datos_raros.js`; más casos en `repetidos.js`; `nuevo.js` ya no falla los días sin eventos nuevos. Reglas comprobadas con el emulador de Firestore (13 casos).
+
 ## v205 · Las fechas de Eventos se vuelven a ver (2026-12-26)
 - Desde la v199, la casilla de la fecha (Eventos y Festivos) compartía la clase `fi-d` con los dibujos de la finca y salía sin fondo y con hojas encima. La de la finca se llama ahora `fi-dib`.
 - Prueba nueva: `fechas_visibles.js` (contraste de las fechas y ninguna clase compartida entre la finca y el resto).

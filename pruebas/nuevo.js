@@ -10,7 +10,7 @@ const { abrir, conGrupo, tab, ok } = require('./comun');
   // Cada día enseña justo lo suyo, lo mismo que daría la lista de siempre.
   const dias = await ev(() => [...document.querySelectorAll('.tira-dias [data-evdia]')].map(b => b.dataset.evdia)), mal = [];
   for (const d of dias) { await p.click(`.tira-dias [data-evdia="${d}"]`); await p.waitForTimeout(120);
-    const r = await ev(d => { const v = [...document.querySelectorAll('.cartelera .ficha')].map(f => f.dataset.ficha), t = eventosEntre(d, d).filter(([s, f]) => !CULTURA.includes(catDe(s)) && !sigueAbierto(f, d)).map(([s]) => s.id); return v.length === t.length && t.every(x => v.includes(x)); }, d); if (!r) mal.push(d); }
+    const r = await ev(d => { const v = [...document.querySelectorAll('.cartelera .ficha')].filter(f => !f.closest('.sem-sigue')).map(f => f.dataset.ficha), t = eventosEntre(d, d).filter(([s, f]) => !CULTURA.includes(catDe(s)) && !sigueAbierto(f, d)).map(([s]) => s.id); return v.length === t.length && t.every(x => v.includes(x)); }, d); if (!r) mal.push(d); }
   ok(`los ${dias.length} días enseñan lo suyo`, !mal.length, mal);
   ok('el día elegido se ve en la tira', await ev(() => { const t = document.querySelector('.tira-dias'), b = t.querySelector('.on').getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth + 1; }));
   await p.click('.ct-cab [data-evdia="finde"]'); await pausa(); ok('todo el finde, por días', await p.locator('h3.ct-dia').count() >= 2 && /finde/.test(await p.textContent('.ct-cab h2')));

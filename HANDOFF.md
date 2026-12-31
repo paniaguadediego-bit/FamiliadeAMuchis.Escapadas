@@ -1,11 +1,12 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v205**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v206**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. Tarea cerrada: no queda código a medias. El juego de la finca lleva 3 de sus 4 fases; la 4.ª (combates) está ⏸️ **en pausa**
 por decisión del usuario, que pidió que se lo recordáramos más adelante.
 
 ## Hecho en esta sesión (lo último; v170-v198 y el detalle, en `PROGRESO.md`)
+- **v206** Auditoría: votación de fechas a prueba de datos raros (`planLimpio` en `planes.js` y reglas), «%» al pegar ubicación, repetidos del Carnaval. Prueba: `pruebas/datos_raros.js`.
 - **v205** Fechas de Eventos y Festivos legibles otra vez: chocaban dos usos de la clase `fi-d`; la de la finca es ahora `fi-dib` (`juego.js`, `nuevo.css`). Prueba: `pruebas/fechas_visibles.js`.
 - **v204** Nombres de animales hasta 16 letras; salían cortados (`animales.js`).
 - **v203** 🥔 Criar animales: seis especies, cuidados, crecimiento por días, entrenos y clases (`animales.js`, reglas `a-{uid}`). Prueba: `pruebas/animales.js`.
@@ -23,6 +24,8 @@ Recordar al usuario que los combates están en pausa y preguntarle si los retoma
   Guía de Isora (contar antes los eventos por municipio en `data/agenda*.json` y `data/revision.json`, y mirar el `robots.txt` antes de la primera lectura).
 
 ## Decisiones abiertas (esperan al usuario)
+- De la auditoría (31-12-2026), contadas y sin decidir: expulsar del grupo o cambiar su código; aligerar Explorar (unos 20.000 elementos, casi todos en desplegables cerrados);
+  borrar del móvil las miniaturas de eventos pasados (la caché `escapadas-fotos` no se limpia); 237 sitios con ⚠️ VERIFICAR; Vilaflor sin eventos.
 - Cuándo retomar los combates. Si quiere un aviso con fecha, tiene que decir el día.
 - Sixtolo: solo consta la frase de los coyotes (la dice Yeray). Si pasa otras, se añaden.
 - Que el grupo vea las fotos propias: habría que subirlas a la nube. No hacerlo sin que lo pida.
@@ -54,7 +57,7 @@ El usuario usa la app en su Android (mandó una captura de Eventos el 26-12-2026
 - Maquetas A/B/C del rediseño (enlace en `IDEAS.md`): no borrarlas.
 
 ## Verificación
-Última pasada (v205): 61 pruebas, lectores y modo avión, bien; la v205 también se comprobó en su dirección real.
+Última pasada (v206): 62 pruebas, lectores y modo avión, bien. Reglas: emulador oficial (`cloud-firestore-emulator-v1.19.8.jar` de storage.googleapis.com, con `java -jar … --rules firebase/firestore.rules` y peticiones REST).
 ```bash
 node pruebas/coherencia.js            # versiones, documentos y datos (1 segundo)
 ls pruebas/*.js | grep -v "comun\|fotos_red" | xargs -P 7 -I{} sh -c 'timeout 170 node {} >/tmp/s.$$ 2>&1 && ! grep -q "❌" /tmp/s.$$ && echo "ok {}" || { echo "MAL {}"; grep "❌" /tmp/s.$$; }'
@@ -64,4 +67,4 @@ for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/Fam
 ```
 Modo avión: la prueba usada no está en el repo (`comun.js` bloquea el service worker). Con Playwright: abrir con el service worker permitido, recargar, `setOffline(true)`,
 recargar y comprobar que `SITIOS` y las agendas cargan sin errores.
-En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v205.
+En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v206.

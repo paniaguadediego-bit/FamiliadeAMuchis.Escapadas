@@ -18,8 +18,14 @@ const { abrir, tab, ok } = require('./comun');
       [['Espectáculo Arona', 'Arona', 'Auditorio Infanta Leonor'], ['Espectáculo', 'Arona', 'Auditorio Infanta Leonor']],
       [['Shado el Cleptómago', 'Arona', 'Auditorio Infanta Leonor'], ['Shado en Los Cristianos - Tenerife', 'Arona', 'Auditorio Infanta Leonor']],
       [['K42 Anaga Marathon', SC, ''], ['La K42 Canarias Anaga Maratón entra en escena', SC, '']],
-      [['Navidad en Adeje', 'Adeje', '', { hasta: '2027-01-20' }], ['Navidad en Adeje 2026 - 2027', 'Adeje', '', { hasta: '2027-01-15' }]]];
+      [['Navidad en Adeje', 'Adeje', '', { hasta: '2027-01-20' }], ['Navidad en Adeje 2026 - 2027', 'Adeje', '', { hasta: '2027-01-15' }]],
+      [['Inauguración del Carnaval de Santa Cruz de Tenerife 2027', SC, SC], ['Ceremonia de apertura del Carnaval de Santa Cruz de Tenerife 2027', SC, 'Plaza de España']],
+      [['Carnaval de Santa Cruz de Tenerife 2027', SC, 'Recinto Ferial', { hasta: '2027-02-28' }], ['Programa del Carnaval de Santa Cruz de Tenerife 2027', SC, '', { hasta: '2027-02-28' }]],
+      [['Jazz in the Hall - Groove Elation, en el Teatro El Sauzal', 'El Sauzal', 'Sala Polivalente'], ['Sesión de «Jazz in the hall» en el Teatro El Sauzal', 'El Sauzal', 'Teatro El Sauzal']]];
     const no = [
+      [['Inauguración del Carnaval de Santa Cruz de Tenerife 2027', SC, ''], ['Carnaval de Santa Cruz de Tenerife 2027', SC, '', { hasta: '2027-02-28' }]],
+      [['Carnaval de Arona', 'Arona', '', { hasta: '2027-02-28' }], ['Carnaval de Adeje', 'Adeje', '', { hasta: '2027-02-28' }]],
+      [['Apertura del Carnaval', SC, ''], ['Concurso de murgas del Carnaval', SC, '']],
       [['Paseo ganadero «Promesa Camino a San Antonio 2027»', 'La Matanza de Acentejo', 'VARIOS'], ['Pateada hasta San Antonio', 'La Matanza de Acentejo', 'Calle Baile']],
       [['El Buzón Real hace 19 paradas', 'Arona', ''], ['Diciembre 2026 en Arona', 'Arona', '']],
       [['Cabalgata de Reyes Magos', 'Arona', ''], ['Cabalgata de Reyes Magos', 'Adeje', '']],

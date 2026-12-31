@@ -5,10 +5,16 @@
 // Un plan puede ser un sitio del catálogo o un destino libre en cualquier isla («Finde en La Palma»).
 
 const colPlanes = () => NUBE.db.collection('grupos').doc(NUBE.grupo.id).collection('planes');
+// (v206) Lo que llega del grupo no se da por bueno: fechas a votar que sean fechas y votos que sean listas (con otra cosa, la ventana se rompía).
+function planLimpio(p) {
+  if ('opciones' in p) p.opciones = (Array.isArray(p.opciones) ? p.opciones : []).filter(f => typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f));
+  if ('votos' in p) p.votos = Object.fromEntries(Object.entries(p.votos || {}).filter(([, v]) => Array.isArray(v)));
+  return p;
+}
 function seguirPlanes(gid) {
   if (NUBE.offPlanes) NUBE.offPlanes();
   NUBE.offPlanes = NUBE.db.collection('grupos').doc(gid).collection('planes').onSnapshot(q => {
-    NUBE.planes = q.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    NUBE.planes = q.docs.map(d => planLimpio({ id: d.id, ...d.data() })).sort((a, b) => a.fecha.localeCompare(b.fecha));
     refrescarVista();
   }, () => {});
 }
@@ -143,9 +149,9 @@ function votacionHTML(p) {
   const votos = p.votos || {}, yo = NUBE.user.uid, quien = f => Object.keys(votos).filter(u => (votos[u] || []).includes(f));
   const max = Math.max(...p.opciones.map(f => quien(f).length));
   return `<div class="votacion"><div class="gl-t">🗳️ ¿Qué día os va mejor? <small class="muted">Toca los que te valgan</small></div>${p.opciones.filter(f => f >= hoyISO()).map(f => { const q = quien(f), mio = q.includes(yo);
-    return `<div class="voto ${max && q.length === max ? 'lider' : ''}"><button class="mini ${mio ? '' : 'sec'}" data-plan="votar" data-id="${esc(p.id)}" data-f="${f}" aria-pressed="${mio}">${mio ? '✓ ' : ''}${esc(diaCorto(f))} ${esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }))}</button>
+    return `<div class="voto ${max && q.length === max ? 'lider' : ''}"><button class="mini ${mio ? '' : 'sec'}" data-plan="votar" data-id="${esc(p.id)}" data-f="${esc(f)}" aria-pressed="${mio}">${mio ? '✓ ' : ''}${esc(diaCorto(f))} ${esc(new Date(f + 'T12:00').toLocaleDateString('es-ES', { month: 'short' }))}</button>
       <span class="voto-n">${q.length}</span><span class="voto-caras">${q.map(u => iconoDe(perfilDe(u))).join('')}</span>
-      ${p.propone === yo ? `<button class="sec mini" data-plan="fijar" data-id="${esc(p.id)}" data-f="${f}">Fijar</button>` : ''}</div>`; }).join('')}
+      ${p.propone === yo ? `<button class="sec mini" data-plan="fijar" data-id="${esc(p.id)}" data-f="${esc(f)}">Fijar</button>` : ''}</div>`; }).join('')}
     <div class="muted mini-nota">${p.propone === yo ? 'Cuando lo tengáis claro, toca «Fijar» en el día elegido.' : `Lo fija ${esc(perfilDe(p.propone).nombre)} cuando lo tengáis claro.`}</div></div>`;
 }
 function votar(id, f) {
