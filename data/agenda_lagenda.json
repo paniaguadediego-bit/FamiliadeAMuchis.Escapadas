@@ -1,6 +1,6 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2026-12-30T06:52Z",
+"actualizado": "2026-12-31T06:42Z",
 "completo": true,
 "ignorar": [
 "https://lagenda.org/programacion/air-43fimc-tenerife-2027-44869",
@@ -15,7 +15,6 @@
 "https://lagenda.org/programacion/conversaciones-con-mama-girasoles-tejina-tenerife-2027-enero-44730",
 "https://lagenda.org/programacion/curie-campoamor-teatro-tenerife-zalatta-2027-enero-zalatta-45111",
 "https://lagenda.org/programacion/danza-en-breve-2027-teatro-leal-tenerife-45121",
-"https://lagenda.org/programacion/diciembre-2026-en-la-libreria-del-cabido-tenerife-santa-cruz-44880",
 "https://lagenda.org/programacion/distrito-guimera-teatro-para-llevar-tenerife-santa-cruz-2027-45083",
 "https://lagenda.org/programacion/domingos-de-cine-en-tejina-la-laguna-2026-noviembre-tenerife-44347",
 "https://lagenda.org/programacion/el-fantasma-de-la-opera-tenerife-musical-diciembre-2026-enero-2027-43481",
@@ -24,10 +23,10 @@
 "https://lagenda.org/programacion/estancias-imaginadas-iii-lm-arte-coleccion-tenerife-enero-2026-40499",
 "https://lagenda.org/programacion/esteban-vicente-umbrales-de-luz-tenerife-arte-2026-44282",
 "https://lagenda.org/programacion/estopati-buho-club-la-laguna-2027-enero-tributo-estopa-44808",
+"https://lagenda.org/programacion/eureka-tenerife-enero-2027-tejina-mikel-bermejo-44731",
 "https://lagenda.org/programacion/finde-en-costa-magica-enero-1-tenerife-2027-45124",
 "https://lagenda.org/programacion/flamenco-asere-festival-flamenco-romi-2027-enero-tenerife-45105",
 "https://lagenda.org/programacion/grito-hovik-humor-tenerife-enero-2027-45108",
-"https://lagenda.org/programacion/iv-venezuela-habla-gaiteando-tenerife-leal-teatro-diciembre-2026-44746",
 "https://lagenda.org/programacion/jamming-enero-2027-tenerife-teatro-45109",
 "https://lagenda.org/programacion/jazz-calo-quartet-43fimc-tenerife-2027-44867",
 "https://lagenda.org/programacion/julia-fischer-quartett-43fimc-tenerife-2027-44865",
@@ -38,7 +37,6 @@
 "https://lagenda.org/programacion/los-enamorados-de-goldoni-teatro-tenerife-zalatta-2027-enero-45112",
 "https://lagenda.org/programacion/los-restos-que-nos-quedan-laura-santana-arte-tenerife-2026-2027-44631",
 "https://lagenda.org/programacion/ludanae-presenta-haciendo-ruido-tenerife-enero-2027-45098",
-"https://lagenda.org/programacion/magua-savia-y-lava-gara-acosta-tegueste-45039",
 "https://lagenda.org/programacion/manual-de-la-perfecta-viajera-teatro-tenerife-zalatta-2027-enero-45113",
 "https://lagenda.org/programacion/mariposas-negras-en-concierto-43fimc-tenerife-2027-44868",
 "https://lagenda.org/programacion/mira-tu-pa-eso-tenerife-enero-2027-tejina-dario-lopez-44728",
@@ -56,6 +54,7 @@
 "https://lagenda.org/programacion/sinfonica-de-tenerife-43fimc-tenerife-2027-44866",
 "https://lagenda.org/programacion/solo-de-taller-arte-tenerife-2027-ventura-aleman-44766",
 "https://lagenda.org/programacion/todo-es-comienzo-joyeria-arte-tenerife-2026-angeles-marco-44765",
+"https://lagenda.org/programacion/ultraperiferica-enero-2027-tenerife-jessika-rojano-44847",
 "https://lagenda.org/programacion/ventanas-desde-dentro-expo-arte-tenerife-2026-44607",
 "https://lagenda.org/programacion/xxi-concierto-solidario-beneficio-de-la-aecc-tenerife-enero-2027-45107",
 "https://lagenda.org/programacion/y-tu-tienes-pueblo-tenerife-enero-2027-tejina-fran-pati-44727",
@@ -148,12 +147,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"18:00",
-"Distrito Joven, Aula Rol, Biblioteca Municipal Central"
-]
-],
 "2026-12-31": [
 [
 "22:00",
@@ -360,20 +353,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"09:00",
-"Programa especial en directo de Radio Rumberos, Mercado de la Producción Local, Centro Comercial Punta Larga"
-],
-[
-"12:00",
-"Pase previo para medios de comunicación y profesionales de la programación del musical 'Cuando la estrella tocó el mar', Alborada Espacio Artístico, Espacio Cultural Cine Viejo"
-],
-[
-"20:00",
-"Fiesta de despedida de 2026 'Homenaje a Venezuela', Cepillao en Gaitas y Luis Deseda, plaza del Centro Comercial Punta Larga"
-]
-],
 "2026-12-31": [
 [
 "23:00",
@@ -480,20 +459,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"10:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Agua Dulce."
-],
-[
-"11:30",
-"Visita de los pajes reales y talleres infantiles, plaza de Fonsalía."
-],
-[
-"19:00",
-"Gran Fiesta de Fin de Año Sénior, Grupo Guarapo de La Gomera y La Década Prodigiosa, plaza de Nuestra Señora de la Luz, Guía casco."
-]
-],
 "2026-12-31": [
 [
 "23:30",
@@ -628,16 +593,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"12:00",
-"Naviteca, 'Talleres de creación navideña', Colorín Colorado, Biblioteca Municipal de La Orotava"
-],
-[
-"17:00",
-"Actividades infantiles y recogida de cartas por los pajes de los Reyes Magos, Asociación de Vecinos Bebedero Alto"
-]
-],
 "2027-01-02": [
 [
 "09:00",
@@ -785,32 +740,6 @@
 "aprox": true
 },
 {
-"id": "lg-44935",
-"nombre": "Distrito Joven. Navidad 2026 en Santa Cruz de Tenerife",
-"desde": "2026-12-04",
-"hasta": "2026-12-30",
-"lugar": "Municipio de Santa Cruz",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "feria",
-"extracto": "Distrito Joven celebra la Navidad 2026 en Santa Cruz de Tenerife con una programación gratuita que combina videojuegos, juegos de rol, talleres creativos, ensayos artísticos y actividades de… 1 al 30 de diciembre",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/distrito-joven-santa-cruz-2026-tenerife-navidad.jpg",
-"url": "https://lagenda.org/programacion/distrito-joven-navidad-2026-en-santa-cruz-de-tenerife-diciembre-44935",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"leido": "2026-12-30",
-"programa": {
-"2026-12-30": [
-[
-"18:00",
-"Juegos de rol, Biblioteca Municipal Central, TEA."
-]
-]
-},
-"visto": "",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true
-},
-{
 "id": "lg-44956",
 "nombre": "Navidad en El Sauzal 2026 - 2027",
 "desde": "2026-12-04",
@@ -824,16 +753,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"16:00",
-"Fiesta de Fin de Año Infantil y Juvenil, castillos hinchables, talleres, deportes, espectáculo infantil, campanadas, DJ Carlos Díaz y Payaso Flo, pabellón del Complejo Paulino…"
-],
-[
-"19:00",
-"Visita de los pajes de los Reyes Magos con el buzón mágico, pabellón del Complejo Paulino Rivero Baute, Ravelo."
-]
-],
 "2026-12-31": [
 [
 "23:00",
@@ -936,12 +855,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"17:00",
-"Gran fiesta de Fin de Año infantil, con el paje de los Reyes Magos, hinchables, cotillón, campanadas y verbena infantil, plaza de la Iglesia, La Guancha casco."
-]
-],
 "2026-12-31": [
 [
 "17:00",
@@ -1010,12 +923,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"16:30",
-"Empaquetado gratuito de regalos, calle Pérez Díaz."
-]
-],
 "2026-12-31": [
 [
 "11:00",
@@ -1106,20 +1013,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"10:00 y 16:00",
-"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
-],
-[
-"16:00",
-"Fin de Año Infantil, con el showman Joham García y sus personajes, plaza de San Marcos"
-],
-[
-"17:00",
-"Campanadas infantiles y espectáculo 'El Morocho: Volver a ser peques', plaza de San Marcos"
-]
-],
 "2026-12-31": [
 [
 "10:00 y 16:00",
@@ -1264,16 +1157,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"16:00",
-"'Ruta de los Deseos', canchas de tenis, Chayofa."
-],
-[
-"17:00",
-"Fin de Año Infantil, Plaza de la Iglesia y Zona Comercial Abierta de Las Galletas."
-]
-],
 "2026-12-31": [
 [
 "22:00",
@@ -1306,16 +1189,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"16:00",
-"'Ruta de los Deseos', canchas de tenis, Chayofa."
-],
-[
-"17:00",
-"Fin de Año Infantil, Plaza de la Iglesia y Zona Comercial Abierta de Las Galletas."
-]
-],
 "2027-01-02": [
 [
 "10:30",
@@ -1342,16 +1215,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"17:00",
-"Fin de Año Infantil, plaza de San Agustín."
-],
-[
-"19:00",
-"Concierto de Escuela de Calor, plaza de San Agustín."
-]
-],
 "2026-12-31": [
 [
 "10:00",
@@ -1474,16 +1337,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"16:00",
-"Feria de Atracciones, plaza de La Estación."
-],
-[
-"20:00",
-"Concierto navideño 'Pasaporte mágico', Los Cantadores, espectáculo inspirado en el universo Disney, plaza del Cristo."
-]
-],
 "2026-12-31": [
 [
 "10:00",
@@ -1612,12 +1465,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"16:00",
-"Gran Fiesta de Fin de Año Infantil, Plaza Andrés de Lorenzo Cáceres."
-]
-],
 "2027-01-01": [
 [
 "00:30",
@@ -1714,12 +1561,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"16:00",
-"Actividades infantiles de Navidad, Plan Corresponsables, Plaza de San Bernardo."
-]
-],
 "2026-12-31": [
 [
 "14:30",
@@ -1796,12 +1637,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"19:30",
-"Fin de Año Familiar 'Gran fiesta bajo el mar', cotillón, talleres, actuaciones familiares y DJ, plaza de Santa Úrsula."
-]
-],
 "2026-12-31": [
 [
 "23:30",
@@ -1924,16 +1759,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"19:45",
-"Actuación de Blu Dance Academy"
-],
-[
-"20:30",
-"Campanadas infantiles, fiesta familiar"
-]
-],
 "2027-01-01": [
 [
 "19:30",
@@ -2056,12 +1881,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"17:00",
-"'Tu barrio en Navidad' y Fiesta de Fin de Año Infantil, talleres, castillos hinchables y visita de los pajes reales, Plaza del Centro Cultural Llano del Camello."
-]
-],
 "2027-01-02": [
 [
 "16:00",
@@ -2106,16 +1925,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-30": [
-[
-"10:00",
-"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
-],
-[
-"16:00",
-"Fiesta de Fin de Año Infantil, Plaza de La Vigilia, Puerto de Santiago."
-]
-],
 "2026-12-31": [
 [
 "10:00",
@@ -2651,6 +2460,41 @@
 "lat": 28.10139,
 "lon": -16.75528,
 "aprox": true
+},
+{
+"id": "lg-45123",
+"nombre": "Defreds + Redry",
+"desde": "2027-01-30",
+"hasta": "2027-01-30",
+"lugar": "Auditorio Capitol - Tacoronte",
+"municipio": "Tacoronte",
+"categoria": "musica",
+"extracto": "Defreds y Redry, dos referentes de la poesía urbana y la prosa poética contemporánea, comparten escenario en un recital íntimo centrado en el amor, el desamor, las emociones y la vida cotidiana.… 20:00. Entrada libre con reserva",
+"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/defreds-redry.jpg",
+"url": "https://lagenda.org/programacion/defreds-redry-poesia-tenerife-enero-2027-45123",
+"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"visto": "2026-12-31",
+"lat": null,
+"lon": null,
+"aprox": false
+},
+{
+"id": "lg-45067",
+"nombre": "Docanarias 2027",
+"desde": "2027-01-30",
+"hasta": "2027-02-05",
+"lugar": "Punta Brava",
+"municipio": "Puerto de la Cruz",
+"categoria": "cine",
+"extracto": "DOCanarias regresa a Puerto de la Cruz con una nueva edición dedicada al cine de realidad, autoral y creativo. Bajo la dirección de David Baute, el festival y mercado internacional promueve la… 30 y 31 de enero, 1, 2, 3, 4 y 5 de febrero de 2026 en Puerto de la Cruz",
+"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/images/docanarias-2027.jpg",
+"url": "https://lagenda.org/programacion/docanarias-2027-tenerife-cine-documental-puerto-de-la-cruz-45067",
+"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
+"leido": "2026-12-31",
+"visto": "2026-12-31",
+"lat": null,
+"lon": null,
+"aprox": false
 }
 ]
 }
