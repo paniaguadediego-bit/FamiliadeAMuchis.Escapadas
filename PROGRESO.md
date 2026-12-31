@@ -1,5 +1,12 @@
 # PROGRESO
 
+## v210 · Sitios por verificar, primera tanda (2026-12-31)
+- Revisados los 51 sitios cuyo ⚠️ era una nota interna («no consta en el texto»), con el artículo entero de Wikipedia y webtenerife.com: 37 quedan sin aviso y 14 con uno útil. En total, de 237 avisos a 201.
+- Municipio corregido: Montaña Amarilla (San Miguel de Abona), Mirador de Humboldt (La Orotava) y Guajara (Granadilla; también es de La Orotava).
+- Punto del mapa corregido: Paisaje Lunar (estaba a 8 km; sigue aproximado), Mirador de Humboldt (1,4 km) y Charco de la Laja (1 km).
+- Punta de Teno y el PR-TF 51 avisan de que la TF-445 está cortada desde el 29-10-2026. Masca: entrada y guagua obligatoria. Virgen del Carmen del Puerto: martes anterior al 16 de julio.
+- `coherencia.js` falla si un `verificar` vuelve a ser una nota interna.
+
 ## v209 · Fuera las fotos de eventos pasados (2026-12-31)
 - Unos segundos después de abrir, la app borra del móvil las miniaturas y fotos de eventos que ya no están en las agendas (`limpiarMinis`); antes se acumulaban sin límite.
 - No toca las fotos de los sitios, el mapa guardado ni las tuyas; sin las listas cargadas, no borra nada. Prueba nueva: `limpiar_minis.js`.

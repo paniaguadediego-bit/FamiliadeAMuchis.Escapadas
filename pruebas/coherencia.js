@@ -30,6 +30,8 @@ const S = json('data/sitios.json'), F = json('data/fotos.json'), cat = lee('.cla
 ok('ids de sitios sin repetir', S.map(s => s.id).filter((x, i, l) => l.indexOf(x) !== i));
 ok('campos de los sitios explicados en catalogo.md', [...new Set(S.flatMap(Object.keys))].filter(k => !new RegExp('\\b' + k + '\\b').test(cat)));
 ok('«verificar» es siempre un texto', S.filter(s => 'verificar' in s && !(typeof s.verificar === 'string' && s.verificar.trim())).map(s => s.id));
+ok('«verificar» es para quien va a ir, no una nota de la revisión', S.filter(s => /(el|en el|del?) texto\b|no consta|no aparecen?\b|no figuran?\b|sin municipio|no cita\b/i.test(s.verificar || '')).map(s => s.id));
+ok('todo sitio cae en Tenerife', S.filter(s => !(s.lat > 27.99 && s.lat < 28.6 && s.lon > -16.93 && s.lon < -16.1)).map(s => s.id));
 ok('toda foto es de un sitio que existe', Object.keys(F).filter(k => !S.some(s => s.id === k)));
 ok('toda foto tiene archivo, autor y licencia', Object.keys(F).filter(k => !['src', 'archivo', 'autor', 'licencia'].every(c => String(F[k][c] || '').trim())));
 if (mal) { console.log(`❌ ${mal} comprobaciones fallidas`); process.exitCode = 1; }
