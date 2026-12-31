@@ -7,7 +7,7 @@ el mismo formato que data/agenda.json (la app junta todas las agendas y quita lo
 - De cada lista, el bloque schema.org «ItemList» (los planes /m/N); de cada plan, el bloque «Event»: nombre, descripción,
   inicio, fin, foto y coordenadas del lugar. Municipio = el del sitio del catálogo más cercano a esas coordenadas.
 - Planes con sesiones durante más de un mes: se guarda la próxima sesión («hay más fechas»); al leer otra vez avanza sola.
-Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/eventos.yml).
+Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/datos.yml).
 """
 import datetime, html, json, math, os, re, time, urllib.request
 from conservar import leer, rescatar, sospechoso

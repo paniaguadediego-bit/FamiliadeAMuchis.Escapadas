@@ -2,7 +2,7 @@
 lista de Eventos, el móvil se quedaba sin memoria y dejaba zonas sin pintar al desplazar. Este lector baja cada foto una
 vez y guarda una copia cuadrada de 160 px en WebP (sin EXIF) en fotos/ev/<id>.webp; borra las de eventos que ya no están.
 data/miniaturas.json = [ids con miniatura]. La foto grande se sigue viendo al abrir la ficha (desde su web).
-Uso: python3 herramientas/miniaturas_eventos.py (lo ejecutan eventos.yml y noticias.yml tras leer las agendas)."""
+Uso: python3 herramientas/miniaturas_eventos.py (lo ejecuta datos.yml tras leer las agendas)."""
 import io, json, os, re, time, urllib.request
 from PIL import Image, ImageOps
 from conservar import permitida

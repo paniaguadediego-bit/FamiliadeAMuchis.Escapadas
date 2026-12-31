@@ -15,7 +15,7 @@ data/agenda_canariasevents.json, con el mismo formato que data/agenda.json (la a
 - Fuente nueva → mientras no se ha leído todo («completo»: false), los eventos entran con visto '' (no salen como ¡Nuevo!).
 - Uso: python3 herramientas/agenda_otras.py [music] [hoy] [canarias]  (sin argumentos, las tres).
 - lagenda.org queda para más adelante (pide 10 s entre peticiones y no usa datos estándar).
-Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/eventos.yml).
+Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/datos.yml).
 """
 import datetime, html, json, os, re, sys, time, urllib.request
 

@@ -7,7 +7,7 @@ formato que data/agenda.json (la app junta todas las agendas y quita los repetid
   (numerado) - C. Obispo Rey Redondo, 50, 38201 San Cristóbal de La Laguna, Santa Cruz de Tenerife, España»).
 - Solo entra lo que está en uno de los 31 municipios de Tenerife (la provincia incluye otras islas). No inventa nada: sin
   fecha clara o sin municipio, fuera.
-Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/eventos.yml).
+Lo ejecuta GitHub Actions con las demás agendas (.github/workflows/datos.yml).
 """
 import datetime, html, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 from conservar import leer, rescatar, sospechoso

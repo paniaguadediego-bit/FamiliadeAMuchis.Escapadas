@@ -3,7 +3,7 @@
 
 - Qué lee: la página pública de cada cine (/cines/cine/<id>/), que su robots.txt permite. Solo trae las sesiones del
   día: los otros días los carga la web con una ruta que su robots.txt no permite (/_/), así que no se usa.
-  Por eso lo ejecuta GitHub Actions cada mañana (.github/workflows/cine.yml).
+  Por eso lo ejecuta GitHub Actions cada mañana (.github/workflows/datos.yml).
 - Qué guarda por película: título, título original, géneros, edad recomendada, si es estreno, cartel, sinopsis, notas
   medias de SensaCine (prensa y usuarios, sobre 5) y las sesiones
   (hora y versión: doblada, VOSE o VO; 3D si lo indica). Enlace a la página del cine en SensaCine (la fuente).

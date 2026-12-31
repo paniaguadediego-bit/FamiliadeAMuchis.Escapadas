@@ -22,6 +22,7 @@ versión, en `PROGRESO.md` (no ponerla aquí). Ideas del usuario para más adela
 9. Cada sesión QUE CAMBIE ALGO DE LA APP acaba con: versión subida en 3 sitios iguales (CACHE de `sw.js`, `VERSION` de `app.js`, `--css-ver` de
    `styles.css`), `PROGRESO.md` y `HANDOFF.md` al día (y este archivo o `.claude/rules/` si cambia cómo funciona algo), pruebas pasadas, commit en la rama de trabajo y fusión a `main`.
    Respuesta en español: cómo probarlo en modo avión, resumen en 5 líneas y «Para continuar escribe: Sigue».
+   UNA sola subida a `main` por sesión (cada una publica la web y gasta minutos de GitHub) y ningún robot nuevo: todo va en `datos.yml`.
    Si solo se cambian documentos o pruebas, sin subir versión. Si solo se pregunta algo, se responde y ya.
 10. El usuario prefiere explicaciones con analogías y preguntas aclaratorias antes de cambios grandes: pantallas nuevas, datos del
    grupo o quitar algo. Con «Sigue» se continúa lo propuesto sin volver a preguntar.

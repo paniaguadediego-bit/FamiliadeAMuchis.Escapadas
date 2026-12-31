@@ -21,7 +21,7 @@ Si una web no responde un día, se conservan sus avisos anteriores (v147).
 Las noticias solo entran si el titular suena a evento (concierto, festival, feria…). La fecha se toma del texto
 («12 y 13 de diciembre de 2026», «del 25 de septiembre al 30 de noviembre», «Fecha: viernes, 4 de diciembre…»);
 si no hay una clara, el aviso entra «sin fecha». Nunca se inventa: cada aviso lleva su enlace.
-Lo ejecuta GitHub Actions cada mañana (.github/workflows/noticias.yml).
+Lo ejecuta GitHub Actions cada mañana (.github/workflows/datos.yml).
 """
 import datetime, html, json, os, re, time, unicodedata, urllib.parse, urllib.request
 from conservar import permitida, leer

@@ -1,5 +1,10 @@
 # PROGRESO
 
+## Robots · Uno en vez de cuatro (2026-12-31, sin versión: la app no cambia)
+- El usuario vio el uso de GitHub y no quiere más gasto. En diciembre: 1.522 minutos de reloj entre 170 lecturas y 242 publicaciones de la web.
+- `datos.yml` sustituye a los cuatro: lee todo a la vez, sube una vez y publica una vez. Se quita el lanzamiento al cambiar un lector.
+- Si un lector falla, los demás se suben igual y GitHub avisa. Prueba: el final de `lectores.py`.
+
 ## v212 · Senderos cerrados, con permiso o con día de cierre (2026-12-31)
 - 9 senderos con «Tramos cerrados», según la lista de Tenerife ON del 29-12-2026: GR-131, PR-TF 35, 40, 56, 69 y 70, SL-TF 26 y 81 y Viñátigos Centenarios (este, cerrado por viento).
 - Campo `cierre` con días: control del muflón el 21, 27, 28 y 29 de enero de 2027 (BOC 258, anuncio 4566). Se quita solo.

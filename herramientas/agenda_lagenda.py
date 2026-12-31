@@ -2,7 +2,7 @@
 """Eventos de Tenerife en lagenda.org (v140) → data/agenda_lagenda.json, con el mismo formato que data/agenda.json.
 
 - Su robots.txt pide «Crawl-delay: 10» y cierra /admin, /search, /user…, no /programacion: se espera 10 s entre peticiones.
-  Por eso va despacio: lo ejecuta de madrugada .github/workflows/lagenda.yml y cada noche lee como mucho MAX_FICHAS fichas
+  Por eso va despacio: lo ejecuta de madrugada .github/workflows/datos.yml y cada noche lee como mucho MAX_FICHAS fichas
   nuevas (o MINUTOS de trabajo); lo ya leído queda en el archivo y no se vuelve a pedir. Con el tiempo se completa solo.
 - Descubre las fichas en las listas /programacion y las de zona (norte, sur, metropolitano). Cada ficha trae, en este orden:
   título, descripción, el lugar (a veces solo el municipio), las fechas (una, una lista, o «De … hasta …») y una línea con

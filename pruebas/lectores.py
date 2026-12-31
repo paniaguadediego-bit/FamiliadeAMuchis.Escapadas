@@ -160,5 +160,22 @@ ok('y la de dentro de 20 días sigue saliendo', _n and _n['desde'] == _pr.isofor
 # (v155) Las marcas de formato no llegan a la app.
 ok('sin asteriscos ni guiones de lista', ot.limpio('Obra basada en *Niebla*. - **Viernes 8:** 20:00 - 22:00. **Precio:** 5 €') == 'Obra basada en Niebla. · Viernes 8: 20:00 - 22:00. Precio: 5 €')
 ok('ni la que se queda a medias', ot.sin_marcas('Presenta *Usted no está…') == 'Presenta Usted no está…' and ot.sin_marcas('Hotel 5* y más') == 'Hotel 5* y más')
-shutil.rmtree(TMP)
+# Un solo robot (leer_todo.sh): lee a la vez; el que falla o se atasca conserva lo de antes, los demás se guardan y se sale con error.
+import subprocess, time as _t
+G = tempfile.mkdtemp(); os.makedirs(G + '/herramientas'); os.makedirs(G + '/data'); shutil.copy(RAIZ + '/herramientas/leer_todo.sh', G + '/herramientas')
+VIEJO = '{"actualizado": "ayer",\n"eventos": [1]}\n'
+for n, cod in {'bien': "open('data/bien.json','w').write('{\"actualizado\": \"hoy\",\\n\"eventos\": [1, 2]}\\n')", 'igual': "open('data/igual.json','w').write('{\"actualizado\": \"hoy\",\\n\"eventos\": [1]}\\n')",
+               'falla': "open('data/falla.json','w').write('roto'); raise SystemExit(1)", 'atasco': "import time; open('data/atasco.json','w').write('roto'); time.sleep(60)"}.items():
+    open(f'{G}/herramientas/{n}.py', 'w').write('import time; time.sleep(1)\n' + cod); open(f'{G}/data/{n}.json', 'w').write(VIEJO)
+g = lambda *a: subprocess.run(['git', '-C', G, '-c', 'user.name=x', '-c', 'user.email=x@x', '-c', 'commit.gpgsign=false', *a], check=True, capture_output=True, text=True).stdout
+g('init', '-q'); g('add', '.'); g('commit', '-qm', 'x')
+def robot(l): t = _t.monotonic(); c = subprocess.run(['bash', G + '/herramientas/leer_todo.sh'], env={**os.environ, 'TOPE': '4', 'LECTORES': ' '.join(f'{n}:data/{n}.json' for n in l)}, capture_output=True, text=True); return c, _t.monotonic() - t
+_c, _s = robot(['bien', 'igual', 'falla', 'atasco'])
+ok('robot: solo queda cambiado lo leído bien y con algo nuevo', g('status', '--porcelain').split() == ['M', 'data/bien.json'])
+ok('robot: si algo falla, lo dice y sale con error', _c.returncode == 1 and '::error::falla' in _c.stdout and '::error::atasco' in _c.stdout and 'error::bien' not in _c.stdout)
+ok('robot: lee a la vez, no uno detrás de otro', _s < 6)
+ok('robot: sin fallos, sale bien', robot(['bien', 'igual'])[0].returncode == 0)
+_l = re.search(r'LECTORES:-"([^"]+)"', open(RAIZ + '/herramientas/leer_todo.sh').read())[1].split()
+ok('robot: están todos los lectores y sus archivos', {x.split(':')[0] + '.py' for x in _l} == {f for f in os.listdir(RAIZ + '/herramientas') if re.match(r'agenda_|cartelera_|noticias_', f)} and all(os.path.exists(f'{RAIZ}/{a}') for x in _l for a in x.split(':')[1].split(',')))
+shutil.rmtree(G); shutil.rmtree(TMP)
 print('MAL:' if MAL else 'Todo bien', MAL or ''); sys.exit(bool(MAL))

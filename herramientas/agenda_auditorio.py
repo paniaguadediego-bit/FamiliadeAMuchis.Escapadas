@@ -7,7 +7,7 @@ con el mismo formato que data/agenda.json (la app junta las dos y quita los repe
   de la sinopsis. (v147) Las fechas, con su año, salen de la cabecera de la página («domingo | 15 | nov 26»); la línea de
   funciones no lleva año y antes se suponía: salían como de 2027 funciones ya pasadas de 2026. Sin año en la página, no entra.
 - Guarda `visto` (día en que apareció por primera vez) para las 🆕 Novedades de la app. No inventa nada.
-Lo ejecuta GitHub Actions junto con la agenda de Turismo de Tenerife (.github/workflows/eventos.yml).
+Lo ejecuta GitHub Actions junto con la agenda de Turismo de Tenerife (.github/workflows/datos.yml).
 """
 import datetime, html, json, os, re, time, urllib.error, urllib.request
 from conservar import leer, rescatar, sospechoso

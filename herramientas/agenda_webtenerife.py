@@ -8,7 +8,7 @@
   de la descripción, la foto y el enlace a la página original, que es la fuente. No inventa nada.
 - Ubicación: la página no trae coordenadas; si se reconoce el municipio, el evento va al centro de ese municipio
   en el mapa, marcado como aproximado.
-Lo ejecuta GitHub Actions cada semana (.github/workflows/eventos.yml). Va despacio a propósito (una página cada
+Lo ejecuta GitHub Actions cada semana (.github/workflows/datos.yml). Va despacio a propósito (una página cada
 1,5 s) para no molestar a la web.
 """
 import json, re, os, sys, time, html, datetime, urllib.request, urllib.error

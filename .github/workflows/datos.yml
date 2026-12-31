@@ -1,0 +1,63 @@
+# Lee cada noche todas las webs (eventos, ayuntamientos, lagenda.org y cartelera de cine) y las sube a main DE UNA VEZ (31-12-2026).
+# Un solo robot para gastar pocos minutos de GitHub: cada tarea se cobra por minutos enteros y cada subida vuelve a publicar la web (3 más).
+# NO lanzarlo al cambiar un lector (sin «push»): se prueba con pruebas/lectores.py y, si hace falta, a mano desde Actions.
+name: Actualizar los datos (cada noche)
+
+on:
+  schedule:
+    - cron: '17 0 * * *'  # GitHub las lanza con 5-8 h de retraso: así llegan a primera hora
+    - cron: '17 9 * * *'  # repesca: si la de la noche ya leyó, acaba en segundos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-main
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Ya se ha leído hoy?
+        id: hoy
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] && grep -q "\"fecha\": \"$(TZ=Atlantic/Canary date +%F)\"" data/cine.json; then echo "Ya leído hoy: nada que hacer"; else echo "leer=si" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Leer todas las webs a la vez
+        id: leer
+        if: steps.hoy.outputs.leer == 'si'
+        continue-on-error: true  # lo que sí se ha leído se sube; el fallo se avisa al final
+        env:
+          MINUTOS: 20  # lagenda.org: lo que no dé tiempo, la noche siguiente
+        run: bash herramientas/leer_todo.sh
+
+      - name: Miniaturas y subir si hay cambios
+        if: steps.hoy.outputs.leer == 'si'
+        run: |
+          pip install --quiet --break-system-packages pillow==12.3.0
+          python3 herramientas/miniaturas_eventos.py
+          git add data fotos/ev
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Datos: eventos, avisos y cartelera de hoy"
+          # Si mientras tanto alguien subió algo, gana lo recién leído y se rehace la lista de miniaturas; hasta 3 intentos.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && python3 herramientas/miniaturas_eventos.py \
+              && git add data/miniaturas.json fotos/ev && { git diff --cached --quiet || git commit -q --amend --no-edit; } \
+              && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          exit 1
+
+      - name: Avisar si ha fallado algún lector
+        if: steps.leer.outcome == 'failure'
+        run: |
+          echo "::error::Ha fallado algún lector: mira el paso «Leer todas las webs a la vez»"
+          exit 1

@@ -6,6 +6,7 @@ PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub
 por decisión del usuario, que pidió que se lo recordáramos más adelante.
 
 ## Hecho en esta sesión (lo último; v170-v198 y el detalle, en `PROGRESO.md`)
+- **Robots** (sin versión): de cuatro a uno, `datos.yml` + `herramientas/leer_todo.sh`, para gastar menos minutos de GitHub. ⏰ Mirar que la primera pasada programada haya ido bien.
 - **v212** Senderos: `cerrado: "tramos"` en 9 (⏰ repasar cada mes; Viñátigos y los PR-TF 69 y 70, los primeros) y `cierre` con días. Falta saber qué cuatro senderos de Cruz del Carmen piden reserva. Prueba: `pruebas/cerrados.js`.
 - **v211** Campo `cerrado` en 4 sitios (⏰ repasar cada pocos meses: Benijo, Las Gaviotas, Punta de Teno, La Centinela) y horarios. Prueba: `pruebas/cerrados.js`.
 - **v210** Primera tanda de sitios por verificar (51 de 237; quedan 201 avisos). ⏰ En marzo de 2027, mirar si ha reabierto la TF-445 y quitar el aviso de `punta-teno` y `sen-pr-tf-51`.
@@ -69,7 +70,7 @@ node pruebas/coherencia.js            # versiones, documentos y datos (1 segundo
 ls pruebas/*.js | grep -v "comun\|fotos_red" | xargs -P 7 -I{} sh -c 'timeout 170 node {} >/tmp/s.$$ 2>&1 && ! grep -q "❌" /tmp/s.$$ && echo "ok {}" || { echo "MAL {}"; grep "❌" /tmp/s.$$; }'
 node pruebas/fotos_red.js             # sola, al final: se mide con reloj y falla si el equipo va cargado
 python3 pruebas/lectores.py | tail -1 # «Todo bien»
-for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/$w.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'; done
+gh api "repos/paniaguadediego-bit/FamiliadeAMuchis.Escapadas/actions/workflows/datos.yml/runs?per_page=1" --jq '.workflow_runs[0].conclusion'
 ```
 Modo avión: la prueba usada no está en el repo (`comun.js` bloquea el service worker). Con Playwright: abrir con el service worker permitido, recargar, `setOffline(true)`,
 recargar y comprobar que `SITIOS` y las agendas cargan sin errores.
