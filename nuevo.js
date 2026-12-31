@@ -207,7 +207,7 @@ function grupoNuevoHTML({ yo, aviso, g, ms, mis, otros }) {
   const caras = ms.map(([id, m]) => { const n = (m && m.nombre) || '…', x = `${carita(m)}<span>${esc(n)}</span>`; return id === uid ? `<button class="gr-p" data-nube="editar" aria-label="${esc(n)}: editar tu perfil">${x}<small>Editar</small></button>` : `<div class="gr-p">${x}</div>`; }).join('');
   return `${aviso}${mis.length > 1 ? selectorGruposHTML('en-grupo') : ''}
     <section class="gr-h"><h2>${esc(grupoIc(g))} ${esc(g.nombre)}</h2><div class="gr-ps">${caras}</div>
-      <div class="gr-inv"><span><small>${solo ? 'Aún no hay nadie más. Pásales este código' : 'Código para invitar'}</small><b class="codigo">${esc(codigoBonito(g.id))}</b></span><button data-nube="compartir">Invitar</button></div></section>
+      <div class="gr-inv"><span><small>${solo ? 'Aún no hay nadie más. Pásales este código' : 'Código para invitar'}</small><b class="codigo">${esc(codigoBonito(codigoDe(g)))}</b></span><button data-nube="compartir">Invitar</button></div></section>
     <div class="ex-tit"><h2>${ps.length ? 'Próximo plan' : 'Sin planes todavía'}</h2><button ${ps.length ? 'data-tab="finde"' : 'data-plan="abrir"'}>${ps.length > 1 ? `Ver los ${ps.length}` : ps.length ? 'Ver en Planes' : 'Proponer uno'}</button></div>
     ${ps.length ? planCartelHTML(ps[0]) : ''}
     ${ganasNuevoHTML()}${pasaporteNuevoHTML()}
@@ -215,6 +215,8 @@ function grupoNuevoHTML({ yo, aviso, g, ms, mis, otros }) {
     ${seccionesHTML(SECS_GRUPO)}
     <details class="card ajustes-g" data-ajustesg ${NUBE.ajustesAbiertos ? 'open' : ''}><summary>⚙️ Ajustes del grupo</summary>${yo}
       <p class="muted">Icono de «${esc(g.nombre)}» (lo ve todo el grupo)</p><div class="elige">${ICONOS_GRUPO.map(e => `<button class="${grupoIc(g) === e ? 'on' : ''}" data-grupoic="${e}">${e}</button>`).join('')}</div>
+      ${soyCreador(g) ? `<div class="gr-adm"><b>Personas y código</b><p class="muted">Solo tú puedes tocar esto, porque creaste el grupo.</p>${ms.filter(([id]) => id !== uid).map(([id, m]) => { const n = (m && m.nombre) || '…'; return `<div class="gr-adm-p">${carita(m)}<span>${esc(n)}</span><button class="sec" data-nube="quitar" data-uid="${esc(id)}" aria-label="Quitar a ${esc(n)} del grupo" ${NUBE.ocupado ? 'disabled' : ''}>Quitar</button></div>`; }).join('')}
+        <button class="sec" data-nube="codigonuevo" ${NUBE.ocupado ? 'disabled' : ''}>🔑 Cambiar el código</button></div>` : ''}
       ${otros}<div class="row"><button class="sec" data-nube="salirgrupo">Salir de «${esc(g.nombre)}»</button><button class="sec" data-nube="salir">Cerrar sesión</button></div></details>`;
 }
 function ganasNuevoHTML() {

@@ -3,9 +3,11 @@ rules_version = '2';
 // Firestore Database → Reglas → pegar → Publicar.
 //
 // - Perfiles: con sesión se lee uno sabiendo su id (nombres y caritas del grupo), nunca la lista entera (v147); cada uno escribe solo el suyo.
-// - Grupos: el id del grupo ES su código de invitación (8 letras/números al azar, no se puede listar ni adivinar).
+// - Grupos: al crearlo, su id es también su código de invitación (8 letras/números al azar, no se puede listar ni adivinar).
 //   Solo los miembros lo leen. Con el código, uno se puede añadir a sí mismo; cada miembro puede salirse
-//   y cambiar el nombre del grupo. Nadie puede añadir ni quitar a otros.
+//   y cambiar el nombre del grupo. Nadie puede añadir a otros. (v207) Solo quien lo creó cambia el código o quita a
+//   alguien, y al quitar cambia siempre el código: si no, volvería a entrar. codigos/{código} dice de qué grupo es un código
+//   cambiado, y para entrar con él hay que dejarlo escrito en entradas/{uid}: saber el id del grupo ya no basta.
 // - Marcas: las leen los miembros del grupo; cada uno escribe y borra solo las suyas ({uid}_{sitioId}).
 // - Sitios del grupo: los añade cualquiera; solo su autor los cambia o borra.
 // - Planes: los ve el grupo; cada uno se apunta o se borra a sí mismo; quien propone lo edita o lo cancela;
@@ -32,6 +34,17 @@ service cloud.firestore {
       allow delete: if dentro() && yo() == uid;
     }
 
+    // (v207) Código cambiado → grupo. Se mira sabiéndolo, nunca la lista; lo crea y lo borra quien creó el grupo.
+    match /codigos/{codigo} {
+      function grupoTras(gid) { return getAfter(/databases/$(database)/documents/grupos/$(gid)).data; }
+      allow get: if dentro();
+      allow create: if dentro() && request.resource.data.keys().hasOnly(['gid']) && request.resource.data.gid is string
+        && grupoTras(request.resource.data.gid).creadoPor == yo()
+        && grupoTras(request.resource.data.gid).codigoInvitacion == codigo
+        && !exists(/databases/$(database)/documents/grupos/$(codigo));
+      allow delete: if dentro() && (resource == null || grupoTras(resource.data.gid).creadoPor == yo());
+    }
+
     match /grupos/{gid} {
       allow read: if dentro() && yo() in resource.data.miembros;
       allow create: if dentro() && gid.size() >= 8
@@ -44,10 +57,19 @@ service cloud.firestore {
       allow update: if dentro() && (
         // Entrar con el código: añadirse uno mismo y nada más.
         (soloCambia(['miembros']) && !(yo() in resource.data.miembros)
+          && (resource.data.codigoInvitacion == gid
+            || getAfter(/databases/$(database)/documents/grupos/$(gid)/entradas/$(yo())).data.codigo == resource.data.codigoInvitacion)
           && request.resource.data.miembros.toSet() == resource.data.miembros.toSet().union([yo()].toSet()))
         // Salir: quitarse uno mismo y nada más.
         || (soloCambia(['miembros']) && yo() in resource.data.miembros
           && request.resource.data.miembros.toSet() == resource.data.miembros.toSet().difference([yo()].toSet()))
+        // (v207) Quien lo creó: código nuevo y, si quiere, alguien fuera. Nunca sin cambiar el código, ni añadir a nadie, ni quitarse así.
+        || (soloCambia(['miembros', 'codigoInvitacion']) && yo() == resource.data.creadoPor
+          && yo() in resource.data.miembros && yo() in request.resource.data.miembros
+          && resource.data.miembros.toSet().hasAll(request.resource.data.miembros.toSet())
+          && request.resource.data.codigoInvitacion != resource.data.codigoInvitacion
+          && request.resource.data.codigoInvitacion is string && request.resource.data.codigoInvitacion.matches('^[A-HJ-NP-Z2-9]{8}$')
+          && getAfter(/databases/$(database)/documents/codigos/$(request.resource.data.codigoInvitacion)).data.gid == gid)
         // Cambiar el nombre del grupo: cualquier miembro.
         || (soloCambia(['nombre']) && yo() in resource.data.miembros
           && nombreValido(request.resource.data.nombre, 60))
@@ -55,6 +77,12 @@ service cloud.firestore {
         || (soloCambia(['icono']) && yo() in resource.data.miembros
           && request.resource.data.icono is string && request.resource.data.icono.size() > 0 && request.resource.data.icono.size() <= 16)
       );
+
+      // (v207) El código con el que entra cada persona (solo si se ha cambiado alguna vez). Nadie lo lee.
+      match /entradas/{uid} {
+        allow create, update: if dentro() && uid == yo() && request.resource.data.keys().hasOnly(['codigo'])
+          && request.resource.data.codigo == get(/databases/$(database)/documents/grupos/$(gid)).data.codigoInvitacion;
+      }
 
       match /marcas/{marcaId} {
         allow read: if esMiembro(gid);

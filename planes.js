@@ -14,9 +14,15 @@ function planLimpio(p) {
 function seguirPlanes(gid) {
   if (NUBE.offPlanes) NUBE.offPlanes();
   NUBE.offPlanes = NUBE.db.collection('grupos').doc(gid).collection('planes').onSnapshot(q => {
-    NUBE.planes = q.docs.map(d => planLimpio({ id: d.id, ...d.data() })).sort((a, b) => a.fecha.localeCompare(b.fecha));
-    refrescarVista();
+    NUBE.planesTodos = q.docs.map(d => planLimpio({ id: d.id, ...d.data() })).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    montarPlanes(); refrescarVista();
   }, () => {});
+}
+// (v207) Quien ya no está en el grupo no cuenta como apuntado ni vota; y lo que propuso, si no va nadie más, no sale (solo esa persona podría cancelarlo).
+function montarPlanes() {
+  const ms = (NUBE.grupo && NUBE.grupo.miembros) || [], est = u => ms.includes(u);
+  NUBE.planes = (NUBE.planesTodos || []).map(p => ({ ...p, apuntados: (p.apuntados || []).filter(est), ...(p.votos ? { votos: Object.fromEntries(Object.entries(p.votos).filter(([u]) => est(u))) } : {}) }))
+    .filter(p => est(p.propone) || p.apuntados.length);
 }
 const finPlan = p => p.hasta && p.hasta > p.fecha ? p.hasta : p.fecha;
 // (v145) Un plan en votación sigue vivo mientras quede alguna de sus fechas por llegar (antes desaparecía al pasar la primera).

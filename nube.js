@@ -92,23 +92,28 @@ async function guardarPerfil(nombre, emoji, color) {
 }
 
 // ---------- grupo ----------
-// El id del grupo es su código de invitación: 8 caracteres sin letras que se confundan (O/0, I/1).
+// Al crearlo, el id del grupo es su código de invitación: 8 caracteres sin letras que se confundan (O/0, I/1).
+// (v207) Quien lo creó puede cambiar el código: el id sigue igual y codigos/{código nuevo} dice de qué grupo es.
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function nuevoCodigo() {
   const r = new Uint8Array(8); crypto.getRandomValues(r);
   return [...r].map(n => ALFABETO[n % 32]).join('');
 }
 const codigoBonito = c => c ? c.slice(0, 4) + '-' + c.slice(4) : '';
+const codigoDe = g => (g && (g.codigoInvitacion || g.id)) || '';
+const soyCreador = g => !!(g && NUBE.user && g.creadoPor === NUBE.user.uid);
+const resumenGrupo = d => { const g = d.data(); return { id: d.id, cod: g.codigoInvitacion || d.id, nombre: g.nombre || 'Grupo', icono: g.icono || '', n: (g.miembros || []).length }; };
+const grupoMio = cod => (NUBE.misGrupos || []).find(g => g.cod === cod || g.id === cod);
 const limpiarCodigo = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 // (v192) Invitación por enlace: #g=CODIGO~Nombre. Se guarda en el móvil hasta unirse (entrar con Google tarda) y nunca une sin tocar «Unirme».
 const K_INVITA = 'esc.invita', invitacion = () => load(K_INVITA, null), quitarInvitacion = () => { try { localStorage.removeItem(K_INVITA); } catch {} };
-const enlaceGrupo = g => urlApp('g=' + g.id + '~' + encodeURIComponent(g.nombre).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16)));
+const enlaceGrupo = g => urlApp('g=' + codigoDe(g) + '~' + encodeURIComponent(g.nombre).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16)));
 function recibirInvitacion(h) {
   const m = /^g=([^~]*)~?(.*)$/s.exec(h), id = limpiarCodigo(m && m[1]);
   if (id.length !== 8) { NUBE.msg = 'El enlace de la invitación está incompleto. Pide que te lo manden otra vez.'; return ir('grupo'); }
   NUBE.msg = '';
-  if ((NUBE.misGrupos || []).some(g => g.id === id)) cambiarGrupo(id); // ya estás dentro
+  const ya = grupoMio(id); if (ya) cambiarGrupo(ya.id); // ya estás dentro
   else save(K_INVITA, { id, nombre: m[2].trim().slice(0, 60) });
   ir('grupo');
 }
@@ -122,9 +127,9 @@ async function buscarGrupo() {
   try {
     const q = await NUBE.db.collection('grupos').where('miembros', 'array-contains', NUBE.user.uid).get();
     const ids = q.docs.map(d => d.id);
-    NUBE.misGrupos = q.docs.map(d => ({ id: d.id, nombre: d.data().nombre || 'Grupo', icono: d.data().icono || '', n: (d.data().miembros || []).length }));
+    NUBE.misGrupos = q.docs.map(resumenGrupo);
     let gid = null; try { gid = localStorage.getItem(K_GRUPO); } catch {}
-    const inv = invitacion(); if (inv && ids.includes(inv.id)) { gid = inv.id; quitarInvitacion(); } // ya estabas en ese grupo
+    const inv = invitacion(), ya = inv && grupoMio(inv.id); if (ya) { gid = ya.id; quitarInvitacion(); } // ya estabas en ese grupo
     if (!ids.includes(gid)) gid = ids[0] || null;
     if (gid) seguirGrupo(gid);
     seguirMisGrupos();
@@ -134,7 +139,7 @@ async function buscarGrupo() {
 function seguirMisGrupos() {
   if (NUBE.offMisGrupos) NUBE.offMisGrupos();
   NUBE.offMisGrupos = NUBE.db.collection('grupos').where('miembros', 'array-contains', NUBE.user.uid).onSnapshot(q => {
-    NUBE.misGrupos = q.docs.map(d => ({ id: d.id, nombre: d.data().nombre || 'Grupo', icono: d.data().icono || '', n: (d.data().miembros || []).length })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    NUBE.misGrupos = q.docs.map(resumenGrupo).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     repintarNube(); refrescarVista();
   }, () => {});
 }
@@ -163,15 +168,26 @@ function seguirGrupo(gid) {
   try { localStorage.setItem(K_GRUPO, gid); } catch {}
   if (NUBE.offGrupo) NUBE.offGrupo();
   NUBE.offGrupo = NUBE.db.collection('grupos').doc(gid).onSnapshot(async d => {
-    if (!d.exists || !(d.data().miembros || []).includes(NUBE.user.uid)) { NUBE.grupo = null; return repintarNube(); }
+    if (!d.exists || !(d.data().miembros || []).includes(NUBE.user.uid)) return fueraDelGrupo(gid);
     const nuevo = !NUBE.grupo || NUBE.grupo.id !== d.id;
     NUBE.grupo = { id: d.id, ...d.data() };
     if (nuevo) { seguirMarcas(d.id); seguirPlanes(d.id); seguirDisponibilidad(d.id); seguirFinca(d.id); seguirPropios(d.id); if (typeof seguirComentarios === 'function') seguirComentarios(d.id); if (typeof seguirRevision === 'function') seguirRevision(d.id); }
+    else { juntarMarcas(); montarPlanes(); } // si alguien sale o entra, lo suyo también
     await cargarMiembros(); repintarNube(); refrescarVista();
-  }, () => { NUBE.grupo = null; dejarMarcas(); repintarNube(); });
+  }, e => { if (e && e.code === 'permission-denied' && NUBE.user) return fueraDelGrupo(gid); NUBE.grupo = null; dejarMarcas(); repintarNube(); });
+}
+// (v207) Quien creó el grupo te ha quitado (o saliste desde otro móvil): se dice y se pasa a otro grupo tuyo, si lo hay.
+function fueraDelGrupo(gid) {
+  const g = NUBE.grupo && NUBE.grupo.id === gid ? NUBE.grupo : null;
+  if (NUBE.offGrupo) { NUBE.offGrupo(); NUBE.offGrupo = null; }
+  dejarMarcas(); NUBE.grupo = null; try { localStorage.removeItem(K_GRUPO); } catch {}
+  if (g) NUBE.msg = `Ya no estás en «${g.nombre}». Tus marcas siguen en este móvil.`;
+  NUBE.misGrupos = (NUBE.misGrupos || []).filter(x => x.id !== gid);
+  if (NUBE.misGrupos.length) seguirGrupo(NUBE.misGrupos[0].id);
+  repintarNube(); refrescarVista();
 }
 async function cargarMiembros() {
-  const ids = NUBE.grupo.miembros || [];
+  const ids = NUBE.grupo.miembros || []; for (const u of Object.keys(NUBE.miembros)) if (!ids.includes(u)) delete NUBE.miembros[u];
   await Promise.all(ids.filter(id => !NUBE.miembros[id]).map(async id => {
     try { const p = await NUBE.db.collection('perfiles').doc(id).get(); NUBE.miembros[id] = p.exists ? p.data() : { nombre: 'Sin nombre', emoji: '👤' }; }
     catch { NUBE.miembros[id] = { nombre: '…', emoji: '👤' }; }
@@ -179,9 +195,9 @@ async function cargarMiembros() {
 }
 // (v191) Sin red, Firestore no falla: espera sin decir nada y los botones se quedaban apagados. Ahora se dice, y si va lento se deja de esperar.
 const SIN_RED = 'Sin conexión: para crear un grupo o unirte hace falta internet. Lo que has escrito se queda aquí.';
-async function entrarEn(gid, escritura, malo) {
+async function entrarEn(cod, escritura, malo) { // escritura → id del grupo
   NUBE.msg = ''; NUBE.ocupado = true; repintarNube();
-  const ya = escritura.then(() => { NUBE.msg = ''; NUBE.abrirOtro = false; borrarBorrador(/^(codigo|nombre-grupo)$/); const i = invitacion(); if (i && i.id === gid) quitarInvitacion(); cambiarGrupo(gid); });
+  const ya = escritura.then(gid => { NUBE.msg = ''; NUBE.abrirOtro = false; borrarBorrador(/^(codigo|nombre-grupo)$/); const i = invitacion(); if (i && i.id === cod) quitarInvitacion(); cambiarGrupo(gid); });
   try { await conLimite(ya, 12000); }
   catch (e) { NUBE.msg = e && e.message === 'tiempo' ? 'La conexión va muy lenta. El grupo aparecerá solo en cuanto responda.' : malo(e); }
   NUBE.ocupado = false; repintarNube();
@@ -190,22 +206,49 @@ async function crearGrupo(nombre) {
   if (!navigator.onLine) return avisoNube(SIN_RED);
   nombre = String(nombre || '').trim().slice(0, 60) || 'Mi grupo';
   const gid = nuevoCodigo();
-  await entrarEn(gid, NUBE.db.collection('grupos').doc(gid).set({ nombre, codigoInvitacion: gid, miembros: [NUBE.user.uid], creadoPor: NUBE.user.uid, creado: firebase.firestore.FieldValue.serverTimestamp() }),
+  await entrarEn(gid, NUBE.db.collection('grupos').doc(gid).set({ nombre, codigoInvitacion: gid, miembros: [NUBE.user.uid], creadoPor: NUBE.user.uid, creado: firebase.firestore.FieldValue.serverTimestamp() }).then(() => gid),
     e => 'No se pudo crear el grupo (' + (e.code || e.message) + '). Prueba otra vez.');
 }
+// (v207) Código cambiado: codigos/{código} lleva al grupo, y se deja escrito en entradas/{uid} para que las reglas lo comprueben.
+async function entrarConCodigo(cod) {
+  const col = NUBE.db.collection('grupos'), miembros = firebase.firestore.FieldValue.arrayUnion(NUBE.user.uid);
+  const c = await NUBE.db.collection('codigos').doc(cod).get().catch(e => { if (e.code === 'permission-denied') return { exists: false }; throw e; });
+  if (!c.exists) { await col.doc(cod).update({ miembros }); return cod; }
+  const gid = c.data().gid, b = NUBE.db.batch();
+  b.set(col.doc(gid).collection('entradas').doc(NUBE.user.uid), { codigo: cod }); b.update(col.doc(gid), { miembros });
+  await b.commit(); return gid;
+}
 async function unirseGrupo(texto) {
-  const gid = limpiarCodigo(texto);
-  if (gid.length !== 8) return avisoNube('El código tiene 8 letras y números (por ejemplo ABCD-2345).');
-  if ((NUBE.misGrupos || []).some(g => g.id === gid)) { NUBE.msg = ''; return cambiarGrupo(gid); } // ya estás: solo cambiar
+  const cod = limpiarCodigo(texto);
+  if (cod.length !== 8) return avisoNube('El código tiene 8 letras y números (por ejemplo ABCD-2345).');
+  const ya = grupoMio(cod); if (ya) { NUBE.msg = ''; return cambiarGrupo(ya.id); } // ya estás: solo cambiar
   if (!navigator.onLine) return avisoNube(SIN_RED);
-  await entrarEn(gid, NUBE.db.collection('grupos').doc(gid).update({ miembros: firebase.firestore.FieldValue.arrayUnion(NUBE.user.uid) }),
-    e => e.code === 'unavailable' ? SIN_RED : 'Ese código no existe. Revísalo con quien te lo pasó.');
+  await entrarEn(cod, entrarConCodigo(cod),
+    e => e.code === 'unavailable' ? SIN_RED : 'Ese código no existe o ya no vale. Pide el de ahora a quien te lo pasó.');
+}
+// (v207) Solo quien creó el grupo: código nuevo y, con `uid`, esa persona fuera. Las dos cosas a la vez, o ninguna.
+async function cambiarCodigo(uid) {
+  const g = NUBE.grupo; if (!soyCreador(g) || NUBE.ocupado || uid === NUBE.user.uid) return;
+  const n = uid ? perfilDe(uid).nombre : '';
+  if (!await confirmar(uid ? { ic: '👋', titulo: `¿Quitar a ${n} del grupo?`, texto: 'Dejará de ver vuestros planes y marcas. El código cambia a la vez, para que no pueda volver con el de antes.', si: 'Sí, quitar', peligro: true }
+    : { ic: '🔑', titulo: '¿Cambiar el código?', texto: 'Los enlaces y el código que ya hayas mandado dejarán de valer. Quien está en el grupo sigue dentro.', si: 'Sí, cambiar' })) return;
+  const avisa = (titulo, texto) => confirmar({ ic: '🔑', titulo, texto, si: 'Vale', no: '' });
+  if (!navigator.onLine) return avisa('Sin conexión', 'Para esto hace falta internet. No se ha cambiado nada.');
+  const cod = nuevoCodigo(), viejo = codigoDe(g), cods = NUBE.db.collection('codigos'), b = NUBE.db.batch();
+  b.set(cods.doc(cod), { gid: g.id });
+  b.update(NUBE.db.collection('grupos').doc(g.id), { codigoInvitacion: cod, ...(uid ? { miembros: firebase.firestore.FieldValue.arrayRemove(uid) } : {}) });
+  if (viejo !== g.id) b.delete(cods.doc(viejo));
+  NUBE.ocupado = true; repintarNube(); let mal = null;
+  try { await conLimite(b.commit(), 12000); } catch (e) { mal = e; }
+  NUBE.ocupado = false; repintarNube();
+  if (mal) return mal.message === 'tiempo' ? avisa('La conexión va muy lenta', 'Se hará en cuanto responda: verás cambiar el código.') : avisa('No se pudo cambiar', `Prueba otra vez en un rato. (${mal.code || mal.message})`);
+  if (await confirmar({ ic: '🔑', titulo: uid ? `${n} ya no está en el grupo` : 'Código cambiado', texto: `El código nuevo es ${codigoBonito(cod)}. Los de antes ya no valen.`, si: 'Invitar con el nuevo', no: 'Cerrar' })) compartirCodigo();
 }
 async function salirGrupo() {
-  if (!NUBE.grupo || !await confirmar({ ic: '👋', titulo: `¿Seguro que quieres salir de «${NUBE.grupo.nombre}»?`, texto: 'Dejarás de ver sus planes y marcas. Podrás volver con el código del grupo.', si: 'Sí, salir', peligro: true })) return;
+  if (!NUBE.grupo || !await confirmar({ ic: '👋', titulo: `¿Seguro que quieres salir de «${NUBE.grupo.nombre}»?`, texto: `Dejarás de ver sus planes y marcas. Podrás volver con el código del grupo.${soyCreador(NUBE.grupo) ? ' Lo creaste tú: mientras estés fuera, nadie podrá cambiar el código ni quitar a nadie. Apúntate el código.' : ''}`, si: 'Sí, salir', peligro: true })) return;
   const gid = NUBE.grupo.id;
+  if (NUBE.offGrupo) { NUBE.offGrupo(); NUBE.offGrupo = null; } // antes de salir: si no, avisaría de que te han quitado
   try { await conLimite(NUBE.db.collection('grupos').doc(gid).update({ miembros: firebase.firestore.FieldValue.arrayRemove(NUBE.user.uid) }), navigator.onLine ? 8000 : 300); } catch {} // (v191) sin red se envía al volver
-  if (NUBE.offGrupo) { NUBE.offGrupo(); NUBE.offGrupo = null; }
   dejarMarcas(); NUBE.grupo = null; try { localStorage.removeItem(K_GRUPO); } catch {}
   const otro = (NUBE.misGrupos || []).find(x => x.id !== gid);
   if (otro) seguirGrupo(otro.id);
@@ -214,7 +257,7 @@ async function salirGrupo() {
 }
 async function compartirCodigo() {
   const g = NUBE.grupo; if (!g) return;
-  const txt = `Únete a «${g.nombre}» en Escapadas: ${enlaceGrupo(g)}\nEntra con Google y toca «Unirme». Si te pide un código: ${codigoBonito(g.id)}`;
+  const txt = `Únete a «${g.nombre}» en Escapadas: ${enlaceGrupo(g)}\nEntra con Google y toca «Unirme». Si te pide un código: ${codigoBonito(codigoDe(g))}`;
   try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(txt); alert('Copiado. Pégalo en WhatsApp.'); } catch { prompt('Copia este mensaje:', txt); }
 }
@@ -244,20 +287,24 @@ function subirMarca(id) {
 function seguirMarcas(gid) {
   dejarMarcas();
   NUBE.offMarcas = NUBE.db.collection('grupos').doc(gid).collection('marcas').onSnapshot(q => {
-    const porSitio = {}, mias = {}, todas = [];
+    const mias = {}; NUBE.marcasTodas = [];
     q.forEach(d => {
       const m = d.data(); if (!m || !m.uid || !m.sitioId) return;
       if (m.uid === NUBE.user.uid) mias[m.sitioId] = m;
-      if (vacia(m)) return;
-      const sid = UNIDOS[m.sitioId] || m.sitioId, ya = (porSitio[sid] = porSitio[sid] || {})[m.uid];
-      if (!ya || (m.actualizado || 0) > (ya.actualizado || 0)) porSitio[sid][m.uid] = m;
-      todas.push(m);
+      if (!vacia(m)) NUBE.marcasTodas.push(m);
     });
-    NUBE.marcasGrupo = porSitio;
-    NUBE.recientes = todas.sort((a, b) => (b.actualizado || 0) - (a.actualizado || 0)).slice(0, 12);
-    sincronizarMias(mias);
-    refrescarVista();
+    juntarMarcas(); sincronizarMias(mias); refrescarVista();
   }, () => {});
+}
+// (v207) Solo cuentan las de quien está en el grupo: las de quien ya no está salían con «…».
+function juntarMarcas() {
+  const porSitio = {}, ms = (NUBE.grupo && NUBE.grupo.miembros) || [], l = (NUBE.marcasTodas || []).filter(m => ms.includes(m.uid));
+  for (const m of l) {
+    const sid = UNIDOS[m.sitioId] || m.sitioId, ya = (porSitio[sid] = porSitio[sid] || {})[m.uid];
+    if (!ya || (m.actualizado || 0) > (ya.actualizado || 0)) porSitio[sid][m.uid] = m;
+  }
+  NUBE.marcasGrupo = porSitio;
+  NUBE.recientes = l.sort((a, b) => (b.actualizado || 0) - (a.actualizado || 0)).slice(0, 12);
 }
 function dejarMarcas() {
   if (NUBE.offMarcas) { NUBE.offMarcas(); NUBE.offMarcas = null; }
@@ -268,7 +315,7 @@ function dejarMarcas() {
   if (NUBE.offRevision) { NUBE.offRevision(); NUBE.offRevision = null; }
   dejarPropios();
   NUBE.dispo = {}; NUBE.coment = {}; NUBE.revision = {}; if (typeof aplicarRevision === 'function') aplicarRevision();
-  NUBE.planes = [];
+  NUBE.planes = []; NUBE.planesTodos = []; NUBE.marcasTodas = [];
   NUBE.marcasGrupo = {}; NUBE.recientes = []; NUBE.sincronizado = false;
 }
 // Junta lo del móvil con lo de la nube: gana lo más reciente de cada sitio.
@@ -378,9 +425,6 @@ function viewNube() {
       <button data-nube="unirse" ${NUBE.ocupado ? 'disabled' : ''}>Unirme con código</button>
       <input id="nombre-grupo" aria-label="Nombre del grupo nuevo (p. ej. Hermanos)" placeholder="Nombre del grupo nuevo (p. ej. Hermanos)" maxlength="60">
       <button class="sec" data-nube="crear" ${NUBE.ocupado ? 'disabled' : ''}>Crear grupo</button></details>`;
-  // (v150) Los planes, antes del pasaporte; y si aún no hay nadie más en el grupo, el código para invitar también.
-  const invitar = `<div class="card"><div class="muted">Código para invitar</div><div class="codigo">${esc(codigoBonito(g.id))}</div>
-      <button class="sec" data-nube="compartir">📤 Pasar el código</button></div>`;
   return grupoNuevoHTML({ yo, aviso: aviso + invitacionHTML(), g, ms, mis, otros });
 }
 document.addEventListener('click', e => {
@@ -398,4 +442,6 @@ document.addEventListener('click', e => {
   else if (a === 'unirse') unirseGrupo(val('codigo'));
   else if (a === 'compartir') compartirCodigo();
   else if (a === 'salirgrupo') salirGrupo();
+  else if (a === 'codigonuevo') cambiarCodigo();
+  else if (a === 'quitar') cambiarCodigo(b.dataset.uid);
 });

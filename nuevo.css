@@ -142,6 +142,9 @@
 /* (v193) lo que se abre por enlace no queda debajo del título pegado de su semana */
 details.ev-sem [id^="f-"] { scroll-margin-top: calc(var(--cab-h, 56px) + 4.2rem); }
 .gr-te { background: #ffd400; } .gr-te p { margin: 0 0 12px; font-weight: 600; } .gr-te .gr-te-i { margin: 12px 0 0; font-size: .88rem; } .gr-te-b { display: flex; flex-wrap: wrap; gap: 8px; } [data-nuevo] #view .gr-te-b button { width: auto; min-height: 46px; margin: 0; padding: 0 18px; border: 0; border-radius: 13px; background: var(--ink); color: #ffffff; font-weight: 800; } [data-nuevo] #view .gr-te-b .sec { background: none; color: var(--ink); text-decoration: underline; }
+/* (v207) Personas y código, en Ajustes del grupo (solo quien lo creó) */
+.gr-adm { margin: 14px 0; padding-top: 12px; border-top: 1px solid var(--line); } .gr-adm p { margin: 4px 0 8px; } .gr-adm > button { width: 100%; min-height: 46px; margin: 8px 0 0; }
+.gr-adm-p { display: flex; align-items: center; gap: 10px; padding: 6px 0; } .gr-adm-p > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 700; } .gr-adm-p button { flex: none; width: auto; min-height: 44px; margin: 0; }
 .gr-inv { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--ink); color: #ffffff; }
 .gr-inv small { display: block; font-size: .82rem; } .gr-inv .codigo { display: block; margin: 0; padding: 0; border: 0; background: none; color: #ffffff; font-size: 1.25rem; letter-spacing: .06em; text-align: left; }
 .gr-inv button { flex: none; width: auto; min-height: 46px; margin: 0; padding: 0 18px; border: 0; border-radius: 13px; background: #ffd400; color: var(--ink); font-weight: 800; }

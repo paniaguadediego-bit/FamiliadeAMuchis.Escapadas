@@ -81,7 +81,7 @@ const conNube = async (p, uid, nombre) => p.evaluate(async ([uid, nombre]) => {
         set: (d, o) => { D[ruta + '/' + id] = o && o.merge ? { ...(D[ruta + '/' + id] || {}), ...cl(d) } : cl(d); emit(); return espera(() => 0); }, delete: () => { delete D[ruta + '/' + id]; emit(); return espera(() => 0); },
         update: u => espera(() => { const d = D[ruta + '/' + id]; if (!d) throw Object.assign(new Error('no'), { code: 'permission-denied' });
           for (const [k0, v] of Object.entries(u)) { const ps = k0.split('.'), k = ps.pop(), o = ps.reduce((a, x) => (a[x] = a[x] || {}), d); if (v && v.del) delete o[k]; else o[k] = v && v.u ? [...new Set([...(o[k] || []), v.u])] : v && v.r ? (o[k] || []).filter(x => x !== v.r) : v; } emit(); }) }) }; };
-  NUBE.db = { collection: col }; NUBE.estado = 'lista'; NUBE.user = { uid, email: 'prueba@ejemplo.org' }; NUBE.perfil = { nombre, emoji: '🌋', color: '#d97706' }; D['perfiles/' + uid] = NUBE.perfil; NUBE.miembros = {}; NUBE.grupo = null; NUBE.misGrupos = [];
+  NUBE.db = { collection: col, batch: () => { const l = []; return { set: (r, d) => l.push(() => r.set(d)), update: (r, d) => l.push(() => r.update(d)), delete: r => l.push(() => r.delete()), commit: () => espera(() => 0).then(async () => { for (const f of l) await f(); }) }; } }; NUBE.estado = 'lista'; NUBE.user = { uid, email: 'prueba@ejemplo.org' }; NUBE.perfil = { nombre, emoji: '🌋', color: '#d97706' }; D['perfiles/' + uid] = NUBE.perfil; NUBE.miembros = {}; NUBE.grupo = null; NUBE.misGrupos = [];
   await buscarGrupo(); render();
 }, [uid, nombre]);
 // Pestaña de abajo si existe (finde, explorar, eventos, grupo); si no, la vista (sitios, mapa, tiempo, cine, teatro, mas).

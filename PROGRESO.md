@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v207 · Cambiar el código del grupo y quitar a alguien (2026-12-31)
+- Grupo → ⚙️ Ajustes del grupo → «Personas y código»: solo lo ve quien creó el grupo (pedido del usuario). Al quitar a alguien, el código cambia a la vez.
+- Los enlaces y el código de antes dejan de valer; quien está dentro sigue dentro. Si te quitan, la app lo dice y tus marcas siguen en tu móvil.
+- Las marcas, los votos y los planes de quien ya no está dejan de salir (antes, con «…»).
+- Reglas nuevas: `codigos/{código}` y `grupos/{gid}/entradas/{uid}`; 30 casos en el emulador. Prueba nueva: `codigo_grupo.js`.
+
 ## v206 · Auditoría: datos raros y eventos repetidos (2026-12-31)
 - Votar fechas: lo que llega del grupo se revisa antes de pintarlo (`planLimpio`) y las reglas de Firestore solo admiten fechas de verdad y votos en lista. Antes, una app manipulada de alguien del grupo podía ejecutar código en los demás móviles.
 - Pegar una ubicación con un «%» suelto ya no da error.

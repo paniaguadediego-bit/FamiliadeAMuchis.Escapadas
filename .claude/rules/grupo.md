@@ -17,7 +17,7 @@ paths:
   En el grupo: `grupos/{gid}/marcas/{uid}_{id}`. Quitar = subirla vacía, nunca borrar el documento (`esc.borradas`).
   Al conectar gana lo más reciente (`sincronizarMias`). Las de todos por `onSnapshot` → `NUBE.marcasGrupo`.
 - Firestore: `perfiles/{uid}` {nombre, emoji, color} · `grupos/{gid}` {nombre, codigoInvitacion, miembros, creadoPor, creado,
-  icono} (el id ES el código de 8 caracteres de `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`; uno se añade a sí mismo) ·
+  icono} (al crearlo, el id ES el código de 8 caracteres de `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`; uno se añade a sí mismo) ·
   subcolecciones `marcas`, `planes` {sitioId, destino, fecha, hasta, nota, propone, apuntados, planB, opciones, votos},
   `disponibilidad/{uid}` {si, no: claves 'AAAA-MM-DD' o 'AAAA-MM-DDT' (tarde)}, `comentarios` {planId, uid, texto ≤300},
   `sitios` (del grupo; solo el autor edita), `revision`. Varios grupos: `NUBE.misGrupos`, `cambiarGrupo`, `esc.grupo`.
@@ -27,6 +27,8 @@ paths:
 - Tocar un plan en la agenda abre su ventana (`planVisto`, `pintarPlanVisto`, `[data-verplan]`): votar, comentar, plan B, cancelar. Va la primera de `<body>`.
 - Icono de cada persona (v195): `av-<clave>` en el campo `emoji` del perfil (máximo 16 letras, lo exigen las reglas) o un emoji de antes; se pinta siempre con `iconoDe(persona)`, nunca con `esc(emoji)`. El color es el aro de `carita`.
 - Invitar (v192): enlace `#g=CÓDIGO~Nombre` (`enlaceGrupo`, `recibirInvitacion`); queda en `esc.invita` hasta unirse y siempre pide tocar «Unirme» (`invitacionHTML`). El nombre viene del enlace: se escapa.
+- Código y expulsar (v207): solo `creadoPor` (`soyCreador`, `cambiarCodigo`); quitar a alguien cambia SIEMPRE el código, en el mismo `batch`. El id del grupo no cambia: para enseñar o comparar el código, `codigoDe(g)` y `grupoMio(cod)`, nunca `g.id`.
+  `codigos/{código}` {gid} solo existe si se cambió; para entrar con él se escribe `grupos/{gid}/entradas/{uid}` {codigo} y las reglas lo comparan con el vigente. A quien quitan, `fueraDelGrupo`. Marcas y planes de quien no está se filtran en `juntarMarcas` y `montarPlanes`. Prueba: `pruebas/codigo_grupo.js`.
 - Lo que llega de Firestore no se da por bueno (v206): los planes pasan por `planLimpio` y todo se pinta con `esc`. Prueba: `pruebas/datos_raros.js`.
 - Planes: proponer (al enviarlo, la pantalla va hasta él: `ensenarPlan`; crear grupo o unirse, con `entrarEn`, avisa sin red) (con plan B 🅱️ y hasta 3 fechas para votar 🗳️), apuntarse, comentar; 💫 mejor día según 👍/🙅;
   vísperas 🌆 y puentes; aviso «🌧️ El tiempo pinta mal» con plan B o ideas.
