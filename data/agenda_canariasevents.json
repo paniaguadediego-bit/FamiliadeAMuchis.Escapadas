@@ -1,6 +1,6 @@
 {
 "fuente": "Canarias Events · canarias.events",
-"actualizado": "2026-12-31T07:09Z",
+"actualizado": "2026-12-31T15:32Z",
 "eventos": [
 {
 "id": "ce-b014d72a-ii-bel-n-participativo-del-municipio",
@@ -829,6 +829,24 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-23T01:19:47",
 "visto": "2026-12-23"
+},
+{
+"id": "ce-d07e778c-gran-fiesta-de-fin-de-a-o-plaza-buganvilla-de-l",
+"nombre": "Gran Fiesta de Fin de Año Plaza Buganvilla de Los Gigantes",
+"desde": "2026-12-31",
+"hasta": "2027-01-01",
+"lugar": "Plaza Buganvilla Los Gigantes",
+"municipio": "Santiago del Teide",
+"categoria": "fiestas",
+"extracto": "Celebración de fin de año en la Plaza Buganvilla de Los Gigantes para despedir 2026 y dar la bienvenida a 2027. Actuaciones de Too Close, Orquesta Tropin, Grupo Paraíso, Maraury Band, DJ Marcos Gorrín y DJ Dreams. De 19:00 a 06:00.",
+"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/990370114_1193163323305007_2809886119421173161_n-MUckY2vq4yBlT54nV6xQr3v7x3rUEJ.png",
+"url": "https://canarias.events/es/tenerife/event/d07e778c-gran-fiesta-de-fin-de-a-o-plaza-buganvilla-de-los-gigantes/",
+"lat": 28.26833,
+"lon": -16.80697,
+"aprox": true,
+"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
+"lm": "2026-12-31T09:26:33",
+"visto": "2026-12-31"
 },
 {
 "id": "ce-140a1ca0-gran-fiesta-de-fin-de-a-o-en-santiago-del-teide",

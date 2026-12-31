@@ -1,6 +1,6 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-31T07:19Z",
+"actualizado": "2026-12-31T15:34Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
@@ -56,22 +56,6 @@
 "visto": "2026-12-09"
 },
 {
-"id": "rv-oro-gratuitos-2026",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "𝐂𝐚𝐦𝐩𝐚𝐦𝐞𝐧𝐭𝐨𝐬 Gratuitos 𝐝𝐞 𝐍𝐚𝐯𝐢𝐝𝐚𝐝 𝐞𝐧 𝐋𝐚 𝐎𝐫𝐨𝐭𝐚𝐯𝐚 2026",
-"url": "https://www.laorotava.es/es/agenda/gratuitos-2026",
-"desde": "2026-12-23",
-"categoria": "otros",
-"hasta": "2026-12-31",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.laorotava.es/sites/default/files/agenda/WhatsApp-Image-2026-11-20-at-14.23.40.jpeg",
-"lat": null,
-"lon": null,
-"visto": "2026-11-28"
-},
-{
 "id": "rv-ade-26212",
 "municipio": "Adeje",
 "clase": "agenda",
@@ -120,22 +104,6 @@
 "visto": ""
 },
 {
-"id": "rv-oro-campanadas-2027",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Campanadas 2027",
-"url": "https://www.laorotava.es/es/agenda/campanadas-2027",
-"desde": "2026-12-31",
-"categoria": "otros",
-"hasta": "2026-12-31",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.laorotava.es/sites/default/files/agenda/CARTEL_2.jpeg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-05"
-},
-{
 "id": "rv-tac-16078",
 "municipio": "Tacoronte",
 "clase": "noticia",
@@ -166,6 +134,22 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-21"
+},
+{
+"id": "rv-tac-16091",
+"municipio": "Tacoronte",
+"clase": "noticia",
+"titulo": "ÚLTIMA HORA | La Gran FIESTA DE FIN DE AÑO se traslada al interior de la PLAZA DE LA ESTACIÓN por previsión de lluvias",
+"url": "https://www.tacoronte.es/ultima-hora-la-gran-fiesta-de-fin-de-ano-se-traslada-al-interior-de-la-plaza-de-la-estacion-por-prevision-de-lluvias/",
+"desde": "2027-01-01",
+"categoria": "fiestas",
+"hasta": "2027-01-01",
+"lugar": "",
+"extracto": "La previsión meteorológica para las próximas horas anuncia lluvias en la cara norte de la Isla. Ante esta situación, la Concejalía de Fiestas ha decidido trasladar la GRAN FIESTA DE FIN DE AÑO al espacio conocido como «La Cúpula» de la…",
+"foto": "https://www.tacoronte.es/wp-content/uploads/2026/12/Gran-Fiesta-de-Fin-de-Ano-Tacoronte-2026-1024x576.png",
+"lat": null,
+"lon": null,
+"visto": "2026-12-31"
 },
 {
 "id": "rv-can-48055",
@@ -776,22 +760,6 @@
 "lat": 28.052973,
 "lon": -16.713093,
 "visto": "2026-11-28"
-},
-{
-"id": "rv-oro-bonos-consumo-en-la-orotava",
-"municipio": "La Orotava",
-"clase": "agenda",
-"titulo": "Bonos Consumo en La Orotava",
-"url": "https://www.laorotava.es/es/agenda/bonos-consumo-en-la-orotava",
-"desde": "2027-09-09",
-"categoria": "otros",
-"hasta": "2027-09-09",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.laorotava.es/sites/default/files/agenda/WhatsApp-Image-2026-09-09-at-12.26.43.jpeg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-29"
 },
 {
 "id": "rv-gui-marca-gastronomica-y-producto-local-raiz-del-valle",
