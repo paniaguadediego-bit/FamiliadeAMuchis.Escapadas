@@ -119,7 +119,7 @@ function avisoTiempo(p) {
 // Ideas de plan B para ese día: que encajen con el tiempo, cerca del plan A; primero bajo techo y lo que el grupo quiere.
 function ideasB(p, n = 3) {
   const a = sitio(p.sitioId); if (!a) return [];
-  return SITIOS.filter(x => x.id !== a.id && !x.cerrado && x.tipo !== 'evento' && enIsla(x) && tiempoDe(zonaDe(x), p.fecha) && tiempoVale(x, p.fecha).ok)
+  return SITIOS.filter(x => x.id !== a.id && !x.cerrado && !(x.cierre && x.cierre.dias.includes(p.fecha)) && x.tipo !== 'evento' && enIsla(x) && tiempoDe(zonaDe(x), p.fecha) && tiempoVale(x, p.fecha).ok)
     .map(x => [x, kmEntre([a.lat, a.lon], [x.lat, x.lon]) - (x.tipo === 'museo' ? 8 : 0) - 4 * (typeof ganas === 'function' ? ganas(x.id) : 0)])
     .sort((u, v) => u[1] - v[1]).slice(0, n).map(([x]) => x);
 }

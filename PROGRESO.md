@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v212 · Senderos cerrados, con permiso o con día de cierre (2026-12-31)
+- 9 senderos con «Tramos cerrados», según la lista de Tenerife ON del 29-12-2026: GR-131, PR-TF 35, 40, 56, 69 y 70, SL-TF 26 y 81 y Viñátigos Centenarios (este, cerrado por viento).
+- Campo `cierre` con días: control del muflón el 21, 27, 28 y 29 de enero de 2027 (BOC 258, anuncio 4566). Se quita solo.
+- Avisos de permiso: Teide (PNT 07, 09, 10, 23 y 28), El Pijaral, Monte Aguirre, Infierno y Masca. Cruz del Carmen: cuatro senderos con reserva desde el 15-12-2026, sin saber cuáles (aviso en los 7 que salen de ahí).
+- `senderos_cabildo.py` ya no borra los avisos puestos a mano al rehacer los senderos.
+
 ## v211 · Sitios cerrados, horarios y accesos (2026-12-31)
 - Campo nuevo `cerrado`: Benijo (desde julio de 2024), Las Gaviotas (3-6-2026), Punta de Teno (29-10-2026) y Mirador de La Centinela. Se ve sin abrir la ficha y la app ya no los propone (Explorar y plan B).
 - Avisos de acceso: Tabaiba, Barranco de Ruiz, Molino de las Pencas, Rambla de Castro, Los Guíos, Abama, Agua de Dios. Masca: los días que abre no coinciden entre fuentes, se quita el dato de la v210.

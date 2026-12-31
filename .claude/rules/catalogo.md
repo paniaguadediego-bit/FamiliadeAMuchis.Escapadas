@@ -13,8 +13,9 @@ paths:
 `{id, municipio, nombre, tipo, lat, lon, desc, fuente, url, verificar?, aprox?, matricula?, dificultad?, acceso?, ninos?, destacado?,
 cuando?, cuandoTxt?, km?, desnivel?, circular?}`, un objeto por línea. `circular` lo decide el trazado, no la modalidad del Cabildo (v196).
 - `id` corto, sin tildes, ESTABLE (las marcas van por id). `municipio`: uno de los 31. `desc`: redacción propia, 1-3 frases.
-- `cerrado: true` (v211): cerrado al público por ahora. Sale «Cerrado por ahora» sin abrir la ficha, y ni Explorar ni el plan B lo proponen; el motivo y desde cuándo, en `verificar`. Quitarlo al reabrir.
-- Dónde mirar cierres: playas, `https://www3.gobiernodecanarias.org/sanidad/scs/MapaPlayasWeb/playa.xhtml?codigo=20261564` (año + 1521 a 1572, por orden de municipio; robots lo permite, con pausas; Benijo no está en ese censo). Senderos: tenerifeon.es responde con el control de Cloudflare a los lectores automáticos: NO leerla, mirarla a mano.
+- `cerrado: true` (v211): cerrado al público por ahora. Sale «Cerrado por ahora» sin abrir la ficha, y ni Explorar ni el plan B lo proponen; el motivo y desde cuándo, en `verificar`. Quitarlo al reabrir. En senderos, `cerrado: "tramos"` (v212): sale «Tramos cerrados».
+- `cierre: {dias: [AAAA-MM-DD, en orden], txt}` (v212): cierre con día fijo; sale con 📅 y se quita solo al pasar el último día. El plan B no lo propone esos días.
+- Dónde mirar cierres: playas, `https://www3.gobiernodecanarias.org/sanidad/scs/MapaPlayasWeb/playa.xhtml?codigo=20261564` (año + 1521 a 1572, por orden de municipio; robots lo permite, con pausas; Benijo no está en ese censo). Senderos: tenerifeon.es responde con el control de Cloudflare a los lectores automáticos: NO leerla, mirarla a mano. Su lista, copiada con fecha, en `https://sitiosdeinteres.es/senderos-cerrados` (robots lo permite). Cierres por muflón y permisos: BOC. `senderos_cabildo.py` conserva los avisos puestos a mano.
 - `verificar`: SIEMPRE un texto con lo que hay que comprobar (se ve entero en la ficha); si no hay nada, no se pone. Escrito para quien va a ir, no notas de la revisión (lo comprueba `coherencia.js`). `acceso`: una línea corta, sale con 🚗. `aprox`: punto aproximado.
 - Tipos: `sendero` 🥾, `playa` 🏖️, `mirador` 👀, `pueblo` 🏘️, `museo` 🏛️, `naturaleza` 🌳, `guachinche` 🍷, `restaurante` 🍽️,
   `evento` 🎟️, `curioso` ✨.

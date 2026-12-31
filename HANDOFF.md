@@ -1,11 +1,12 @@
 # HANDOFF · FamiliadeAMuchis · Escapadas
 
 ## Estado
-PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v211**, en `main` y en la rama
+PWA de escapadas por Tenerife (HTML/CSS/JS puro + Firebase), publicada en GitHub Pages. Versión **v212**, en `main` y en la rama
 `claude/claude-md-s1-1yc1xi`. Tarea cerrada: no queda código a medias. El juego de la finca lleva 3 de sus 4 fases; la 4.ª (combates) está ⏸️ **en pausa**
 por decisión del usuario, que pidió que se lo recordáramos más adelante.
 
 ## Hecho en esta sesión (lo último; v170-v198 y el detalle, en `PROGRESO.md`)
+- **v212** Senderos: `cerrado: "tramos"` en 9 (⏰ repasar cada mes; Viñátigos y los PR-TF 69 y 70, los primeros) y `cierre` con días. Falta saber qué cuatro senderos de Cruz del Carmen piden reserva. Prueba: `pruebas/cerrados.js`.
 - **v211** Campo `cerrado` en 4 sitios (⏰ repasar cada pocos meses: Benijo, Las Gaviotas, Punta de Teno, La Centinela) y horarios. Prueba: `pruebas/cerrados.js`.
 - **v210** Primera tanda de sitios por verificar (51 de 237; quedan 201 avisos). ⏰ En marzo de 2027, mirar si ha reabierto la TF-445 y quitar el aviso de `punta-teno` y `sen-pr-tf-51`.
 - **v209** Las fotos de eventos pasados se borran del móvil (`limpiarMinis`, `app.js`). Prueba: `pruebas/limpiar_minis.js`.
@@ -29,7 +30,7 @@ Recordar al usuario que los combates están en pausa y preguntarle si los retoma
   Guía de Isora (contar antes los eventos por municipio en `data/agenda*.json` y `data/revision.json`, y mirar el `robots.txt` antes de la primera lectura).
 
 ## Decisiones abiertas (esperan al usuario)
-- De la auditoría (31-12-2026), contadas y sin decidir: 202 sitios con ⚠️ VERIFICAR (97 guachinches, 42 fiestas del BOC y el resto, consejos útiles); Vilaflor sin eventos.
+- De la auditoría (31-12-2026), contadas y sin decidir: 232 sitios con ⚠️ VERIFICAR (97 guachinches, 42 fiestas del BOC y el resto, consejos útiles); Vilaflor sin eventos.
 - Cuándo retomar los combates. Si quiere un aviso con fecha, tiene que decir el día.
 - Sixtolo: solo consta la frase de los coyotes (la dice Yeray). Si pasa otras, se añaden.
 - Que el grupo vea las fotos propias: habría que subirlas a la nube. No hacerlo sin que lo pida.
@@ -62,7 +63,7 @@ El usuario usa la app en su Android (mandó una captura de Eventos el 26-12-2026
 - Maquetas A/B/C del rediseño (enlace en `IDEAS.md`): no borrarlas.
 
 ## Verificación
-Última pasada (v211): 66 pruebas, lectores y modo avión, bien. Reglas: emulador oficial (`cloud-firestore-emulator-v1.19.8.jar` de storage.googleapis.com, con `java -jar … --rules firebase/firestore.rules` y peticiones REST).
+Última pasada (v212): 66 pruebas, lectores y modo avión, bien. Reglas: emulador oficial (`cloud-firestore-emulator-v1.19.8.jar` de storage.googleapis.com, con `java -jar … --rules firebase/firestore.rules` y peticiones REST).
 ```bash
 node pruebas/coherencia.js            # versiones, documentos y datos (1 segundo)
 ls pruebas/*.js | grep -v "comun\|fotos_red" | xargs -P 7 -I{} sh -c 'timeout 170 node {} >/tmp/s.$$ 2>&1 && ! grep -q "❌" /tmp/s.$$ && echo "ok {}" || { echo "MAL {}"; grep "❌" /tmp/s.$$; }'
@@ -72,4 +73,4 @@ for w in eventos lagenda noticias cine; do gh api "repos/paniaguadediego-bit/Fam
 ```
 Modo avión: la prueba usada no está en el repo (`comun.js` bloquea el service worker). Con Playwright: abrir con el service worker permitido, recargar, `setOffline(true)`,
 recargar y comprobar que `SITIOS` y las agendas cargan sin errores.
-En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v211.
+En el móvil: tu botón de arriba a la derecha, abajo del todo, debe poner v212.

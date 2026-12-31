@@ -76,7 +76,8 @@ def main():
         p, g = f['properties'], f['geometry']
         cs = g['coordinates'] if g['type'] == 'LineString' else [c for parte in g['coordinates'] for c in parte]
         lineas[(p.get('itinerario_matricula') or '', p.get('itinerario_nombre') or '')] = cs
-    sitios = [s for s in json.load(open(os.path.join(REPO, 'data', 'sitios.json'))) if not s['id'].startswith('sen-')]
+    todos = json.load(open(os.path.join(REPO, 'data', 'sitios.json')))
+    sitios, antes = [s for s in todos if not s['id'].startswith('sen-')], {s['id']: s for s in todos}
     nuevos, trazos, ids = [], {}, set()
     for r in filas:
         if r['itinerario_clase'] != 'Sendero' or r['itinerario_modalidad'] not in ('Lineal', 'Circular'):
@@ -103,6 +104,9 @@ def main():
                        'circular': circ, 'km': km, 'desnivel': sube, 'matricula': mat})
         trazos[id_] = [[round(p[1], 5), round(p[0], 5)] for p in simplifica([c[:2] for c in cs], 0.00025)]
         repasa(nuevos[-1], trazos[id_])
+        for k in ('verificar', 'acceso', 'cerrado', 'cierre'):  # (v212) lo puesto a mano no se pierde al rehacer
+            if k in antes.get(id_, {}):
+                nuevos[-1][k] = antes[id_][k]
     with open(os.path.join(REPO, 'data', 'sitios.json'), 'w') as fh:
         fh.write('[\n' + ',\n'.join('  ' + json.dumps(s, ensure_ascii=False) for s in sitios + nuevos) + '\n]\n')
     with open(os.path.join(REPO, 'data', 'senderos.json'), 'w') as fh:

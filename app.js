@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v211';
+const VERSION = 'v212';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -301,7 +301,7 @@ function subFicha(s) {
     if (f && f[0] < hoyISO() && f[1] > hoyISO()) return ['abierto ' + hastaTxt(f), muniCorto(s.municipio)].filter(Boolean).join(' · '); // (v148) ya empezó: su primer día no dice nada
     if (f) return [new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long' }), hastaTxt(f), muniCorto(s.municipio)].filter(Boolean).join(' · ');
   }
-  if (s.tipo === 'sendero' && s.km) return `${String(s.km).replace('.', ',')} km · +${s.desnivel} m · ${muniCorto(s.municipio)}`; // (v180) lo que se mira para elegir ruta
+  if (s.tipo === 'sendero' && s.km) return `${s.cerrado ? 'Tramos cerrados · ' : ''}${String(s.km).replace('.', ',')} km · +${s.desnivel} m · ${muniCorto(s.municipio)}`; // (v180) lo que se mira para elegir ruta
   return `${s.cerrado ? 'Cerrado por ahora · ' : ''}${tipoNom(s.tipo)} · ${s.municipio}`; // (v211) se sabe sin abrir la ficha
 }
 // (v78) Notas abiertas con «📝 Añadir nota» (aún vacías).
@@ -351,7 +351,7 @@ function cuerpoHTML(s) {
       ${s.tipo === 'sendero' ? senderoHTML(s) : ''}
       ${datos.length ? `<div class="datos">${datos.map(d => `<span>${d}</span>`).join('')}</div>` : ''}
       
-      ${verificarHTML(s)}
+      ${s.cierre && s.cierre.dias[s.cierre.dias.length - 1] >= hoyISO() ? `<p class="ver-txt cierre-txt">📅 ${esc(s.cierre.txt)}.</p>` : ''}${verificarHTML(s)}
       ${irHTML(s)}
       ${grupoEnFicha(s.id)}
       <div class="marcas">${Object.entries(ESTADOS).map(([k, [ic, n]]) => `<button class="${e === k ? 'on' : ''}" data-est="${k}" data-id="${esc(s.id)}">${ic} ${n}</button>`).join('')}</div>
