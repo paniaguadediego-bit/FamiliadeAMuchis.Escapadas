@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v208';
+const VERSION = 'v209';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -79,7 +79,7 @@ Promise.all([...AG_ARCHIVOS.map(([, f]) => fetch(`data/${f}.json`).then(r => r.j
   const rev = res.pop(); res.forEach((d, i) => { if (d) AGENDAS[AG_ARCHIVOS[i][0]] = d; });
   const t = AGENDAS.tenerife; AGENDA_INFO = t && { fuente: t.fuente, actualizado: t.actualizado };
   if (rev) cargarRevision(rev); else cargarAgenda(t, 'tenerife'); // las dos juntan todas las agendas una vez
-  AGENDAS_LISTAS = true; mezclarSitios(); render();
+  AGENDAS_LISTAS = true; mezclarSitios(); render(); setTimeout(() => limpiarMinis().catch(() => {}), 8000);
   abrirEnlace(); // (v145) los enlaces a eventos de las agendas: al cargar el catálogo aún no existían
 }));
 // (v118) Eventos: en las listas, su miniatura propia de 160 px (fotos/ev, herramientas/miniaturas_eventos.py); las originales
@@ -87,6 +87,19 @@ Promise.all([...AG_ARCHIVOS.map(([, f]) => fetch(`data/${f}.json`).then(r => r.j
 let MINIS = new Set();
 const miniNombre = id => id.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 90);
 fetch('data/miniaturas.json').then(r => r.json()).then(d => { MINIS = new Set(d || []); renderPronto(); }).catch(() => {});
+// (v209) Las fotos de eventos que ya no están en las agendas se borran de este móvil (la caché `escapadas-fotos` crecía sin parar). Solo las de
+// eventos: fotos/ev y las de la agenda de Turismo; las de los sitios (Wikimedia) y las tuyas (misfotos.js) no se tocan. Sin las listas, no hace nada.
+async function limpiarMinis() {
+  const t = AGENDAS.tenerife; if (!window.caches || !MINIS.size || !(t && (t.eventos || []).length)) return 0;
+  const vivas = new Set([...MINIS].map(x => `/fotos/ev/${miniNombre(x)}.webp`)), fotos = new Set(Object.values(AGENDAS).flatMap(d => (d && d.eventos) || []).map(e => e.foto).filter(Boolean).map(u => { try { return new URL(u).href; } catch { return u; } }));
+  if (!await caches.has('escapadas-fotos')) return 0;
+  const c = await caches.open('escapadas-fotos'); let n = 0;
+  for (const k of await c.keys()) {
+    const u = new URL(k.url), mia = u.origin === location.origin && u.pathname.includes('/fotos/ev/');
+    if (mia ? !vivas.has(u.pathname.slice(u.pathname.indexOf('/fotos/ev/'))) : u.hostname === 'www.webtenerife.com' && !fotos.has(u.href)) { await c.delete(k); n++; }
+  }
+  return n;
+}
 // (v150) Todo evento lleva foto: la suya; si su web no la da, la del sitio donde es o una de su municipio (Wikimedia Commons, y se dice
 // de dónde es: 📍 en la miniatura y su nombre al abrir); y si tampoco, el dibujo de su categoría. Nunca una inventada.
 const fotoPropia = id => MIS_FOTOS[id] || FOTOS[id] || FOTOS_AG[id]; // (v171) la tuya manda (misfotos.js)

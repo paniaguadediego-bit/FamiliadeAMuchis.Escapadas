@@ -1,5 +1,9 @@
 # PROGRESO
 
+## v209 · Fuera las fotos de eventos pasados (2026-12-31)
+- Unos segundos después de abrir, la app borra del móvil las miniaturas y fotos de eventos que ya no están en las agendas (`limpiarMinis`); antes se acumulaban sin límite.
+- No toca las fotos de los sitios, el mapa guardado ni las tuyas; sin las listas cargadas, no borra nada. Prueba nueva: `limpiar_minis.js`.
+
 ## v208 · Explorar, más ligero (2026-12-31)
 - Los municipios y zonas cerrados se rellenan al abrirlos, y el cuerpo de cada ficha de Explorar, también. Se ve igual.
 - En un móvil lento simulado: de 19.477 a 637 elementos y de 0,42 a 0,08 s al entrar. También pesan menos los filtros, la búsqueda y los otros órdenes.
