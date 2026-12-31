@@ -1,6 +1,6 @@
 {
 "fuente": "Turismo de Tenerife · webtenerife.com/agenda",
-"actualizado": "2026-12-26T06:20Z",
+"actualizado": "2026-12-30T06:55Z",
 "eventos": [
 {
 "id": "ag-mientras-seamos-salvajes",
@@ -15,22 +15,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/mientras-seamos-salvajes/",
 "lat": 28.56154,
 "lon": -16.21826,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-oleflamenco-show",
-"nombre": "Olé Flamenco Show",
-"desde": "2026-12-03",
-"hasta": "2026-12-29",
-"lugar": "Calle Fernando López Arvelo, Hotel GF Victoria – Showroom Las Olas, Costa Adeje",
-"municipio": "Adeje",
-"categoria": "teatro",
-"extracto": "Olé Flamenco Show continúa durante diciembre en el Hotel GF Victoria, de Costa Adeje, con una propuesta creada y dirigida por el bailador malagueño Fran Chafino. El",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/ole-flamenco_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/oleflamenco-show/",
-"lat": 28.16028,
-"lon": -16.76694,
 "aprox": true,
 "visto": ""
 },
@@ -79,38 +63,6 @@
 "url": "https://www.webtenerife.com/agenda/2026/12/el-fantasma-de-la-opera/",
 "lat": 28.56154,
 "lon": -16.21826,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-san-silvestre-candelaria-2026",
-"nombre": "San Silvestre Candelaria 2026",
-"desde": "2026-12-26",
-"hasta": "2026-12-26",
-"lugar": "Avenida Marítima de Candelaria",
-"municipio": "Candelaria",
-"categoria": "deporte",
-"extracto": "Candelaria celebra el 26 de diciembre su tradicional San Silvestre, una carrera popular que llena de ambiente deportivo y navideño las calles del municipio. La prueba principal tiene un",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/san-silvestre-candelaria_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/san-silvestre-candelaria-2026/",
-"lat": 28.35128,
-"lon": -16.36978,
-"aprox": true,
-"visto": ""
-},
-{
-"id": "ag-xi-san-silvestre-tejinera",
-"nombre": "XI San Silvestre Tejinera",
-"desde": "2026-12-26",
-"hasta": "2026-12-26",
-"lugar": "Calle José Antonio Rodríguez Amador, 23, San Cristóbal de La Laguna (Canary Islands)",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "deporte",
-"extracto": "Tejina celebrará el 26 de diciembre una nueva edición de su tradicional San Silvestre, una cita deportiva que forma parte de las actividades de final de año de la",
-"foto": "https://www.webtenerife.com/-/media/files/events/2026/12/xi-san-silvestre-tejinera_96dpi.png",
-"url": "https://www.webtenerife.com/agenda/2026/12/xi-san-silvestre-tejinera/",
-"lat": 28.56861,
-"lon": -16.32528,
 "aprox": true,
 "visto": ""
 },
