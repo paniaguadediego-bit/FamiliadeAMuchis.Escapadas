@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v207';
+const VERSION = 'v208';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -315,7 +315,6 @@ function irHTML(s) {
 }
 function fichaHTML(s) {
   const m = marca(s.id), e = m.estado;
-  const datos = [s.km && `🥾 ${String(s.km).replace('.', ',')} km · ⛰️ +${s.desnivel} m${s.circular ? ' · 🔁 circular' : ' · lineal'}`, s.ninos && `🧸 Con niños: ${esc(s.ninos)}`, s.lugar && `📍 ${esc(s.lugar)}`, distTxt(s) && esc(distTxt(s)), s.duracion && `⏱️ ${esc(s.duracion)}`, s.dificultad && `💪 ${esc(s.dificultad)}`, s.acceso && `🚗 ${esc(s.acceso)}`].filter(Boolean);
   const sala = s.tipo === 'evento' && typeof salaFoto === 'function' ? salaFoto(s) : ''; // (v67) foto de su sala, muy suave
   // (v94) Tu marca se ve de un vistazo: tinte y etiqueta (🔖 Quiero ir · ✅ Visitado · ✖️ No me interesa, apagada) y 📅 si hay plan.
   const conPlan = typeof enGrupo === 'function' && enGrupo() && typeof proximosPlanes === 'function' && proximosPlanes().some(p => p.sitioId === s.id);
@@ -324,7 +323,13 @@ function fichaHTML(s) {
   return `<details class="ficha${ct ? cartelCls(s) : fi ? ' fila' : ''} ${e ? 'e-' + e : ''}${conPlan ? ' con-plan' : ''}${sala ? ' con-sala' : ''}" id="f-${esc(s.id)}" data-ficha="${esc(s.id)}" ${abiertas.has(s.id) ? 'open' : ''}${sala ? ` style="--sala:${sala === 'velas' ? 'linear-gradient(100deg, transparent 30%, #f59e0b 75%, #7c2d12)' : `url('${esc(sala)}')`}"` : ''}>
     ${ct ? cartelHTML(s, est) : fi ? `<summary>${filaDentro(s, est)}</summary>` : `<summary>${s.tipo === 'evento' && typeof hojaHTML === 'function' && typeof proximaVez === 'function' && proximaVez(s) ? hojaHTML(proximaVez(s)) : ''}${miniFicha(s)}<span class="nom">${s.tipo === 'evento' ? favIc(s) : ''}${esc(s.nombre)}<small>${esc(subFicha(s))}${distCasa(s) != null ? ` · 📍 ${esc(fmtKm(distCasa(s)))}` : ''}</small></span>
       ${s.tipo === 'evento' && typeof catSello === 'function' ? `<span class="cat-esquina">${catSello(s)}</span>` : ''}<span class="est">${est}</span></summary>`}
-    <div class="cuerpo">
+    ${tab === 'sitios' && !abiertas.has(s.id) ? '<div class="cuerpo" data-vacio></div>' : `<div class="cuerpo">${cuerpoHTML(s)}</div>`}</details>`;
+}
+// (v208) El cuerpo de la ficha, aparte: en Explorar, el de las cerradas no se pinta hasta abrirlas (eran 20.000 elementos).
+function cuerpoHTML(s) {
+  const m = marca(s.id), e = m.estado;
+  const datos = [s.km && `🥾 ${String(s.km).replace('.', ',')} km · ⛰️ +${s.desnivel} m${s.circular ? ' · 🔁 circular' : ' · lineal'}`, s.ninos && `🧸 Con niños: ${esc(s.ninos)}`, s.lugar && `📍 ${esc(s.lugar)}`, distTxt(s) && esc(distTxt(s)), s.duracion && `⏱️ ${esc(s.duracion)}`, s.dificultad && `💪 ${esc(s.dificultad)}`, s.acceso && `🚗 ${esc(s.acceso)}`].filter(Boolean);
+  return `
       ${abiertas.has(s.id) && fotoSrc(s.id) ? `<div class="ficha-foto">${fotoImg(s.id)}${fotoCredito(s.id)}</div>` : fotoSrc(s.id) ? '<div class="ficha-foto" data-pendiente></div>' : ''}
       ${fotoMiaHTML(s)}
       ${cuandoHTML(s)}
@@ -348,7 +353,7 @@ function fichaHTML(s) {
         : `<span class="fuente">📚 ${webDe(s.url) ? `<a href="${esc(webDe(s.url))}" target="_blank" rel="noopener">${esc(s.fuente || s.url)}</a>` : esc(s.fuente || '—')}</span>`}
         <span class="pie-ic">${fotoMiaPie(s)}<button class="ic-b" data-compartir="s:${esc(s.id)}" aria-label="Compartir" title="Compartir">📤</button>${isFinite(s.lat) && s.lat !== null && !s.aprox ? `<button class="ic-b" data-vermapa="${esc(s.id)}" aria-label="Ver en el mapa" title="Ver en el mapa">🗺️</button>` : ''}</span></div>
       ${accionesPropio(s) ? `<div class="acciones">${accionesPropio(s)}</div>` : ''}
-    </div></details>`;
+    `;
 }
 // (v132) Al abrir una ficha tocándola, se queda donde estaba: durante medio segundo se deshace cualquier salto (el navegador
 // reajustando el scroll al crecer la lista, la franja de la semana pegada arriba, la foto al cargar o un repintado del grupo).
@@ -365,14 +370,25 @@ const repintarFicha = id => {
   if (el && s) { el.outerHTML = fichaHTML(s); if (typeof ponerBorrador === 'function') ponerBorrador(); }
   document.querySelectorAll('[data-cuenta]').forEach(c => { c.outerHTML = cuentaHTML(); });
 };
+// (v208) Lo que estaba cerrado se rellena al abrirlo.
+function llenarFicha(d) {
+  const c = d.querySelector('.cuerpo[data-vacio]'), s = c && sitio(d.dataset.ficha); if (!s) return;
+  c.removeAttribute('data-vacio'); c.innerHTML = cuerpoHTML(s); ponerBorrador();
+}
+let MUNI_L = {}; // municipio o zona → sus sitios, de la última pintada
+function llenarMuni(d) {
+  const f = d.querySelector('.fichas[data-vacio]'), l = f && MUNI_L[d.dataset.muni]; if (!l) return;
+  f.removeAttribute('data-vacio'); f.innerHTML = l.map(fichaHTML).join(''); ponerBorrador(); alAparecer(f);
+}
+const muniFichas = (k, ss, abierto) => { MUNI_L[k] = ss; return abierto ? `<div class="fichas">${ss.map(fichaHTML).join('')}</div>` : '<div class="fichas" data-vacio></div>'; };
 document.addEventListener('toggle', e => {
   const d = e.target; if (!d.dataset) return;
   if (d.dataset.ficha) {
-    if (d.open) { abiertas.add(d.dataset.ficha); const ff = d.querySelector('.ficha-foto[data-pendiente]'); if (ff) { ff.removeAttribute('data-pendiente'); ff.innerHTML = fotoImg(d.dataset.ficha) + fotoCredito(d.dataset.ficha); }
+    if (d.open) { abiertas.add(d.dataset.ficha); llenarFicha(d); const ff = d.querySelector('.ficha-foto[data-pendiente]'); if (ff) { ff.removeAttribute('data-pendiente'); ff.innerHTML = fotoImg(d.dataset.ficha) + fotoCredito(d.dataset.ficha); }
       if (Date.now() - toqueSummary < 600) fijarFicha(d.id, d.classList.contains('ct') ? toqueAlto : undefined); }
     else abiertas.delete(d.dataset.ficha);
   }
-  if (d.dataset.muni) { if (d.open) muniAbiertos.add(d.dataset.muni); else muniAbiertos.delete(d.dataset.muni); }
+  if (d.dataset.muni) { if (d.open) { muniAbiertos.add(d.dataset.muni); llenarMuni(d); } else muniAbiertos.delete(d.dataset.muni); }
 }, true);
 document.addEventListener('click', e => {
   const na = e.target.closest('[data-notaabrir]'); if (na) { const id = na.dataset.notaabrir; notasAbiertas.add(id); abiertas.add(id); repintarFicha(id); const t = document.querySelector(`#f-${CSS.escape(id)} textarea.nota`); if (t) t.focus(); return; }
@@ -539,7 +555,7 @@ function viewSitios() {
   if (sinTildes(q).trim() && (orden === 'municipio' || orden === 'zona')) return cab + `<div class="lista-plana">${lista.map(fichaHTML).join('')}</div>`;
   if (orden === 'zona') {
     return cab + zonasOrden().map(([z, Z]) => { const ss = lista.filter(s => zonaNom(s) === z).sort((x, y) => x.nombre.localeCompare(y.nombre, 'es'));
-      return ss.length ? `<details class="muni zona" data-muni="z:${z}" ${filtro || muniAbiertos.has('z:' + z) ? 'open' : ''}><summary class="banner" style="--h:${{ oeste: 25, sur: 40, este: 210, laguna: 345, norte: 130, teide: 8 }[z]}">${fotoImg(({ oeste: 'los-gigantes', sur: 'el-medano', este: 'teresitas', laguna: 'catedral-laguna', norte: 'garachico-caleton', teide: 'teide' })[z], 'banner-foto')}<span class="banner-tx"><span class="banner-ic">${Z.ic}</span><span class="banner-n"><b>${esc(Z.nom)}</b><small>${ss.length} sitios</small></span></span></summary><div class="fichas">${ss.map(fichaHTML).join('')}</div></details>` : ''; }).join('');
+      return ss.length ? `<details class="muni zona" data-muni="z:${z}" ${filtro || muniAbiertos.has('z:' + z) ? 'open' : ''}><summary class="banner" style="--h:${{ oeste: 25, sur: 40, este: 210, laguna: 345, norte: 130, teide: 8 }[z]}">${fotoImg(({ oeste: 'los-gigantes', sur: 'el-medano', este: 'teresitas', laguna: 'catedral-laguna', norte: 'garachico-caleton', teide: 'teide' })[z], 'banner-foto')}<span class="banner-tx"><span class="banner-ic">${Z.ic}</span><span class="banner-n"><b>${esc(Z.nom)}</b><small>${ss.length} sitios</small></span></span></summary>${muniFichas('z:' + z, ss, filtro || muniAbiertos.has('z:' + z))}</details>` : ''; }).join('');
   }
   if (orden !== 'municipio') return cab + `<div class="lista-plana">${lista.map(fichaHTML).join('')}</div>`;
   const grupos = MUNICIPIOS.map(m => [m, lista.filter(s => s.municipio === m)]).filter(g => g[1].length).sort((x, y) => favMuni(y[0]) - favMuni(x[0])); // tu zona, primero
@@ -547,7 +563,7 @@ function viewSitios() {
       <summary class="banner" style="${varsMuni(m)}">${portadaDe(m) ? fotoImg(portadaDe(m), 'banner-foto') : ''}<span class="banner-tx"><span class="banner-ic">${muniTema(m).ic}</span>
         <span class="banner-n"><b>${esc(m)}</b><small>${esc(muniTema(m).lema)}</small></span>
         <span class="n">${filtro ? (v => (v ? `${v} ✅ · ` : '') + ss.length)(ss.filter(s => marca(s.id).estado === 'fuimos').length) : cuentaTicks(ss)}</span>${favMuni(m) ? `<span class="fav-ban" title="En tu zona">📍</span>` : ''}</span></summary>
-      <div class="fichas">${ss.map(fichaHTML).join('')}</div></details>`).join('')}</div>`;
+      ${muniFichas(m, ss, filtro || muniAbiertos.has(m))}</details>`).join('')}</div>`;
 }
 // (v116, pedido del usuario) El «N ✅ · total» de cada municipio no cuenta fiestas/eventos ni senderos (siguen en la lista).
 const cuentaVisto = (v, n) => v ? `${v} ✅ · ${n}` : `${n} sitio${n === 1 ? '' : 's'}`; // (v193) sin visitar nada, «0 ✅ · 8» no se entendía

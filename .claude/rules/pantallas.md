@@ -47,6 +47,7 @@ Desde la v170 hay UN solo diseño y un solo modo (el de antes, con sus modos sen
   la genera `herramientas/palabras_acl.py`).
   Agenda: días de `agendaDias` (sin elegir, hoy y el finde con su puente; al tocar uno, `calSel`, `[data-agsel]`, SOLO ese día), `agendaDiaHTML`, planes con
   `planCartelHTML` y «¿Vamos?» (`data-carrusel="a"`: el formulario sale en ese día y con esa fecha). `ladoX` recuerda lo deslizado de lado.
+- Explorar no pinta lo cerrado (v208): municipios con `muniFichas` → `llenarMuni`, y el cuerpo de la ficha (`cuerpoHTML`) con `llenarFicha`, al abrirse (`toggle`). Quien necesite algo de dentro de una ficha cerrada, que la abra antes.
 - **Explorar** (`viewSitios`): `explorarCab` + `explorarHTML` sin búsqueda ni filtros; si no, lista por municipio (banners con «N ✅ · total» sin eventos ni senderos,
   `cuentaTicks`), por zona u otros órdenes. Panel de «Filtros» (`filtrosHTML`, `exFiltros`): pastillas de tipo y especial, una línea para marcas, grupo y orden, y «Ver N sitios»; lo puesto sale fuera (`.fx`) y se quita de un toque. Senderos: `trazoSVG` con `TRAZOS`.
 - **Fichas** (`fichaHTML`): marcas arriba; ⭐/🧸/nota solo con marca; caritas del grupo; planes; pie con fuente, 📤, 🗺️.

@@ -1,5 +1,10 @@
 # PROGRESO
 
+## v208 · Explorar, más ligero (2026-12-31)
+- Los municipios y zonas cerrados se rellenan al abrirlos, y el cuerpo de cada ficha de Explorar, también. Se ve igual.
+- En un móvil lento simulado: de 19.477 a 637 elementos y de 0,42 a 0,08 s al entrar. También pesan menos los filtros, la búsqueda y los otros órdenes.
+- Prueba nueva: `explorar_ligero.js`.
+
 ## v207 · Cambiar el código del grupo y quitar a alguien (2026-12-31)
 - Grupo → ⚙️ Ajustes del grupo → «Personas y código»: solo lo ve quien creó el grupo (pedido del usuario). Al quitar a alguien, el código cambia a la vez.
 - Los enlaces y el código de antes dejan de valer; quien está dentro sigue dentro. Si te quitan, la app lo dice y tus marcas siguen en tu móvil.
