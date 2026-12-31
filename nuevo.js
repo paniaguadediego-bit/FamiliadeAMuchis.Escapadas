@@ -159,7 +159,7 @@ function explorarCab() {
   return `<div class="sel-f">${selHTML(CARAS_EX, 'sitios', 'Ver los sitios en')}<button data-exfiltros aria-expanded="${exFiltros}" class="sel-b ${exFiltros || n ? 'on' : ''}">Filtros${n ? ` (${n})` : ''}</button></div>`;
 }
 function explorarHTML(lista) {
-  const base = SITIOS.filter(s => enIsla(s) && !s.agenda && s.tipo !== 'evento'), conFoto = base.filter(s => tieneFoto(s.id) && marca(s.id).estado !== 'no');
+  const base = SITIOS.filter(s => enIsla(s) && !s.agenda && s.tipo !== 'evento'), conFoto = base.filter(s => !s.cerrado && tieneFoto(s.id) && marca(s.id).estado !== 'no');
   const g = barajaDia(conFoto.filter(s => marca(s.id).estado !== 'fuimos' && /sendero|playa|mirador|naturaleza/.test(s.tipo)), 'g')[0];
   const fila = (k, tit, l, filtro) => l.length < 3 ? '' : `<div class="ex-tit"><h2>${esc(tit)}</h2>${filtro ? `<button data-filtro="${filtro[0]}" data-v="${filtro[1]}">Ver todo</button>` : ''}</div>
     <div class="ex-fila" data-lado="x${k}">${l.slice(0, 8).map(s => `<button class="ex-s" data-irficha="${esc(s.id)}"><span class="ex-f ct-t-${s.tipo}">${fotoImg(s.id, '', true)}</span><b>${esc(s.nombre)}</b><small>${esc(exSub(s))}${distCasa(s) != null ? ` · a ${esc(fmtKm(distCasa(s)))}` : ''}</small></button>`).join('')}</div>`;

@@ -1,7 +1,7 @@
 'use strict';
 
 // Versión visible arriba. Súbela a la vez que CACHE en sw.js y --css-ver al final de styles.css.
-const VERSION = 'v210';
+const VERSION = 'v211';
 // Si el móvil mezcla el app.js nuevo con la hoja de estilos vieja, se vuelve a pedir la hoja.
 addEventListener('load', () => { try {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--css-ver').replace(/["'\s]/g, '');
@@ -302,7 +302,7 @@ function subFicha(s) {
     if (f) return [new Date(f[0] + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long' }), hastaTxt(f), muniCorto(s.municipio)].filter(Boolean).join(' · ');
   }
   if (s.tipo === 'sendero' && s.km) return `${String(s.km).replace('.', ',')} km · +${s.desnivel} m · ${muniCorto(s.municipio)}`; // (v180) lo que se mira para elegir ruta
-  return `${tipoNom(s.tipo)} · ${s.municipio}`;
+  return `${s.cerrado ? 'Cerrado por ahora · ' : ''}${tipoNom(s.tipo)} · ${s.municipio}`; // (v211) se sabe sin abrir la ficha
 }
 // (v78) Notas abiertas con «📝 Añadir nota» (aún vacías).
 const notasAbiertas = new Set();
@@ -968,7 +968,7 @@ function buscaResHTML(texto, repe) {
   const fila = (attrs, ic, tit, sub) => `<button class="busca-fila" ${attrs}><span class="busca-ic">${ic}</span><span><b>${esc(tit)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
   const add = (tit, l) => { if (l.length) grupos.push(`<h3>${tit} <small class="muted">${l.length}</small></h3>${l.slice(0, buscaMas.has(tit) ? 100 : MAX).join('')}${l.length > MAX && !buscaMas.has(tit) ? `<button class="sec busca-mas" data-buscamas="${esc(tit)}">Ver ${l.length - MAX > 94 ? '94' : l.length - MAX} más</button>` : ''}`); };
   add('Municipios', Object.keys(typeof MUNI !== 'undefined' ? MUNI : {}).filter(m => dice(m + ' ' + (MUNI[m].lema || ''))).map(m => fila(`data-buscamuni="${esc(m)}"`, MUNI[m].ic || '🏘️', m, MUNI[m].lema || '')));
-  add('Sitios', porNota(SITIOS.filter(s => s.tipo !== 'evento' && casa(s.nombre, s.municipio, tipoNom(s.tipo), s.desc, peques && conNinos(s.id) ? 'niños' : ''))).map(s => fila(`data-irficha="${esc(s.id)}"`, tipoIc(s.tipo), s.nombre, s.km ? subFicha(s) : `${tipoNom(s.tipo)} · ${muniCorto(s.municipio)}`)));
+  add('Sitios', porNota(SITIOS.filter(s => s.tipo !== 'evento' && casa(s.nombre, s.municipio, tipoNom(s.tipo), s.desc, peques && conNinos(s.id) ? 'niños' : ''))).map(s => fila(`data-irficha="${esc(s.id)}"`, tipoIc(s.tipo), s.nombre, s.km || s.cerrado ? subFicha(s) : `${tipoNom(s.tipo)} · ${muniCorto(s.municipio)}`)));
   add('Eventos', SITIOS.filter(s => s.tipo === 'evento' && proximaVez(s) && casa(s.nombre, s.municipio, s.lugar, s.desc)).sort((a, b) => nota(b.nombre, b.municipio) - nota(a.nombre, a.municipio) || proximaVez(a)[0].localeCompare(proximaVez(b)[0]))
     .map(s => fila(`data-irficha="${esc(s.id)}"`, typeof catIc === 'function' ? catIc(s) : '🎟️', s.nombre, `${fechaCorta(proximaVez(s))} · ${muniCorto(s.municipio)}`)));
   // Una fila por película (no una por cine): «En 3 cines: Meridiano, La Villa…»; al tocarla, su primer cine (el favorito si lo es).

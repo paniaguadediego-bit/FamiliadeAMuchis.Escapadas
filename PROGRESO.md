@@ -1,5 +1,11 @@
 # PROGRESO
 
+## v211 · Sitios cerrados, horarios y accesos (2026-12-31)
+- Campo nuevo `cerrado`: Benijo (desde julio de 2024), Las Gaviotas (3-6-2026), Punta de Teno (29-10-2026) y Mirador de La Centinela. Se ve sin abrir la ficha y la app ya no los propone (Explorar y plan B).
+- Avisos de acceso: Tabaiba, Barranco de Ruiz, Molino de las Pencas, Rambla de Castro, Los Guíos, Abama, Agua de Dios. Masca: los días que abre no coinciden entre fuentes, se quita el dato de la v210.
+- Horarios: resuelto el del Parque Los Lavaderos; en otros nueve, el que dan las fuentes y qué falta confirmar. Sin encontrar: ermita de San Antonio Abad y museo etnográfico de La Victoria. El Hotel Taoro reabrió en octubre de 2025.
+- Prueba nueva: `cerrados.js`.
+
 ## v210 · Sitios por verificar, primera tanda (2026-12-31)
 - Revisados los 51 sitios cuyo ⚠️ era una nota interna («no consta en el texto»), con el artículo entero de Wikipedia y webtenerife.com: 37 quedan sin aviso y 14 con uno útil. En total, de 237 avisos a 201.
 - Municipio corregido: Montaña Amarilla (San Miguel de Abona), Mirador de Humboldt (La Orotava) y Guajara (Granadilla; también es de La Orotava).
