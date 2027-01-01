@@ -1,10 +1,9 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2026-12-31T06:42Z",
+"actualizado": "2027-01-01T06:55Z",
 "completo": true,
 "ignorar": [
 "https://lagenda.org/programacion/air-43fimc-tenerife-2027-44869",
-"https://lagenda.org/programacion/alguien-recordara-al-gallotia-auritae-cultura-tenerife-2026-41121",
 "https://lagenda.org/programacion/ausencia-activa-tenerife-arte-octubre-2026-enero-2027-mapfre-canarias-43838",
 "https://lagenda.org/programacion/ay-bendito-arte-tenerife-puerto-rico-2026-octubre-44047",
 "https://lagenda.org/programacion/bsn-clavelitos-tenerife-concierto-2026-45122",
@@ -32,7 +31,6 @@
 "https://lagenda.org/programacion/julia-fischer-quartett-43fimc-tenerife-2027-44865",
 "https://lagenda.org/programacion/la-herencia-de-tia-prudencia-enero-teatro-tenerife-44708",
 "https://lagenda.org/programacion/la-libertad-doble-cine-tea-tenerife-2027-enero-45138",
-"https://lagenda.org/programacion/la-primera-del-ano-en-la-bowie-tenerife-2026-2027-44835",
 "https://lagenda.org/programacion/libros-pizarra-y-tiza-tenerife-arte-2026-44437",
 "https://lagenda.org/programacion/los-enamorados-de-goldoni-teatro-tenerife-zalatta-2027-enero-45112",
 "https://lagenda.org/programacion/los-restos-que-nos-quedan-laura-santana-arte-tenerife-2026-2027-44631",
@@ -40,7 +38,6 @@
 "https://lagenda.org/programacion/manual-de-la-perfecta-viajera-teatro-tenerife-zalatta-2027-enero-45113",
 "https://lagenda.org/programacion/mariposas-negras-en-concierto-43fimc-tenerife-2027-44868",
 "https://lagenda.org/programacion/mira-tu-pa-eso-tenerife-enero-2027-tejina-dario-lopez-44728",
-"https://lagenda.org/programacion/murales-en-los-cristianos-tenerife-enero-2026-40394",
 "https://lagenda.org/programacion/navidad-en-la-matanza-de-acentejo-2026-tenerife-diciembre-44953",
 "https://lagenda.org/programacion/orlando-temporada-2026-2027-opera-de-tenerife-enero-44787",
 "https://lagenda.org/programacion/pedro-gonzalez-el-nacimiento-de-una-pintura-arte-tenerife-2026-2027-44630",
@@ -75,12 +72,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"",
-"Celebración de Fin de Año, Residencia Geriátrica"
-]
-],
 "2027-01-01": [
 [
 "",
@@ -147,12 +138,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"22:00",
-"Fiesta de Fin de Año, plaza de la Candelaria"
-]
-],
 "2027-01-02": [
 [
 "",
@@ -201,12 +186,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"23:00",
-"Fiesta de Fin de Año, con Toke Latino, Orquesta Sensación Gomera, DJ La Maldita y Orquesta Maquinaria Band, plaza de San Sebastián, La Caleta"
-]
-],
 "2027-01-02": [
 [
 "18:00",
@@ -253,12 +232,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"23:00",
-"Fiesta de Fin de Año, con Toke Latino, Orquesta Sensación Gomera, DJ La Maldita y Orquesta Maquinaria Band, plaza de San Sebastián, La Caleta"
-]
-],
 "2027-01-02": [
 [
 "18:00",
@@ -353,12 +326,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"23:00",
-"Fiesta de Fin de Año 'Bienvenido 2027', orquestas Columbia de Barranco Hondo, Sabrosa, Wamampy y Tony del Cielo, recinto junto al Ayuntamiento"
-]
-],
 "2027-01-02": [
 [
 "09:00",
@@ -459,12 +426,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"23:30",
-"Gran Fiesta de Fin de Año, Lucrecia, Grupo Bomba de Fuerteventura, Orquesta Guaracha, DJ Javi Plasencia y Code, plaza de Nuestra Señora de la Luz, Guía casco."
-]
-],
 "2027-01-02": [
 [
 "10:30",
@@ -553,16 +514,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"12:00",
-"Fin de Año de Día, actuaciones de Ni 1 Pelo de Tonto, orquestas Wamampy, Nueva Línea y Malibú Band, DJ Jacob, DJ Quique Serra y Renzzo El Selector, plaza de San Pedro"
-],
-[
-"12:00",
-"Ludoteca infantil de Fin de Año, carpa de San Pedro"
-]
-],
 "2027-01-05": [
 [
 "16:00",
@@ -753,12 +704,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"23:00",
-"Fiesta de Fin de Año 2026, DJ Jorge García, Alex Guzmán, excantante de la orquesta Billo’s Caracas Boys, y Grupo Kimbara, Teatro El Sauzal y sus inmediaciones. Entradas: 5 euros…"
-]
-],
 "2027-01-05": [
 [
 "15:00",
@@ -789,16 +734,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"22:00",
-"Gran verbena de Fin de Año, orquestas Los Ideales, Maracaibo, Pasión Gomera, Tropin y DJ Javi Plasencia, plaza de El Médano."
-],
-[
-"23:00",
-"Fiesta de Fin de Año, Orquesta Nueva Ilusión y Fernandito Martín 'El Ferna', plaza de Los Abrigos."
-]
-],
 "2027-01-01": [
 [
 "19:00",
@@ -855,16 +790,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"17:00",
-"Reparto de bombones por los comercios del municipio, calles comerciales."
-],
-[
-"17:00",
-"Celebración de la Santa Misa, parroquia de Santo Domingo de Guzmán."
-]
-],
 "2027-01-01": [
 [
 "18:30",
@@ -923,16 +848,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"11:00",
-"Gran fiesta infantil de fin de año con el espectáculo 'La luz que vive en ti', Parque El Pinar."
-],
-[
-"12:00",
-"'¡A bailar con DJ Renzo!', Parque El Pinar."
-]
-],
 "2027-01-02": [
 [
 "16:30",
@@ -981,12 +896,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"10:00 y 15:00",
-"'Pírdula', parque infantil y juvenil con castillos hinchables, talleres, torneos y exhibiciones, Pabellón Municipal. Entrada gratuita."
-]
-],
 "2027-01-05": [
 [
 "18:00",
@@ -1013,28 +922,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"10:00 y 16:00",
-"Taller de alfarería y cristal con Benigno Díaz Santos y Juan Francisco Núñez Ríos, El Barco"
-],
-[
-"17:00",
-"San Silvestre Teguestera, organizada por Kuro Obi, plaza de San Marcos"
-],
-[
-"17:30",
-"Misa de Fin de Año, parroquia del Sagrado Corazón de Jesús, Pedro Álvarez"
-],
-[
-"18:00",
-"Misa de Fin de Año, parroquia de El Socorro"
-],
-[
-"18:30",
-"Misa de Fin de Año, parroquia de San Marcos"
-]
-],
 "2027-01-01": [
 [
 "00:00",
@@ -1157,12 +1044,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"22:00",
-"Gran Fiesta de Fin de Año 2026, con las actuaciones de Orquesta Wamampy, Orquesta Malibú, Grupo Saoco, DJ Budi 76, DJ David Pérez, DJ Fabrizio Delgado y DJ Pablo Barrios, fuegos…"
-]
-],
 "2027-01-02": [
 [
 "10:30",
@@ -1215,12 +1096,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"10:00",
-"Espacio Virtual en Acción, atracciones mecánicas y virtuales, plaza Viera y Clavijo."
-]
-],
 "2027-01-02": [
 [
 "10:00",
@@ -1337,16 +1212,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"10:00",
-"Pista de hielo, aparcamiento del Ayuntamiento."
-],
-[
-"23:00",
-"Gran Fiesta de Fin de Año, Orquesta Acapulco, Victoria Escudero 'La Leona', Orquesta Caracas, Latin Brothers, Renzzo y El Selector, uvas y cotillón, plaza del Cristo."
-]
-],
 "2027-01-01": [
 [
 "05:00",
@@ -1403,12 +1268,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"23:00",
-"Fiesta de Fin de Año, campanadas, fuegos artificiales, reparto de cotillón y actuaciones de las orquestas La Revelación, Nueva Línea, Dorada Band y Acapulco, plaza de San Juan…"
-]
-],
 "2027-01-01": [
 [
 "19:00",
@@ -1561,12 +1420,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"14:30",
-"'La última quedada del año', reparto de cotillón y actuaciones de DJ Tomy y La Chalana, Plaza de la Luz."
-]
-],
 "2027-01-02": [
 [
 "10:00",
@@ -1637,12 +1490,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"23:30",
-"Gran Fiesta de Fin de Año 2026, plaza de Santa Úrsula."
-]
-],
 "2027-01-03": [
 [
 "10:30 y 16:30",
@@ -1925,16 +1772,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"10:00",
-"Ludoparque infantil SDT, Complejo Deportivo Pancracio Socas García, Puerto de Santiago."
-],
-[
-"19:00",
-"Gran Fiesta de Fin de Año, actuaciones de Too Close, Orquesta Tropin, DJ Marcos Gorrín, Maraury Band y Grupo Paraíso, Plaza Buganvilla, Los Gigantes."
-]
-],
 "2027-01-02": [
 [
 "10:00",
@@ -1985,44 +1822,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"08:30",
-"Eucaristía, Monasterio de la Inmaculada Concepción."
-],
-[
-"16:30",
-"XIV San Silvestre Garachiquense, salida de las categorías infantiles, Glorieta de San Francisco."
-],
-[
-"17:00",
-"XIV San Silvestre Garachiquense, carrera no competitiva de iniciación al running de 1 km, Glorieta de San Francisco."
-],
-[
-"17:00",
-"Eucaristía, Parroquia del Sagrado Corazón de Jesús."
-],
-[
-"17:30",
-"Eucaristía, Parroquia de Nuestra Señora de la Candelaria."
-],
-[
-"18:00",
-"XIV San Silvestre Garachiquense 2026, recorrido por las principales calles de la villa, salida desde la Glorieta de San Francisco."
-],
-[
-"19:00",
-"Eucaristía, Parroquia Matriz de Santa Ana."
-],
-[
-"19:00",
-"Eucaristía, Parroquia de San Andrés."
-],
-[
-"23:30",
-"Campanadas y Fiesta de Fin de Año, Glorieta de San Francisco."
-]
-],
 "2027-01-01": [
 [
 "10:30",
@@ -2115,16 +1914,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2026-12-31": [
-[
-"00:00",
-"Gran Baile de Fin de Año, Orquesta Resistencia Latina y David Pérez, cotillón y campanadas, plaza de Porís de Abona."
-],
-[
-"15:00",
-"V San Silvestre de Arico, carrera de 7 km con salida y llegada en Abades, avenida La Marina."
-]
-],
 "2027-01-02": [
 [
 "11:00",
@@ -2203,40 +1992,6 @@
 "visto": "",
 "lat": 28.48749,
 "lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-45099",
-"nombre": "Fiesta de Fin de Año del Gran Tardeo",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Casino de La Laguna",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "fiestas",
-"extracto": "El piano de Jairo Martín y la sesión musical de DJ Flower Beat para despedir el año en La Laguna Desde las 23:00 en Camerino 74",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/tardeo-lagunero.jpg",
-"url": "https://lagenda.org/programacion/fiesta-de-fin-de-ano-del-gran-tardeo-2026-diciembre-tenerife-45099",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "2026-12-28",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true
-},
-{
-"id": "lg-44755",
-"nombre": "Welcome 2027 - Avero + Krüger",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Santa Cruz",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "teatro",
-"extracto": "Café Teatro Picú, Bastión de artistas da la bienvenida al 2027 con sesiones de buena música en Santa Cruz de Tenerife. Avero y Krüger estarán a los mandos de la cabina después de las uvas Desde las 00:30 hasta las 06:00. Entrada libre hasta completar aforo",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/programacion/dj-generico_0.jpg",
-"url": "https://lagenda.org/programacion/welcome-2027-avero-kruger-cafe-picu-tenerife-2026-44755",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": 28.5685,
-"lon": -16.15798,
 "aprox": true
 },
 {

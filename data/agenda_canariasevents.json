@@ -1,6 +1,6 @@
 {
 "fuente": "Canarias Events · canarias.events",
-"actualizado": "2026-12-31T15:32Z",
+"actualizado": "2027-01-01T06:58Z",
 "eventos": [
 {
 "id": "ce-b014d72a-ii-bel-n-participativo-del-municipio",
@@ -615,42 +615,6 @@
 "visto": "2026-12-28"
 },
 {
-"id": "ce-2f024c55-42nd-saint-sylvester-run-in-la-laguna",
-"nombre": "42.ª Carrera de San Silvestre de La Laguna",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Historic centre of San Cristóbal de La Laguna",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "deporte",
-"extracto": "Carrera popular tradicional para celebrar la Nochevieja, con un recorrido de aproximadamente 5,6 kilómetros por el casco histórico de San Cristóbal de La Laguna. Los participantes podrán disfrutar del deporte, los disfraces y un ambiente…",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/san-silvestre-lagunera_96dpi-CZyEr00x96xE8rRnlTjYYsMeEkesWm.png",
-"url": "https://canarias.events/es/tenerife/event/2f024c55-42nd-saint-sylvester-run-in-la-laguna/",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-14T20:05:05",
-"visto": ""
-},
-{
-"id": "ce-a6e78aba-bienvenido-2027",
-"nombre": "Bienvenido 2027",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Recinto junto al Ayuntamiento",
-"municipio": "Candelaria",
-"categoria": "musica",
-"extracto": "Celebración de Nochevieja para dar la bienvenida a 2027. 23:00 Actuación de las orquestas Columbia de Barranco Hondo, Sabrosa, Wamampy y Tony del Cielo.",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/Captura-de-pantalla-2026-11-23-105434-9tqotpdQQZdku6S4v96zRd3Q4fpqrK.png",
-"url": "https://canarias.events/es/tenerife/event/a6e78aba-bienvenido-2027/",
-"lat": null,
-"lon": null,
-"aprox": false,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-01T09:20:31",
-"visto": ""
-},
-{
 "id": "ce-1d0fe45c-campanadas-2027-en-la-orotava",
 "nombre": "Campanadas 2027 en La Orotava",
 "desde": "2026-12-31",
@@ -667,42 +631,6 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-07T02:44:34",
 "visto": ""
-},
-{
-"id": "ce-8c444210-fiesta-de-fin-de-a-o",
-"nombre": "Fiesta de Fin de Año",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza los Remedios",
-"municipio": "Buenavista del Norte",
-"categoria": "fiestas",
-"extracto": "Fiesta de Fin de Año con Dj Simón, Latin Sound y Toke Latino.",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/event-460007048-742-0-Hogm3jyqtJeRTzqhzh8UjET6fhvzOy.jpg",
-"url": "https://canarias.events/es/tenerife/event/8c444210-fiesta-de-fin-de-a-o/",
-"lat": 28.37206,
-"lon": -16.85143,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-27T14:58:18",
-"visto": "2026-12-28"
-},
-{
-"id": "ce-3eceafac-fiesta-de-fin-de-a-o-infantil-en-el-mercado-mun",
-"nombre": "Fiesta de Fin de Año Infantil en el Mercado Municipal de Puerto de la Cruz",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Mercado Municipal de Puerto de la Cruz",
-"municipio": "Puerto de la Cruz",
-"categoria": "fiestas",
-"extracto": "Celebración familiar con juegos, animación, música y baile. Incluye campanadas, uvas de la suerte, suelta de globos, cotillones y chuches para despedir el año y dar la bienvenida al 2027.",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/event-460007048-806-0-pT1bSkDvz8PBRS5mr0EhXzDBNDFdYQ.jpg",
-"url": "https://canarias.events/es/tenerife/event/3eceafac-fiesta-de-fin-de-a-o-infantil-en-el-mercado-municipal-de-puerto-de-la-cruz/",
-"lat": null,
-"lon": null,
-"aprox": false,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-28T15:17:01",
-"visto": "2026-12-29"
 },
 {
 "id": "ce-12b56041-fiesta-de-fin-de-a-o-en-el-teatro-el-sauzal",
@@ -723,42 +651,6 @@
 "visto": ""
 },
 {
-"id": "ce-6d294762-fiesta-de-fin-de-ano-plaza-del-cristo-la-laguna",
-"nombre": "Fiesta de Fin de Año en la plaza del Cristo de La Laguna",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza del Cristo",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "fiestas",
-"extracto": "La Laguna da la bienvenida a 2027 en la plaza del Cristo, con música en vivo desde las 23:00 a cargo de Rafael Flores «El Morocho», Edwin Rivera, Pepe Benavente y Virginia Guantanamera.",
-"foto": "",
-"url": "https://canarias.events/es/tenerife/event/6d294762-fiesta-de-fin-de-ano-plaza-del-cristo-la-laguna/",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-26T09:13:59",
-"visto": "2026-12-27"
-},
-{
-"id": "ce-c4a710bb-fin-de-a-o",
-"nombre": "Fin de Año",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza de Valle de Guerra",
-"municipio": "San Cristóbal de La Laguna",
-"categoria": "musica",
-"extracto": "Celebración de Fin de Año con Orquesta KDTS, Orquesta Columbia, Kevin Ramos, Dámaso León y Eny Lacombe. 00:00",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/event-460007048-529-0-Rmd5rAFRicZmX8N35o3gHLENGRdTnD.jpg",
-"url": "https://canarias.events/es/tenerife/event/c4a710bb-fin-de-a-o/",
-"lat": 28.48749,
-"lon": -16.31466,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-23T01:47:32",
-"visto": "2026-12-24"
-},
-{
 "id": "ce-dba0bcc9-fin-de-a-o",
 "nombre": "Fin de Año",
 "desde": "2026-12-31",
@@ -775,42 +667,6 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-29T09:28:25",
 "visto": "2026-12-30"
-},
-{
-"id": "ce-e556f9e6-fin-de-a-o-navidad-2026-en-tegueste",
-"nombre": "Fin de Año - Navidad 2026 en Tegueste",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza de San Marcos",
-"municipio": "Tegueste",
-"categoria": "musica",
-"extracto": "La jornada incluye la carrera San Silvestre Teguestera y una celebración de Nochevieja con música y DJ.",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/YGP06557-1080x675-J945ytImj5LDsPbGfvxJ11ViDgwuK8.jpeg",
-"url": "https://canarias.events/es/tenerife/event/e556f9e6-fin-de-a-o-navidad-2026-en-tegueste/",
-"lat": 28.51694,
-"lon": -16.3625,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-26T12:37:50",
-"visto": "2026-12-27"
-},
-{
-"id": "ce-2446fe12-fin-de-ano-gastro-navidad-market-fest",
-"nombre": "Fin de año en la Plaza de España - Gastro Navidad Market Fest",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza de España",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "fiestas",
-"extracto": "Fiesta de fin de año gratuita en la Plaza de España de Santa Cruz de Tenerife, con música y las campanadas en pantalla. Programa del 31 de diciembre · 17:00–04:00 Música · 23:30 Campanadas en directo en pantalla La organización indica que…",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/Image-03974cd754-7saqPTrhW9qciCWldsJvEd8O91DML0.jpg",
-"url": "https://canarias.events/es/tenerife/event/2446fe12-fin-de-ano-gastro-navidad-market-fest/",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-26T09:16:59",
-"visto": "2026-12-27"
 },
 {
 "id": "ce-425f7d14-gran-fiesta-de-fin-de-a-o",
@@ -865,78 +721,6 @@
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
 "lm": "2026-12-30T11:25:40",
 "visto": "2026-12-31"
-},
-{
-"id": "ce-216e6957-fiesta-de-fin-de-ano-puerto-de-la-cruz",
-"nombre": "Gran fiesta de fin de año en la Plaza del Charco, Puerto de la Cruz",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza del Charco",
-"municipio": "Puerto de la Cruz",
-"categoria": "fiestas",
-"extracto": "Puerto de la Cruz despide el año en la Plaza del Charco, con fiesta desde el mediodía hasta las 06:00 y exhibición pirotécnica. Programa del 31 de diciembre · 12:00–06:00 Gran fiesta de fin de año con exhibición pirotécnica, Plaza del…",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/false_110118851088387%40lid_2A80E4C60562B91D1B9B-false_110118851088387_lid_2A80E4C60562B91D1B9B-DesF0nTWufzndGv81hKPdg6hEaBwzg.webp",
-"url": "https://canarias.events/es/tenerife/event/216e6957-fiesta-de-fin-de-ano-puerto-de-la-cruz/",
-"lat": null,
-"lon": null,
-"aprox": false,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-26T10:47:53",
-"visto": "2026-12-27"
-},
-{
-"id": "ce-b0219bf1-la-ultima-quedada-del-ano-los-silos",
-"nombre": "La última quedada del año en Los Silos",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Plaza de la Luz",
-"municipio": "Los Silos",
-"categoria": "otros",
-"extracto": "Los Silos despide el año por la tarde en la Plaza de la Luz, con DJ Tomy, La Chalana y reparto de cotillón. Programa del 31 de diciembre · 14:30–19:30 La última quedada del año con DJ Tomy y La Chalana, Plaza de la Luz",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/Image-e7fb5e5f23-wfL9vysfSSXojOysqSo56fW2mLFtAI.jpg",
-"url": "https://canarias.events/es/tenerife/event/b0219bf1-la-ultima-quedada-del-ano-los-silos/",
-"lat": 28.36582,
-"lon": -16.81671,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-26T10:47:58",
-"visto": "2026-12-27"
-},
-{
-"id": "ce-97e66262-san-silvestre-y-fin-de-ano-garachico",
-"nombre": "San Silvestre y fiesta de fin de año en Garachico",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Glorieta de San Francisco",
-"municipio": "Garachico",
-"categoria": "fiestas",
-"extracto": "Garachico cierra el año en la Glorieta de San Francisco: primero la XIV San Silvestre por las calles de la villa y después las campanadas y la fiesta. Programa del 31 de diciembre · 16:30 Carrera San Silvestre: infantiles 16:30, 1 km no…",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/portada_navidad_26-27-nhOUod4XenqKLTw8QjSqyYv8yy4hjP.jpg",
-"url": "https://canarias.events/es/tenerife/event/97e66262-san-silvestre-y-fin-de-ano-garachico/",
-"lat": 28.37111,
-"lon": -16.77141,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12-26T10:47:55",
-"visto": "2026-12-27"
-},
-{
-"id": "ce-5faa068f-tu-opini-n-cuenta-participa-en-la-construcci-n-",
-"nombre": "¡Tu opinión cuenta! Participa en la construcción del programa de Adeje Convive 2025",
-"desde": "2026-12-31",
-"hasta": "2026-12-31",
-"lugar": "Centro de Participación Ciudadana y Convivencia",
-"municipio": "Adeje",
-"categoria": "musica",
-"extracto": "Desde el proyecto Cuarentour y Caminando por la Vida, queremos escucharte. Envía tus propuestas para enriquecer la programación de este año.",
-"foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/E25032-RBTEofHPn1L8mexcJaxi1Wq5xjkBQ1.jpg",
-"url": "https://canarias.events/es/tenerife/event/5faa068f-tu-opini-n-cuenta-participa-en-la-construcci-n-del-programa-de-adeje-convive-2025/",
-"lat": 28.10139,
-"lon": -16.75528,
-"aprox": true,
-"verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-02-27T21:22:47",
-"visto": ""
 },
 {
 "id": "ce-b079c89c-day-one-2027",
@@ -3293,7 +3077,7 @@
 "lon": null,
 "aprox": false,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-13T18:36:43",
 "visto": ""
 },
 {
@@ -3311,7 +3095,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-23T10:09:20",
 "visto": "2026-12-24"
 },
 {
@@ -3322,14 +3106,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "teatro",
-"extracto": "Ópera de Tenerife presenta Hamlet, de Ambroise Thomas, una ópera en cinco actos cantada en francés con sobretítulos en español e inglés. Funciones: - Domingo 7 de marzo, 18:00 - Martes 9 de marzo, 19:00 - Jueves 11 de marzo, 19:00 -…",
+"extracto": "Ópera de Tenerife presenta Hamlet, de Ambroise Thomas, una ópera en cinco actos cantada en francés con sobretítulos en español e inglés. Funciones: - Domingo 7 de marzo, 18:00 - Martes 9 de marzo, 19:00 - Jueves 11 de marzo, 19:00 - Sábado…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/OperaTF2627_Hamlet_WEB2133x933px-lUWJ7i6ChEOneqThUpet6es9yq2oBY.jpg",
 "url": "https://canarias.events/es/tenerife/event/3d71728b-hamlet/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-20T13:49:31",
 "visto": ""
 },
 {
@@ -3347,7 +3131,7 @@
 "lon": -16.80697,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-03-12T10:30:20",
 "visto": ""
 },
 {
@@ -3365,7 +3149,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-23T19:50:54",
 "visto": "2026-12-24"
 },
 {
@@ -3383,7 +3167,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-23T10:09:15",
 "visto": "2026-12-24"
 },
 {
@@ -3401,7 +3185,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-20T13:47:11",
 "visto": ""
 },
 {
@@ -3412,14 +3196,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Johannes Brahms (1833-1897) — Un réquiem alemán, op. 45. Víctor Pablo Pérez dirige a la Sinfónica de Tenerife junto a la soprano Serena Sáenz, el barítono José Antonio López y el Coro Titular de Ópera de Tenerife-Intermezzo, dirigido…",
+"extracto": "Johannes Brahms (1833-1897) — Un réquiem alemán, op. 45. Víctor Pablo Pérez dirige a la Sinfónica de Tenerife junto a la soprano Serena Sáenz, el barítono José Antonio López y el Coro Titular de Ópera de Tenerife-Intermezzo, dirigido por…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/20230609111551_FOTO%20V%C3%8DCTOR%20PABLO%20P%C3%89REZ%20-11%20-%20copia-F1swlkY3bwsJ26xwvriaGsYYjq5J6O.jpg",
 "url": "https://canarias.events/es/tenerife/event/c2b85b93-r-quiem-alem-n/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-20T13:49:36",
 "visto": ""
 },
 {
@@ -3437,7 +3221,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-20T13:47:19",
 "visto": ""
 },
 {
@@ -3455,7 +3239,7 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-11-21T20:22:03",
 "visto": ""
 },
 {
@@ -3466,14 +3250,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Concierto de órgano Muerte y resurrección, interpretado por Óscar Candendo, con obras de Johann Sebastian Bach, Max Reger, Charles-Marie Widor y Marcel Dupré. Programa · Johann Sebastian Bach: Präludium en si menor, BWV 544;…",
+"extracto": "Concierto de órgano Muerte y resurrección, interpretado por Óscar Candendo, con obras de Johann Sebastian Bach, Max Reger, Charles-Marie Widor y Marcel Dupré. Programa · Johann Sebastian Bach: Präludium en si menor, BWV 544; Herzlich tut…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/AAFF_OSCAR_CANDENDO_WEB-scaled-ull260CHl1y2CUsfhxRCu9UwPXaHpG.jpg",
 "url": "https://canarias.events/es/tenerife/event/319b274e-scar-candendo/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-20T13:49:43",
 "visto": ""
 },
 {
@@ -3484,14 +3268,14 @@
 "lugar": "Auditorio de Tenerife (Sala de Cámara)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Recital de piano de Paul Lewis, dentro del Ciclo de Cámara y de su serie Mozart + series: primavera 2026 – otoño 2027. Interpretará obras de Mozart, Mendelssohn y Copland. Programa · Wolfgang Amadeus Mozart: Sonata en re mayor,…",
+"extracto": "Recital de piano de Paul Lewis, dentro del Ciclo de Cámara y de su serie Mozart + series: primavera 2026 – otoño 2027. Interpretará obras de Mozart, Mendelssohn y Copland. Programa · Wolfgang Amadeus Mozart: Sonata en re mayor, K. 284…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/RRSS-pianisimo_26_27__Paul_Lewis2_web-0nglaYuk9caIrjsgmIyykB5AlWHbE3.jpg",
 "url": "https://canarias.events/es/tenerife/event/c58d0143-paul-lewis/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-20T13:49:49",
 "visto": ""
 },
 {
@@ -3509,7 +3293,7 @@
 "lon": null,
 "aprox": false,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2026-12-13T18:36:45",
 "visto": ""
 },
 {
@@ -3527,7 +3311,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3545,7 +3329,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-24"
 },
 {
@@ -3563,7 +3347,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-24"
 },
 {
@@ -3581,7 +3365,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-24"
 },
 {
@@ -3599,7 +3383,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-27"
 },
 {
@@ -3617,7 +3401,7 @@
 "lon": -16.36694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3625,17 +3409,17 @@
 "nombre": "Pateada saludable: Ruta guiada Montaña Pelada",
 "desde": "2027-04-10",
 "hasta": "2027-04-10",
-"lugar": "Montaña Pelada",
-"municipio": "Arona",
+"lugar": "Salida desde la plaza del Príncipe; Montaña Pelada",
+"municipio": "El Sauzal",
 "categoria": "otros",
 "extracto": "Pateada saludable con ruta guiada por Montaña Pelada (Arona), seguida de un almuerzo saludable para los participantes. Dificultad baja; duración aproximada de 4 horas y distancia de 7 km. Salida en transporte desde la plaza del Príncipe;…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/portada-programacion-juventud-y-deportes-2027-copia-fMSJsoI8ISoV8nJKOcgXqU0fwVl78Q.png",
 "url": "https://canarias.events/es/tenerife/event/03bbc4cf-pateada-saludable-ruta-guiada-monta-a-pelada/",
-"lat": 28.09972,
-"lon": -16.68056,
+"lat": 28.47917,
+"lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3653,7 +3437,7 @@
 "lon": null,
 "aprox": false,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3671,7 +3455,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-27"
 },
 {
@@ -3682,14 +3466,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "teatro",
-"extracto": "Ópera de Tenerife presenta Owen Wingrave, de Benjamin Britten, una ópera en dos actos sobre un joven que rechaza la herencia militar de su familia. Se representa cantada en inglés, con sobretítulos en español e inglés. Funciones: -…",
+"extracto": "Ópera de Tenerife presenta Owen Wingrave, de Benjamin Britten, una ópera en dos actos sobre un joven que rechaza la herencia militar de su familia. Se representa cantada en inglés, con sobretítulos en español e inglés. Funciones: · Viernes…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/OperaTF2627_Wingrave_WEB2133x933px-9Py4XD8h4Nm9rXj0J5gBiBfI5XWOPs.jpg",
 "url": "https://canarias.events/es/tenerife/event/c99f75b6-owen-wingrave/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3707,7 +3491,7 @@
 "lon": -16.75528,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3718,14 +3502,14 @@
 "lugar": "Auditorio de Tenerife (Sala de Cámara)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Recital de piano de Yulianna Avdeeva, dentro del Ciclo de Cámara, con el programa J. S. Bach: Clave bien temperado (vol. I), que incluye los 24 preludios y fugas BWV 846–869. Programa — Johann Sebastian Bach - Preludio y fuga en do…",
+"extracto": "Recital de piano de Yulianna Avdeeva, dentro del Ciclo de Cámara, con el programa J. S. Bach: Clave bien temperado (vol. I), que incluye los 24 preludios y fugas BWV 846–869. Programa — Johann Sebastian Bach - Preludio y fuga en do mayor,…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/RRSS-pianisimo_26_27_Yulianna-Avdeeva_web-2-dKE7K64P5mokl2eB6ubUZDxz0fbWnC.jpg",
 "url": "https://canarias.events/es/tenerife/event/27d374f1-yulianna-avdeeva/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3743,7 +3527,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3761,7 +3545,7 @@
 "lon": null,
 "aprox": false,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3772,14 +3556,14 @@
 "lugar": "Auditorio de Tenerife (Sala de Cámara)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Concierto de Daniel Hope y ensemble que reúne Recomposed by Max Richter: Vivaldi, The Four Seasons y Las cuatro estaciones porteñas de Astor Piazzolla. Programa - Astor Piazzolla: Las cuatro estaciones porteñas — Verano…",
+"extracto": "Concierto de Daniel Hope y ensemble que reúne Recomposed by Max Richter: Vivaldi, The Four Seasons y Las cuatro estaciones porteñas de Astor Piazzolla. Programa - Astor Piazzolla: Las cuatro estaciones porteñas — Verano porteño, Otoño…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/DANIEL-HOPE_WEB-eBZJiGe6n0krLw0K6tw0qgNcNwesbt.jpg",
 "url": "https://canarias.events/es/tenerife/event/003ecd61-las-cuatro-estaciones/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3790,14 +3574,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Concierto A13 de la Sinfónica de Tenerife. El programa incluye el estreno absoluto de In the Aftermath of Gravity, de Helga Arias; el Concierto para violín n.º 1 de Bruch, con Daniel Hope como solista; Los preludios, de Liszt; y…",
+"extracto": "Concierto A13 de la Sinfónica de Tenerife. El programa incluye el estreno absoluto de In the Aftermath of Gravity, de Helga Arias; el Concierto para violín n.º 1 de Bruch, con Daniel Hope como solista; Los preludios, de Liszt; y Francesca…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/web-A13_Hope-Headshot-c-Daniel-Waldhecker_2-scaled-2S8dcyD6DMvNjrmffNgoeAojChODKz.jpeg",
 "url": "https://canarias.events/es/tenerife/event/bf7769ca-esperanza-en-el-infierno/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3808,14 +3592,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "cine",
-"extracto": "La Film Symphony Orchestra presenta ODISEA, un viaje por algunas de las bandas sonoras más emblemáticas del cine, bajo la dirección de Constantino Martínez-Orts. Incluye música de El Señor de los Anillos, Star Wars, Juego de…",
+"extracto": "La Film Symphony Orchestra presenta ODISEA, un viaje por algunas de las bandas sonoras más emblemáticas del cine, bajo la dirección de Constantino Martínez-Orts. Incluye música de El Señor de los Anillos, Star Wars, Juego de Tronos,…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/1024-%C3%97-448-px_1-bKgdUTB8iCztoox6snZ8Ee9FYILd4r.jpg",
 "url": "https://canarias.events/es/tenerife/event/4beaba4a-odisea-film-symphony-orchestra/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3826,14 +3610,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "cine",
-"extracto": "Film Symphony Orchestra celebra el 50 aniversario de Star Wars con un viaje sinfónico por la música de la saga, desde la trilogía original hasta Rogue One y The Mandalorian. Incluye temas como el tema principal de Star Wars, el…",
+"extracto": "Film Symphony Orchestra celebra el 50 aniversario de Star Wars con un viaje sinfónico por la música de la saga, desde la trilogía original hasta Rogue One y The Mandalorian. Incluye temas como el tema principal de Star Wars, el tema de la…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/1024-%C3%97-448-px-_3-YLMFm9ellknClZVlR29rF1e67KVaET.jpg",
 "url": "https://canarias.events/es/tenerife/event/54e24796-la-m-sica-de-las-galaxias-film-symphony-orchestra/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3851,7 +3635,7 @@
 "lon": null,
 "aprox": false,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3869,7 +3653,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3880,14 +3664,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Concierto A14 de la Sinfónica de Tenerife. Dirigido por Pablo González, con el Coro de la Comunidad de Madrid. Programa - L. van Beethoven: Egmont, obertura, op. 84 - L. van Beethoven: Mar en calma y viaje feliz, op. 112 - J.…",
+"extracto": "Concierto A14 de la Sinfónica de Tenerife. Dirigido por Pablo González, con el Coro de la Comunidad de Madrid. Programa - L. van Beethoven: Egmont, obertura, op. 84 - L. van Beethoven: Mar en calma y viaje feliz, op. 112 - J. Brahms: La…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/A1web-4_2022_Coro_ORCAM_Josep-Vila-i-Casanas_%C2%A9-Inigo-de-Amescua-Fundacion-ORCAM194-scaled-bmRd1w9fPMCE6KzxvRExNB0olgwLIx.jpg",
 "url": "https://canarias.events/es/tenerife/event/dc81012a-la-canci-n-del-destino/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3905,7 +3689,7 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3916,14 +3700,14 @@
 "lugar": "Auditorio de Tenerife (Sala de Cámara)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Recital de piano de Bruce Liu, quien abordará obras de Ligeti, Beethoven, Chopin, Ravel, Debussy, Mompou y Liszt. Programa - György Ligeti: Etude n.4, premier livre, Fanfares - Ludwig van Beethoven: Sonata para piano n.14 en do…",
+"extracto": "Recital de piano de Bruce Liu, quien abordará obras de Ligeti, Beethoven, Chopin, Ravel, Debussy, Mompou y Liszt. Programa - György Ligeti: Etude n.4, premier livre, Fanfares - Ludwig van Beethoven: Sonata para piano n.14 en do sostenido…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/RRSS-pianisimo_26_27_Bruce-Liu_web-0aXSOGRHLpbJE5yFXapFvYslcR3oth.jpg",
 "url": "https://canarias.events/es/tenerife/event/723b2413-bruce-liu/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3931,17 +3715,17 @@
 "nombre": "Actividad de Barranquismo",
 "desde": "2027-05-15",
 "hasta": "2027-05-15",
-"lugar": "Anaga",
-"municipio": "Santa Cruz de Tenerife",
+"lugar": "Salida desde la plaza del Príncipe; Anaga",
+"municipio": "El Sauzal",
 "categoria": "otros",
 "extracto": "Actividad de barranquismo en Anaga, con rápel y saltos. Salida en transporte desde la plaza del Príncipe; plazas limitadas y reserva por teléfono.",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/portada-programacion-juventud-y-deportes-2027-copia-qhecQrlSTRAyYWmDIxRsRVHrct6f4r.png",
 "url": "https://canarias.events/es/tenerife/event/3eee0ac4-actividad-de-barranquismo/",
-"lat": 28.5685,
-"lon": -16.15798,
+"lat": 28.47917,
+"lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3952,14 +3736,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Concierto para escolares y familias inspirado en el universo de cuentos infantiles de Mi madre, la oca, de Maurice Ravel. Ana Hernández Sanchiz guía al público a través de sus personajes y paisajes encantados. Programa · Maurice…",
+"extracto": "Concierto para escolares y familias inspirado en el universo de cuentos infantiles de Mi madre, la oca, de Maurice Ravel. Ana Hernández Sanchiz guía al público a través de sus personajes y paisajes encantados. Programa · Maurice Ravel: Mi…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/Foto-cuentos-de-mama-oca-copia-copia-JQQtyvsolAFA9RwrmTQK7rLJ1KNYfF.jpg",
 "url": "https://canarias.events/es/tenerife/event/199a57c4-cuentos-de-mam-oca/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3970,14 +3754,14 @@
 "lugar": "Teatro Leal",
 "municipio": "San Cristóbal de La Laguna",
 "categoria": "teatro",
-"extracto": "Ópera de cámara de Thomas Adès sobre la vida escandalosa y el divorcio de Margaret, Duquesa de Argyll, cantada en inglés con sobretítulos en español e inglés. Funciones: · 15 de mayo, 19:00 · 16 de mayo, 18:00 Dirección musical:…",
+"extracto": "Ópera de cámara de Thomas Adès sobre la vida escandalosa y el divorcio de Margaret, Duquesa de Argyll, cantada en inglés con sobretítulos en español e inglés. Funciones: · 15 de mayo, 19:00 · 16 de mayo, 18:00 Dirección musical: Alessandro…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/OperaTF2627_Powder_WEB2133x933px-jmRYityI56QWueXhPXu17sYm3yY4lT.jpg",
 "url": "https://canarias.events/es/tenerife/event/78f03927-powder-her-face/",
 "lat": 28.48749,
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -3988,14 +3772,14 @@
 "lugar": "Campo de fútbol del Complejo Deportivo Paulino Rivero Baute, Ravelo",
 "municipio": "El Sauzal",
 "categoria": "deporte",
-"extracto": "Carrera de montaña con distancias de 14 km, 8 km, inclusiva, canicross y kids. Horario: 09:30–13:00 Salida: Campo de fútbol del Complejo Deportivo Paulino Rivero Baute, calle San Cristóbal, nº 166, Ravelo. Inscripciones y…",
+"extracto": "Carrera de montaña con distancias de 14 km, 8 km, inclusiva, canicross y kids. Horario: 09:30–13:00 Salida: Campo de fútbol del Complejo Deportivo Paulino Rivero Baute, calle San Cristóbal, nº 166, Ravelo. Inscripciones y reglamento…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/carrera-montana-ravelo-2027-copia-7gOkxVYUcMzeCnAkeFQPcKYTehiK1h.jpg",
 "url": "https://canarias.events/es/tenerife/event/97fe4c96-xiv-carrera-de-monta-a-de-ravelo-2026/",
 "lat": 28.47917,
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4013,7 +3797,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4031,7 +3815,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4042,14 +3826,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Este concierto habla de creación, identidad y memoria. El programa incluye: - Samuel Barber: Adagio para cuerdas - Philip Glass: Concierto para cuarteto de saxofones, interpretado por Kebyart Ensemble - Edward Elgar: Variaciones…",
+"extracto": "Este concierto habla de creación, identidad y memoria. El programa incluye: - Samuel Barber: Adagio para cuerdas - Philip Glass: Concierto para cuarteto de saxofones, interpretado por Kebyart Ensemble - Edward Elgar: Variaciones Enigma,…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/A16_Kebyart_01%C2%A9IGOR-STUDIO_high-scaled-UvcttLqUrYhk3Xj8M7Nj0ck2odYoZx.jpg",
 "url": "https://canarias.events/es/tenerife/event/524ef4a8-variaciones-enigma/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4067,7 +3851,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4078,14 +3862,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Concierto A17 de la Sinfónica de Tenerife. Delyana Lazarova dirige la Quinta Sinfonía de Shostakovich, con Seong-Jin Cho como solista en el Concierto para piano n.º 2 de Prokófiev. Programa - PROKÓFIEV: Concierto para piano n.º 2 en…",
+"extracto": "Concierto A17 de la Sinfónica de Tenerife. Delyana Lazarova dirige la Quinta Sinfonía de Shostakovich, con Seong-Jin Cho como solista en el Concierto para piano n.º 2 de Prokófiev. Programa - PROKÓFIEV: Concierto para piano n.º 2 en sol…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/A17_Seong-Jin_Cho_byStephanRabold_0744-copia-scaled-aN3ximAH0Gft8LW4M7IAGkroi86WxT.jpg",
 "url": "https://canarias.events/es/tenerife/event/68efa958-quinta-de-shostakovich/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4103,7 +3887,7 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4121,7 +3905,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4139,7 +3923,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4150,14 +3934,14 @@
 "lugar": "Estadio Francisco Peraza (La Manzanilla)",
 "municipio": "San Cristóbal de La Laguna",
 "categoria": "musica",
-"extracto": "Alejandro Sanz abre en La Laguna la parte española de su gira «¿Y Ahora Qué+?», con temas de su último disco y grandes éxitos de toda su carrera. Comienza a las 21:00. Entradas en entradas.com y El Corte Inglés.",
+"extracto": "Alejandro Sanz abre en La Laguna la parte española de su gira «¿Y Ahora Qué+?». Entradas disponibles en entradas.com y El Corte Inglés. El concierto incluye temas de su último disco y grandes éxitos de toda su carrera. Comienza a las 21:00.",
 "foto": "",
 "url": "https://canarias.events/es/tenerife/event/1d6144cd-alejandro-sanz-en-tenerife/",
 "lat": 28.48749,
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4168,14 +3952,14 @@
 "lugar": "Auditorio de Tenerife (Sala de Cámara)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Recital de piano de Alexei Volodin, invitado del Concurso Internacional de Piano de Málaga 2027, dentro del Ciclo de Cámara. Programa - Domenico Scarlatti: Cuatro sonatas - Frederic Chopin: Balada n.º 3 en la bemol mayor, op. 47 -…",
+"extracto": "Recital de piano de Alexei Volodin, invitado del Concurso Internacional de Piano de Málaga 2027, dentro del Ciclo de Cámara. Programa - Domenico Scarlatti: Cuatro sonatas - Frederic Chopin: Balada n.º 3 en la bemol mayor, op. 47 - Robert…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/RRSS-pianisimo_26_27_Alexei-Volodin_web-SXubTa8pe1f3k3f209GuesJcNN6TAp.jpg",
 "url": "https://canarias.events/es/tenerife/event/4f7859df-alexei-volodin/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4193,7 +3977,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-24"
 },
 {
@@ -4204,14 +3988,14 @@
 "lugar": "Auditorio de Tenerife (Sala Sinfónica)",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "teatro",
-"extracto": "Zarzuela de nueva creación de Javier Carmena, cantada en español con sobretítulos en español e inglés. Los personajes desafían las normas y los prejuicios al afirmar su amor en el barrio de Chueca. Funciones - Viernes 25 de junio,…",
+"extracto": "Zarzuela de nueva creación de Javier Carmena, cantada en español con sobretítulos en español e inglés. Los personajes desafían las normas y los prejuicios al afirmar su amor en el barrio de Chueca. Funciones - Viernes 25 de junio, 19:00 -…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/OperaTF2627_Orgullo_WEB2133x933px_ok-nM3WO3bqXgcqHQvJUl1Wpq86yZDhFd.jpg",
 "url": "https://canarias.events/es/tenerife/event/f2b05ca8-el-orgullo-de-quererte/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4222,14 +4006,14 @@
 "lugar": "Parking del Palmetum",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Melendi trae su gira «Pop Rock» al parking del Palmetum en Santa Cruz, con temas de su nuevo disco y dos décadas de éxitos. Entradas a la venta el viernes 18 de diciembre de 2026 a las 9:00.",
+"extracto": "Melendi trae su gira «Pop Rock» al parking del Palmetum en Santa Cruz, con temas de su nuevo disco y dos décadas de éxitos. Entradas a la venta desde el 18 de diciembre de 2026.",
 "foto": "",
 "url": "https://canarias.events/es/tenerife/event/e034a96e-melendi-en-tenerife/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4240,14 +4024,14 @@
 "lugar": "Puerto de Santa Cruz de Tenerife",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "musica",
-"extracto": "Tres noches de música latina junto al mar en el puerto de Santa Cruz. El sábado 10 de julio es la noche tropical con Marc Anthony (su único concierto en Canarias en 2027), Gilberto Santa Rosa, Olga Tañón, Grupo Niche, Rey Ruiz y Techy;…",
+"extracto": "Marc Anthony (su único concierto en Canarias en 2027), Gilberto Santa Rosa, Olga Tañón, Grupo Niche, Rey Ruiz y Techy actuarán en la noche tropical del sábado 10 de julio, junto al mar en el puerto de Santa Cruz; el viernes 9 de julio,…",
 "foto": "",
 "url": "https://canarias.events/es/tenerife/event/6f65e8a3-tenerife-cook-music-fest/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4265,7 +4049,7 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4273,17 +4057,17 @@
 "nombre": "Actividad de Coastering en la costa de La Guancha",
 "desde": "2027-07-17",
 "hasta": "2027-07-17",
-"lugar": "Costa de La Guancha",
-"municipio": "La Guancha",
+"lugar": "Salida desde la plaza del Príncipe; costa de La Guancha",
+"municipio": "El Sauzal",
 "categoria": "otros",
 "extracto": "Actividad de coastering en la costa de La Guancha, con tirolinas, rápel y pasos por la costa. Salida en transporte desde la plaza del Príncipe; plazas limitadas y reserva por teléfono.",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/portada-programacion-juventud-y-deportes-2027-copia-YSODTUfQJrJkVa1w3F5reADKsWmGRe.png",
 "url": "https://canarias.events/es/tenerife/event/52f36bed-actividad-de-coastering-en-la-costa-de-la-guancha/",
-"lat": 28.37383,
-"lon": -16.65158,
+"lat": 28.47917,
+"lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4294,14 +4078,14 @@
 "lugar": "Pabellón Santiago Martín",
 "municipio": "San Cristóbal de La Laguna",
 "categoria": "otros",
-"extracto": "El cantautor cubano Silvio Rodríguez actúa en el Pabellón Santiago Martín. Comienza a las 20:00. Las entradas se venderán en Tomaticket; la fecha de venta aún no se ha anunciado.",
+"extracto": "El cantautor cubano Silvio Rodríguez actúa en el Pabellón Santiago Martín. Comienza a las 20:00. Entradas a la venta en Tomaticket y pabellonsantiagomartin.net desde el 23 de diciembre de 2026.",
 "foto": "",
 "url": "https://canarias.events/es/tenerife/event/09a8421b-silvio-rodriguez-en-tenerife/",
 "lat": 28.48749,
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4312,14 +4096,14 @@
 "lugar": "Anfiteatro del Teatro El Sauzal; Plaza del Príncipe; Plaza de San Pedro",
 "municipio": "El Sauzal",
 "categoria": "musica",
-"extracto": "Festival de narración oral con sesiones para adultos, infantiles/familiares y batallas de gallos, además de talleres y una miniferia del libro. Sesiones para adultos — Anfiteatro del Teatro El Sauzal, 21:00: - Viernes 23 y 30 de julio…",
+"extracto": "Festival de narración oral con sesiones para adultos e infantiles/familiares, batallas de gallos, talleres y una miniferia del libro. Las actividades se celebran en el Anfiteatro del Teatro El Sauzal, la Plaza del Príncipe y la Plaza de…",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/verano-de-cuento-2026-copia-jHHFMtvhxVUXpbFEPGCSgchbuYmnUM.jpg",
 "url": "https://canarias.events/es/tenerife/event/5b94ad48-xxviii-festival-verano-de-cuento-el-sauzal-2027/",
 "lat": 28.47917,
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4337,7 +4121,7 @@
 "lon": null,
 "aprox": false,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-31"
 },
 {
@@ -4355,25 +4139,25 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
 "id": "ce-77e16d1e-bajada-de-la-virgen-del-socorro",
-"nombre": "Bajada de la Virgen del Socorro (en guagua desde El Sauzal)",
+"nombre": "Bajada de la Virgen del Socorro",
 "desde": "2027-09-07",
 "hasta": "2027-09-07",
 "lugar": "Salida desde la plaza del Príncipe y la plaza de la iglesia de Ravelo",
-"municipio": "Güímar",
+"municipio": "El Sauzal",
 "categoria": "fiestas",
 "extracto": "Salida en guagua desde la plaza del Príncipe y desde la plaza de la iglesia de Ravelo hacia Güímar para realizar la tradicional Bajada de la Virgen del Socorro. Plazas reservables por teléfono.",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/portada-programacion-juventud-y-deportes-2027-copia-r9XiR6MvNXEb8hVsNkxTxuWyZ6tPZQ.png",
 "url": "https://canarias.events/es/tenerife/event/77e16d1e-bajada-de-la-virgen-del-socorro/",
-"lat": null,
-"lon": null,
-"aprox": false,
+"lat": 28.47917,
+"lon": -16.43694,
+"aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4391,7 +4175,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-24"
 },
 {
@@ -4409,7 +4193,7 @@
 "lon": -16.81671,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-31"
 },
 {
@@ -4427,7 +4211,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-24"
 },
 {
@@ -4445,7 +4229,7 @@
 "lon": null,
 "aprox": false,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4463,7 +4247,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-27"
 },
 {
@@ -4471,17 +4255,17 @@
 "nombre": "Actividad de Barranquismo en Arico",
 "desde": "2027-09-25",
 "hasta": "2027-09-25",
-"lugar": "Arico",
-"municipio": "Arico",
+"lugar": "Salida desde la plaza del Príncipe; Arico",
+"municipio": "El Sauzal",
 "categoria": "otros",
 "extracto": "Actividad de barranquismo en Arico, que incluye rápel, tirolinas y pasos por cuevas. Salida desde la plaza del Príncipe; plazas limitadas y reserva por teléfono.",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/portada-programacion-juventud-y-deportes-2027-copia-7qjxNHYpsaoJHzOw4k9cd8LrGqt7d6.png",
 "url": "https://canarias.events/es/tenerife/event/266f3192-actividad-de-barranquismo-en-arico/",
-"lat": 28.14389,
-"lon": -16.44222,
+"lat": 28.47917,
+"lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4489,17 +4273,17 @@
 "nombre": "Ruta guiada Las Vueltas de Taganana",
 "desde": "2027-10-16",
 "hasta": "2027-10-16",
-"lugar": "Las Vueltas de Taganana",
-"municipio": "Santa Cruz de Tenerife",
+"lugar": "Salida desde la plaza del Príncipe; Las Vueltas de Taganana",
+"municipio": "El Sauzal",
 "categoria": "otros",
 "extracto": "Ruta guiada Las Vueltas de Taganana. Salida en transporte desde la plaza del Príncipe; dificultad media, duración aproximada de 5 horas y distancia de 4,5 km. Plazas limitadas; reserva por teléfono.",
 "foto": "https://iqh1uzlit3gmhgr4.public.blob.vercel-storage.com/events/portada-programacion-juventud-y-deportes-2027-copia-AKsN5rmdeWgAwizhlsiF157SBJhx7n.png",
 "url": "https://canarias.events/es/tenerife/event/faa7e51d-ruta-guiada-las-vueltas-de-taganana/",
-"lat": 28.5685,
-"lon": -16.15798,
+"lat": 28.47917,
+"lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4517,7 +4301,7 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4535,7 +4319,7 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4546,14 +4330,14 @@
 "lugar": "Centro de Atletismo de Tenerife (CIAT), Plaza de las Nieves, 1",
 "municipio": "Santa Cruz de Tenerife",
 "categoria": "deporte",
-"extracto": "Carreras de fitness DEKA en el Centro de Atletismo de Tenerife. Sábado, 20 de noviembre · 7:00–19:50 Recogida de dorsales · 8:00–10:00 DEKA MILE Teams · 9:00–20:00 DEKA FIT Teams · 20:50–21:00 Ceremonia de entrega de…",
+"extracto": "Carreras de fitness DEKA en el Centro de Atletismo de Tenerife. Sábado, 20 de noviembre · 7:00–19:50 Recogida de dorsales · 8:00–10:00 DEKA MILE Teams · 9:00–20:00 DEKA FIT Teams · 20:50–21:00 Ceremonia de entrega de premios DEKA FIT Teams…",
 "foto": "",
 "url": "https://canarias.events/es/tenerife/event/30847481-deka-tenerife-2027/",
 "lat": 28.5685,
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4571,7 +4355,7 @@
 "lon": -16.43694,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4589,7 +4373,7 @@
 "lon": -16.15798,
 "aprox": true,
 "verificar": "Leído de canarias.events: faltaría casi un año; comprueba en su web que el año sea ese",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 },
 {
@@ -4607,7 +4391,7 @@
 "lon": -16.31466,
 "aprox": true,
 "verificar": "Leído de canarias.events: faltaría casi un año; comprueba en su web que el año sea ese",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": "2026-12-24"
 },
 {
@@ -4625,7 +4409,7 @@
 "lon": -16.3625,
 "aprox": true,
 "verificar": "Leído de canarias.events: confirma fecha, hora y entradas",
-"lm": "2026-12",
+"lm": "2027-01",
 "visto": ""
 }
 ],
@@ -4693,7 +4477,6 @@
 "https://canarias.events/es/tenerife/event/b5f48fad-los-m-sicos-de-bremen/": "2026-11-29T08:49:08",
 "https://canarias.events/es/tenerife/event/772d8031-mao-fujita/": "2026-11-11T14:30:56",
 "https://canarias.events/es/tenerife/event/4bfdbdb0-maru-candel/": "2026-11-05T07:12:26",
-"https://canarias.events/es/tenerife/event/16edf443-michel-gallero/": "2026-11-05T07:12:22",
 "https://canarias.events/es/tenerife/event/12896beb-muerto-por-equivocaci-n/": "2026-12-04T08:47:39",
 "https://canarias.events/es/tenerife/event/486d501d-musical-familiar-la-reina-de-las-nieves/": "2026-12-01T09:16:06",
 "https://canarias.events/es/tenerife/event/b391d2c0-navidad-por-barrios-en-la-vera/": "2026-12-18T10:04:32",
@@ -4755,7 +4538,6 @@
 "https://canarias.events/es/tenerife/event/b6a763b6-concurso-de-escaparates-y-fachadas-comerciales-navidad-2026/": "2026-11-19T09:04:10",
 "https://canarias.events/es/tenerife/event/9cde0424-ruta-candelaria-entre-arroces/": "2026-11-10T14:19:36",
 "https://canarias.events/es/tenerife/event/54fbb974-formaci-n-en-dise-o-floral/": "2026-10-05T22:15:05",
-"https://canarias.events/es/tenerife/event/5d93f7d5-protagonistas-20-a-os-de-historia/": "2026-11-13T14:31:40",
 "https://canarias.events/es/tenerife/event/5bf4607e-xxi-concurso-de-belenes-y-ix-concurso-de-rboles-navide-os-2026/": "2026-10-22T10:40:23",
 "https://canarias.events/es/tenerife/event/9c06ca37-un-juguete-mil-ilusiones/": "2026-11-16T14:40:37",
 "https://canarias.events/es/tenerife/event/c358e650-taller-de-meditaci-n-e-inteligencia-emocional/": "2026-10-15T07:37:58",
@@ -4769,7 +4551,7 @@
 "https://canarias.events/es/tenerife/event/de5ef413-jos-aguiar-el-orden-frente-a-lo-nuevo/": "2026-12-13T18:35:00",
 "https://canarias.events/es/tenerife/event/625345e2-talleres-corazones-con-huella/": "2026-11-27T08:47:49",
 "https://canarias.events/es/tenerife/event/11fd8ecf-rboles-singulares-de-santa-cruz/": "2026-10-29T09:27:43",
-"https://canarias.events/es/tenerife/event/dca49dc0-conciertos-candlelight/": "2026-12",
+"https://canarias.events/es/tenerife/event/dca49dc0-conciertos-candlelight/": "2027-01",
 "https://canarias.events/es/tenerife/event/ab740f29-43rd-canary-islands-international-music-festival/": "2026-12-05T08:44:49",
 "https://canarias.events/es/tenerife/event/5fadc35a-concierto-de-navidad-de-la-acm-princesa-yaiza/": "2026-11-21T20:26:04",
 "https://canarias.events/es/tenerife/event/ec08f6c2-black-heritage-choir/": "2026-11-08T23:21:56",
@@ -4794,12 +4576,12 @@
 "https://canarias.events/es/tenerife/event/8cecb530-familiengo-el-cante-de-las-familias-gitanas/": "2026-12-20T14:01:48",
 "https://canarias.events/es/tenerife/event/2f0036db-navidad-por-barrios-en-las-rosas/": "2026-12-18T10:04:36",
 "https://canarias.events/es/tenerife/event/f2ac921e-ronda-de-lo-divino-de-la-agrupaci-n-folkl-rica-chajoigo/": "2026-12-01T09:19:03",
-"https://canarias.events/es/tenerife/event/3cdd80a9-talleres-gratuitos-por-los-barrios-temporada-2026-2027/": "2026-12",
-"https://canarias.events/es/tenerife/event/3d35c6cb-history-the-show/": "2026-12",
-"https://canarias.events/es/tenerife/event/64c8e998-excursi-n-al-siam-park/": "2026-12",
-"https://canarias.events/es/tenerife/event/b9a4310b-actividad-deportiva-kayak-y-snorkel/": "2026-12",
-"https://canarias.events/es/tenerife/event/c9d3c10a-xxxvi-seminario-orotava-de-historia-de-la-ciencia/": "2026-12",
-"https://canarias.events/es/tenerife/event/e4f13f55-arona-folk-fest-2026-2027/": "2026-12",
+"https://canarias.events/es/tenerife/event/3cdd80a9-talleres-gratuitos-por-los-barrios-temporada-2026-2027/": "2027-01",
+"https://canarias.events/es/tenerife/event/3d35c6cb-history-the-show/": "2027-01",
+"https://canarias.events/es/tenerife/event/64c8e998-excursi-n-al-siam-park/": "2027-01",
+"https://canarias.events/es/tenerife/event/b9a4310b-actividad-deportiva-kayak-y-snorkel/": "2026-11-21T20:22:00",
+"https://canarias.events/es/tenerife/event/c9d3c10a-xxxvi-seminario-orotava-de-historia-de-la-ciencia/": "2027-01",
+"https://canarias.events/es/tenerife/event/e4f13f55-arona-folk-fest-2026-2027/": "2026-12-04T08:45:15",
 "https://canarias.events/es/tenerife/event/5b17e9db-entrega-de-premios-del-concurso-de-belenes-2026/": "2026-12-12T08:32:32",
 "https://canarias.events/es/tenerife/event/bf88ff92-concierto-gospel-navide-o-con-el-grupo-samay/": "2026-12-22T13:56:50",
 "https://canarias.events/es/tenerife/event/ec6cd403-cuentacuentos-rase-una-navidad/": "2026-12-09T20:25:18",
@@ -4915,6 +4697,18 @@
 "https://canarias.events/es/tenerife/event/bcbcedde-esta-navidad-vuelve-el-parque-infantil-y-juvenil-de-el-sauzal-2026/": "2026-11-19T09:02:50",
 "https://canarias.events/es/tenerife/event/e56a6334-the-phantom-of-the-opera/": "2026-11-29T08:44:43",
 "https://canarias.events/es/tenerife/event/7d4db9a5-huellas-antiguas-del-pueblo-bereber-en-el-norte-de-frica/": "2026-12-04T08:50:04",
-"https://canarias.events/es/tenerife/event/b1b3b63c-gospel-canarias-fest/": "2026-12-30T09:26:42"
+"https://canarias.events/es/tenerife/event/b1b3b63c-gospel-canarias-fest/": "2026-12-30T09:26:42",
+"https://canarias.events/es/tenerife/event/5faa068f-tu-opini-n-cuenta-participa-en-la-construcci-n-del-programa-de-adeje-convive-2025/": "2026-02-27T21:22:47",
+"https://canarias.events/es/tenerife/event/2f024c55-42nd-saint-sylvester-run-in-la-laguna/": "2026-12-14T20:05:05",
+"https://canarias.events/es/tenerife/event/a6e78aba-bienvenido-2027/": "2026-12-01T09:20:31",
+"https://canarias.events/es/tenerife/event/3eceafac-fiesta-de-fin-de-a-o-infantil-en-el-mercado-municipal-de-puerto-de-la-cruz/": "2026-12-28T15:17:01",
+"https://canarias.events/es/tenerife/event/97e66262-san-silvestre-y-fin-de-ano-garachico/": "2026-12-26T10:47:55",
+"https://canarias.events/es/tenerife/event/2446fe12-fin-de-ano-gastro-navidad-market-fest/": "2026-12-26T09:16:59",
+"https://canarias.events/es/tenerife/event/b0219bf1-la-ultima-quedada-del-ano-los-silos/": "2026-12-26T10:47:58",
+"https://canarias.events/es/tenerife/event/c4a710bb-fin-de-a-o/": "2026-12-23T01:47:32",
+"https://canarias.events/es/tenerife/event/e556f9e6-fin-de-a-o-navidad-2026-en-tegueste/": "2026-12-26T12:37:50",
+"https://canarias.events/es/tenerife/event/8c444210-fiesta-de-fin-de-a-o/": "2026-12-27T14:58:18",
+"https://canarias.events/es/tenerife/event/6d294762-fiesta-de-fin-de-ano-plaza-del-cristo-la-laguna/": "2026-12-26T09:13:59",
+"https://canarias.events/es/tenerife/event/216e6957-fiesta-de-fin-de-ano-puerto-de-la-cruz/": "2026-12-26T10:47:53"
 }
 }

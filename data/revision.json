@@ -1,10 +1,12 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2026-12-31T15:34Z",
+"actualizado": "2027-01-01T07:02Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
-"Arona: no se pudo leer entero (no ha dado nada)"
+"Arona: no se pudo leer entero (no ha dado nada)",
+"Puerto de la Cruz: no se pudo leer entero (1 páginas sin respuesta)",
+"Arafo: no se pudo leer entero (1 páginas sin respuesta)"
 ],
 "avisos": [
 {
@@ -54,70 +56,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-09"
-},
-{
-"id": "rv-ade-26212",
-"municipio": "Adeje",
-"clase": "agenda",
-"titulo": "Fin de Año",
-"url": "https://www.adeje.es/evento/26212",
-"desde": "2026-12-31",
-"categoria": "otros",
-"hasta": "2026-12-31",
-"lugar": "",
-"extracto": "",
-"foto": "https://www.adeje.es/website/contenido/default/E26212.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-30"
-},
-{
-"id": "rv-aro-91815",
-"municipio": "Arona",
-"clase": "agenda",
-"titulo": "X San Silvestre Golden Mile - Playa de Las Américas",
-"url": "https://www.arona.org/Agenda?id=91815",
-"desde": "2026-12-31",
-"categoria": "deporte",
-"hasta": "2026-12-31",
-"lugar": "Avenida de Las Américas - Milla de Oro Playa de Las Américas, Arona",
-"extracto": "El Patronato de Deportes del Ayuntamiento de Arona le anina a asistir a la carrera popular IX San Silvestre Golden Mile - Playa de Las Américas el próximo 31 de diciembre de 2025. Décima edición de la carrera popular de fin de año de Playa…",
-"foto": "https://www.arona.org/Portals/0/agenda/91815_00000.jpeg",
-"lat": null,
-"lon": null,
-"visto": "2026-11-28"
-},
-{
-"id": "rv-can-48046",
-"municipio": "Candelaria",
-"clase": "agenda",
-"titulo": "Bienvenido 2027.",
-"url": "https://www.candelaria.es/event/bienvenido-2027/",
-"desde": "2026-12-31",
-"categoria": "musica",
-"hasta": "2026-12-31",
-"lugar": "",
-"extracto": "Jueves 31 de Diciembre. 23:00 horas. Lugar: Recinto junto al Ayuntamiento. Con las orquestas: Columbia de Barranco Hondo, Sabrosa, Wamampy y Tony del Cielo.",
-"foto": "https://www.candelaria.es/wp-content/uploads/Captura-de-pantalla-2026-11-23-105434.png",
-"lat": null,
-"lon": null,
-"visto": ""
-},
-{
-"id": "rv-tac-16078",
-"municipio": "Tacoronte",
-"clase": "noticia",
-"titulo": "Tacoronte despedirá 2026 con una gran fiesta en la Plaza del Cristo",
-"url": "https://www.tacoronte.es/tacoronte-despedira-2026-con-una-gran-fiesta-en-la-plaza-del-cristo/",
-"desde": "2026-12-31",
-"categoria": "musica",
-"hasta": "2026-12-31",
-"lugar": "",
-"extracto": "Las orquestas Acapulco y Caracas Latin Brothers, Arodi Llanos y Renzzo El Selector protagonizarán una noche de música y diversión que comenzará a las 23.00 horas, con entrada libre y gratuita Tacoronte se prepara para vivir una de las…",
-"foto": "https://www.tacoronte.es/wp-content/uploads/2026/12/Post-instagram-quote-frase-2026-12-30T101729.011.jpg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-31"
 },
 {
 "id": "rv-lagn-los-cinco-cementerios-de-la-laguna-abriran-durante",
@@ -505,22 +443,6 @@
 "visto": "2026-11-28"
 },
 {
-"id": "rv-oron-la-orotava-convoca-sus-tradicionales-concursos-nav",
-"municipio": "La Orotava",
-"clase": "noticia",
-"titulo": "La Orotava convoca sus tradicionales concursos navideños de Belenes, Cuentos y Tarjetas",
-"url": "https://www.laorotava.es/es/noticias/la-orotava-convoca-sus-tradicionales-concursos-navidenos-de-belenes-cuentos-y-tarjetas",
-"desde": "2027-01-08",
-"categoria": "feria",
-"hasta": "2027-01-08",
-"lugar": "",
-"extracto": "Los tres certámenes registran cada año una alta participación y destacan por la creatividad, originalidad y calidad de los trabajos presentados El Ayuntamiento de La Orotava, a través de las concejalías de Educación y Cultura que dirige el…",
-"foto": "https://www.laorotava.es/sites/default/files/noticias/1-CEIP-Leoncio-Estevez-Luis-primer-premio-categoria-D-Belenes-2025.jpeg",
-"lat": null,
-"lon": null,
-"visto": "2026-12-07"
-},
-{
 "id": "rv-lag-festival-internacional-flamenco-romi-ciudad-de-la-",
 "municipio": "San Cristóbal de La Laguna",
 "clase": "agenda",
@@ -649,6 +571,22 @@
 "visto": "2026-12-22"
 },
 {
+"id": "rv-ade-27269",
+"municipio": "Adeje",
+"clase": "agenda",
+"titulo": "Jornadas de Prevención de Adicciones: Salud y Bienestar",
+"url": "https://www.adeje.es/evento/27269",
+"desde": "2027-01-29",
+"categoria": "otros",
+"hasta": "2027-01-29",
+"lugar": "",
+"extracto": "",
+"foto": "https://www.adeje.es/website/contenido/default/E27269.jpg",
+"lat": null,
+"lon": null,
+"visto": "2027-01-01"
+},
+{
 "id": "rv-aro-92018",
 "municipio": "Arona",
 "clase": "agenda",
@@ -760,6 +698,22 @@
 "lat": 28.052973,
 "lon": -16.713093,
 "visto": "2026-11-28"
+},
+{
+"id": "rv-oron-la-orotava-convoca-sus-tradicionales-concursos-nav",
+"municipio": "La Orotava",
+"clase": "noticia",
+"titulo": "La Orotava convoca sus tradicionales concursos navideños de Belenes, Cuentos y Tarjetas",
+"url": "https://www.laorotava.es/es/noticias/la-orotava-convoca-sus-tradicionales-concursos-navidenos-de-belenes-cuentos-y-tarjetas",
+"desde": "2027-12-18",
+"categoria": "feria",
+"hasta": "2027-12-18",
+"lugar": "",
+"extracto": "Los tres certámenes registran cada año una alta participación y destacan por la creatividad, originalidad y calidad de los trabajos presentados El Ayuntamiento de La Orotava, a través de las concejalías de Educación y Cultura que dirige el…",
+"foto": "https://www.laorotava.es/sites/default/files/noticias/1-CEIP-Leoncio-Estevez-Luis-primer-premio-categoria-D-Belenes-2025.jpeg",
+"lat": null,
+"lon": null,
+"visto": "2026-12-07"
 },
 {
 "id": "rv-gui-marca-gastronomica-y-producto-local-raiz-del-valle",
