@@ -1,6 +1,6 @@
 {
 "fuente": "lagenda.org",
-"actualizado": "2027-01-01T06:55Z",
+"actualizado": "2027-01-02T06:15Z",
 "completo": true,
 "ignorar": [
 "https://lagenda.org/programacion/air-43fimc-tenerife-2027-44869",
@@ -72,12 +72,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"",
-"Celebración de Año Nuevo, Residencia Geriátrica"
-]
-],
 "2027-01-02": [
 [
 "10:00",
@@ -734,12 +728,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"19:00",
-"Concierto de Año Nuevo, Novae Vocal Group, salón de actos del Convento Franciscano de San Luis Obispo, Granadilla casco."
-]
-],
 "2027-01-02": [
 [
 "19:00",
@@ -790,12 +778,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"18:30",
-"Solemnidad de Santa María, Madre de Dios, y del Dulce Nombre de Jesús, celebración y procesión, parroquia del Dulce Nombre de Jesús."
-]
-],
 "2027-01-02": [
 [
 "11:00",
@@ -922,20 +904,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"00:00",
-"Fiesta de Fin de Año con el Grupo Atenia, DJ Aitor Llanera y DJ Chaqui, plaza de San Marcos"
-],
-[
-"11:00",
-"Misa de Fin de Año, parroquia de El Portezuelo"
-],
-[
-"12:00",
-"Misa de Santa María Madre de Dios y procesión, parroquia de San Marcos"
-]
-],
 "2027-01-03": [
 [
 "10:00",
@@ -1212,12 +1180,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"05:00",
-"Chocolatada de Año Nuevo, plaza del Cristo."
-]
-],
 "2027-01-03": [
 [
 "18:00",
@@ -1268,12 +1230,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"19:00",
-"Misa de Año Nuevo, iglesia de San Juan Degollado."
-]
-],
 "2027-01-02": [
 [
 "19:30",
@@ -1324,40 +1280,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"00:30",
-"Gran Fiesta de Año Nuevo 'Feliz 2027', Orquesta Sabrosa, Orquesta Teymar, Renzzo el Selector y DJ Josu Carmenatis, Plaza Andrés de Lorenzo Cáceres."
-],
-[
-"09:30",
-"Misa de la solemnidad de Santa María Madre de Dios, Parroquia de San Andrés, La Centinela."
-],
-[
-"10:00",
-"Misa, Parroquia de El Calvario."
-],
-[
-"11:00 y 16:30",
-"Misa, Parroquia de San Isidro Labrador."
-],
-[
-"12:00",
-"Misa, Parroquia de Nuestra Señora de la Candelaria."
-],
-[
-"12:00",
-"Misa, Parroquia Matriz de San Marcos Evangelista."
-],
-[
-"18:00",
-"Misa, Parroquia de Nuestra Señora del Buen Paso."
-],
-[
-"19:30",
-"Misa, Parroquia de Nuestra Señora del Amparo."
-]
-],
 "2027-01-02": [
 [
 "17:30",
@@ -1536,16 +1458,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"20:30",
-"Concierto de Sofía Dorta"
-],
-[
-"21:30",
-"Concierto de ¡Yo soy RAFF!"
-]
-],
 "2027-01-02": [
 [
 "19:45",
@@ -1606,20 +1518,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"19:30",
-"'New York Dreams', espectáculo visual"
-],
-[
-"20:30",
-"Concierto de Sofía Dorta"
-],
-[
-"21:30",
-"Concierto de ¡Yo soy RAFF!"
-]
-],
 "2027-01-02": [
 [
 "19:45",
@@ -1822,24 +1720,6 @@
 "verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
 "leido": "2026-12-30",
 "programa": {
-"2027-01-01": [
-[
-"10:30",
-"Eucaristía de Año Nuevo, Parroquia de San Juan Bautista."
-],
-[
-"12:30",
-"Eucaristía de Año Nuevo, Monasterio de las Concepcionistas Franciscanas."
-],
-[
-"17:00",
-"Eucaristía de Año Nuevo, Parroquia de San Pedro de Daute."
-],
-[
-"18:00",
-"XII Concierto de Año Nuevo de Tenerife, Glorieta de San Francisco."
-]
-],
 "2027-01-02": [
 [
 "17:00",
@@ -1993,23 +1873,6 @@
 "lat": 28.48749,
 "lon": -16.31466,
 "aprox": true
-},
-{
-"id": "lg-45065",
-"nombre": "'Carmina Burana' por la JOCAN",
-"desde": "2027-01-01",
-"hasta": "2027-01-01",
-"lugar": "Lago Martiánez",
-"municipio": "Puerto de la Cruz",
-"categoria": "musica",
-"extracto": "La Joven Orquesta de Canarias celebra su décimo aniversario con un concierto extraordinario de Año Nuevo en el Lago Martiánez. Bajo la dirección de Víctor Pablo Pérez, 160 intérpretes, entre… 18:30. Lago Martiánez de Puerto de la Cruz",
-"foto": "https://s3-eu-west-1.amazonaws.com/beta.lagenda/images/jocan-carmina-burana.jpg",
-"url": "https://lagenda.org/programacion/carmina-burana-por-la-jocan-ano-nuevo-tenerife-puerto-de-la-cruz-2027-45065",
-"verificar": "Leído de lagenda.org: confirma fecha, hora y entradas",
-"visto": "",
-"lat": null,
-"lon": null,
-"aprox": false
 },
 {
 "id": "lg-45076",

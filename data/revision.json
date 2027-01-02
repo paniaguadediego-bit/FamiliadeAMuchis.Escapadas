@@ -1,12 +1,10 @@
 {
 "fuente": "Webs de los ayuntamientos (agendas y noticias)",
-"actualizado": "2027-01-01T07:02Z",
+"actualizado": "2027-01-02T06:17Z",
 "notas": [
 "Santa Cruz de Tenerife: su web no responde a programas",
 "El Sauzal: su robots.txt no deja entrar a programas",
-"Arona: no se pudo leer entero (no ha dado nada)",
-"Puerto de la Cruz: no se pudo leer entero (1 páginas sin respuesta)",
-"Arafo: no se pudo leer entero (1 páginas sin respuesta)"
+"Arona: no se pudo leer entero (no ha dado nada)"
 ],
 "avisos": [
 {
@@ -72,22 +70,6 @@
 "lat": null,
 "lon": null,
 "visto": "2026-12-21"
-},
-{
-"id": "rv-tac-16091",
-"municipio": "Tacoronte",
-"clase": "noticia",
-"titulo": "ÚLTIMA HORA | La Gran FIESTA DE FIN DE AÑO se traslada al interior de la PLAZA DE LA ESTACIÓN por previsión de lluvias",
-"url": "https://www.tacoronte.es/ultima-hora-la-gran-fiesta-de-fin-de-ano-se-traslada-al-interior-de-la-plaza-de-la-estacion-por-prevision-de-lluvias/",
-"desde": "2027-01-01",
-"categoria": "fiestas",
-"hasta": "2027-01-01",
-"lugar": "",
-"extracto": "La previsión meteorológica para las próximas horas anuncia lluvias en la cara norte de la Isla. Ante esta situación, la Concejalía de Fiestas ha decidido trasladar la GRAN FIESTA DE FIN DE AÑO al espacio conocido como «La Cúpula» de la…",
-"foto": "https://www.tacoronte.es/wp-content/uploads/2026/12/Gran-Fiesta-de-Fin-de-Ano-Tacoronte-2026-1024x576.png",
-"lat": null,
-"lon": null,
-"visto": "2026-12-31"
 },
 {
 "id": "rv-can-48055",

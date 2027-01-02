@@ -1,23 +1,7 @@
 {
 "fuente": "Tickety · tickety.es",
-"actualizado": "2026-12-31T15:34Z",
+"actualizado": "2027-01-02T06:17Z",
 "eventos": [
-{
-"id": "tk-day-one-2027",
-"nombre": "DAY ONE 2027",
-"desde": "2027-01-01",
-"hasta": "2027-01-01",
-"lugar": "Palmetum Santa Cruz de Tenerife",
-"municipio": "Santa Cruz de Tenerife",
-"categoria": "musica",
-"extracto": "El día 01/01/27 vuelve DAY ONE. La mejor forma de empezar el año: con tu gente y bailando el musicón que más nos gusta.",
-"foto": "https://d31tcnbxvxtafg.cloudfront.net/images/events/DgeO05mHl73P.jpg",
-"url": "https://tickety.es/event/day-one-2027",
-"lat": 28.5685,
-"lon": -16.15798,
-"aprox": true,
-"visto": ""
-},
 {
 "id": "tk-presentacion-murga-infantil-los-bambas",
 "nombre": "Presentación Murga Infantil - Los Bambas - Teatro Leal",

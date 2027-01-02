@@ -1,7 +1,7 @@
 {
 "fuente": "SensaCine · sensacine.com",
-"fecha": "2027-01-01",
-"actualizado": "2027-01-01T06:55Z",
+"fecha": "2027-01-02",
+"actualizado": "2027-01-02T06:14Z",
 "cines": [
 {
 "id": "E0627",
@@ -346,7 +346,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -366,6 +366,14 @@
 "Comedia"
 ],
 "sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+},
+{
+"h": "15:30",
+"v": "Doblada"
+},
 {
 "h": "17:40",
 "v": "Doblada"
@@ -390,11 +398,11 @@
 ],
 "sesiones": [
 {
-"h": "18:15",
+"h": "17:45",
 "v": "Doblada"
 },
 {
-"h": "21:00",
+"h": "20:30",
 "v": "Doblada"
 }
 ],
@@ -414,11 +422,15 @@
 ],
 "sesiones": [
 {
-"h": "18:45",
+"h": "11:00",
 "v": "Doblada"
 },
 {
-"h": "21:30",
+"h": "18:15",
+"v": "Doblada"
+},
+{
+"h": "20:45",
 "v": "Doblada"
 }
 ],
@@ -434,6 +446,10 @@
 "Comedia dramática"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "16:30",
 "v": "Doblada"
@@ -460,15 +476,23 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "11:15",
 "v": "Doblada"
 },
 {
-"h": "18:30",
+"h": "15:30",
 "v": "Doblada"
 },
 {
-"h": "20:30",
+"h": "17:30",
+"v": "Doblada"
+},
+{
+"h": "19:30",
+"v": "Doblada"
+},
+{
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -478,12 +502,36 @@
 "sinopsis": "Desesperados por la mala conducta de sus cuatro hijos, Montse y Berto contratan a la rigurosa Teniente Martínez para enderezarlos. Privados de sus lujos habituales y sometidos a una estricta disciplina, los cuatro hermanos deberán aprender a trabajar en equipo por primera vez."
 },
 {
+"titulo": "Ahora los suegros son ellos",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "21:15",
+"v": "Doblada"
+}
+],
+"original": "Focker In-Law",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
+"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 2.8
+}
+},
+{
 "titulo": "Año cero: El nacimiento de Cristo",
 "generos": [
 "Drama",
 "Suspense"
 ],
 "sesiones": [
+{
+"h": "11:00",
+"v": "Doblada"
+},
 {
 "h": "16:30",
 "v": "Doblada"
@@ -510,11 +558,19 @@
 ],
 "sesiones": [
 {
-"h": "17:00",
+"h": "10:45",
 "v": "Doblada"
 },
 {
-"h": "20:00",
+"h": "16:45",
+"v": "Doblada"
+},
+{
+"h": "19:45",
+"v": "Doblada"
+},
+{
+"h": "20:45",
 "v": "Doblada"
 }
 ],
@@ -536,7 +592,11 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "11:15",
+"v": "Doblada"
+},
+{
+"h": "15:45",
 "v": "Doblada"
 }
 ],
@@ -558,7 +618,11 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "11:15",
+"v": "Doblada"
+},
+{
+"h": "16:00",
 "v": "Doblada"
 }
 ],
@@ -580,19 +644,27 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "11:15",
 "v": "Doblada"
 },
 {
-"h": "17:30",
+"h": "15:30",
 "v": "Doblada"
 },
 {
-"h": "19:15",
+"h": "17:15",
 "v": "Doblada"
 },
 {
-"h": "20:15",
+"h": "18:10",
+"v": "Doblada"
+},
+{
+"h": "20:45",
+"v": "Doblada"
+},
+{
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -611,7 +683,7 @@
 ],
 "sesiones": [
 {
-"h": "19:00",
+"h": "18:00",
 "v": "Doblada"
 }
 ],
@@ -620,7 +692,7 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/5a/8c/5a8c0ea7b69982e4a4f75a04a545bbfc.jpg",
 "sinopsis": "Apenas treinta y cuatro días antes de ingresar en prisión, la polémica fundadora de Silicon Valley, Elizabeth Holmes, toma la decisión de permitir que un equipo de cámaras grabe sus últimos momentos de libertad. Lo que se inicia como el retrato de una convicta se transforma pronto en un viaje de 3 años.",
 "notas": {
-"usuarios": 3.7
+"usuarios": 3.8
 }
 },
 {
@@ -632,7 +704,11 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "11:15",
+"v": "Doblada"
+},
+{
+"h": "16:00",
 "v": "Doblada"
 }
 ],
@@ -646,6 +722,28 @@
 }
 },
 {
+"titulo": "Scrooge y los fantasmas de la Navidad",
+"generos": [
+"Aventura",
+"Drama",
+"Fantasía"
+],
+"sesiones": [
+{
+"h": "11:15",
+"v": "Doblada"
+}
+],
+"original": "Ebenezer",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/f2/7c/f27c1c612e7d97f69ac023990337f87b.jpg",
+"sinopsis": "Una reimaginación del clásico literario sigue a un hombre atrapado en el Londres de Dickens, enfrentando su pasado, presente y futuro a través de encuentros sobrenaturales. Entre callejones oscuros y mansiones victorianas, lucha por redimirse y obtener una segunda oportunidad antes de que sea demasiado tarde.",
+"notas": {
+"prensa": 3.0,
+"usuarios": 3.5
+}
+},
+{
 "titulo": "Sucederá esta noche",
 "generos": [
 "Comedia",
@@ -653,11 +751,11 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "16:00",
 "v": "Doblada"
 },
 {
-"h": "19:00",
+"h": "18:30",
 "v": "Doblada"
 }
 ],
@@ -677,19 +775,23 @@
 ],
 "sesiones": [
 {
-"h": "16:30",
+"h": "10:45",
 "v": "Doblada"
 },
 {
-"h": "17:30",
+"h": "15:30",
 "v": "Doblada"
 },
 {
-"h": "19:30",
+"h": "16:45",
 "v": "Doblada"
 },
 {
-"h": "20:30",
+"h": "18:30",
+"v": "Doblada"
+},
+{
+"h": "19:45",
 "v": "Doblada"
 },
 {
@@ -703,7 +805,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -724,7 +826,11 @@
 ],
 "sesiones": [
 {
-"h": "17:00",
+"h": "14:55",
+"v": "Doblada"
+},
+{
+"h": "17:05",
 "v": "Doblada"
 },
 {
@@ -744,10 +850,6 @@
 "Drama"
 ],
 "sesiones": [
-{
-"h": "16:05",
-"v": "Doblada"
-},
 {
 "h": "18:35",
 "v": "Doblada"
@@ -778,7 +880,7 @@
 "v": "Doblada"
 },
 {
-"h": "21:30",
+"h": "21:40",
 "v": "Doblada"
 }
 ],
@@ -795,6 +897,10 @@
 ],
 "sesiones": [
 {
+"h": "14:45",
+"v": "Doblada"
+},
+{
 "h": "16:50",
 "v": "Doblada"
 },
@@ -809,6 +915,26 @@
 "sinopsis": "Desesperados por la mala conducta de sus cuatro hijos, Montse y Berto contratan a la rigurosa Teniente Martínez para enderezarlos. Privados de sus lujos habituales y sometidos a una estricta disciplina, los cuatro hermanos deberán aprender a trabajar en equipo por primera vez."
 },
 {
+"titulo": "Ahora los suegros son ellos",
+"generos": [
+"Comedia"
+],
+"sesiones": [
+{
+"h": "15:15",
+"v": "Doblada"
+}
+],
+"original": "Focker In-Law",
+"edad": "Película no recomendada a menores de 12",
+"cartel": "https://es.web.img3.acsta.net/c_160_213/img/57/82/5782720eeebcf0f944a15479cb942c94.jpg",
+"sinopsis": "Los hijos ya adultos de Greg y Pam afrontan nuevas tensiones familiares cuando uno de ellos anuncia su boda con Olivia, una joven que despierta desconfianza desde el primer momento. La familia deberá enfrentarse a secretos y diferencias mientras se acerca el gran día.",
+"notas": {
+"prensa": 2.8,
+"usuarios": 2.8
+}
+},
+{
 "titulo": "Año cero: El nacimiento de Cristo",
 "generos": [
 "Drama",
@@ -816,7 +942,7 @@
 ],
 "sesiones": [
 {
-"h": "17:35",
+"h": "16:10",
 "v": "Doblada"
 }
 ],
@@ -829,24 +955,6 @@
 }
 },
 {
-"titulo": "Charlie, el Superperro",
-"generos": [
-"Animación",
-"Comedia",
-"Familia"
-],
-"sesiones": [
-{
-"h": "16:05",
-"v": "Doblada"
-}
-],
-"original": "Charlie the Wonderdog",
-"edad": "Todos los publicos",
-"cartel": "https://es.web.img2.acsta.net/c_160_213/img/24/60/246053f73e1f14867f874a59f47ea4a9.jpg",
-"sinopsis": "Sasha, un niño tímido, y su perro con superpoderes, regresado de una abducción extraterrestre, unen fuerzas para detener al gato del vecino, que planea destruir a la humanidad. Juntos enfrentarán aventuras llenas de acción, humor y valentía."
-},
-{
 "titulo": "Dune: Parte tres",
 "generos": [
 "Acción",
@@ -855,11 +963,15 @@
 ],
 "sesiones": [
 {
+"h": "15:00",
+"v": "Doblada"
+},
+{
 "h": "16:30",
 "v": "VOSE"
 },
 {
-"h": "18:30",
+"h": "18:10",
 "v": "Doblada"
 },
 {
@@ -889,7 +1001,7 @@
 ],
 "sesiones": [
 {
-"h": "16:00",
+"h": "14:50",
 "v": "Doblada"
 }
 ],
@@ -940,25 +1052,6 @@
 }
 },
 {
-"titulo": "La Bola Negra",
-"generos": [
-"Drama"
-],
-"sesiones": [
-{
-"h": "21:00",
-"v": "Doblada"
-}
-],
-"edad": "Película no recomendada a menores de 16",
-"cartel": "https://es.web.img3.acsta.net/c_160_213/img/50/36/503680a28350a667b4b542fc43e21fce.jpg",
-"sinopsis": "Tres hombres en distintas épocas viven historias entrelazadas por el deseo, el dolor y la herencia emocional. Inspirada en una obra inacabada de Lorca, la película explora la identidad y el legado a lo largo del tiempo.",
-"notas": {
-"prensa": 3.7,
-"usuarios": 4.0
-}
-},
-{
 "titulo": "Los Juegos del Hambre: Amanecer en la cosecha",
 "generos": [
 "Acción",
@@ -987,8 +1080,8 @@
 ],
 "sesiones": [
 {
-"h": "20:00",
-"v": "Doblada"
+"h": "21:00",
+"v": "VOSE"
 }
 ],
 "original": "You Can See Everything",
@@ -996,7 +1089,7 @@
 "cartel": "https://es.web.img2.acsta.net/c_160_213/img/5a/8c/5a8c0ea7b69982e4a4f75a04a545bbfc.jpg",
 "sinopsis": "Apenas treinta y cuatro días antes de ingresar en prisión, la polémica fundadora de Silicon Valley, Elizabeth Holmes, toma la decisión de permitir que un equipo de cámaras grabe sus últimos momentos de libertad. Lo que se inicia como el retrato de una convicta se transforma pronto en un viaje de 3 años.",
 "notas": {
-"usuarios": 3.7
+"usuarios": 3.8
 }
 },
 {
@@ -1029,6 +1122,10 @@
 ],
 "sesiones": [
 {
+"h": "15:10",
+"v": "Doblada"
+},
+{
 "h": "17:25",
 "v": "Doblada"
 },
@@ -1041,11 +1138,11 @@
 "v": "Doblada"
 },
 {
-"h": "20:45",
+"h": "20:35",
 "v": "Doblada"
 },
 {
-"h": "21:40",
+"h": "21:30",
 "v": "Doblada"
 }
 ],
@@ -1055,7 +1152,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -1434,7 +1531,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
@@ -1561,7 +1658,7 @@
 "sinopsis": "Doctor Doom aprovecha una crisis cósmica en el multiverso para ejecutar sus oscuros planes, desatando una inmensa amenaza para la Tierra y todas las realidades. En lugar de aliarse, equipos de héroes de tres universos diferentes -como los Vengadores, los Cuatro Fantásticos y los X-Men- acabarán colisionando y enfrentándose entre sí.",
 "notas": {
 "prensa": 2.5,
-"usuarios": 3.4
+"usuarios": 3.5
 }
 }
 ]
